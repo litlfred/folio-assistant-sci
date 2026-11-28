@@ -39,6 +39,21 @@ SECTIONS = [
 ]
 
 
+# Where each result's proof lives (cited-result-escalation.md).
+EVIDENCE = [
+    ("e.md", {"section_title": "3 Background"},
+     "Theorem 3.1 (Weyl [14]). Every finite-dimensional representation of a finite group is semisimple.\n"
+     "Proof. See [14, Thm. 3.1].\n\n"
+     "Lemma 3.2. For every n the number of partitions of n is finite and at least one.\n"
+     "Proof. Each part is at most n, so there are finitely many tuples, and (n) is one of them.\n\n"
+     "Proposition 3.3. The map is injective on every orbit, as asserted here without argument.\n\n"
+     "Corollary 3.4. The quotient is Hausdorff whenever the group acts properly here.\n"
+     "Proof. By Lemma 3.2 and [7, Prop. 2] the orbits are closed, and properness gives separation of points.\n"),
+    ("f.md", {"section_title": "5 Proofs"},
+     "Proof of Proposition 3.3. The orbit map factors through a bijection onto its image.\n"),
+]
+
+
 def tools_extract() -> str | None:
     cands = [os.environ.get("CAT_HARNESS_TOOLS_ROOT", ""),
              os.path.join(LAYER_ROOT, "cat-harness-tools"),
@@ -64,6 +79,18 @@ def main() -> int:
         failures.append("detect() claims exactly the documents with an arXiv id")
     if not (MATH.FALLBACK and MATH.VALIDATED and MATH.CLASS == "math"):
         failures.append("math is the validated fallback class")
+
+    ev = {x["number"]: x for x in MATH.extract(EVIDENCE, {})}
+    # 3.3 is asserted without argument where it is stated, and proved in §5.
+    want = {"3.1": "elsewhere", "3.2": "in-paper", "3.3": "in-paper", "3.4": "both"}
+    got = {k: ev[k]["evidence_location"] for k in want if k in ev}
+    if got != want:
+        failures.append(f"evidence_location: {got}")
+    if "3.1" in ev and ev["3.1"]["external_refs"] != [{"marker": "[14]", "locator": "Thm. 3.1"}]:
+        failures.append(f"external_refs keeps one entry per marker with its locator: {ev['3.1']['external_refs']}")
+    if any("sorry" in (x.get("formalization_note") or "") and "never `sorry`" not in x["formalization_note"]
+           for x in ev.values()):
+        failures.append("the formalization note must not advise a sorry stub")
 
     note = "SKIP through the CLI: cat-harness-tools is not mounted"
     extract = tools_extract()
