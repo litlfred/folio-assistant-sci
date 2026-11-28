@@ -56,11 +56,39 @@ python3 folio-assistant-sci/scripts/cited-result-audit.py --root . --json     # 
 python3 folio-assistant-sci/scripts/cited-result-audit.py --root . --queue q.json
 ```
 
+A number is the source's own: arabic and dotted (`3.2`), a Roman numeral
+(`Theorem I`, claim id `…#theorem:I`), or a capital letter (`Theorem A`).
+
 It reads Lean `-- Ref: [key] Theorem 3.2 …` lines, `\cite[Thm. 3.2]{key}` and
 "Theorem 3.2 of \cite{key}" in Markdown and TypeScript, and claim ids
 `<doc-id>#<kind>:<number>`. It resolves a key through the folio's reference
 records (`folio/references/<key>.json`, whose `library.dir` names the entry)
 to `library/<doc-id>/candidates.json`.
+
+## Where a reader sees it: the three layers, side by side
+
+A cited result that has a Lean form is shown wherever its source is shown, in
+three layers ([`realisation-layers`](../../../../cat-harness/skills/kg/kg-core/realisation-layers.md),
+the cat-harness skill that states them for every content type):
+
+| layer | in a paper folio | where it comes from |
+|---|---|---|
+| **L1** the source's own statement | a short excerpt, quoted to identify the result, with its section and pages | the candidate's `statement` |
+| **L2** the statement in words, beside the form | the declaration's doc comment | the `/-- … -/` above it, less its `Cited result:` line |
+| **L3** the executable form | the Lean declaration, its status (`proved`, `stated`, `defect`) and its page in the Lean render | the declaration the doc comment names |
+
+and each L3 form lists the folio blocks that **formalise** it (their `lean`
+field names it) or **cite** it, each linked to the block on the folio's page.
+
+```sh
+python3 folio-assistant-sci/scripts/cited-result-audit.py --root . \
+  --realisations _site/assets/library/realisations
+```
+
+writes one `library-realisation/v1` file per library entry. The library
+viewer shows them on the entry's page and the bibliography on the
+reference's entry. A site build runs it after the library pages; a file that
+is absent means only that no cited result of that entry has a Lean form yet.
 
 ## Step 1 · Resolve the citation to the claim node
 
