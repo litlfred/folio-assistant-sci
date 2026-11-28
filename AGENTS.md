@@ -42,7 +42,7 @@ reason to say so, not a reason to file it under the nearest one.
 
 <!-- skills:index:begin -->
 
-_71 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_72 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 **`skills/content/authoring-math/`** (11)
 
@@ -60,7 +60,7 @@ _71 skills in 7 directories, generated from each skill's front matter. `bun run 
 | [`paper-voice-audit`](skills/content/authoring-math/paper-voice-audit.md) | The paper-folio half of the harness's one-voice-audit, one-voice-integration-watcher, and one-voice-style-guide: scholarly voice across proof bodies, pdflatex Unicode crash remediation, mathematical… |
 | [`proof-verification`](skills/content/authoring-math/proof-verification.md) | Decide, and record, whether a block's formal claim is actually verified — separately from whether it builds. |
 
-**`skills/content/folio-paper-adapter/`** (54)
+**`skills/content/folio-paper-adapter/`** (55)
 
 | Skill | What it is for |
 |---|---|
@@ -68,6 +68,7 @@ _71 skills in 7 directories, generated from each skill's front matter. `bun run 
 | [`build-pdf`](skills/content/folio-paper-adapter/build-pdf.md) | Builds a paper folio's PDF locally in the workspace — the monolithic PDF plus split per-chapter PDFs. |
 | [`category-theory`](skills/content/folio-paper-adapter/category-theory.md) | Category Theory formalization skill — handles diagram chasing, universal properties, functorial translation, and whiskering in Lean 4. |
 | [`chapter-analysis`](skills/content/folio-paper-adapter/chapter-analysis.md) | Thorough analysis and Lean 4 formalization of a single manuscript chapter. |
+| [`cited-result-escalation`](skills/content/folio-paper-adapter/cited-result-escalation.md) | When a paper folio cites a specific result from a library source, take that result further than ingestion did: resolve it to its claim node, state it in Lean as a named hypothesis linked to the… |
 | [`compute-audit`](skills/content/folio-paper-adapter/compute-audit.md) | Audit compute scripts for a catalogue of correctness and performance antipatterns. |
 | [`compute-author`](skills/content/folio-paper-adapter/compute-author.md) | Pre-work briefing + durable patterns for anyone writing or modifying compute scripts (or the native crates they call). |
 | [`compute-integration-watcher`](skills/content/folio-paper-adapter/compute-integration-watcher.md) | Cross-layer wiring auditor — watches for newly-landed formal/analytic improvements (proofs, propositions, lemmas, axiom→theorem upgrades, witness data) on the default branch AND on open PRs, and… |

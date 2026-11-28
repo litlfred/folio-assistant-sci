@@ -3,8 +3,9 @@ name: paper-importer
 description: >
   Import external papers from PDF, LaTeX, or arXiv into the content object system.
   Scans for theorems, definitions, propositions, lemmas, and other formal environments.
-  Generates .ts manifests and .md content files, optionally creates .lean stubs with
-  sorry-bridged proofs citing the original source. Integrates with proof-writer skills
+  Generates .ts manifests and .md content files, and records where each result's
+  proof lives. A result a folio cites is escalated to a Lean named hypothesis and
+  then a proof (cited-result-escalation). Integrates with proof-writer skills
   so imported theorems can inform and accelerate formalization of the main paper.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
 ---
@@ -99,6 +100,12 @@ Scan LaTeX source (or extracted text from PDF) for formal environments:
 ```
 
 Also extract:
+- **where each result's proof lives**: `evidence_location` (`in-paper`,
+  `elsewhere`, `both`, `none`), `external_refs` (the bibliography markers the
+  statement or its proof cites, with their locators) and `proof_excerpt`.
+  The `math` extractor (`scripts/extractors/math-environments.py`) records
+  these for every candidate; [`cited-result-escalation`](cited-result-escalation.md)
+  uses them to follow a cited result to the external results it builds on
 - `\label{}` → used for cross-references
 - `\ref{}` / `\cite{}` → mapped to `uses[]` dependencies
 - Sectioning (`\section{}`, `\chapter{}`) → chapter/section structure
@@ -138,35 +145,46 @@ For each confirmed block, generate:
    - Complex TeX: fenced ` ```tex ` blocks
    - Cross-refs: `[text](#label)` with imported prefix
 
-### Phase 4: Lean Stub Generation (Optional, User-Confirmed)
+### Phase 4: Lean Statements for Cited Results (User-Confirmed)
 
-User selects which blocks to formalize. For each:
+Importing creates no Lean by itself. A result gets a Lean statement when a
+folio **cites** it, and then it is escalated as
+[`cited-result-escalation`](cited-result-escalation.md) describes: a named
+hypothesis linked to the claim node first, a proof as the goal.
 
-1. Generate `.lean` file with declaration stub + `sorry`:
+1. State the result as a named hypothesis, never a `sorry` stub and never an
+   `axiom`, with the claim link in its doc comment:
    ```lean
-   -- Imported from: arXiv:2301.12345, Section 3.2
-   -- Ref: [smith2024] https://doi.org/10.xxxx/xxxxx
-
-   /-- Main theorem from Smith (2024). -/
-   theorem imported_main_result : ... := by
-     sorry
+   /-- Main theorem of Smith (2024), Theorem 3.2, p. 14, stated until proved.
+   Cited result: arxiv-2301.12345v1#theorem:3.2 -/
+   class SmithMainHypothesis : Prop where
+     holds : ...
    ```
 
-2. Update `.ts` manifest (use the package-qualified `ref` URI; see
+2. Update the `.ts` manifest (use the package-qualified `ref` URI; see
    `cat-harness-tools/schemas/lean-packages.ts` for package names):
    ```typescript
-   lean: { ref: "<paper-pkg>:<Paper>.Imported.Smith2024.imported_main_result" },
+   lean: { ref: "<paper-pkg>:<Paper>.Imported.Smith2024.SmithMainHypothesis" },
    status: "stated"
    ```
 
-3. Every `sorry` MUST have a `-- Ref:` comment citing the source paper.
+3. When it is proved, a theorem with the same doc-comment link replaces the
+   hypothesis (or provides its instance), and the status moves on.
+
+4. A result whose proof the source gives elsewhere (`evidence_location`
+   `elsewhere` / `both`) builds on the external result's own node, which is
+   escalated too.
+
+`cited-result-audit` reports the rung of every cited result.
 
 ### Phase 5: Todo Suggestions (NOT Auto-Created)
 
 The importer **suggests** todos to the user but does NOT create them
 automatically. Suggestions are presented in the UI for user confirmation:
 
-- "Formalize proof of [thm:imported-X]" — when a theorem has no .lean
+- "State [thm:imported-X] in Lean" — when a folio cites it and it is below
+  the `stated` rung (`cited-result-audit`)
+- "Prove [thm:imported-X]" — when it is `stated`
 - "Verify statement of [def:imported-Y]" — for all imported definitions
 - "Connect [thm:imported-Z] to existing [thm:main-result]" — when
   dependency analysis suggests a relationship
@@ -185,7 +203,8 @@ The `formalizer`, `proof-triage`, and `category-theory` skills can:
    sorry, or when planning a formalization
 2. **Reference imported theorems** in `uses[]` of main paper blocks
 3. **Look up original context** via `meta.source` and the upload files
-4. **Cite sorry'd proofs** with the imported paper's reference
+4. **Build on a cited result's named hypothesis** (or its theorem, once
+   proved), found by its `Cited result:` link, rather than restating it
 
 ### Cross-paper dependency tracking
 
@@ -314,7 +333,9 @@ Before completing an import:
 - [ ] All blocks tagged with `["imported", "<source-ref>"]`
 - [ ] `meta.source` populated on every imported block
 - [ ] CSL-JSON entry exists in `content/schema/references.ts` (or suggested to user)
-- [ ] Any `.lean` files have `sorry` with `-- Ref:` citations
+- [ ] Any `.lean` statement of a cited result is a named hypothesis or a
+      theorem whose doc comment says `Cited result: <claim id>` — no `sorry`,
+      no `axiom` ([`cited-result-escalation`](cited-result-escalation.md))
 - [ ] `.ts` manifests have `lean.ref` URI set for definition blocks
 - [ ] Todo suggestions presented to user (NOT auto-created)
 - [ ] Chapter manifest references all blocks in order
