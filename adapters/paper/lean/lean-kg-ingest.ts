@@ -300,6 +300,8 @@ export interface IngestOptions {
   /** Directory (or URL) of a published base `index.json`; enables overlay mode. */
   base?: string;
   baseIndex?: IndexFile;
+  /** Modules the build failed on ({@link parseLakeFailures}); recorded as the index's `notBuilt`. */
+  notBuilt?: readonly NotBuilt[];
 }
 
 export interface IndexModule {
@@ -316,6 +318,49 @@ export interface IndexFile {
   modules: IndexModule[];
   kinds: readonly string[];
   totals: { modules: number; decls: number; formalized: number };
+  /** Modules the Lean build failed on, so they have no shard (owner, 2026-11-28: "badge in viewer and QA row"). */
+  notBuilt?: NotBuilt[];
+}
+
+/** A module the build failed on: why, and the first error line when there is one. */
+export interface NotBuilt {
+  name: string;
+  /** `error`: Lean reported an error; `killed`: Lean was killed (exit 137, usually out of memory); `failed`: any other exit. */
+  reason: "error" | "killed" | "failed";
+  detail?: string;
+}
+
+/**
+ * The modules a Lake build log reports as failed (`✖ [i/n] Building <Module>`,
+ * with or without a `:docs` facet), each with the first `error:` line that
+ * follows it. Exit 137 is reported as `killed`, so a module Lean was killed on
+ * reads differently from one whose source is wrong.
+ */
+export function parseLakeFailures(log: string): NotBuilt[] {
+  const out = new Map<string, NotBuilt>();
+  const lines = log.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const m = /✖ \[\d+\/\d+\] Building ([A-Za-z0-9_'.]+?)(?::[a-z]+)?(?: \(|$)/.exec(lines[i]!);
+    if (!m) continue;
+    const name = m[1]!;
+    let reason: NotBuilt["reason"] = "failed";
+    let detail: string | undefined;
+    for (let j = i + 1; j < lines.length && !/^[✖✔⚠] \[/.test(lines[j]!); j++) {
+      const l = lines[j]!;
+      if (/^error: Lean exited with code 137\b/.test(l)) { if (reason !== "error") reason = "killed"; continue; }
+      // a Lean error names its source position; Lake's own "error: build failed" does not
+      const e = /^error: ([^\s:]+\.lean:\d+:\d+: .+)$/.exec(l);
+      if (e && detail === undefined) { reason = "error"; detail = e[1]!.slice(0, 300); }
+    }
+    out.set(name, { name, reason, ...(detail !== undefined ? { detail } : {}) });
+  }
+  return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The failures under the kept module roots that the graph holds no shard for. */
+function keptFailures(failed: readonly NotBuilt[] | undefined, keep: Set<string>, present: Set<string>): NotBuilt[] | undefined {
+  const k = (failed ?? []).filter((f) => (keep.size === 0 || keep.has(f.name.split(".")[0]!.toLowerCase())) && !present.has(f.name));
+  return k.length ? k : undefined;
 }
 
 export interface IngestReport {
@@ -394,6 +439,8 @@ export function ingest(o: IngestOptions): IngestReport {
   });
 
   index.totals = { modules: report.modules, decls: report.decls, formalized: report.formalized };
+  const failed = keptFailures(o.notBuilt, keep, new Set(index.modules.map((m) => m.name)));
+  if (failed) index.notBuilt = failed;
   writeFileSync(join(out, "index.json"), JSON.stringify(index));
   writeFileSync(join(out, "names.json"), JSON.stringify(names));
   if (overlay) {
@@ -482,6 +529,8 @@ export function splitFromKg(o: SplitOptions): IngestReport {
     report.written++;
   });
   index.totals = { modules: report.modules, decls: report.decls, formalized: report.formalized };
+  const failed = keptFailures(src.notBuilt, keep, new Set(index.modules.map((m) => m.name)));
+  if (failed) index.notBuilt = failed;
   const kept = names.flatMap(([n, mi, k]) => (newIdx.has(mi) ? [[n, newIdx.get(mi)!, k] as [string, number, number]] : []));
   writeFileSync(join(out, "index.json"), JSON.stringify(index));
   writeFileSync(join(out, "names.json"), JSON.stringify(kept));

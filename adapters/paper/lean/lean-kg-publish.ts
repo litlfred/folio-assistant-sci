@@ -33,6 +33,14 @@
  * open the rendered document (`<paper-base><paper>/#<label>`) instead of the
  * block's source on GitHub.
  *
+ * `--lake-log <file>` (repeatable) reads the Lake build log(s) the doc-data
+ * came from and records each failed module in the index as `notBuilt`, with
+ * the first error line, or `killed` for exit 137; `--not-built A,B` names more
+ * by hand. The viewer badges them "does not build" instead of leaving them
+ * silently absent, and the site's QA page lists them (owner, 2026-11-28:
+ * "badge in viewer and QA row"). With `--from-kg` the store's own list is
+ * carried into the sub-KG.
+ *
  * `--doc-style` defaults to `<doc-data>/../doc/style.css` (doc-gen4's own); the
  * viewer still works without it, signatures just lose doc-gen4's styling.
  *
@@ -43,7 +51,7 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { collectContentBlocks, ingest, parseSiblings, splitFromKg, type IndexFile } from "./lean-kg-ingest.ts";
+import { collectContentBlocks, ingest, parseLakeFailures, parseSiblings, splitFromKg, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
 import { RAIL_SCRIPTS, findPlatform, runRail } from "./lean-render.ts";
 
 const VIEWER = join(import.meta.dir, "lean-kg-viewer");
@@ -110,7 +118,7 @@ async function main(): Promise<number> {
   const fromKg = at("--from-kg");
   const site = at("--site");
   if ((!docData && !fromKg) || (docData && fromKg) || !site) {
-    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
+    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
     return 2;
   }
   const route = (at("--route") ?? "lean").replace(/^\/+|\/+$/g, "");
@@ -174,6 +182,17 @@ async function main(): Promise<number> {
       ...(rootBases.size ? { siblings: Object.fromEntries(rootBases) } : {}),
     }),
   );
+  let notBuilt: NotBuilt[] = [];
+  for (const [i, a] of argv.entries()) {
+    if (a !== "--lake-log" || !argv[i + 1]) continue;
+    const log = argv[i + 1]!;
+    if (!existsSync(log)) { console.error(`? --lake-log ${log} does not exist`); return 2; }
+    notBuilt.push(...parseLakeFailures(readFileSync(log, "utf-8")));
+  }
+  for (const n of at("--not-built")?.split(",").map((s) => s.trim()).filter(Boolean) ?? []) notBuilt.push({ name: n, reason: "failed" });
+  // a module that fails in one log and builds in a later one is not "not built": the shard decides
+  notBuilt = [...new Map(notBuilt.map((n) => [n.name, n])).values()];
+  if (fromKg !== undefined && notBuilt.length) { console.error("? --lake-log/--not-built apply to --doc-data; --from-kg carries the store's own list"); return 2; }
   const contentRoot = at("--content-root");
   const blocks = contentRoot !== undefined ? collectContentBlocks(resolve(contentRoot), at("--content-prefix")) : undefined;
 
@@ -182,7 +201,7 @@ async function main(): Promise<number> {
     r =
       kgData !== undefined
         ? splitFromKg({ kg: kgData, out: join(dest, "data"), modules, externalBase: at("--external-base"), rootBases, blocks })
-        : ingest({ docData: docData!, out: join(dest, "data"), modules, contentRoot, contentPrefix: at("--content-prefix"), externalBase: at("--external-base"), rootBases, base, baseIndex: base ? await loadBase(base) : undefined });
+        : ingest({ docData: docData!, out: join(dest, "data"), modules, contentRoot, contentPrefix: at("--content-prefix"), externalBase: at("--external-base"), rootBases, base, baseIndex: base ? await loadBase(base) : undefined, notBuilt });
   } catch (e) {
     console.error(`? ${(e as Error).message}`);
     return 2;
@@ -192,6 +211,8 @@ async function main(): Promise<number> {
       (kgData !== undefined ? ` (split from ${kgData})` : "") +
       (r.overlay ? `; overlay of ${r.written} changed module(s) on ${base}` : ""),
   );
+  const nb = (JSON.parse(readFileSync(join(dest, "data", "index.json"), "utf-8")) as IndexFile).notBuilt ?? [];
+  if (nb.length) console.log(`  ${nb.length} module(s) do not build and are badged: ${nb.map((n) => `${n.name} (${n.reason})`).join(", ")}`);
 
   if (argv.includes("--no-rail")) {
     console.log("  --no-rail: NOT railed. Run rail-standalone-pages.ts --foreign-site over the site before publishing.");

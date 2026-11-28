@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CHUNK_SIZE, attachBlocks, collectContentBlocks, ingest, linkFor, moduleOfDocPath, parseSiblings, rerouteSignature, rewriteHeader, sourcePath, splitFromKg, type IndexFile } from "./lean-kg-ingest.ts";
+import { CHUNK_SIZE, attachBlocks, collectContentBlocks, ingest, linkFor, parseLakeFailures, moduleOfDocPath, parseSiblings, rerouteSignature, rewriteHeader, sourcePath, splitFromKg, type IndexFile } from "./lean-kg-ingest.ts";
 import { signatureStyles } from "./lean-kg-publish.ts";
 
 const decl = (name: string, kind = "theorem") => ({
@@ -236,5 +236,48 @@ describe("lean-kg-ingest-paper-links", () => {
     expect(index.modules.find((m) => m.name === "Ch.Empty")?.block).toBeUndefined();
     const shard = JSON.parse(readFileSync(join(out, "m", "Ch.Sib.jsonld"), "utf-8"));
     expect(shard["@graph"][1].formalizes[0]).toMatchObject({ label: "def:sib", via: "sibling" });
+  });
+});
+
+describe("lean-kg-ingest-not-built", () => {
+  const log = [
+    "✔ [10/20] Built QOU.A:docs (2.1s)",
+    "✖ [11/20] Building QOU.Broken (20s)",
+    "info: QOU/Broken.lean:3:0: elaboration took 300ms",
+    "error: QOU/Broken.lean:871:6: ring failed, ring expressions not equal",
+    "error: Lean exited with code 1",
+    "✖ [12/20] Building QOU.Huge:docs (1131s)",
+    "error: Lean exited with code 137",
+    "✖ [13/20] Building Mathlib.Odd (3s)",
+    "error: Lean exited with code 2",
+    "error: build failed",
+  ].join("\n");
+
+  test("parseLakeFailuresReadsErrorKilledAndFailed", () => {
+    expect(parseLakeFailures(log)).toEqual([
+      { name: "Mathlib.Odd", reason: "failed" },
+      { name: "QOU.Broken", reason: "error", detail: "QOU/Broken.lean:871:6: ring failed, ring expressions not equal" },
+      { name: "QOU.Huge", reason: "killed" },
+    ]);
+  });
+
+  test("ingestRecordsKeptFailuresWithoutAShard", () => {
+    const { docData } = fixture();
+    const out = join(mkdtempSync(join(tmpdir(), "lkg-nb-")), "data");
+    // QOU.A has a shard (a later run built it), Mathlib.Odd is outside the kept roots
+    const nb = [...parseLakeFailures(log), { name: "QOU.A", reason: "failed" as const }];
+    ingest({ docData, out, modules: ["QOU"], notBuilt: nb });
+    const idx = JSON.parse(readFileSync(join(out, "index.json"), "utf-8")) as IndexFile;
+    expect(idx.notBuilt?.map((n) => n.name)).toEqual(["QOU.Broken", "QOU.Huge"]);
+  });
+
+  test("splitFromKgCarriesTheStoresFailuresIntoEachPackage", () => {
+    const { docData } = fixture();
+    const root = mkdtempSync(join(tmpdir(), "lkg-nbs-"));
+    const combined = join(root, "combined");
+    ingest({ docData, out: combined, modules: [], notBuilt: [{ name: "QOU.Huge", reason: "killed" }, { name: "UGB.X", reason: "error", detail: "e" }] });
+    splitFromKg({ kg: combined, out: join(root, "qou"), modules: ["QOU"] });
+    const idx = JSON.parse(readFileSync(join(root, "qou", "index.json"), "utf-8")) as IndexFile;
+    expect(idx.notBuilt).toEqual([{ name: "QOU.Huge", reason: "killed" }]);
   });
 });
