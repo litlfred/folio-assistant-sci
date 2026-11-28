@@ -253,7 +253,9 @@ def audit(root: str, ref_dir: str, lib_dir: str, scan: list[str]) -> dict[str, A
                 if cand:
                     e["statement"] = (cand.get("statement") or "")[:200]
                     e["evidence_location"] = cand.get("evidence_location")
-                    ext = [r for r in cand.get("external_refs") or [] if isinstance(r, dict)]
+                    # A marker dict ({marker, locator}) or, from older enrichment, a bare string.
+                    ext = [r if isinstance(r, dict) else {"marker": str(r), "locator": None}
+                           for r in cand.get("external_refs") or [] if r]
                     if cand.get("evidence_location") in ("elsewhere", "both") or ext:
                         e["builds_on"] = ext
     for cid, ls in links.items():

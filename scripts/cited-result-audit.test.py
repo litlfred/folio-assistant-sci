@@ -38,7 +38,7 @@ theorem smith_corollary (n : Nat) : n ≤ n := le_refl n
 """
 
 MD = r"""
-By \cite[Prop. 9.9]{held} the map is proper. The work as a whole is \cite{held}.
+By \cite[Prop. 9.9]{held} the map is proper, and by \cite[Prop. 6.1]{held} it is flat. The work as a whole is \cite{held}.
 See also \cite{nothold} and \cite{missing}.
 """
 
@@ -62,6 +62,9 @@ def main() -> int:
              "evidence_location": "in-paper", "external_refs": []},
             {"kind": "corollary", "number": "5.5", "statement": "Cor.", "section_file": "sections/a.md",
              "evidence_location": "in-paper", "external_refs": []},
+            # Older enrichment wrote markers as bare strings.
+            {"kind": "proposition", "number": "6.1", "statement": "Old.", "section_file": "sections/a.md",
+             "evidence_location": "elsewhere", "external_refs": ["[GN98]"]},
         ]})
         write(f"{root}/folio/paper/x.lean", LEAN)
         write(f"{root}/folio/paper/y.md", MD)
@@ -72,6 +75,7 @@ def main() -> int:
         "doc1#lemma:3.4": "stated",          # a named hypothesis
         "doc1#corollary:5.5": "proved",      # a theorem, no sorry
         "doc1#proposition:9.9": "not-extracted",
+        "doc1#proposition:6.1": "extracted",
         "doc1": "paper-only",
         "ref:nothold": "not-held",
         "missing": "unknown-reference",
@@ -82,6 +86,8 @@ def main() -> int:
     t21 = by.get("doc1#theorem:2.1", {})
     if t21.get("builds_on") != [{"marker": "[14]", "locator": "Thm. 3.1"}] or "external" not in (t21.get("action") or ""):
         failures.append(f"a result proved elsewhere lists what it builds on: {t21}")
+    if by.get("doc1#proposition:6.1", {}).get("builds_on") != [{"marker": "[GN98]", "locator": None}]:
+        failures.append(f"a bare-string marker is read: {by.get('doc1#proposition:6.1')}")
     if by.get("doc1#corollary:5.5", {}).get("action") is not None:
         failures.append("a proved result has no action")
     if res["summary"]["proved"] != 1 or res["summary"]["stated"] != 1:
