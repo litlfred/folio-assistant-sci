@@ -35,6 +35,14 @@ theorem weyl_semisimple : True := by
 
 /-- Cited result: doc1#corollary:5.5 -/
 theorem smith_corollary (n : Nat) : n ≤ n := le_refl n
+
+namespace Pent
+
+/-- **The pentagon, Theorem I.** Numbered with a Roman numeral, as the source does.
+Cited result: doc1#theorem:I -/
+theorem pentagon_I : True := trivial
+
+end Pent
 """
 
 MD = r"""
@@ -65,10 +73,20 @@ def main() -> int:
             # Older enrichment wrote markers as bare strings.
             {"kind": "proposition", "number": "6.1", "statement": "Old.", "section_file": "sections/a.md",
              "evidence_location": "elsewhere", "external_refs": ["[GN98]"]},
+            {"kind": "theorem", "number": "I", "statement": "The   pentagon  holds.", "section_file": "sections/b.md",
+             "pages": "7", "block_id": "thm-b-01", "evidence_location": "in-paper", "external_refs": []},
         ]})
+        # A document (paper/paper.ts) with a chapter (ch/ch.ts) and a block whose lean field names the theorem.
+        write(f"{root}/folio/folio.ts", "export default {};")
+        write(f"{root}/folio/paper/paper.ts", "export default {};")
+        write(f"{root}/folio/paper/ch/ch.ts", "export default {};")
+        write(f"{root}/folio/paper/ch/pent.ts",
+              'export default theorem({ label: "thm:pent", title: "The pentagon", lean: { ref: "pkg:Pent.pentagon_I" } });')
+        write(f"{root}/folio/paper/lakefile.toml", 'name = "pkg"\n')
         write(f"{root}/folio/paper/x.lean", LEAN)
         write(f"{root}/folio/paper/y.md", MD)
         res = CRA.audit(root, f"{root}/folio/references", f"{root}/library", [f"{root}/folio"])
+        real = CRA.realisations(res, root, CRA.Library(f"{root}/library"), [f"{root}/folio"])
     by = {r.get("claim_id") or r.get("doc") or r.get("key"): r for r in res["results"]}
     want = {
         "doc1#theorem:2.1": "defect",        # a sorry carries it
@@ -76,6 +94,7 @@ def main() -> int:
         "doc1#corollary:5.5": "proved",      # a theorem, no sorry
         "doc1#proposition:9.9": "not-extracted",
         "doc1#proposition:6.1": "extracted",
+        "doc1#theorem:I": "proved",          # a Roman-numeral number is a number
         "doc1": "paper-only",
         "ref:nothold": "not-held",
         "missing": "unknown-reference",
@@ -90,14 +109,25 @@ def main() -> int:
         failures.append(f"a bare-string marker is read: {by.get('doc1#proposition:6.1')}")
     if by.get("doc1#corollary:5.5", {}).get("action") is not None:
         failures.append("a proved result has no action")
-    if res["summary"]["proved"] != 1 or res["summary"]["stated"] != 1:
+    st = {x["claim"]: x for x in real.get("doc1", {}).get("statements", [])}
+    pent = st.get("doc1#theorem:I", {})
+    form = (pent.get("realisations") or [{}])[0]
+    if form.get("name") != "Pent.pentagon_I" or form.get("href") != "en/lean/pkg/#/m/x/Pent.pentagon_I":
+        failures.append(f"the Lean form is named in its namespace and linked in its package: {form}")
+    if (form.get("description") or {}).get("text") != "**The pentagon, Theorem I.** Numbered with a Roman numeral, as the source does.":
+        failures.append(f"the doc comment, less its link line, is the L2 reading: {form.get('description')}")
+    if [u["href"] for u in form.get("usedBy", [])] != ["en/paper/#thm:pent"] or form["usedBy"][0]["how"] != "formalises":
+        failures.append(f"the block that formalises it is in its document, not its chapter: {form.get('usedBy')}")
+    if pent.get("excerpt") != {"text": "The pentagon holds.", "truncated": False, "layer": "L1"} or pent.get("block") != "thm-b-01":
+        failures.append(f"the source's statement is quoted beside it: {pent}")
+    if res["summary"]["proved"] != 2 or res["summary"]["stated"] != 1:
         failures.append(f"summary: {res['summary']}")
     if failures:
         print("FAIL")
         for f in failures:
             print("  -", f)
         return 1
-    print(f"ok — {len(res['results'])} cited results, one per rung")
+    print(f"ok — {len(res['results'])} cited results, one per rung; realisations for {len(real)} entr(ies)")
     return 0
 
 

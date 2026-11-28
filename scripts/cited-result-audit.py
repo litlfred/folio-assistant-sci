@@ -37,6 +37,13 @@ without gating one. `--queue FILE` writes the actions, one per claim.
 Usage:
   python3 cited-result-audit.py [--root .] [--references folio/references]
       [--library library] [--scan folio] [--json] [--queue FILE] [--limit N]
+      [--realisations DIR [--block-page T] [--lean-page T]]
+
+`--realisations DIR` also writes, per library entry, the cited results that
+have a Lean form: the source's statement (an excerpt, L1), the doc comment
+(L2) and the declaration (L3), with the blocks that cite or formalise it. The
+library viewer and the bibliography read these files (cat-harness skill
+`realisation-layers`).
 """
 
 from __future__ import annotations
@@ -61,14 +68,18 @@ KINDS = {
     "claim": "proposition", "remark": "remark", "rem": "remark",
     "example": "example",
 }
+# A result's number: arabic and dotted (`3.2`), a Roman numeral (Kirillov's
+# `Theorem I`), or a capital letter, optionally dotted (`Theorem A`, `A.1`).
+# Uppercase only, so a word after the kind ("Theorem In") is never a number.
+NUM = r"(?:\d+(?:\.\d+)*|[IVXLC]+(?:\.\d+)*|[A-Z](?:\.\d+)*)"
 RE_LOCATOR = re.compile(
     r"\b(?P<kind>Theorem|Thm|Proposition|Prop|Lemma|Lem|Corollary|Cor|Definition|Defn?|"
-    r"Conjecture|Conj|Claim|Remark|Rem|Example)s?\.?\s*(?P<num>\d+(?:\.\d+)*)\b"
+    r"Conjecture|Conj|Claim|Remark|Rem|Example)s?\.?\s*(?P<num>" + NUM + r")(?![\w])"
 )
 RE_LEAN_REF = re.compile(r"(?:--\s*|^\s*)Ref:\s*\[(?P<key>[A-Za-z0-9_:.+-]+)\](?P<rest>[^\n]*)", re.M)
 RE_TEX_CITE = re.compile(r"\\cite(?:\[(?P<loc>[^\]]{1,60})\])?\{(?P<keys>[^}]+)\}")
-RE_CLAIM_ID = re.compile(r"\b(?P<doc>[A-Za-z0-9][A-Za-z0-9._-]{2,80})#(?P<kind>[a-z]+):(?P<num>\d+(?:\.\d+)*)\b")
-RE_CITED_LINK = re.compile(r"Cited result:\s*(?P<id>[A-Za-z0-9][A-Za-z0-9._-]{2,80}#[a-z]+:\d+(?:\.\d+)*)")
+RE_CLAIM_ID = re.compile(r"\b(?P<doc>[A-Za-z0-9][A-Za-z0-9._-]{2,80})#(?P<kind>[a-z]+):(?P<num>" + NUM + r")(?![\w])")
+RE_CITED_LINK = re.compile(r"Cited result:\s*(?P<id>[A-Za-z0-9][A-Za-z0-9._-]{2,80}#[a-z]+:" + NUM + r")(?![\w])")
 RE_DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|nonrec)\s+)*"
     r"(?P<kw>theorem|lemma|def|abbrev|class|structure|axiom|instance)\s+(?P<name>[^\s:({\[]+)",
@@ -161,6 +172,31 @@ def claim_id(doc: str, cand: dict[str, Any] | None, kind: str | None, num: str) 
     return f"{doc}#{(cand or {}).get('kind') or kind or 'result'}:{num}"
 
 
+RE_SCOPE = re.compile(r"^(?P<kw>namespace|section|end)(?:[ \t]+(?P<name>[^\s]+))?[ \t]*$", re.M)
+
+
+def namespace_at(text: str, pos: int) -> str:
+    """The `namespace` a declaration at `pos` is in, from the `namespace` /
+    `section` / `end` lines above it (a nameless `end` closes a section)."""
+    stack: list[tuple[str, str | None]] = []
+    for m in RE_SCOPE.finditer(text, 0, pos):
+        kw, name = m.group("kw"), m.group("name")
+        if kw in ("namespace", "section"):
+            stack.append((kw, name))
+        elif stack:
+            stack.pop()
+    return ".".join(n for k, n in stack if k == "namespace" and n)
+
+
+def doc_comment(text: str, at: int) -> str | None:
+    """The `/-- … -/` doc comment holding position `at`, as written, or None."""
+    start = text.rfind("/--", 0, at)
+    end = text.find("-/", at)
+    if start < 0 or end < 0 or text.rfind("-/", start, at) >= 0:
+        return None
+    return text[start + 3:end].strip()
+
+
 def lean_links(path: str, text: str) -> list[dict[str, Any]]:
     """Declarations that carry `Cited result: <id>` in the comment above them."""
     decls = list(RE_DECL.finditer(text))
@@ -179,8 +215,12 @@ def lean_links(path: str, text: str) -> list[dict[str, Any]]:
             status = "proved"
         else:
             status = "stated"
-        links.append({"claim_id": m.group("id"), "decl": nxt.group("name"), "keyword": kw,
-                      "status": status, "file": path, "line": text.count("\n", 0, nxt.start()) + 1})
+        name = nxt.group("name")
+        ns = namespace_at(text, nxt.start())
+        full = name[len("_root_."):] if name.startswith("_root_.") else f"{ns}.{name}" if ns else name
+        links.append({"claim_id": m.group("id"), "decl": name, "name": full, "keyword": kw,
+                      "status": status, "file": path, "line": text.count("\n", 0, nxt.start()) + 1,
+                      "doc": doc_comment(text, m.start())})
     return links
 
 
@@ -262,7 +302,7 @@ def audit(root: str, ref_dir: str, lib_dir: str, scan: list[str]) -> dict[str, A
         e = claims.setdefault(cid, {"claim_id": cid, "doc": cid.split("#")[0], "sites": [], "rung": "extracted"})
         best = min(ls, key=lambda l: ["defect", "proved", "stated"].index(l["status"]))
         e["rung"] = best["status"]
-        e["lean"] = [{k: l[k] for k in ("decl", "keyword", "status", "file", "line")} for l in ls]
+        e["lean"] = [{k: l[k] for k in ("decl", "name", "keyword", "status", "file", "line", "doc")} for l in ls]
     rows = list(claims.values()) + list(paper_only.values()) + list(unknown.values())
     for r in rows:
         r["action"] = ACTION.get(r["rung"])
@@ -275,6 +315,154 @@ def audit(root: str, ref_dir: str, lib_dir: str, scan: list[str]) -> dict[str, A
             "builds_on_external": sum(1 for r in rows if r.get("builds_on")), "results": rows}
 
 
+# ── Realisations: each cited result's statement in the source (L1) beside
+# its computable forms (here, Lean: the doc comment is the L2 reading, the
+# declaration the L3 one), for the library viewer and the bibliography. The
+# file shape, `library-realisation/v1`, is the platform's
+# (cat-harness-tools `schemas/library/library-realisation.ts`); this writes it.
+
+REALISATION_SCHEMA = "library-realisation/v1"
+BLOCK_PAGE = "en/{document}/#{label}"
+LEAN_PAGE = "en/lean/{package}/#/m/{module}/{name}"
+EXCERPT = 600  # characters of the source's statement quoted, to identify the result
+RE_TS_LABEL = re.compile(r"""\blabel:\s*["'](?P<v>[^"']+)["']""")
+RE_TS_TITLE = re.compile(r"""\btitle:\s*["'](?P<v>(?:[^"'\\]|\\.)*)["']""")
+
+
+def lean_package(root: str, rel: str) -> tuple[str, str] | None:
+    """(package name, module) for a Lean file: the nearest lakefile above it."""
+    d = os.path.dirname(os.path.join(root, rel))
+    while d.startswith(root) and d != os.path.dirname(d):
+        for lf in ("lakefile.toml", "lakefile.lean"):
+            f = os.path.join(d, lf)
+            if os.path.isfile(f):
+                t = open(f, encoding="utf-8").read()
+                m = re.search(r'^\s*name\s*=\s*"([^"]+)"', t, re.M) or re.search(r"^\s*package\s+«?([\w-]+)»?", t, re.M)
+                mod = os.path.relpath(os.path.join(root, rel), d)[: -len(".lean")].replace(os.sep, ".")
+                return (m.group(1) if m else os.path.basename(d)), mod
+        d = os.path.dirname(d)
+    return None
+
+
+def block_of(root: str, rel: str, stops: frozenset[str] = frozenset()) -> dict[str, Any] | None:
+    """The content block a file belongs to: its `<name>.ts` sibling's label and
+    title, and the document it is in (the nearest `<dir>/<dir>.ts`)."""
+    stem = os.path.join(root, os.path.splitext(rel)[0])
+    ts = stem + ".ts"
+    if not os.path.isfile(ts):
+        return None
+    t = open(ts, encoding="utf-8").read()
+    lab = RE_TS_LABEL.search(t)
+    if not lab:
+        return None
+    # The OUTERMOST `<dir>/<dir>.ts`: a chapter is often one too, the document holds it.
+    d = os.path.dirname(ts)
+    doc = None
+    # A scanned root (`folio/`, whose `folio.ts` lists the documents) is not one.
+    while d.startswith(root) and d != root and d not in stops:
+        if os.path.isfile(os.path.join(d, os.path.basename(d) + ".ts")):
+            doc = os.path.basename(d)
+        d = os.path.dirname(d)
+    if not doc:
+        return None
+    tit = RE_TS_TITLE.search(t)
+    return {"label": lab.group("v"), "title": tit.group("v") if tit else lab.group("v"),
+            "document": doc, "path": os.path.relpath(ts, root)}
+
+
+def lean_users(root: str, scan: list[str]) -> dict[str, list[str]]:
+    """Block `.ts` files by the Lean names their `lean` field references (`pkg:Name`)."""
+    out: dict[str, list[str]] = collections.defaultdict(list)
+    ref = re.compile(r"""["'](?:[\w-]+:)?(?P<n>[A-Z_a-z][\w.']*)["']""")
+    for path in walk(scan):
+        if not path.endswith(".ts"):
+            continue
+        try:
+            t = open(path, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        k = t.find("lean:")
+        if k < 0:
+            continue
+        seg = t[k:k + 2000]
+        for m in ref.finditer(seg[: seg.find("}") + 1 if "}" in seg else len(seg)]):
+            out[m.group("n")].append(os.path.relpath(path, root))
+    return out
+
+
+def realisations(res: dict[str, Any], root: str, lib: "Library", scan: list[str],
+                 block_page: str = BLOCK_PAGE, lean_page: str = LEAN_PAGE) -> dict[str, dict[str, Any]]:
+    """`library-realisation/v1` documents, one per library entry with a Lean-linked cited result."""
+    users = lean_users(root, scan)
+    stops = frozenset(os.path.abspath(x) for x in scan)
+    docs: dict[str, dict[str, Any]] = {}
+    for r in res["results"]:
+        if not r.get("lean") or not r.get("claim_id") or "#" not in r["claim_id"]:
+            continue
+        doc, rest = r["claim_id"].split("#", 1)
+        kind, _, num = rest.partition(":")
+        cand = next((c for c in lib.candidates(doc) or [] if c.get("claim_id") == r["claim_id"]), None) \
+            or lib.find(doc, kind, num)
+        blocks: dict[str, dict[str, Any]] = {}
+        for site in r.get("sites", []):
+            b = block_of(root, site.rsplit(":", 1)[0], stops)
+            if b:
+                blocks.setdefault(b["path"], {**b, "how": "cites"})
+        forms = []
+        for l in r["lean"]:
+            pm = lean_package(root, l["file"])
+            used = dict(blocks)
+            for ts in users.get(l["name"], []):
+                b = block_of(root, ts, stops)
+                if b:
+                    used[b["path"]] = {**b, "how": "formalises"}
+            form: dict[str, Any] = {
+                "layer": "L3", "form": "lean", "name": l["name"], "keyword": l["keyword"],
+                "status": l["status"], "source": {"path": l["file"], "line": l["line"]},
+            }
+            if pm:
+                form["package"], form["module"] = pm
+                form["href"] = lean_page.format(package=pm[0], module=pm[1], name=l["name"])
+            if l.get("doc"):
+                # The doc comment is the L2 reading: the statement in words, beside its L3 form.
+                text = "\n".join(x for x in l["doc"].splitlines() if not RE_CITED_LINK.search(x)).strip()
+                if text:
+                    form["description"] = {"layer": "L2", "text": text}
+            form["usedBy"] = [{k: b[k] for k in ("label", "title", "document", "path", "how")}
+                              | {"href": block_page.format(document=b["document"], label=b["label"])}
+                              for b in sorted(used.values(), key=lambda b: (b["how"] != "formalises", b["path"]))]
+            forms.append(form)
+        st: dict[str, Any] = {"claim": r["claim_id"], "kind": kind, "number": num, "rung": r["rung"],
+                              "realisations": forms}
+        if cand:
+            for k_src, k in (("name", "name"), ("pages", "pages"), ("section_title", "section"),
+                             ("section_file", "sectionFile"), ("block_id", "block")):
+                if cand.get(k_src):
+                    st[k] = cand[k_src]
+            text = re.sub(r"\s+", " ", cand.get("statement") or "").strip()
+            if text:
+                st["excerpt"] = {"text": text[:EXCERPT], "truncated": len(text) > EXCERPT, "layer": "L1"}
+        d = docs.setdefault(doc, {"$schema": REALISATION_SCHEMA, "id": doc,
+                                  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+                                  "statements": []})
+        d["statements"].append(st)
+    for d in docs.values():
+        d["statements"].sort(key=lambda x: x["claim"])
+    return docs
+
+
+def write_realisations(docs: dict[str, dict[str, Any]], out_dir: str) -> list[str]:
+    os.makedirs(out_dir, exist_ok=True)
+    written = []
+    for doc, d in sorted(docs.items()):
+        p = os.path.join(out_dir, f"{doc}.json")
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+        written.append(p)
+    return written
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", default=".")
@@ -284,12 +472,22 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--queue", default=None, help="write the actions as JSON to this file")
     ap.add_argument("--limit", type=int, default=40)
+    ap.add_argument("--realisations", default=None, metavar="DIR",
+                    help="write one library-realisation/v1 file per library entry, <DIR>/<doc-id>.json "
+                         "(a site build passes <site>/assets/library/realisations)")
+    ap.add_argument("--block-page", default=BLOCK_PAGE, help=f"site-root route of a block (default {BLOCK_PAGE})")
+    ap.add_argument("--lean-page", default=LEAN_PAGE, help=f"site-root route of a Lean declaration (default {LEAN_PAGE})")
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     res = audit(root,
                 a.references or os.path.join(root, "folio", "references"),
                 a.library or os.path.join(root, "library"),
                 [os.path.join(root, s) for s in (a.scan or ["folio"])])
+    if a.realisations:
+        docs = realisations(res, root, Library(a.library or os.path.join(root, "library")),
+                            [os.path.join(root, s) for s in (a.scan or ["folio"])], a.block_page, a.lean_page)
+        n = write_realisations(docs, a.realisations)
+        print(f"realisations: {len(n)} library entr(ies) -> {a.realisations}", file=sys.stderr)
     if a.queue:
         with open(a.queue, "w", encoding="utf-8") as fh:
             json.dump({"_schema": SCHEMA + "#queue",
