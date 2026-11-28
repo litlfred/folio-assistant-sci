@@ -324,7 +324,7 @@ def audit(root: str, ref_dir: str, lib_dir: str, scan: list[str]) -> dict[str, A
 REALISATION_SCHEMA = "library-realisation/v1"
 BLOCK_PAGE = "en/{document}/#{label}"
 LEAN_PAGE = "en/lean/{package}/#/m/{module}/{name}"
-EXCERPT = 600  # characters of the source's statement quoted, to identify the result
+EXCERPT = 400  # characters of the source's statement quoted, to identify the result
 RE_TS_LABEL = re.compile(r"""\blabel:\s*["'](?P<v>[^"']+)["']""")
 RE_TS_TITLE = re.compile(r"""\btitle:\s*["'](?P<v>(?:[^"'\\]|\\.)*)["']""")
 
