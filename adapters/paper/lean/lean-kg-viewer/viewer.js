@@ -18,6 +18,10 @@
 // sibling under "Formalized blocks", by paper, rather than in the library
 // tree, so the tree shows the libraries.
 //
+// Modules the build failed on (index.json `notBuilt`) have no shard; they are
+// listed under "Does not build" with a red badge, and their route says why,
+// so a missing module reads as broken rather than as absent.
+//
 // Routes: #/  ·  #/m/<Module>  ·  #/m/<Module>/<declName>
 
 const DATA = "data/";
@@ -111,6 +115,10 @@ function blockBadge(b) {
   const title = b.via === "sibling" ? "the content block whose Lean file holds this declaration" : "the content block whose lean.ref names this declaration";
   return el("a", { class: "lkg-badge lkg-block", href: safeHref(blockHref(b)), title, text: b.label });
 }
+/** The build failure recorded for a module, if it has one. */
+function notBuilt(name) { return (state.index.notBuilt ?? []).find((n) => n.name === name) ?? null; }
+const REASON = { error: "Lean reports an error", killed: "Lean was killed (exit 137, usually out of memory)", failed: "the build failed" };
+function brokenBadge(n) { return el("span", { class: "lkg-badge lkg-broken", title: n.detail ?? REASON[n.reason] ?? "", text: "does not build" }); }
 /** Modules the tree lists: no empty ones unless asked. */
 function listed() { return state.index.modules.filter((m) => state.showEmpty || m.decls > 0); }
 
@@ -170,6 +178,11 @@ function buildTree() {
         () => { const f = document.createDocumentFragment(); for (const m of ms) f.append(el("div", {}, el("a", { href: `#/m/${m.name}`, "data-mod": m.name, title: m.name, text: m.block.label }, " ", el("span", { class: "n", text: `(${m.decls})` })))); return f; },
         { "data-paper": p }));
     }
+  }
+  const broken = state.index.notBuilt ?? [];
+  if (broken.length) {
+    kids.push(el("div", { class: "lkg-tree-h lkg-broken-h", text: `Does not build (${broken.length})` }));
+    for (const n of broken) kids.push(el("div", {}, el("a", { href: `#/m/${n.name}`, "data-mod": n.name, text: n.name }), " ", brokenBadge(n)));
   }
   if (hidden > 0 || state.showEmpty) {
     const toggle = el("a", { href: "#", text: state.showEmpty ? "hide empty modules" : `show ${hidden} empty module(s)` });
@@ -244,6 +257,7 @@ function home() {
     el("h1", { text: "Lean declarations" }),
     el("p", { text: `${t.modules} modules, ${t.decls} declarations; ${t.formalized} formalize a content block.` }),
     state.overlay ? el("p", { class: "lkg-note", text: `Staging overlay: ${state.overlay.changed.length} module(s) changed; the rest load from the base graph.` }) : null,
+    (state.index.notBuilt ?? []).length ? el("p", { class: "lkg-note lkg-broken-note" }, brokenBadge({ reason: "failed" }), ` ${(state.index.notBuilt).length} module(s) did not build, so their declarations are missing here; they are listed under "Does not build".`) : null,
     el("h2", { text: "Libraries" }),
     el("ul", {}, ...[...libs].sort((a, b) => a[0].localeCompare(b[0])).map(([r, e]) => el("li", {}, el("a", { href: `#/m/${r}`, text: r }), ` — ${e.modules} modules, ${e.decls} declarations`))),
     blocks ? el("p", { text: `${blocks} module(s) are a content block's own Lean file; they are listed under "Formalized blocks" and each declaration links back to its block in the paper.` }) : null,
@@ -256,6 +270,11 @@ async function modulePage(name, target) {
   const main = $("main");
   main.replaceChildren(el("p", { class: "lkg-note", text: `Loading ${name}…` }));
   markCurrent(name);
+  const nb = notBuilt(name);
+  if (nb) {
+    main.replaceChildren(el("h1", { text: name }), el("p", {}, brokenBadge(nb), ` This module did not build: ${REASON[nb.reason] ?? nb.reason}.`), ...(nb.detail ? [el("pre", { class: "lkg-broken-detail", text: nb.detail })] : []));
+    return;
+  }
   let g;
   try { g = await shard(name); } catch (e) {
     main.replaceChildren(el("p", { class: "lkg-note", text: `No module ${name} in this graph (${e.message}).` }));
