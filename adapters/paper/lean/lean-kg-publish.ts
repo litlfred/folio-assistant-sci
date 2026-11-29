@@ -6,9 +6,9 @@
  * harness rail on the viewer page.
  *
  * Replaces lean-render.ts as the `lean` directory's visualiser when the owner
- * chose "dynamic, from the KG" (2026-10-11): the site carries ONE html page
- * plus JSON shards, not one html page per module. The shards are what the
- * viewer fetches; nothing is rendered at publish time.
+ * chose "dynamic, from the KG" (2026-10-11): the site carries thin pages of a
+ * few KB plus JSON shards and nodes, not doc-gen4's rendered HTML. The shards
+ * and nodes are what the pages fetch; nothing is drawn at publish time.
  *
  *   bun run folio-assistant-sci/adapters/paper/lean/lean-kg-publish.ts \
  *     --doc-data <lake>/.lake/build/doc-data --site _site [--route lean] \
@@ -41,6 +41,17 @@
  * "badge in viewer and QA row"). With `--from-kg` the store's own list is
  * carried into the sub-KG.
  *
+ * The viewer is thin pages (owner, 2026-11-28: "the lean visualizer itself
+ * should use slim pages"; `lean-kg-pages.ts`): one page per module and per
+ * paged declaration, each naming its JSON-LD node, drawn by one shared
+ * renderer; each paged declaration's node (`data/d/<stem>.jsonld`) is the
+ * rendered declaration the document site's ∀ panel loads. `--decl-pages
+ * paper|all|none` (default `paper`: those a block formalizes or that cite a
+ * result); `--library-base <rel dir>` (from the viewer root to the library
+ * entry pages) links each cited result to its statement; `--axioms <file>`
+ * (`folio-lean-axioms/v1`, `lean-axioms.ts`) records each declaration's axioms,
+ * and with `--from-kg` the store's own `data/axioms.json` is carried.
+ *
  * `--doc-style` defaults to `<doc-data>/../doc/style.css` (doc-gen4's own); the
  * viewer still works without it, signatures just lose doc-gen4's styling.
  *
@@ -52,7 +63,9 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { collectContentBlocks, ingest, parseLakeFailures, parseSiblings, splitFromKg, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
+import { writePages, type AxiomsFile } from "./lean-kg-pages.ts";
 import { RAIL_SCRIPTS, findPlatform, runRail } from "./lean-render.ts";
+import { kgRenderScript } from "@litlfred/cat-harness-tools/scripts/thin-page.ts";
 
 const VIEWER = join(import.meta.dir, "lean-kg-viewer");
 
@@ -118,7 +131,7 @@ async function main(): Promise<number> {
   const fromKg = at("--from-kg");
   const site = at("--site");
   if ((!docData && !fromKg) || (docData && fromKg) || !site) {
-    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
+    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--decl-pages paper|all|none] [--library-base <rel dir>] [--axioms <file>] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
     return 2;
   }
   const route = (at("--route") ?? "lean").replace(/^\/+|\/+$/g, "");
@@ -156,7 +169,8 @@ async function main(): Promise<number> {
 
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
-  for (const f of readdirSync(VIEWER)) copyFileSync(join(VIEWER, f), join(dest, f));
+  for (const f of readdirSync(VIEWER)) if (f !== "index.html") copyFileSync(join(VIEWER, f), join(dest, f));
+  writeFileSync(join(dest, "kg-render.js"), kgRenderScript());
   const publishedStyle = kgDir !== undefined ? join(kgDir, "style.css") : undefined;
   const style = at("--doc-style") ?? (docData ? join(dirname(resolve(docData)), "doc", "style.css") : undefined);
   if (style !== undefined && existsSync(style)) writeFileSync(join(dest, "style.css"), signatureStyles(readFileSync(style, "utf-8")));
@@ -170,6 +184,27 @@ async function main(): Promise<number> {
   if (paperBase !== undefined && !/^(\.\.?\/)*([A-Za-z0-9_-]+\/)*$/.test(paperBase)) {
     console.error(`? --paper-base takes a relative directory ending in "/" (e.g. ../../), got "${paperBase}"`);
     return 2;
+  }
+  const libraryBase = at("--library-base");
+  if (libraryBase !== undefined && !/^(\.\.?\/)*([A-Za-z0-9_-]+\/)*$/.test(libraryBase)) {
+    console.error(`? --library-base takes a relative directory ending in "/" (e.g. ../../cat-harness/library/qou/), got "${libraryBase}"`);
+    return 2;
+  }
+  const declPages = (at("--decl-pages") ?? "paper") as "paper" | "all" | "none";
+  if (!["paper", "all", "none"].includes(declPages)) {
+    console.error(`? --decl-pages takes paper, all or none, got "${declPages}"`);
+    return 2;
+  }
+  const axiomsFile = at("--axioms") ?? (kgData !== undefined && existsSync(join(kgData, "axioms.json")) ? join(kgData, "axioms.json") : undefined);
+  let axioms: AxiomsFile | undefined;
+  if (axiomsFile !== undefined) {
+    try {
+      axioms = JSON.parse(readFileSync(axiomsFile, "utf-8")) as AxiomsFile;
+      if (axioms.schema !== "folio-lean-axioms/v1" || typeof axioms.axioms !== "object") throw new Error("not a folio-lean-axioms/v1 file");
+    } catch (e) {
+      console.error(`? --axioms ${axiomsFile}: ${(e as Error).message}`);
+      return 2;
+    }
   }
   // `siblings`: the viewer links an import into another package's sub-KG (`<base>#/m/<Module>`).
   writeFileSync(
@@ -211,6 +246,8 @@ async function main(): Promise<number> {
       (kgData !== undefined ? ` (split from ${kgData})` : "") +
       (r.overlay ? `; overlay of ${r.written} changed module(s) on ${base}` : ""),
   );
+  const pages = writePages({ dest, pages: declPages, ...(paperBase !== undefined ? { paperBase } : {}), ...(libraryBase !== undefined ? { libraryBase } : {}), repo: at("--repo"), ref: at("--ref"), contentPrefix: at("--content-prefix"), ...(axioms ? { axioms } : {}) });
+  console.log(`  thin pages: ${pages.modulePages} module page(s), ${pages.declPages} declaration page(s) (--decl-pages ${declPages}), ${pages.nodes} declaration node(s)${axioms ? `, axioms for ${Object.keys(axioms.axioms).length}` : ", axioms not recorded"}`);
   const nb = (JSON.parse(readFileSync(join(dest, "data", "index.json"), "utf-8")) as IndexFile).notBuilt ?? [];
   if (nb.length) console.log(`  ${nb.length} module(s) do not build and are badged: ${nb.map((n) => `${n.name} (${n.reason})`).join(", ")}`);
 

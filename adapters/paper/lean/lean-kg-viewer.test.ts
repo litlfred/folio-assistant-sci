@@ -5,10 +5,13 @@ import { join } from "node:path";
 // Static guards for the published viewer (lean-kg-viewer/). The viewer runs in a
 // browser and has no exports, so these read its source: third-party scripts stay
 // pinned with Subresource Integrity, and HTML from the data reaches the page only
-// through the sanitiser.
+// through the sanitiser. The pages are written by lean-kg-pages.ts, whose CDN
+// block is the page head the old index.html carried; lean-decl.js loads the same
+// pinned files on a page that lacks them (the ∀ panel).
 const dir = join(import.meta.dir, "lean-kg-viewer");
-const html = readFileSync(join(dir, "index.html"), "utf-8");
+const html = readFileSync(join(import.meta.dir, "lean-kg-pages.ts"), "utf-8");
 const js = readFileSync(join(dir, "viewer.js"), "utf-8");
+const decl = readFileSync(join(dir, "lean-decl.js"), "utf-8");
 
 describe("lean-kg-viewer", () => {
   const external = [...html.matchAll(/<script\b[^>]*\bsrc="(https?:[^"]+)"[^>]*>/g)];
@@ -27,15 +30,23 @@ describe("lean-kg-viewer", () => {
   });
 
   test("innerHtmlOnlyFromPurify", () => {
-    const sets = [...js.matchAll(/\.innerHTML\s*=([^;]*);/g)];
+    expect([...js.matchAll(/\.innerHTML\s*=/g)].length).toBe(0);
+    const sets = [...decl.matchAll(/\.innerHTML\s*=([^;]*);/g)];
     expect(sets.length).toBe(1);
     expect(sets[0]![1]!.trim()).toMatch(/^purify\.sanitize\(/);
-    expect(js).not.toMatch(/\b(outerHTML\s*=|insertAdjacentHTML|document\.write)\b/);
+    for (const src of [js, decl]) expect(src).not.toMatch(/\b(outerHTML\s*=|insertAdjacentHTML|document\.write)\b/);
+  });
+
+  test("declRendererLoadsTheSamePinnedFiles", () => {
+    for (const m of decl.matchAll(/\{ src: "([^"]+)", integrity: "([^"]+)" \}/g)) {
+      expect(html).toContain(`src="${m[1]}" integrity="${m[2]}"`);
+    }
+    expect(decl).toMatch(/t\.integrity = s\.integrity;/);
   });
 
   test("blockBadgeOpensThePaperWhenPaperBaseIsSet", () => {
-    expect(js).toMatch(/typeof c\.paperBase === "string"\) return `\$\{c\.paperBase\}\$\{paperOf\(b\)\}\/#\$\{encodeURIComponent\(b\.label\)\.replace\(/);
-    expect(js).toMatch(/href: safeHref\(blockHref\(b\)\)/);
+    expect(js).toMatch(/typeof c\.paperBase === "string"\) return `\$\{ROOT\}\$\{c\.paperBase\}\$\{paperOf\(b\)\}\/#\$\{encodeURIComponent\(b\.label\)\.replace\(/);
+    expect(js).toMatch(/const h = blockHref\(b\);\n\s*return h \? el\("a", \{ class: "lkg-badge lkg-block", href: safeHref\(h\)/);
   });
 
   test("treeHidesEmptyModulesAndListsBlocksApart", () => {
@@ -45,7 +56,7 @@ describe("lean-kg-viewer", () => {
   });
 
   test("fallsBackToTextWithoutPurify", () => {
-    expect(js).toMatch(/else node\.textContent = htmlText\(html\)/);
-    expect(js).toMatch(/if \(window\.marked && window\.DOMPurify\)/);
+    expect(decl).toMatch(/else node\.textContent = htmlText\(html\)/);
+    expect(decl).toMatch(/if \(window\.marked && window\.DOMPurify\)/);
   });
 });

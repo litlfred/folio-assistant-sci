@@ -81,7 +81,7 @@ Start with `--dry-run`: every guard runs and the `lake` command is printed.
 
 THE visualiser is the Lean knowledge-graph viewer (owner, 2026-11-19: *"use
 thin html and dynamic loading"*): doc-gen4 still elaborates, but what is kept
-and published is one viewer page plus JSON shards it loads on demand, made by
+and published is thin pages plus JSON shards they load on demand, made by
 `lean-kg-publish` from doc-gen4's per-module **declaration data**
 (`.lake/build/doc-data/declaration-data-<Module>.bmp`). Write it straight into
 the mounted store, then push the store:
@@ -101,6 +101,52 @@ bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id <id>
 | `data/names.json` | every declaration name, for search; fetched on first search |
 | `data/m/<Module>.jsonld` | the module node, `imports` edges, one node per declaration with `formalizes` edges to the blocks whose `lean.ref` names it |
 | `data/m/<Module>.<k>.sig.json` | rendered signatures, 500 per chunk, fetched as cards scroll in |
+
+| `data/d/<stem>.jsonld` | a paged declaration's node: the rendered declaration (signature, doc comment, kind, module, source line, build status, axioms, the blocks it formalizes, the cited results it states), every href relative to the node |
+| `data/axioms.json` | `folio-lean-axioms/v1`, when `lean-axioms.ts` recorded them |
+| `index.html`, `m/<stem>/`, `d/<stem>/` | the thin pages (below) |
+
+### Thin pages (owner, 2026-11-28: *"the lean visualizer itself should use slim pages"*)
+
+The viewer follows the FHIR IG's thin pages (fhir-harness `ig-render-jekyll`
+§"Thin pages"): every page is a file of a few KB that names its JSON-LD node
+in RDFa and a JSON-LD stub (cat-harness-tools `thin-page.ts`) and is drawn by
+one shared renderer; nothing of a declaration is written into a page.
+`lean-kg-pages.ts` writes them after the shards:
+
+| page | node | drawn by |
+|---|---|---|
+| `index.html` | none (config `lean-kg-page`, view `home`) | `viewer.js`; an old `#/m/<Module>[/<decl>]` link redirects to the module page |
+| `m/<stem>/` | `data/m/<Module>` (`lean:LeanModule`) | `viewer.js`, through `kg-render.js` |
+| `d/<stem>/` | `data/d/<stem>` (`lean:LeanDeclaration`) | `lean-decl.js`, through `kg-render.js` |
+
+`lean:` is folio-assistant-sci's namespace,
+`https://litlfred.github.io/folio-assistant-sci/v0/ns/`. Which declarations
+get a page and a node is `--decl-pages`: `paper` (default) those a content
+block formalizes or whose doc comment states a `Cited result:`; `all`; `none`.
+Any other declaration is an anchor on its module page, `m/<stem>/#<name>`.
+`index.json` gives each module its `page`, and a paged declaration's
+`names.json` row carries its stem as a fourth element.
+
+The **∀ panel** of a block on the document site draws the same node with the
+same `lean-decl.js` (cat-harness-tools `edit-links.ts`, `BlockLean.node`;
+folio-assistant-core `block-lean.ts` `nodeFromIndex`), so the panel and the
+declaration's page cannot drift. It tries the node, then the module shard and
+signature chunk, says which it is loading, and lists every source with its
+error when none loads.
+
+**Axioms** are not in doc-gen4's data. `lean-axioms.ts --lake-root <dir> --kg
+<viewer> --out axioms.json` runs `#print axioms` for every paged declaration
+with `lake env lean` (it needs the package built; it starts no build), and
+`lean-kg-publish.ts --axioms axioms.json` records them; with `--from-kg` the
+store's own `data/axioms.json` is carried. Until then a node says "not
+recorded", never "none". **Cited results** link to the library entry's
+statement with `--library-base <dir from the viewer root>`
+(`<doc-id>/#real-<claim id, other characters as ->`).
+
+Measured on qou's store (2026-11-28, `--from-kg`, one package): 4,480 module
+pages and 463 declaration nodes written in 3.5 s; the rail pass over the
+4,944 pages took about a second.
 
 Measured on qou: 3,011 modules, 53,565 declarations, 651 formalizing a block,
 171 MB in 6,005 files, 13 s. The 12,804-declaration
@@ -128,10 +174,11 @@ puts the harness rail on the viewer page, so the rail's assets are the site's
 own and nothing extra lands at the site root. With the store not mounted the
 step has nothing to publish and must say so, not succeed quietly.
 
-The document site's ∀ panel links each declaration to the viewer opened at it,
-`<route>/#/m/<Module>/<name>`, using the render's `data/names.json` to find the
-module (`folio-assistant-core/scripts/block-lean.ts`); a declaration the
-render does not list gets no link.
+The document site's ∀ panel links each declaration to its page, `<route>/d/<stem>/`
+(else its module page's anchor, `<route>/m/<stem>/#<name>`; an older render,
+`<route>/#/m/<Module>/<name>`), and loads its node, using the render's
+`data/index.json` and `data/names.json` (`folio-assistant-core/scripts/block-lean.ts`);
+a declaration the render does not list gets no link.
 
 ## 4. Fallback: doc-gen4's static HTML
 

@@ -28,8 +28,8 @@
   --lkg-accent: #8ab4f8;
   --lkg-badge: #24324a;
 }
-body.lkg { margin: 0; background: var(--lkg-bg); color: var(--lkg-fg); font: 15px/1.5 system-ui, sans-serif; }
-body.lkg:has(nav.fa-nav) { padding-left: 56px; }
+body { margin: 0; background: var(--lkg-bg); color: var(--lkg-fg); font: 15px/1.5 system-ui, sans-serif; }
+body:has(nav.fa-nav) { padding-left: 56px; }
 .lkg-head { position: sticky; top: 0; z-index: 5; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
   padding: .6rem 16px; background: var(--lkg-panel); border-bottom: 1px solid var(--lkg-line); }
 .lkg-title { font-weight: 600; color: var(--lkg-fg); text-decoration: none; }
@@ -54,7 +54,7 @@ body.lkg:has(nav.fa-nav) { padding-left: 56px; }
 .lkg-main h1 { font-size: 1.3rem; overflow-wrap: anywhere; }
 .lkg-note { color: var(--lkg-muted); }
 .lkg-imports { font-size: .85rem; color: var(--lkg-muted); }
-.lkg-decl { border: 1px solid var(--lkg-line); border-radius: 8px; padding: .6rem .8rem; margin: .7rem 0; scroll-margin-top: 4rem; }
+.lkg-decl { border: 1px solid var(--lkg-line); border-radius: 8px; padding: .6rem .8rem; margin: .7rem 0; scroll-margin-top: 8rem; }
 .lkg-decl.target { outline: 2px solid var(--lkg-accent); }
 .lkg-meta { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; font-size: .82rem; color: var(--lkg-muted); }
 .lkg-meta a { color: var(--lkg-accent); }
