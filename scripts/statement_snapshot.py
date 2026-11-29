@@ -57,7 +57,7 @@ def available() -> bool:
 
 def words(pdf: str) -> list[dict[str, Any]]:
     """Every word of the PDF with its page (1-based), box in points and the page's size."""
-    out = subprocess.run(["pdftotext", "-bbox", pdf, "-"], capture_output=True, text=True, timeout=300)
+    out = subprocess.run(["pdftotext", "-bbox", pdf, "-"], capture_output=True, text=True, timeout=300, check=False)
     if out.returncode != 0:
         return []
     ws: list[dict[str, Any]] = []
@@ -133,7 +133,7 @@ def snapshot(pdf: str, statement: str, out_png: str, dpi: int = DPI) -> dict[str
         base = os.path.join(td, "snap")
         r = subprocess.run(["pdftoppm", "-png", "-singlefile", "-r", str(dpi), "-f", str(page), "-l", str(page),
                             "-x", str(X), "-y", str(Y), "-W", str(W), "-H", str(H), pdf, base],
-                           capture_output=True, timeout=300)
+                           capture_output=True, timeout=300, check=False)
         if r.returncode != 0 or not os.path.isfile(base + ".png"):
             return None
         shutil.move(base + ".png", out_png)
