@@ -49,6 +49,12 @@ content/
   (or are qualified cross-paper refs in `"paper-dir:label"` format,
   which are skipped — resolved at folio level)
 - **provable-lean-warning**: Theorems/lemmas without Lean get warnings
+- **provable-narrative-proof**: Theorems, lemmas, propositions and corollaries
+  without a narrative proof get warnings. A proof counts when it is a proof
+  block named in `proofs[]`, a proof block `prf:<same stem>`, or an inline
+  paragraph in the block's own `.md` opening with an emphasised *Proof*
+  (`**Proof.**`, `*Proof sketch.*`). A Lean proof does not count: the paper
+  needs the argument a reader follows.
 
 ### Level 3: LaTeX AST validation
 - Rendered LaTeX parses through unified-latex without errors

@@ -10,7 +10,7 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     Given the kinds of the block-kind nodes whose adapter is mathpaper
     When readVocabulary reads the mathpaper module
     Then its schemas are exactly those kinds
-    And its constraint rules are lean-file-exists, lean-stub-conjecture-kind-check, mathpaper-md-exists and provable-lean-warning
+    And its constraint rules are lean-file-exists, lean-stub-conjecture-kind-check, mathpaper-md-exists, proof-of-provable-prefix, provable-lean-warning and provable-narrative-proof
 
   @test:schemas/mathpaper-vocabulary.test.ts::the_mathpaper_vocabulary_module::buildersBuildAcceptedRefuseWrongLabel
   Scenario: each builder builds a block its schema accepts, and a label of the wrong kind is refused
@@ -36,3 +36,13 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     And for block def-b, which has no .lean, leanContent is undefined
     And lakeTreeContainsBasename finds Widget.lean under lake
     And it finds neither Gadget.lean under lake nor Widget.lean under a root that does not exist
+
+  @test:schemas/mathpaper-vocabulary.test.ts::the_mathpaper_vocabulary_module::flagsProvableWithoutNarrativeProof
+  Scenario: warns on a theorem, lemma, proposition or corollary with no narrative proof
+    Given a provable thm:x in a document whose labels include prf:x
+    Then provable-narrative-proof finds no gap
+    And a provable whose proofs[] names a proof block in the document has no gap
+    And a provable whose .md opens a paragraph with **Proof.** or *Proof sketch.* has no gap
+    And a provable with none of these gets a warning naming the proof block to add
+    And a proofs[] entry that names no block in the document is reported in the warning
+    And the rule applies to theorem, lemma, proposition and corollary
