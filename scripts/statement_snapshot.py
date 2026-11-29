@@ -13,13 +13,17 @@ sees the statement as printed. This crops it from the page:
 4. render just that box with `pdftoppm`.
 
 **A snapshot identifies the result; it is not a copy of the work.** It covers
-one statement, on one page, and never more than `MAX_PAGE_SHARE` of the page's
-height: a statement longer than that is cut, and the caption says so. Where the
+one statement on one page with up to `CONTEXT_LINES` lines of the page above
+and below it (as `grep -B 5 -A 5` shows a match), the statement marked by a bar
+in the margin. The statement never takes more than `MAX_PAGE_SHARE` of the
+page's height (a longer one is cut, and the caption says so), and the whole
+never more than `MAX_CONTEXT_SHARE`: the context gives way first. Where the
 statement cannot be found with confidence, there is no snapshot: a wrong crop
 would show the reader another result under this one's name.
 
 Needs poppler-utils (`pdftotext`, `pdftoppm`); without them it returns None.
-No Python package beyond the standard library.
+Pillow, if installed, draws the margin bar; nothing else beyond the standard
+library.
 """
 from __future__ import annotations
 
@@ -32,9 +36,13 @@ import tempfile
 from typing import Any
 
 DPI = 150
-PAD = 6.0  # points left and right of the statement's box
+PAD = 6.0  # points left and right of the text
+BAR = 4.0  # points of margin left of the text, for the bar that marks the statement
 VPAD = 2.0  # points above and below it: more reaches into the next line
-MAX_PAGE_SHARE = 0.5  # the most of a page's height a snapshot shows
+MAX_PAGE_SHARE = 0.5  # the most of a page's height the statement itself takes
+CONTEXT_LINES = 5  # lines of the page shown above and below the statement, as `grep -B 5 -A 5`
+MAX_CONTEXT_SHARE = 0.7  # the most of a page's height a snapshot shows, context included
+MARK = (230, 160, 0)  # the bar beside the statement's lines, so it stands out from its context
 START_WORDS = 8  # words of the statement matched to find where it starts
 MIN_START_MATCH = 6  # of those, how many must match
 LOOKAHEAD = 6  # words of the page skipped at most between two of the statement
@@ -114,18 +122,30 @@ def snapshot(pdf: str, statement: str, out_png: str, dpi: int = DPI) -> dict[str
         return None
     sel = ws[span[0]: span[1] + 1]
     pw, ph, page = sel[0]["pw"], sel[0]["ph"], sel[0]["page"]
-    x0 = max(0.0, min(w["box"][0] for w in sel) - PAD)
-    y0 = max(0.0, min(w["box"][1] for w in sel) - VPAD)
-    x1 = min(pw, max(w["box"][2] for w in sel) + PAD)
-    y1 = min(ph, max(w["box"][3] for w in sel) + VPAD)
-    # A statement on one line is as wide as it is; one over several lines takes the text width.
-    if len({round(w["box"][1]) for w in sel}) > 1:
-        line = [w for w in ws if w["page"] == page]
-        x0 = max(0.0, min(w["box"][0] for w in line) - PAD)
-        x1 = min(pw, max(w["box"][2] for w in line) + PAD)
-    cut = y1 - y0 > MAX_PAGE_SHARE * ph
-    if cut:
-        y1 = y0 + MAX_PAGE_SHARE * ph
+    on_page = [w for w in ws if w["page"] == page]
+    lines = page_lines(on_page)
+    first, last = line_of(lines, sel[0]), line_of(lines, sel[-1])
+    # The statement itself: never more than MAX_PAGE_SHARE of the page.
+    cut = lines[last][1] - lines[first][0] > MAX_PAGE_SHARE * ph
+    while last > first and lines[last][1] - lines[first][0] > MAX_PAGE_SHARE * ph:
+        last -= 1
+    sy0, sy1 = lines[first][0] - VPAD, lines[last][1] + VPAD
+    # Its context: up to CONTEXT_LINES lines each side, fewer when the whole would pass MAX_CONTEXT_SHARE.
+    above, below = first - CONTEXT_LINES, last + CONTEXT_LINES
+    above, below = max(0, above), min(len(lines) - 1, below)
+    while (above < first or below > last) and lines[below][1] - lines[above][0] > MAX_CONTEXT_SHARE * ph:
+        if first - above >= below - last and above < first:
+            above += 1
+        elif below > last:
+            below -= 1
+        else:
+            above += 1
+    y0 = max(0.0, lines[above][0] - VPAD)
+    y1 = min(ph, lines[below][1] + VPAD)
+    # As wide as the lines shown, not the page: a running head or a page number in the margin stays out.
+    shown = [w for w in on_page if above <= line_of(lines, w) <= below]
+    x0 = max(0.0, min(w["box"][0] for w in shown) - PAD - BAR)
+    x1 = min(pw, max(w["box"][2] for w in shown) + PAD)
     s = dpi / 72.0
     X, Y, W, H = int(x0 * s), int(y0 * s), max(1, int((x1 - x0) * s)), max(1, int((y1 - y0) * s))
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
@@ -136,5 +156,40 @@ def snapshot(pdf: str, statement: str, out_png: str, dpi: int = DPI) -> dict[str
                            capture_output=True, timeout=300, check=False)
         if r.returncode != 0 or not os.path.isfile(base + ".png"):
             return None
+        marked = mark(base + ".png", int((sy0 - y0) * s), int((sy1 - y0) * s))
         shutil.move(base + ".png", out_png)
-    return {"page": page, "width": W, "height": H, "cut": cut}
+    return {"page": page, "width": W, "height": H, "cut": cut, "context": [first - above, below - last],
+            "marked": marked}
+
+
+def page_lines(on_page: list[dict[str, Any]]) -> list[tuple[float, float]]:
+    """The page's text lines, top to bottom, as (top, bottom) in points."""
+    out: list[list[float]] = []
+    for w in sorted(on_page, key=lambda w: w["box"][1]):
+        y0, y1 = w["box"][1], w["box"][3]
+        if out and y0 < out[-1][0] + 0.5 * (out[-1][1] - out[-1][0]):
+            out[-1][1] = max(out[-1][1], y1)
+        else:
+            out.append([y0, y1])
+    return [(a, b) for a, b in out]
+
+
+def line_of(lines: list[tuple[float, float]], w: dict[str, Any]) -> int:
+    """The line a word is on: the one holding its vertical middle (lines touch, so a top edge is ambiguous)."""
+    c = (w["box"][1] + w["box"][3]) / 2
+    return next((i for i, (a, b) in enumerate(lines) if a <= c <= b),
+                min(range(len(lines)), key=lambda i: abs((lines[i][0] + lines[i][1]) / 2 - c)))
+
+
+def mark(png: str, top: int, bottom: int) -> bool:
+    """A bar in the left margin beside the statement's lines. Pillow draws it;
+    without Pillow the snapshot is unmarked, and says so (`marked: false`)."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return False
+    im = Image.open(png).convert("RGB")
+    w = max(2, int(im.width * 0.004))
+    ImageDraw.Draw(im).rectangle([0, max(0, top), w, min(im.height - 1, bottom)], fill=MARK)
+    im.save(png, optimize=True)
+    return True
