@@ -2,8 +2,14 @@
   "id": "req:math-sci-discipline",
   "title": "Mathematical and scientific claim discipline",
   "description": "What a folio that formalises mathematics, or compares a mathematical model with measurement, must check before a durable artifact states a claim's status. Moved out of litlfred/qou AGENTS.md (qou#10342, owner request 2026-11-29); each statement's procedure is the skill it names.",
-  "derivedFrom": ["req:content-lifecycle", "req:lean-verification"],
-  "actors": ["author", "reviewer"],
+  "derivedFrom": [
+    "req:content-lifecycle",
+    "req:lean-verification"
+  ],
+  "actors": [
+    "author",
+    "reviewer"
+  ],
   "statements": [
     {
       "key": "open-after-corpus-search",
@@ -108,7 +114,25 @@
           "verification": "inspection"
         }
       ]
+    },
+    {
+      "key": "exact-arithmetic",
+      "label": "Exact or arbitrary-precision compute",
+      "conformance": "SHALL",
+      "requirement": "Compute that feeds a mathematical claim, probes included, SHALL NOT compute or aggregate in float64, and SHALL NOT report a float64 agreement as exact (skill exact-arithmetic).",
+      "successCriteria": [
+        {
+          "key": "precision-gate-clean",
+          "criterion": "The folio's precision gate reports no float64 arithmetic in changed compute scripts, and no baseline grew.",
+          "verification": "test"
+        }
+      ]
     }
   ],
-  "tags": ["math", "science", "lean", "claims"]
+  "tags": [
+    "math",
+    "science",
+    "lean",
+    "claims"
+  ]
 }

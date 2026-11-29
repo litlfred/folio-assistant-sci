@@ -42,15 +42,16 @@ reason to say so, not a reason to file it under the nearest one.
 
 <!-- skills:index:begin -->
 
-_81 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_82 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
-**`skills/content/authoring-math/`** (19)
+**`skills/content/authoring-math/`** (20)
 
 | Skill | What it is for |
 |---|---|
 | [`claim-status-discipline`](skills/content/authoring-math/claim-status-discipline.md) | Before a durable artifact calls something open, refuted, decomposed or established, check that the corpus supports that status. |
 | [`conjecture-propagation`](skills/content/authoring-math/conjecture-propagation.md) | How conjectures propagate through a paper folio's block graph and its Lean: a claim downstream of a conjecture is a conjecture unless it is a conditional-class result; when that exception holds;… |
 | [`critical-distance`](skills/content/authoring-math/critical-distance.md) | Standing red-team permission for a research folio: challenge its claims on the merits, say plainly when something looks fitted or numerological, give unsoftened outside-view forecasts, and do it in… |
+| [`exact-arithmetic`](skills/content/authoring-math/exact-arithmetic.md) | Compute that feeds a mathematical claim carries exact or arbitrary-precision values end to end: never float64 arithmetic or float aggregation, a float64 input poisons the result, a float agreement… |
 | [`fitting-discipline`](skills/content/authoring-math/fitting-discipline.md) | For a folio that builds a mathematical model and compares it with measurement: everything is a model object unless it is being compared, nothing is fitted beyond the folio's declared calibration,… |
 | [`formal-accuracy`](skills/content/authoring-math/formal-accuracy.md) | The accuracy checks a content type with a formal-proof layer adds to the harness's scientific-accuracy review: the consequence-versus-axiom audit, formal cross-references, and validation across the… |
 | [`formal-layer-editing`](skills/content/authoring-math/formal-layer-editing.md) | The formal-layer half of the harness's editor: the heavy-proof discipline, the routing rows for formal requests, the proof-block workflow and the pre-merge formal audits, for a paper folio with a… |
