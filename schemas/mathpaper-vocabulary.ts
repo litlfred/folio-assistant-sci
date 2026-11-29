@@ -29,7 +29,7 @@ import {
   labelForKind,
   ProvableBaseSchema,
 } from "@litlfred/cat-harness-tools/schemas/constraints.ts";
-import { resolveFormalRef } from "@litlfred/cat-harness-tools/schemas/formal-ref.ts";
+import { resolveCanonicalFormal, resolveFormalRef } from "@litlfred/cat-harness-tools/schemas/formal-ref.ts";
 import type { BlockBase, Computation, LeanRef, ProvableBase } from "@litlfred/cat-harness-tools/schemas/types.ts";
 
 // ── Types ─────────────────────────────────────────────────────────
@@ -253,6 +253,8 @@ export interface MathpaperConstraintContext extends ConstraintContext {
   lakeTreeContainsBasename?: (lakeRoot: string, basename: string) => boolean;
   /** Lean sibling stub content (for the §3b-cond kind check), if the file exists. */
   leanContent?: string;
+  /** True when some file in the ref's Lake tree declares the ref's declaration. */
+  leanRefDeclared?: (ref: string) => boolean;
 }
 
 /**
@@ -268,7 +270,8 @@ export interface MathpaperConstraintContext extends ConstraintContext {
  */
 export function constraintContext(run: {
   repoRoot: string;
-}): (block: { rootName: string; dir: string }) => Pick<MathpaperConstraintContext, "lakeTreeContainsBasename" | "leanContent"> {
+}): (block: { rootName: string; dir: string }) => Pick<MathpaperConstraintContext, "lakeTreeContainsBasename" | "leanContent" | "leanRefDeclared"> {
+  const leanRefDeclared = (ref: string): boolean => resolveCanonicalFormal(ref, run.repoRoot) !== undefined;
   // Per-lake-tree basename cache, populated lazily. The cluster-migration
   // pattern allows a `.lean` path to differ from its `lean.ref` decl prefix,
   // so `lean-file-exists` falls back to a basename scan of the package tree.
@@ -299,7 +302,7 @@ export function constraintContext(run: {
   }
   return ({ rootName, dir }) => {
     const leanPath = join(dir, `${rootName}.lean`);
-    return { lakeTreeContainsBasename, leanContent: existsSync(leanPath) ? readFileSync(leanPath, "utf-8") : undefined };
+    return { lakeTreeContainsBasename, leanRefDeclared, leanContent: existsSync(leanPath) ? readFileSync(leanPath, "utf-8") : undefined };
   };
 }
 
@@ -344,6 +347,10 @@ export const constraintRules: ConstraintRule[] = [
           }
           if (res.treeRoot && (ctx as MathpaperConstraintContext).lakeTreeContainsBasename?.(res.treeRoot, res.basename)) return null;
         }
+        // (4) The declaration scan the canonical resolver already does: a file
+        // that declares the ref's full name, wherever it sits in the Lake tree.
+        // A file moved to a new library keeps its namespace, so steps 2-3 miss it.
+        if ((ctx as MathpaperConstraintContext).leanRefDeclared?.(ref)) return null;
       }
 
       return (
