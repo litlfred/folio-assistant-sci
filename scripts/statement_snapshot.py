@@ -22,8 +22,9 @@ statement cannot be found with confidence, there is no snapshot: a wrong crop
 would show the reader another result under this one's name.
 
 Needs poppler-utils (`pdftotext`, `pdftoppm`); without them it returns None.
-Pillow, if installed, draws the margin bars; nothing else beyond the standard
-library.
+Nothing beyond the standard library: the bars are drawn into pdftoppm's raw
+pixels and the PNG is written with zlib, so a machine without Pillow (the one
+that publishes the site had none) still marks the statement.
 """
 from __future__ import annotations
 
@@ -151,13 +152,17 @@ def snapshot(pdf: str, statement: str, out_png: str, dpi: int = DPI) -> dict[str
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         base = os.path.join(td, "snap")
-        r = subprocess.run(["pdftoppm", "-png", "-singlefile", "-r", str(dpi), "-f", str(page), "-l", str(page),
+        # PPM, not PNG: raw pixels this module can mark and encode itself, so the bars
+        # never depend on Pillow being on the machine that publishes the site.
+        r = subprocess.run(["pdftoppm", "-singlefile", "-r", str(dpi), "-f", str(page), "-l", str(page),
                             "-x", str(X), "-y", str(Y), "-W", str(W), "-H", str(H), pdf, base],
                            capture_output=True, timeout=300, check=False)
-        if r.returncode != 0 or not os.path.isfile(base + ".png"):
+        if r.returncode != 0 or not os.path.isfile(base + ".ppm"):
             return None
-        marked = mark(base + ".png", int((sy0 - y0) * s), int((sy1 - y0) * s))
-        shutil.move(base + ".png", out_png)
+        w, h, px = read_ppm(base + ".ppm")
+        mark(px, w, h, int((sy0 - y0) * s), int((sy1 - y0) * s))
+        write_png(out_png, w, h, px)
+        marked = True
     return {"page": page, "width": W, "height": H, "cut": cut, "context": [first - above, below - last],
             "marked": marked}
 
@@ -181,18 +186,49 @@ def line_of(lines: list[tuple[float, float]], w: dict[str, Any]) -> int:
                 min(range(len(lines)), key=lambda i: abs((lines[i][0] + lines[i][1]) / 2 - c)))
 
 
-def mark(png: str, top: int, bottom: int) -> bool:
-    """A bar in each margin, left and right, beside the statement's lines. Pillow draws them;
-    without Pillow the snapshot is unmarked, and says so (`marked: false`)."""
-    try:
-        from PIL import Image, ImageDraw
-    except ImportError:
-        return False
-    im = Image.open(png).convert("RGB")
-    w = max(6, int(im.width * 0.012))
-    top, bottom = max(0, top), min(im.height - 1, bottom)
-    d = ImageDraw.Draw(im)
-    d.rectangle([0, top, w - 1, bottom], fill=MARK)
-    d.rectangle([im.width - w, top, im.width - 1, bottom], fill=MARK)
-    im.save(png, optimize=True)
-    return True
+def read_ppm(path: str) -> tuple[int, int, bytearray]:
+    """Width, height and RGB pixels of a binary PPM (P6, maxval 255), as pdftoppm writes it."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    fields: list[bytes] = []
+    pos = 0
+    while len(fields) < 4:
+        while data[pos:pos + 1].isspace():
+            pos += 1
+        if data[pos:pos + 1] == b"#":
+            pos = data.index(b"\n", pos) + 1
+            continue
+        end = pos
+        while not data[end:end + 1].isspace():
+            end += 1
+        fields.append(data[pos:end])
+        pos = end
+    if fields[0] != b"P6" or fields[3] != b"255":
+        raise ValueError(f"{path}: not an 8-bit binary PPM")
+    w, h = int(fields[1]), int(fields[2])
+    return w, h, bytearray(data[pos + 1: pos + 1 + w * h * 3])
+
+
+def write_png(path: str, w: int, h: int, px: bytes) -> None:
+    """An 8-bit RGB PNG, with zlib from the standard library."""
+    import struct
+    import zlib
+    row = w * 3
+    raw = b"".join(b"\x00" + bytes(px[y * row:(y + 1) * row]) for y in range(h))
+
+    def chunk(kind: bytes, body: bytes) -> bytes:
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+
+    with open(path, "wb") as fh:
+        fh.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                 + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+def mark(px: bytearray, w: int, h: int, top: int, bottom: int) -> None:
+    """A bar in each margin, left and right, beside the statement's lines."""
+    bw = max(6, int(w * 0.012))
+    colour = bytes(MARK)
+    for y in range(max(0, top), min(h - 1, bottom) + 1):
+        o = y * w * 3
+        px[o: o + bw * 3] = colour * bw
+        px[o + (w - bw) * 3: o + w * 3] = colour * bw
