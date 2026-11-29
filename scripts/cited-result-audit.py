@@ -37,13 +37,16 @@ without gating one. `--queue FILE` writes the actions, one per claim.
 Usage:
   python3 cited-result-audit.py [--root .] [--references folio/references]
       [--library library] [--scan folio] [--json] [--queue FILE] [--limit N]
-      [--realisations DIR [--block-page T] [--lean-page T]]
+      [--realisations DIR [--block-page T] [--lean-page T]
+       [--snapshots [--pdf-dir D] [--fetch-open CACHE]]]
 
 `--realisations DIR` also writes, per library entry, the cited results that
 have a Lean form: the source's statement (an excerpt, L1), the doc comment
 (L2) and the declaration (L3), with the blocks that cite or formalise it. The
-library viewer and the bibliography read these files (cat-harness skill
-`realisation-layers`).
+library viewer and the bibliography read these files (folio-assistant-core
+skill `realisation-layers`). With `--snapshots` each quoted statement also
+gets a PNG cropped from its source PDF (`statement_snapshot.py`): the
+statement as printed, since a formula seldom survives text extraction.
 """
 
 from __future__ import annotations
@@ -325,6 +328,8 @@ REALISATION_SCHEMA = "library-realisation/v1"
 BLOCK_PAGE = "en/{document}/#{label}"
 LEAN_PAGE = "en/lean/{package}/#/m/{module}/{name}"
 EXCERPT = 400  # characters of the source's statement quoted, to identify the result
+REALISATION_ROUTE = "assets/library/realisations"  # where a site holds the files (the platform's LIBRARY_REALISATION_SITE_DIR)
+ARXIV_PDF = ("https://arxiv.org/pdf/{id}", "https://export.arxiv.org/pdf/{id}")  # open copies, tried in order
 RE_TS_LABEL = re.compile(r"""\blabel:\s*["'](?P<v>[^"']+)["']""")
 RE_TS_TITLE = re.compile(r"""\btitle:\s*["'](?P<v>(?:[^"'\\]|\\.)*)["']""")
 
@@ -451,6 +456,77 @@ def realisations(res: dict[str, Any], root: str, lib: "Library", scan: list[str]
     return docs
 
 
+def source_pdf(lib: "Library", doc: str, pdf_dir: str | None, fetch_cache: str | None) -> str | None:
+    """A PDF of the entry to crop snapshots from: one given (`<pdf_dir>/<doc>.pdf`),
+    one the library holds, or (with `fetch_cache`) its open arXiv copy, fetched once."""
+    if pdf_dir and os.path.isfile(os.path.join(pdf_dir, doc + ".pdf")):
+        return os.path.join(pdf_dir, doc + ".pdf")
+    d = os.path.join(lib.root, doc)
+    for base, _, files in os.walk(d):
+        for f in sorted(files):
+            if f.lower().endswith(".pdf"):
+                return os.path.join(base, f)
+    if not fetch_cache:
+        return None
+    meta = {}
+    try:
+        meta = json.load(open(os.path.join(d, "candidates.json"), encoding="utf-8")).get("provenance", {}).get("arxiv") or {}
+    except (OSError, ValueError, AttributeError):
+        pass
+    if not meta.get("id"):
+        return None
+    ident = meta["id"] + (f"v{meta['version']}" if meta.get("version") else "")
+    out = os.path.join(fetch_cache, doc + ".pdf")
+    if os.path.isfile(out):
+        return out
+    import urllib.request
+    os.makedirs(fetch_cache, exist_ok=True)
+    for url in ARXIV_PDF:
+        try:
+            req = urllib.request.Request(url.format(id=ident), headers={"User-Agent": "folio-assistant-sci cited-result-audit"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                body = r.read()
+            if body[:5] == b"%PDF-":
+                with open(out, "wb") as fh:
+                    fh.write(body)
+                return out
+            print(f"snapshot: {url.format(id=ident)} is not a PDF; trying the next copy", file=sys.stderr)
+        except OSError as e:
+            print(f"snapshot: {url.format(id=ident)} could not be read ({e}); trying the next copy", file=sys.stderr)
+    return None
+
+
+def add_snapshots(docs: dict[str, dict[str, Any]], lib: "Library", out_dir: str, route: str,
+                  pdf_dir: str | None = None, fetch_cache: str | None = None) -> int:
+    """Crop each statement's snapshot (L1, as printed) beside its excerpt. Only a
+    statement the file already quotes gets one: an entry whose text is withheld
+    has no excerpt, and so no snapshot."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("statement_snapshot", os.path.join(os.path.dirname(os.path.abspath(__file__)), "statement_snapshot.py"))
+    snap = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(snap)  # type: ignore[union-attr]
+    if not snap.available():
+        print("snapshot: poppler-utils (pdftotext, pdftoppm) not installed; no snapshots", file=sys.stderr)
+        return 0
+    n = 0
+    for doc, d in sorted(docs.items()):
+        todo = [s for s in d["statements"] if s.get("excerpt")]
+        pdf = source_pdf(lib, doc, pdf_dir, fetch_cache) if todo else None
+        if not pdf:
+            continue
+        for s in todo:
+            cand = next((c for c in lib.candidates(doc) or [] if c.get("claim_id") == s["claim"]), None) or {}
+            text = cand.get("statement") or s["excerpt"]["text"]
+            slug = re.sub(r"[^A-Za-z0-9_-]+", "-", s["claim"].split("#", 1)[1])
+            rel = f"snapshots/{doc}/{slug}.png"
+            got = snap.snapshot(pdf, text, os.path.join(out_dir, rel))
+            if got:
+                s["snapshot"] = {"layer": "L1", "href": f"{route.rstrip('/')}/{rel}", "page": got["page"],
+                                 "width": got["width"], "height": got["height"], "truncated": got["cut"]}
+                n += 1
+    return n
+
+
 def write_realisations(docs: dict[str, dict[str, Any]], out_dir: str) -> list[str]:
     os.makedirs(out_dir, exist_ok=True)
     written = []
@@ -477,6 +553,14 @@ def main(argv: list[str]) -> int:
                          "(a site build passes <site>/assets/library/realisations)")
     ap.add_argument("--block-page", default=BLOCK_PAGE, help=f"site-root route of a block (default {BLOCK_PAGE})")
     ap.add_argument("--lean-page", default=LEAN_PAGE, help=f"site-root route of a Lean declaration (default {LEAN_PAGE})")
+    ap.add_argument("--snapshots", action="store_true",
+                    help="with --realisations: crop each quoted statement from its source PDF as a PNG "
+                         "(<DIR>/snapshots/<doc-id>/<claim>.png), the L1 layer as printed")
+    ap.add_argument("--pdf-dir", default=None, help="PDFs to crop from, <DIR>/<doc-id>.pdf (default: those the library holds)")
+    ap.add_argument("--fetch-open", default=None, metavar="CACHE",
+                    help="fetch an entry's open arXiv copy into CACHE when no PDF is held (arxiv.org, then export.arxiv.org)")
+    ap.add_argument("--realisations-route", default=REALISATION_ROUTE,
+                    help=f"site-root route of the --realisations directory (default {REALISATION_ROUTE})")
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     res = audit(root,
@@ -486,6 +570,10 @@ def main(argv: list[str]) -> int:
     if a.realisations:
         docs = realisations(res, root, Library(a.library or os.path.join(root, "library")),
                             [os.path.join(root, s) for s in (a.scan or ["folio"])], a.block_page, a.lean_page)
+        if a.snapshots:
+            k = add_snapshots(docs, Library(a.library or os.path.join(root, "library")), a.realisations,
+                              a.realisations_route, a.pdf_dir, a.fetch_open)
+            print(f"snapshots: {k} statement(s) cropped from their source", file=sys.stderr)
         n = write_realisations(docs, a.realisations)
         print(f"realisations: {len(n)} library entr(ies) -> {a.realisations}", file=sys.stderr)
     if a.queue:
