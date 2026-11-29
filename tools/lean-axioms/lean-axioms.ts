@@ -24,6 +24,7 @@ export default toolFactory((t) =>
     selection: {
       when: "After a Lean KG is published with declaration nodes, on a checkout whose Lake package is built, to fill the nodes' Axioms row.",
       limits: "Needs the package built; it starts no build and refuses when `lake` is not on PATH. One `lake env lean` per batch of 200 declarations.",
+      cost: "One Lean process per batch, each importing the batch's modules from the built cache: roughly the time to load those `.olean`s, plus milliseconds per declaration. Not yet measured on qou.",
     },
   }),
 );
