@@ -57,6 +57,26 @@ def png_size(path: str) -> tuple[int, int]:
     return struct.unpack(">II", head[16:24])
 
 
+def bars_drawn(path: str, w: int, h: int) -> bool:
+    """Decode the PNG (8-bit RGB, filter 0, as write_png makes it) and look for the bar
+    in the first and last column, on some rows and not on others."""
+    import zlib
+    with open(path, "rb") as fh:
+        data = fh.read()
+    pos, idat = 8, b""
+    while pos < len(data):
+        n = struct.unpack(">I", data[pos:pos + 4])[0]
+        if data[pos + 4:pos + 8] == b"IDAT":
+            idat += data[pos + 8:pos + 8 + n]
+        pos += 12 + n
+    raw = zlib.decompress(idat)
+    row = 1 + w * 3
+    mark = bytes(SNAP.MARK)
+    left = [raw[y * row + 1: y * row + 4] == mark for y in range(h)]
+    right = [raw[y * row + 1 + (w - 1) * 3: y * row + 1 + w * 3] == mark for y in range(h)]
+    return any(left) and not all(left) and left == right
+
+
 def main() -> int:
     if not SNAP.available():
         print("skip — poppler-utils (pdftotext, pdftoppm) is not installed")
@@ -82,12 +102,10 @@ def main() -> int:
                 failures.append(f"the crop holds the statement with its context: {(w, h)} {got}")
             elif not (150 < h < 0.7 * 11 * 150):
                 failures.append(f"the context lines are in the crop, and the page is not: {h}px")
-            try:
-                import PIL  # noqa: F401
-                if not got["marked"]:
-                    failures.append("with Pillow, the statement is marked in the margin")
-            except ImportError:
-                pass
+            if not got["marked"]:
+                failures.append("the statement is marked in the margins")
+            elif not bars_drawn(out, w, h):
+                failures.append("both margins carry the bar beside the statement, and only there")
         if SNAP.snapshot(pdf, "A lemma about something else entirely that this PDF never prints anywhere.", os.path.join(td, "no.png")):
             failures.append("a statement the PDF does not hold gets no snapshot")
 
