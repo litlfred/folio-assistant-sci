@@ -68,7 +68,7 @@ to `library/<doc-id>/candidates.json`.
 ## Where a reader sees it: the three layers, side by side
 
 A cited result that has a Lean form is shown wherever its source is shown, in
-three layers ([`realisation-layers`](../../../../cat-harness/skills/kg/kg-core/realisation-layers.md),
+three layers ([`realisation-layers`](../../../../folio-assistant-core/skills/library/ingestion/realisation-layers.md),
 the cat-harness skill that states them for every content type):
 
 | layer | in a paper folio | where it comes from |
