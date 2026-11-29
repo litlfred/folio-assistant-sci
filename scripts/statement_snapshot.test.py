@@ -44,7 +44,7 @@ def make_pdf(path: str) -> None:
     c.showPage()
     c.drawString(72, 720, "Some words before the statement, which a snapshot must leave out.")
     y = 680
-    for line in (THM[:80], THM[80:]):
+    for line in (THM[:80], THM[80:]):  # two lines, between one line of context above and one below
         c.drawString(72, y, line)
         y -= 14
     c.drawString(72, 560, "Proof. Words after the statement, which a snapshot must leave out too.")
@@ -76,9 +76,18 @@ def main() -> int:
             failures.append(f"the statement is cropped from its own page: {got}")
         else:
             w, h = png_size(out)
-            # Two lines at 150 dpi, with padding: well under a tenth of the 11 in page.
-            if (w, h) != (got["width"], got["height"]) or not (30 < h < 165) or got["cut"]:
-                failures.append(f"the crop holds the statement and not the page: {(w, h)} {got}")
+            # The statement's two lines and, as grep -B/-A would, the page's lines around it:
+            # here one above and one below (the page has no more), so not the whole page.
+            if (w, h) != (got["width"], got["height"]) or got["context"] != [1, 1] or got["cut"]:
+                failures.append(f"the crop holds the statement with its context: {(w, h)} {got}")
+            elif not (150 < h < 0.7 * 11 * 150):
+                failures.append(f"the context lines are in the crop, and the page is not: {h}px")
+            try:
+                import PIL  # noqa: F401
+                if not got["marked"]:
+                    failures.append("with Pillow, the statement is marked in the margin")
+            except ImportError:
+                pass
         if SNAP.snapshot(pdf, "A lemma about something else entirely that this PDF never prints anywhere.", os.path.join(td, "no.png")):
             failures.append("a statement the PDF does not hold gets no snapshot")
 

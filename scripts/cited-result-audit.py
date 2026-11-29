@@ -522,7 +522,8 @@ def add_snapshots(docs: dict[str, dict[str, Any]], lib: "Library", out_dir: str,
             got = snap.snapshot(pdf, text, os.path.join(out_dir, rel))
             if got:
                 s["snapshot"] = {"layer": "L1", "href": f"{route.rstrip('/')}/{rel}", "page": got["page"],
-                                 "width": got["width"], "height": got["height"], "truncated": got["cut"]}
+                                 "width": got["width"], "height": got["height"], "truncated": got["cut"],
+                                 "context": got["context"], "marked": got["marked"]}
                 n += 1
     return n
 
