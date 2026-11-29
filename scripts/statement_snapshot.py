@@ -15,14 +15,14 @@ sees the statement as printed. This crops it from the page:
 **A snapshot identifies the result; it is not a copy of the work.** It covers
 one statement on one page with up to `CONTEXT_LINES` lines of the page above
 and below it (as `grep -B 5 -A 5` shows a match), the statement marked by a bar
-in the margin. The statement never takes more than `MAX_PAGE_SHARE` of the
+in each margin. The statement never takes more than `MAX_PAGE_SHARE` of the
 page's height (a longer one is cut, and the caption says so), and the whole
 never more than `MAX_CONTEXT_SHARE`: the context gives way first. Where the
 statement cannot be found with confidence, there is no snapshot: a wrong crop
 would show the reader another result under this one's name.
 
 Needs poppler-utils (`pdftotext`, `pdftoppm`); without them it returns None.
-Pillow, if installed, draws the margin bar; nothing else beyond the standard
+Pillow, if installed, draws the margin bars; nothing else beyond the standard
 library.
 """
 from __future__ import annotations
@@ -37,12 +37,12 @@ from typing import Any
 
 DPI = 150
 PAD = 6.0  # points left and right of the text
-BAR = 4.0  # points of margin left of the text, for the bar that marks the statement
+BAR = 8.0  # points of margin each side of the text, for the bars that mark the statement
 VPAD = 2.0  # points above and below it: more reaches into the next line
 MAX_PAGE_SHARE = 0.5  # the most of a page's height the statement itself takes
 CONTEXT_LINES = 5  # lines of the page shown above and below the statement, as `grep -B 5 -A 5`
 MAX_CONTEXT_SHARE = 0.7  # the most of a page's height a snapshot shows, context included
-MARK = (230, 160, 0)  # the bar beside the statement's lines, so it stands out from its context
+MARK = (230, 160, 0)  # the bars beside the statement's lines, so it stands out from its context
 START_WORDS = 8  # words of the statement matched to find where it starts
 MIN_START_MATCH = 6  # of those, how many must match
 LOOKAHEAD = 6  # words of the page skipped at most between two of the statement
@@ -145,7 +145,7 @@ def snapshot(pdf: str, statement: str, out_png: str, dpi: int = DPI) -> dict[str
     # As wide as the lines shown, not the page: a running head or a page number in the margin stays out.
     shown = [w for w in on_page if above <= line_of(lines, w) <= below]
     x0 = max(0.0, min(w["box"][0] for w in shown) - PAD - BAR)
-    x1 = min(pw, max(w["box"][2] for w in shown) + PAD)
+    x1 = min(pw, max(w["box"][2] for w in shown) + PAD + BAR)
     s = dpi / 72.0
     X, Y, W, H = int(x0 * s), int(y0 * s), max(1, int((x1 - x0) * s)), max(1, int((y1 - y0) * s))
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
@@ -182,14 +182,17 @@ def line_of(lines: list[tuple[float, float]], w: dict[str, Any]) -> int:
 
 
 def mark(png: str, top: int, bottom: int) -> bool:
-    """A bar in the left margin beside the statement's lines. Pillow draws it;
+    """A bar in each margin, left and right, beside the statement's lines. Pillow draws them;
     without Pillow the snapshot is unmarked, and says so (`marked: false`)."""
     try:
         from PIL import Image, ImageDraw
     except ImportError:
         return False
     im = Image.open(png).convert("RGB")
-    w = max(2, int(im.width * 0.004))
-    ImageDraw.Draw(im).rectangle([0, max(0, top), w, min(im.height - 1, bottom)], fill=MARK)
+    w = max(6, int(im.width * 0.012))
+    top, bottom = max(0, top), min(im.height - 1, bottom)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, top, w - 1, bottom], fill=MARK)
+    d.rectangle([im.width - w, top, im.width - 1, bottom], fill=MARK)
     im.save(png, optimize=True)
     return True
