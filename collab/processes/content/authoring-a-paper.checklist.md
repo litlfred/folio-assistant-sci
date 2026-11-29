@@ -61,9 +61,24 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 - Skill: `content-author`.
 - What: Every block edit runs the HCI validation gate — see editing-hci-validation.bpmn.
 - Record it: `workflow_complete` with `node: "Task_AuthorBlocks"`.
+- next: → `GW_NeedsVisual` (Needs a visual?)
+
+### Decide — Needs a visual? (`GW_NeedsVisual`)
+
+- Asked of every block this round touched: does a reader need a picture here (a shape, a deformation, a process, a comparison that prose alone would mislead on)?
+- Call `workflow_complete` with `node: "GW_NeedsVisual"` and `outcome` set to the label that holds:
+  - «yes» → `Call_VisualDevelopment` (Develop the visual)
+  - «no» → `Task_Formalize` (Formalise in Lean)
+
+### 6. Develop the visual (`Call_VisualDevelopment`)
+
+- Who: the `Authoring agent (system)` lane (role `authoring-agent`).
+- Skill: `visual-development`.
+- What: Process_VisualDevelopment (folio-assistant-core): need, spec, two or more candidates, checks, a blind review panel, caption and the author's choice, for a math figure, a sketch or a business diagram alike.
+- A subprocess (`Process_VisualDevelopment`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Task_Formalize` (Formalise in Lean)
 
-### 6. Formalise in Lean (`Task_Formalize`)
+### 7. Formalise in Lean (`Task_Formalize`)
 
 - Who: the `Lean toolchain (lean-mcp)` lane (role `lean-toolchain`).
 - Skill: `lean-formalization`, `proof-verification`.
@@ -78,7 +93,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
   - «not yet» → `Task_Formalize` (Formalise in Lean)
   - «green» → `Task_Validate` (Validate)
 
-### 7. Validate (`Task_Validate`)
+### 8. Validate (`Task_Validate`)
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
 - Skill: `content-validate`.
@@ -86,7 +101,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 - Record it: `workflow_complete` with `node: "Task_Validate"`.
 - next: → `Call_PublishStatements` (Publish extracted statements)
 
-### 8. Publish extracted statements (`Call_PublishStatements`)
+### 9. Publish extracted statements (`Call_PublishStatements`)
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
 - Skill: `publish-extracted-statements`.
@@ -94,7 +109,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 - A subprocess (`Process_PublishExtractedStatements`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Task_Render` (Render PDF and HTML)
 
-### 9. Render PDF and HTML (`Task_Render`)
+### 10. Render PDF and HTML (`Task_Render`)
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
 - Skill: `latex-authoring`.
@@ -102,7 +117,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 - Record it: `workflow_complete` with `node: "Task_Render"`.
 - next: → `Call_ReviewPublish` (Review and publish)
 
-### 10. Review and publish (`Call_ReviewPublish`)
+### 11. Review and publish (`Call_ReviewPublish`)
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
 - Skill: `content-review`.
@@ -117,7 +132,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
   - «yes» → `Call_BeanClose` (Close the bean)
   - «no» → `Task_AuthorBlocks` (Author blocks)
 
-### 11. Close the bean (`Call_BeanClose`)
+### 12. Close the bean (`Call_BeanClose`)
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
 - Skill: `todo-manager`.

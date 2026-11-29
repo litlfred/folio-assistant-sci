@@ -46,6 +46,8 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
         <bpmn:documentation>Scaffolds the repo from the author's plan and writes every block, including every revision: GW_Published's 'no' branch returns here, not to Lane_Author.</bpmn:documentation>
         <bpmn:flowNodeRef>Task_Scaffold</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_AuthorBlocks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_NeedsVisual</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_VisualDevelopment</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Lean" name="Lean toolchain (lean-mcp)" partitionElementRef="lean-toolchain">
         <bpmn:documentation>Owns its own loop: Gateway_LeanGreen, computed by decisions/lean-build-gate.dmn from the build result, sends 'not yet' back to Task_Formalize. The paper reaches Task_Validate only when it says green.</bpmn:documentation>
@@ -118,13 +120,28 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:incoming>A17</bpmn:incoming>
       <bpmn:outgoing>A08</bpmn:outgoing>
     </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_NeedsVisual" name="Needs a visual?">
+      <bpmn:documentation>Asked of every block this round touched: does a reader need a picture here (a shape, a deformation, a process, a comparison that prose alone would mislead on)? `yes` makes it through Process_VisualDevelopment; `no` goes straight on.</bpmn:documentation>
+      <bpmn:incoming>A08</bpmn:incoming>
+      <bpmn:outgoing>A08a</bpmn:outgoing>
+      <bpmn:outgoing>A08b</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Call_VisualDevelopment" name="Develop the visual" calledElement="Process_VisualDevelopment">
+      <bpmn:documentation>Process_VisualDevelopment (folio-assistant-core): need, spec, two or more candidates, checks, a blind review panel, caption and the author's choice, for a math figure, a sketch or a business diagram alike. The figure block it records goes through the same checks, validation and review as any other block.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="visual-development"/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>A08a</bpmn:incoming>
+      <bpmn:outgoing>A08d</bpmn:outgoing>
+    </bpmn:callActivity>
     <bpmn:serviceTask id="Task_Formalize" name="Formalise in Lean">
       <bpmn:documentation>Give each formal block (definition, theorem, lemma, proposition, corollary, conjecture, proof) a .lean sibling that Lean 4 accepts, in the order lean-formalization sets out. A compiling declaration is not a formalised claim: check vacuity and narrative drift before calling it done, and record the status with proof-verification.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-formalization"/>
         <bootstrap.processes:skill ref="proof-verification"/>
       </bpmn:extensionElements>
-      <bpmn:incoming>A08</bpmn:incoming>
+      <bpmn:incoming>A08b</bpmn:incoming>
+      <bpmn:incoming>A08d</bpmn:incoming>
       <bpmn:incoming>A10</bpmn:incoming>
       <bpmn:outgoing>A09</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -193,7 +210,10 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
     <bpmn:sequenceFlow id="A05" sourceRef="GW_BeanYours" targetRef="End_BeanNotYours" name="not yours"/>
     <bpmn:sequenceFlow id="A06" sourceRef="Task_SeedPlan" targetRef="Task_Scaffold"/>
     <bpmn:sequenceFlow id="A07" sourceRef="Task_Scaffold" targetRef="Task_AuthorBlocks"/>
-    <bpmn:sequenceFlow id="A08" sourceRef="Task_AuthorBlocks" targetRef="Task_Formalize"/>
+    <bpmn:sequenceFlow id="A08" sourceRef="Task_AuthorBlocks" targetRef="GW_NeedsVisual"/>
+    <bpmn:sequenceFlow id="A08a" sourceRef="GW_NeedsVisual" targetRef="Call_VisualDevelopment" name="yes"/>
+    <bpmn:sequenceFlow id="A08b" sourceRef="GW_NeedsVisual" targetRef="Task_Formalize" name="no"/>
+    <bpmn:sequenceFlow id="A08d" sourceRef="Call_VisualDevelopment" targetRef="Task_Formalize"/>
     <bpmn:sequenceFlow id="A09" sourceRef="Task_Formalize" targetRef="Gateway_LeanGreen"/>
     <bpmn:sequenceFlow id="A10" sourceRef="Gateway_LeanGreen" targetRef="Task_Formalize" name="not yet"/>
     <bpmn:sequenceFlow id="A11" sourceRef="Gateway_LeanGreen" targetRef="Task_Validate" name="green"/>
@@ -311,10 +331,6 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
         <di:waypoint x="620" y="435"/>
         <di:waypoint x="660" y="435"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_A08" bpmnElement="A08">
-        <di:waypoint x="720" y="495"/>
-        <di:waypoint x="720" y="525"/>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_A09" bpmnElement="A09">
         <di:waypoint x="780" y="585"/>
         <di:waypoint x="830" y="585"/>
@@ -357,8 +373,35 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmndi:BPMNEdge id="Edge_A17" bpmnElement="A17">
         <di:waypoint x="1490" y="885"/>
         <di:waypoint x="1545" y="885"/>
-        <di:waypoint x="1545" y="405"/>
-        <di:waypoint x="780" y="405"/>
+        <di:waypoint x="1545" y="370"/>
+        <di:waypoint x="725" y="370"/>
+        <di:waypoint x="725" y="375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_GW_NeedsVisual" bpmnElement="GW_NeedsVisual" isMarkerVisible="true">
+        <dc:Bounds x="1020" y="415" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Call_VisualDevelopment" bpmnElement="Call_VisualDevelopment">
+        <dc:Bounds x="1145" y="400" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_A08" bpmnElement="A08">
+        <di:waypoint x="780" y="440"/>
+        <di:waypoint x="1020" y="440"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_A08a" bpmnElement="A08a">
+        <di:waypoint x="1070" y="440"/>
+        <di:waypoint x="1145" y="440"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_A08b" bpmnElement="A08b">
+        <di:waypoint x="1045" y="465"/>
+        <di:waypoint x="1045" y="503"/>
+        <di:waypoint x="745" y="503"/>
+        <di:waypoint x="745" y="525"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_A08d" bpmnElement="A08d">
+        <di:waypoint x="1205" y="480"/>
+        <di:waypoint x="1205" y="515"/>
+        <di:waypoint x="765" y="515"/>
+        <di:waypoint x="765" y="525"/>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

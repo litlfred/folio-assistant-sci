@@ -261,11 +261,45 @@ vertices in light grey as the reference.
 7. **Ask before inserting.** Show the author the figure, the caption and the
    placement, and insert only on their yes.
 
-The process is drawn in
-[`processes/content/mathematical-illustration.bpmn`](../../../processes/content/mathematical-illustration.bpmn),
-with the author's two decisions (which placements, and whether to insert) as
-user tasks and the generator's identity checks and the design checklist as
-gateways that send the work back.
+The process is drawn in two diagrams. The placement survey (steps 1 and 2)
+is [`processes/content/mathematical-illustration.bpmn`](../../../processes/content/mathematical-illustration.bpmn):
+the author chooses which placements to illustrate. Each chosen figure is then
+one run of folio-assistant-core's `Process_VisualDevelopment` (skill
+`visual-development`), the meta-process every visual in a folio goes
+through: a stated need, a spec, two or more candidates, generic checks, a
+blind review panel, a caption checked by a cold reader, and the author's
+choice. Its math slot is core's `Process_VisualComputed`
+(`processes/content/visual-computed.bpmn` in folio-assistant-core), which is
+steps 3 to 5 above, with the generator's identity checks and this design
+checklist as gateways that send the work back. This skill is the method that
+slot follows in a math paper.
+
+Map the steps onto the meta-process's fields:
+
+| This skill | Figure node field |
+|---|---|
+| The point of the figure (section 3, "Message first") | `need.point` |
+| Placement criteria met, block path | `need.purpose`, `need.placement` |
+| Exact values, identities, illustrative parameters | `spec.parameters`, `spec.invariants` |
+| Interpretive readings and their status | `spec.claims` (status `conditional` for a construction) |
+| Generator and witness | `computation` |
+| The caption (section 3, "Captions are not optional") | `caption`, written last |
+
+### The math review panel
+
+The meta-process puts every candidate to at least three blind reviewer
+agents, five for a figure on the paper's main line. For a math figure the
+perspectives are:
+
+- **Mathematical correctness.** Recompute independently from `spec.sources`:
+  coordinates, crossing signs, orientations, invariants, every label. A
+  witness residual above tolerance fails.
+- **Mathematical visualization.** Sections 1 and 3 of this skill: one point,
+  data-ink within reason, the classical limit as a grey ghost, small
+  multiples on one scale, direct labels, 3D only for a 3D object.
+- **Graphic design.** Hierarchy, alignment, one accent, the folio's type.
+- **Cold reader.** Sees only the picture and the caption and states the
+  point; a mismatch with `need.point` fails.
 
 ## 6. Review checklist
 
@@ -279,6 +313,7 @@ gateways that send the work back.
 - [ ] 3D is used only for a 3D object, with hidden lines dashed and a flat reference.
 - [ ] The rendered figure was inspected at print width.
 - [ ] The caption is complete without the surrounding prose.
+- [ ] The figure node carries `need` and `spec` apart from the caption, and a blind panel of at least three reviewers (one a cold reader) recorded its entries in the QA sidecar.
 
 ## Worked example
 
