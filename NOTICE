@@ -26,3 +26,9 @@ Third-party components redistributed in this repository under their own terms:
     Upstream: https://github.com/K-Dense-AI/claude-scientific-skills
     at commit 49c6e97775eaa18ba791bebe23162a70ae601c18.
     Full licence text: the LICENSE file in each package directory.
+
+  * Tufte CSS by Dave Liepmann — MIT licence.
+    Vendored unmodified as skills/content/authoring-math/assets/tufte-css/tufte.css,
+    from https://github.com/edwardtufte/tufte-css (gh-pages)
+    at commit b5d7b7bbe5ce9c4c50fcfad4f19ee3646cfd7ae1.
+    Full licence text: skills/content/authoring-math/assets/tufte-css/LICENSE.
