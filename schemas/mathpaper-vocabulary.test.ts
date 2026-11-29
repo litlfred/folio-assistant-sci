@@ -27,7 +27,14 @@ describe("the mathpaper vocabulary module", () => {
   test("typesDeclaredKindsKeepsContract", () => {
     const v = readVocabulary("mathpaper", adapter.vocabulary!, mathpaper, declared);
     expect([...v.schemas.keys()].sort()).toEqual([...declared].sort());
-    expect(v.constraintRules.map((r) => r.id).sort()).toEqual(["lean-file-exists", "lean-stub-conjecture-kind-check", "mathpaper-md-exists", "provable-lean-warning"]);
+    expect(v.constraintRules.map((r) => r.id).sort()).toEqual([
+      "lean-file-exists",
+      "lean-stub-conjecture-kind-check",
+      "mathpaper-md-exists",
+      "proof-of-provable-prefix",
+      "provable-lean-warning",
+      "provable-narrative-proof",
+    ]);
   });
 
   test("buildersBuildAcceptedRefuseWrongLabel", () => {
@@ -92,5 +99,26 @@ describe("the mathpaper vocabulary module", () => {
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  test("flagsProvableWithoutNarrativeProof", () => {
+    const ctx = (labels: string[], mdContent?: string) => ({
+      rootName: "x",
+      dir: "ch",
+      allLabels: new Set(labels),
+      fileExists: () => false,
+      mdContent,
+    });
+    const gap = mathpaper.narrativeProofGap;
+    expect(gap({ label: "thm:x" }, ctx(["thm:x", "prf:x"]))).toBeNull();
+    expect(gap({ label: "prop:x", proofs: ["prf:other"] }, ctx(["prop:x", "prf:other"]))).toBeNull();
+    expect(gap({ label: "lem:x" }, ctx(["lem:x"], "Statement.\n\n**Proof.** Immediate.\n"))).toBeNull();
+    expect(gap({ label: "lem:x" }, ctx(["lem:x"], "*Proof sketch.* By induction.\n"))).toBeNull();
+    const none = gap({ label: "cor:x" }, ctx(["cor:x"], "A proof follows from the theorem."));
+    expect(none).toStartWith("[warning] cor:x: no narrative proof");
+    const dangling = gap({ label: "thm:y", proofs: ["prf:gone"] }, ctx(["thm:y"]));
+    expect(dangling).toContain("proofs[] names prf:gone");
+    const rule = mathpaper.constraintRules.find((r) => r.id === "provable-narrative-proof")!;
+    expect(rule.appliesTo.sort()).toEqual(["corollary", "lemma", "proposition", "theorem"]);
   });
 });

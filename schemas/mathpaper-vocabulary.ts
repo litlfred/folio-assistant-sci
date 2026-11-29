@@ -363,6 +363,15 @@ export const constraintRules: ConstraintRule[] = [
     },
   },
   {
+    id: "provable-narrative-proof",
+    description:
+      "Theorems/lemmas/propositions/corollaries should have a narrative (Markdown) proof: a proof block " +
+      "named in `proofs[]`, a proof block `prf:<same stem>`, or an inline **Proof.** paragraph in the " +
+      "block's own .md (warning). A Lean proof does not stand in for the narrative one.",
+    appliesTo: ["theorem", "lemma", "proposition", "corollary"],
+    check: (block, ctx) => narrativeProofGap(block, ctx),
+  },
+  {
     id: "lean-stub-conjecture-kind-check",
     description:
       "If the sibling .lean stub is a §3b-cond conjectural class axiomatisation, " +
@@ -409,3 +418,30 @@ export const constraintRules: ConstraintRule[] = [
     },
   },
 ];
+
+/**
+ * An inline proof in a provable's own `.md`: a paragraph opening with an
+ * emphasised "Proof" (`**Proof.**`, `*Proof.*`, `_Proof._`, `**Proof sketch.**`).
+ */
+const INLINE_PROOF = /^[ \t]*(?:\*\*|\*|__|_)Proof\b/m;
+
+/**
+ * Why a provable has no narrative proof, or null when it has one. Read by
+ * `provable-narrative-proof`. A proof counts when it is a proof block that
+ * exists in the document — named in `proofs[]`, or labelled `prf:` plus the
+ * provable's own stem (the convention most folios use) — or an inline proof
+ * paragraph. A `proofs[]` entry naming no block is reported, not counted.
+ */
+export function narrativeProofGap(block: { label: string; proofs?: string[] }, ctx: ConstraintContext): string | null {
+  const proofs = block.proofs ?? [];
+  if (proofs.some((p) => ctx.allLabels.has(p))) return null;
+  const stem = block.label.replace(/^[a-z]+:/, "");
+  if (ctx.allLabels.has(`prf:${stem}`)) return null;
+  if (ctx.mdContent && INLINE_PROOF.test(ctx.mdContent)) return null;
+  const dangling = proofs.filter((p) => !ctx.allLabels.has(p));
+  return (
+    `[warning] ${block.label}: no narrative proof — add a proof block prf:${stem} ` +
+    `(proof({ of: "${block.label}" }) with a .md) and list it in proofs[]` +
+    (dangling.length ? `; proofs[] names ${dangling.join(", ")}, which no block in this document has` : "")
+  );
+}
