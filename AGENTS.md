@@ -42,17 +42,25 @@ reason to say so, not a reason to file it under the nearest one.
 
 <!-- skills:index:begin -->
 
-_73 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_82 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
-**`skills/content/authoring-math/`** (12)
+**`skills/content/authoring-math/`** (20)
 
 | Skill | What it is for |
 |---|---|
+| [`claim-status-discipline`](skills/content/authoring-math/claim-status-discipline.md) | Before a durable artifact calls something open, refuted, decomposed or established, check that the corpus supports that status. |
+| [`conjecture-propagation`](skills/content/authoring-math/conjecture-propagation.md) | How conjectures propagate through a paper folio's block graph and its Lean: a claim downstream of a conjecture is a conjecture unless it is a conditional-class result; when that exception holds;… |
+| [`critical-distance`](skills/content/authoring-math/critical-distance.md) | Standing red-team permission for a research folio: challenge its claims on the merits, say plainly when something looks fitted or numerological, give unsoftened outside-view forecasts, and do it in… |
+| [`exact-arithmetic`](skills/content/authoring-math/exact-arithmetic.md) | Compute that feeds a mathematical claim carries exact or arbitrary-precision values end to end: never float64 arithmetic or float aggregation, a float64 input poisons the result, a float agreement… |
+| [`fitting-discipline`](skills/content/authoring-math/fitting-discipline.md) | For a folio that builds a mathematical model and compares it with measurement: everything is a model object unless it is being compared, nothing is fitted beyond the folio's declared calibration,… |
 | [`formal-accuracy`](skills/content/authoring-math/formal-accuracy.md) | The accuracy checks a content type with a formal-proof layer adds to the harness's scientific-accuracy review: the consequence-versus-axiom audit, formal cross-references, and validation across the… |
 | [`formal-layer-editing`](skills/content/authoring-math/formal-layer-editing.md) | The formal-layer half of the harness's editor: the heavy-proof discipline, the routing rows for formal requests, the proof-block workflow and the pre-merge formal audits, for a paper folio with a… |
+| [`formalize-first`](skills/content/authoring-math/formalize-first.md) | Start a new derivation with its Lean structure, not with a fitting script or prose, and before any wide or expensive numerical search find the invariant that prunes the hypothesis class first. |
 | [`latex-authoring`](skills/content/authoring-math/latex-authoring.md) | Get a paper folio through LaTeX to a PDF, and keep the TeX a folio's own rather than the platform's. |
+| [`lean-discipline`](skills/content/authoring-math/lean-discipline.md) | The honesty rules for any Lean a folio writes, in chat as well as in PRs: an axiom or conditional class is not a proof, sorry-free by default with every sorry cited, no trivial-True or tautological… |
 | [`lean-formalization`](skills/content/authoring-math/lean-formalization.md) | Take a block whose assertion is a formal mathematical claim and give it a `.lean` sibling that Lean 4 accepts. |
 | [`lean-toolchain-contract`](skills/content/authoring-math/lean-toolchain-contract.md) | The contract the `lean-toolchain` role is held to: what a Lean toolchain must answer when a paper folio's formal half is built, and what it must not be asked. |
+| [`lp-sdp-duals`](skills/content/authoring-math/lp-sdp-duals.md) | Every LP or SDP a folio's compute solves records the dual as well as the primal in its witness: shadow prices, the active set, both objectives and the duality gap. |
 | [`math-md-authoring`](skills/content/authoring-math/math-md-authoring.md) | The math half of the harness's md-authoring: display and inline math, KaTeX limits, math in titles and table cells, and what the LaTeX pipeline does with tables, for a paper folio's .md blocks. |
 | [`math-readability-editing`](skills/content/authoring-math/math-readability-editing.md) | The math half of the harness's readability-editing: math-specific style checks, the blueprint and formal-proof index cross-checks, and the mandatory TeX snippet validation after editing a paper… |
 | [`mathematical-illustration`](skills/content/authoring-math/mathematical-illustration.md) | Decide where a mathematics paper needs a figure, then build that figure from the paper's own exact algebra: placement rules of thumb, exact-arithmetic generation with a witness, illustrative… |
@@ -145,11 +153,12 @@ _73 skills in 7 directories, generated from each skill's front matter. `bun run 
 |---|---|
 | [`reference-dataset-ingestion`](skills/data/reference-dataset-ingestion.md) | Ingest a published REFERENCE dataset — a constants table such as CODATA, AME or PDG — into a library entry whose values are addressable in prose as {{ <instance>.library.<entry>.<slug> }}, with… |
 
-**`skills/lean/`** (2)
+**`skills/lean/`** (3)
 
 | Skill | What it is for |
 |---|---|
 | [`lean-formal-edges`](skills/lean/lean-formal-edges.md) | Extract ELABORATED formal dependencies between a folio's lean.ref declarations — the trustworthy replacement for the lexical `--scan` cache. |
 | [`lean-html-docs`](skills/lean/lean-html-docs.md) | Build a folio's Lean render (the Lean knowledge-graph viewer made from doc-gen4's declaration data for its Lake packages), keep it on the folio's branch-mounted Lean store, and publish it under the… |
+| [`lean-library-ingestion`](skills/lean/lean-library-ingestion.md) | Ingest a Lean 4 library (a mathlib top-level library, or any Lake package) as the knowledge graph it already is, and linearise it into a textbook paper under folio/: one paper per library, chapters… |
 
 <!-- skills:index:end -->

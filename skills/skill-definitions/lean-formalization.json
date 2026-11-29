@@ -7,7 +7,8 @@
     { "capabilityId": "lean-mcp", "degradation": "fallback", "fallbackCapabilityId": "lean-toolchain" }
   ],
   "dependsOn": [
-    { "ref": "req:lean-verification", "kind": "requirement", "conformance": "SHALL" }
+    { "ref": "req:lean-verification", "kind": "requirement", "conformance": "SHALL" },
+    { "ref": "req:math-sci-discipline", "kind": "requirement", "conformance": "SHALL" }
   ],
   "routingPatterns": ["formalize", "prove", "lean", "theorem"],
   "tags": ["math", "lean", "formalization"],
