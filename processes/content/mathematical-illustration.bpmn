@@ -83,7 +83,7 @@
       <bpmn:outgoing>F7</bpmn:outgoing>
     </bpmn:task>
     <bpmn:serviceTask id="Task_Generate" name="Generate figure&#10;and witness">
-      <bpmn:documentation>Run the generator: exact rationals for algebraic values, arbitrary precision for transcendental ones, assertions of the identities the figure depends on, SVG and PDF out, and a JSON witness of every quoted value.</bpmn:documentation>
+      <bpmn:documentation>Run the generator: exact rationals for algebraic values, arbitrary precision for transcendental ones, assertions of the identities the figure depends on, SVG and PDF out, and a JSON witness of every quoted value. Where the folio has a site, the same computation drives a live simulator page and the figure is a deterministic snapshot of it at the parameters the witness records.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="compute-author"/></bpmn:extensionElements>
       <bpmn:incoming>F7</bpmn:incoming>
       <bpmn:incoming>F12</bpmn:incoming>

@@ -248,6 +248,12 @@ vertices in light grey as the reference.
 4. **Generate.** Write one generator script that computes exactly, asserts the
    identities, writes the SVG (and a PDF for LaTeX) and the witness. Keep it in
    the folio's compute directory with the folio's precision gates applied.
+   Where the folio publishes a site, the figure is a **snapshot of a live
+   simulation**: the same exact computation drives an interactive page (a
+   parameter slider, a rotating 3D view), and the paper carries a still taken
+   from it at stated parameters, in headless Chromium, deterministically (same
+   parameters, same bytes). The witness records the parameters of the snapshot,
+   so a reader can open the live page at exactly the state the paper shows.
 5. **Look at it.** Render to PNG and inspect it at print width. Fix overlaps,
    clutter and labels; a figure you have not looked at is not finished.
 6. **Draft the figure block and caption** in the folio's figure block kind,
