@@ -39,6 +39,22 @@
       "status": "candidate"
     },
     {
+      "id": "cited-result-escalation",
+      "prefLabel": "cited-result-escalation",
+      "definition": "When a paper folio cites a specific result from a library source, take that result further than ingestion did: resolve it to its claim node, state it in Lean as a named hypothesis linked to the node, then prove it, following the external results it builds on to their own nodes. Covers the ladder of rungs, the Lean link convention, how an ingested paper's external dependency points at the external node, and what an ingest agent does when its request names a cited result. Tool `cited-result-audit` reports the rung of every citation.",
+      "notation": "cited-result-escalation",
+      "source": "folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md",
+      "status": "candidate"
+    },
+    {
+      "id": "claim-status-discipline",
+      "prefLabel": "claim-status-discipline",
+      "definition": "Before a durable artifact calls something open, refuted, decomposed or established, check that the corpus supports that status. Covers the corpus-search checklist that must come back empty before \"open\", the (a)/(b) scope split a \"refuted\" needs, why a defined residual is not a derived decomposition, why a conditional lemma never establishes its premise, and checking a claim's arity, not only its topic.",
+      "notation": "claim-status-discipline",
+      "source": "folio-assistant-sci/skills/content/authoring-math/claim-status-discipline.md",
+      "status": "candidate"
+    },
+    {
       "id": "compute-audit",
       "prefLabel": "compute-audit",
       "definition": "Audit compute scripts for a catalogue of correctness and performance antipatterns. Distinguishes CORRECTNESS antipatterns from PERFORMANCE antipatterns. Produces a ranked workplan citing concrete files+lines.",
@@ -63,6 +79,14 @@
       "status": "candidate"
     },
     {
+      "id": "conjecture-propagation",
+      "prefLabel": "conjecture-propagation",
+      "definition": "How conjectures propagate through a paper folio's block graph and its Lean: a claim downstream of a conjecture is a conjecture unless it is a conditional-class result; when that exception holds; primary versus dependent conjectures derived from instance binders; carriers must assert content; and every remark needs formal backing.",
+      "notation": "conjecture-propagation",
+      "source": "folio-assistant-sci/skills/content/authoring-math/conjecture-propagation.md",
+      "status": "candidate"
+    },
+    {
       "id": "content-block-review",
       "prefLabel": "content-block-review",
       "definition": "Reviews existing content blocks for adherence to all requirements — structural integrity, Lean proof rules, cross-reference consistency, status accuracy, and naming conventions. Flags violations with actionable diagnostics.",
@@ -75,6 +99,14 @@
       "prefLabel": "content-validation",
       "notation": "content-validation",
       "source": "folio-assistant-sci/skills/content/folio-paper-adapter/content-validation.md",
+      "status": "candidate"
+    },
+    {
+      "id": "critical-distance",
+      "prefLabel": "critical-distance",
+      "definition": "Standing red-team permission for a research folio: challenge its claims on the merits, say plainly when something looks fitted or numerological, give unsoftened outside-view forecasts, and do it in chat without first running the corpus checklist. Also: independent parallel attacks on an open problem are a feature, not waste.",
+      "notation": "critical-distance",
+      "source": "folio-assistant-sci/skills/content/authoring-math/critical-distance.md",
       "status": "candidate"
     },
     {
@@ -110,11 +142,27 @@
       "status": "candidate"
     },
     {
+      "id": "exact-arithmetic",
+      "prefLabel": "exact-arithmetic",
+      "definition": "Compute that feeds a mathematical claim carries exact or arbitrary-precision values end to end: never float64 arithmetic or float aggregation, a float64 input poisons the result, a float agreement is never \"exact\", probes are not exempt, and a red precision gate is fixed at the producer and never by widening a baseline.",
+      "notation": "exact-arithmetic",
+      "source": "folio-assistant-sci/skills/content/authoring-math/exact-arithmetic.md",
+      "status": "candidate"
+    },
+    {
       "id": "ffi-roundtrip-audit",
       "prefLabel": "ffi-roundtrip-audit",
       "definition": "Audit compute scripts for script ↔ native ping-pong patterns — loops that cross the FFI / subprocess boundary per iteration, instead of one boundary crossing for the whole pipeline. Each occurrence forfeits a meaningful fraction of wall time to marshalling + script-side combine overhead. Performance-only — no correctness change.",
       "notation": "ffi-roundtrip-audit",
       "source": "folio-assistant-sci/skills/content/folio-paper-adapter/ffi-roundtrip-audit.md",
+      "status": "candidate"
+    },
+    {
+      "id": "fitting-discipline",
+      "prefLabel": "fitting-discipline",
+      "definition": "For a folio that builds a mathematical model and compares it with measurement: everything is a model object unless it is being compared, nothing is fitted beyond the folio's declared calibration, the kinds of fitting agents miss, why a less accurate derived route outranks a more accurate fitted one, what to do instead, and writing ≈ for derived values.",
+      "notation": "fitting-discipline",
+      "source": "folio-assistant-sci/skills/content/authoring-math/fitting-discipline.md",
       "status": "candidate"
     },
     {
@@ -131,6 +179,22 @@
       "definition": "The formal-layer half of the harness's editor: the heavy-proof discipline, the routing rows for formal requests, the proof-block workflow and the pre-merge formal audits, for a paper folio with a Lean layer.",
       "notation": "formal-layer-editing",
       "source": "folio-assistant-sci/skills/content/authoring-math/formal-layer-editing.md",
+      "status": "candidate"
+    },
+    {
+      "id": "formalise-literature-result",
+      "prefLabel": "formalise-literature-result",
+      "definition": "Formalise ONE result of a published paper as research, not as a stub: ingest the paper, extract its results as KG nodes, formalise only what the author asks for or a folio conjecture needs, reuse an existing formalisation (this corpus or Mathlib and other Lean libraries), state the paper's theorem faithfully with its proof as the template, stage what does not close, and round-trip both the statement and the result into a verdict node that goes stale. A generalisation is a separate declaration that implies the paper's, with provenance in the narrative and in the KG. The method of Process_FormaliseLiteratureResult and Process_GeneraliseLiteratureResult.",
+      "notation": "formalise-literature-result",
+      "source": "folio-assistant-sci/skills/content/folio-paper-adapter/formalise-literature-result.md",
+      "status": "candidate"
+    },
+    {
+      "id": "formalize-first",
+      "prefLabel": "formalize-first",
+      "definition": "Start a new derivation with its Lean structure, not with a fitting script or prose, and before any wide or expensive numerical search find the invariant that prunes the hypothesis class first. Covers the four-step probe discipline, the caveat for cheap decisive probes, and why scaffolding alone unlocks nothing downstream.",
+      "notation": "formalize-first",
+      "source": "folio-assistant-sci/skills/content/authoring-math/formalize-first.md",
       "status": "candidate"
     },
     {
@@ -220,6 +284,14 @@
       "status": "candidate"
     },
     {
+      "id": "lean-discipline",
+      "prefLabel": "lean-discipline",
+      "definition": "The honesty rules for any Lean a folio writes, in chat as well as in PRs: an axiom or conditional class is not a proof, sorry-free by default with every sorry cited, no trivial-True or tautological statements, no audit-dodging, derive-then-check, and filing the gap as a work item when you cannot close it. Also covers the generic-R versus ℝ base-ring rule, universe pinning, the tactic order and preferring Lean MCP tools over shell builds.",
+      "notation": "lean-discipline",
+      "source": "folio-assistant-sci/skills/content/authoring-math/lean-discipline.md",
+      "status": "candidate"
+    },
+    {
       "id": "lean-environment-setup",
       "prefLabel": "lean-environment-setup",
       "definition": "Sets up and troubleshoots the Lean 4 environment for Claude Code sessions. Ensures elan, lake, lean are installed so the paper-assistant MCP's Lean tools are operational. Handles sandboxed/cloud environments where downloads may be restricted.",
@@ -264,6 +336,14 @@
       "definition": "Build a folio's Lean render (the Lean knowledge-graph viewer made from doc-gen4's declaration data for its Lake packages), keep it on the folio's branch-mounted Lean store, and publish it under the folio's site wrapped in the harness navbar and rail. Use when a folio's Lean docs are missing, stale, or published without the harness chrome, or when declaring the Lean store a folio mounts.",
       "notation": "lean-html-docs",
       "source": "folio-assistant-sci/skills/lean/lean-html-docs.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-library-ingestion",
+      "prefLabel": "lean-library-ingestion",
+      "definition": "Ingest a Lean 4 library (a mathlib top-level library, or any Lake package) as the knowledge graph it already is, and linearise it into a textbook paper under folio/: one paper per library, chapters and sections in an order the import graph allows, each section citing the module it narrates. Use when a folio is given Lean content rather than prose, when asked to \"harness\" a Lean repository as a KG, or to write the narrative of a formal library.",
+      "notation": "lean-library-ingestion",
+      "source": "folio-assistant-sci/skills/lean/lean-library-ingestion.md",
       "status": "candidate"
     },
     {
@@ -315,6 +395,14 @@
       "status": "candidate"
     },
     {
+      "id": "lp-sdp-duals",
+      "prefLabel": "lp-sdp-duals",
+      "definition": "Every LP or SDP a folio's compute solves records the dual as well as the primal in its witness: shadow prices, the active set, both objectives and the duality gap. Solving only the primal throws away which constraints bind, which is often the structural answer.",
+      "notation": "lp-sdp-duals",
+      "source": "folio-assistant-sci/skills/content/authoring-math/lp-sdp-duals.md",
+      "status": "candidate"
+    },
+    {
       "id": "math-md-authoring",
       "prefLabel": "math-md-authoring",
       "definition": "The math half of the harness's md-authoring: display and inline math, KaTeX limits, math in titles and table cells, and what the LaTeX pipeline does with tables, for a paper folio's .md blocks.",
@@ -339,11 +427,27 @@
       "status": "candidate"
     },
     {
+      "id": "mathematical-illustration",
+      "prefLabel": "mathematical-illustration",
+      "definition": "Decide where a mathematics paper needs a figure, then build that figure from the paper's own exact algebra: placement rules of thumb, exact-arithmetic generation with a witness, illustrative parameter values that are labelled as such, and design rules after Tufte, taken from open-access sources.",
+      "notation": "mathematical-illustration",
+      "source": "folio-assistant-sci/skills/content/authoring-math/mathematical-illustration.md",
+      "status": "candidate"
+    },
+    {
       "id": "milnor-exposition-standard",
       "prefLabel": "milnor-exposition-standard",
       "definition": "The eight hallmarks of mathematical exposition, scored 0-2 with sixteen the only passing total, derived from John Milnor's \"Link Groups\" (1954). The author-facing half of the `expo-milnor-clarity` strict gate; three of its findings contradict the general house voice and say so.",
       "notation": "milnor-exposition-standard",
       "source": "folio-assistant-sci/skills/content/authoring-math/milnor-exposition-standard.md",
+      "status": "candidate"
+    },
+    {
+      "id": "model-estimates-with-error",
+      "prefLabel": "model-estimates-with-error",
+      "definition": "Set a value a model computes beside a measured value, with error: record the observation with its standard uncertainty and provenance, propagate the inputs' uncertainty into the estimate, compare, and give the estimate a status on two axes (how it was made, how well it agrees) computed by estimate-status.dmn. Use for an accuracy table, a scorecard, a \"the model gives X against a measured Y\" sentence, or any prediction a science folio quotes.",
+      "notation": "model-estimates-with-error",
+      "source": "folio-assistant-sci/skills/data/model-estimates-with-error.md",
       "status": "candidate"
     },
     {
@@ -355,9 +459,17 @@
       "status": "candidate"
     },
     {
+      "id": "paper-glossary-build",
+      "prefLabel": "paper-glossary-build",
+      "definition": "The paper half of core's glossary-build: the typeset glossary chapter, the defined-term markers in `.tex`, and the formal synonyms module a paper with a Lean pipeline regenerates from `glossary.json`.",
+      "notation": "paper-glossary-build",
+      "source": "folio-assistant-sci/skills/content/folio-paper-adapter/paper-glossary-build.md",
+      "status": "candidate"
+    },
+    {
       "id": "paper-importer",
       "prefLabel": "paper-importer",
-      "definition": "Import external papers from PDF, LaTeX, or arXiv into the content object system. Scans for theorems, definitions, propositions, lemmas, and other formal environments. Generates .ts manifests and .md content files, optionally creates .lean stubs with sorry-bridged proofs citing the original source. Integrates with proof-writer skills so imported theorems can inform and accelerate formalization of the main paper.",
+      "definition": "Import external papers from PDF, LaTeX, or arXiv into the content object system. Scans for theorems, definitions, propositions, lemmas, and other formal environments. Generates .ts manifests and .md content files, and records where each result's proof lives. A result a folio cites is escalated to a Lean named hypothesis and then a proof (cited-result-escalation). Integrates with proof-writer skills so imported theorems can inform and accelerate formalization of the main paper.",
       "notation": "paper-importer",
       "source": "folio-assistant-sci/skills/content/folio-paper-adapter/paper-importer.md",
       "status": "candidate"

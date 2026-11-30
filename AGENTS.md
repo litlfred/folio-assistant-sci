@@ -42,7 +42,7 @@ reason to say so, not a reason to file it under the nearest one.
 
 <!-- skills:index:begin -->
 
-_82 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_84 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 **`skills/content/authoring-math/`** (20)
 
@@ -69,7 +69,7 @@ _82 skills in 7 directories, generated from each skill's front matter. `bun run 
 | [`paper-voice-audit`](skills/content/authoring-math/paper-voice-audit.md) | The paper-folio half of the harness's one-voice-audit, one-voice-integration-watcher, and one-voice-style-guide: scholarly voice across proof bodies, pdflatex Unicode crash remediation, mathematical… |
 | [`proof-verification`](skills/content/authoring-math/proof-verification.md) | Decide, and record, whether a block's formal claim is actually verified — separately from whether it builds. |
 
-**`skills/content/folio-paper-adapter/`** (55)
+**`skills/content/folio-paper-adapter/`** (56)
 
 | Skill | What it is for |
 |---|---|
@@ -88,6 +88,7 @@ _82 skills in 7 directories, generated from each skill's front matter. `bun run 
 | [`detangler-integration-watcher`](skills/content/folio-paper-adapter/detangler-integration-watcher.md) | Structural-QA integration watcher — watches the default branch + open active PRs + newly-opened PRs for organisational changes (paper / chapter manifest edits, new blocks, edited `uses[]` / `kind` /… |
 | [`devils-advocate-paper`](skills/content/folio-paper-adapter/devils-advocate-paper.md) | What the harness's devils-advocate-watcher means for a paper folio: its claim-bearing kinds and formal tree, the Lean vacuity shapes the Formalist lens looks for, and the paper watchers the… |
 | [`ffi-roundtrip-audit`](skills/content/folio-paper-adapter/ffi-roundtrip-audit.md) | Audit compute scripts for script ↔ native ping-pong patterns — loops that cross the FFI / subprocess boundary per iteration, instead of one boundary crossing for the whole pipeline. |
+| [`formalise-literature-result`](skills/content/folio-paper-adapter/formalise-literature-result.md) | Formalise ONE result of a published paper as research, not as a stub: ingest the paper, extract its results as KG nodes, formalise only what the author asks for or a folio conjecture needs, reuse an… |
 | [`formalizer`](skills/content/folio-paper-adapter/formalizer.md) | Lean 4 Formalizer — translates the logical skeleton of narrative mathematical proofs into Lean 4 tactic blocks. |
 | [`groebner-basis`](skills/content/folio-paper-adapter/groebner-basis.md) | Compute Gröbner bases and normal forms for (possibly non-commutative) algebraic structures using a CAS (e.g. |
 | [`latex-build-cache`](skills/content/folio-paper-adapter/latex-build-cache.md) | LaTeX build performance. |
@@ -147,10 +148,11 @@ _82 skills in 7 directories, generated from each skill's front matter. `bun run 
 |---|---|
 | [`scientific-visualization`](skills/content/scientific-visualization/scientific-visualization.md) | Create and audit truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly. |
 
-**`skills/data/`** (1)
+**`skills/data/`** (2)
 
 | Skill | What it is for |
 |---|---|
+| [`model-estimates-with-error`](skills/data/model-estimates-with-error.md) | Set a value a model computes beside a measured value, with error: record the observation with its standard uncertainty and provenance, propagate the inputs' uncertainty into the estimate, compare,… |
 | [`reference-dataset-ingestion`](skills/data/reference-dataset-ingestion.md) | Ingest a published REFERENCE dataset — a constants table such as CODATA, AME or PDG — into a library entry whose values are addressable in prose as {{ <instance>.library.<entry>.<slug> }}, with… |
 
 **`skills/lean/`** (3)

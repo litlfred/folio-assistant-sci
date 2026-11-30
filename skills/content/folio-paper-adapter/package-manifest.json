@@ -18,6 +18,7 @@
     "detangler-integration-watcher",
     "devils-advocate-paper",
     "ffi-roundtrip-audit",
+    "formalise-literature-result",
     "formalizer",
     "groebner-basis",
     "latex-build-cache",
