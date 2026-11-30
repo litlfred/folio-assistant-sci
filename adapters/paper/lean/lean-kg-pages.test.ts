@@ -77,7 +77,7 @@ describe("lean-kg-pages", () => {
     expect(mod).toContain(`resource="../../data/m/QOU.A" typeof="lean:LeanModule"`);
     expect(mod).toContain(`<link rel="alternate" type="application/ld+json" href="../../data/m/QOU.A.jsonld">`);
     expect(mod).toContain(`<script src="../../kg-render.js"></script>`);
-    expect(readFileSync(join(dest, "d/QOU.A.x/index.html"), "utf-8")).toContain(`resource="../../data/d/QOU.A.x" typeof="lean:LeanDeclaration"`);
+    expect(readFileSync(join(dest, "d/QOU.A.x/index.html"), "utf-8")).toContain(`resource="../../d/QOU.A.x/" typeof="lean:LeanDeclaration"`);
     expect(existsSync(join(dest, "d/QOU.A.y"))).toBe(false); // neither formalizes a block nor cites a result
   });
 
@@ -86,7 +86,7 @@ describe("lean-kg-pages", () => {
     writePages({ dest, paperBase: "../../", libraryBase: "../../cat-harness/library/qou/", ref: "abc123", axioms: { schema: "folio-lean-axioms/v1", axioms: { "QOU.A.x": ["propext", "Classical.choice"] } } });
     const x = JSON.parse(readFileSync(join(dest, "data/d/QOU.A.x.jsonld"), "utf-8"));
     expect(x["@type"]).toBe("LeanDeclaration");
-    expect(x["@id"]).toBe("QOU.A.x");
+    expect(x["@id"]).toBe("../../d/QOU.A.x/"); // its page: data/d/x.jsonld + ../../d/x/ = d/x/
     expect(x.module).toEqual({ "@id": "../m/QOU.A", name: "QOU.A", page: "../../m/QOU.A/" });
     expect(x.signature).toContain(`href="../../m/QOU.A/#QOU.A.x"`);
     expect(x.signature).toContain(`<span class="decl_kind">theorem</span>`);
