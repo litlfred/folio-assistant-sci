@@ -11,8 +11,8 @@
  * proposal for an author, never a claim about what a proof uses.
  *
  * Usage:
- *   bun run scripts/lean-library-ingest.ts --root <lake-root> --lib <Mathlib/Dir> [--out <dir>] [--exclude Tactic,Util]
- *   bun run scripts/lean-library-ingest.ts --root <lake-root> --lib Mathlib --libraries [--out <dir>]
+ *   bun run folio-assistant-sci/scripts/lean-library-ingest.ts --root <lake-root> --lib <Mathlib/Dir> [--out <dir>] [--exclude Tactic,Util]
+ *   bun run folio-assistant-sci/scripts/lean-library-ingest.ts --root <lake-root> --lib Mathlib --libraries [--out <dir>]
  *
  * Writes `<out>/kg.json` (modules, declarations, edges, provenance) and
  * `<out>/outline.md` (the linearisation). With `--libraries`, treats every
