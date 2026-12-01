@@ -24,7 +24,10 @@
         "lean-formal-graph",
         "proof-triage",
         "category-theory",
-        "groebner-basis"
+        "groebner-basis",
+        "formalise-literature-result",
+        "cited-result-escalation",
+        "lean-formalization"
       ],
       "persona": "Reads mathematics and writes Lean. Knows the toolchain is slow and the cache is load-bearing; knows a `sorry` is a debt with a location, not a failure."
     },
@@ -73,7 +76,8 @@
         "remark-audit",
         "definition-clarity-audit",
         "proposition-consolidation-audit",
-        "critical-path-analysis"
+        "critical-path-analysis",
+        "formalise-literature-result"
       ],
       "persona": "Assumes a proof that compiles may still prove nothing. Knows the difference between a gap in the argument and a gap in the exposition, and that the second is not the lesser one."
     },
@@ -87,7 +91,8 @@
       "skills": [
         "lean-toolchain-contract",
         "lean-formalization",
-        "proof-verification"
+        "proof-verification",
+        "formalise-literature-result"
       ]
     }
   ],
@@ -118,7 +123,9 @@
       "role": "ingestion-agent",
       "skills": [
         "paper-importer",
-        "proof-status-tracking"
+        "proof-status-tracking",
+        "formalise-literature-result",
+        "cited-result-escalation"
       ]
     },
     {
