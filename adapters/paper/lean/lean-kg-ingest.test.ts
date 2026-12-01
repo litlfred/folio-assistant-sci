@@ -170,6 +170,7 @@ describe("lean-kg-ingest-paper-links", () => {
     writeFileSync(join(ch, "lib.ts"), `export default { label: "prop:lib", lean: { ref: "qou:QOU.A.x" } }`);
     return join(root, "folio");
   }
+  type Graph = Parameters<typeof attachBlocks>[0];
   const node = (name: string, src: string) => ({ "@type": "LeanDeclaration", name, sourceLink: `https://github.com/o/r/blob/abc/${src}#L1-L2` });
 
   test("sourcePathReadsTheRepositoryPath", () => {
@@ -186,7 +187,7 @@ describe("lean-kg-ingest-paper-links", () => {
 
   test("attachBlocksLinksSiblingAndRefAndMarksTheModule", () => {
     const blocks = collectContentBlocks(tree(), "folio/");
-    const graph: any[] = [
+    const graph: Graph = [
       { "@type": "LeanModule", name: "Ch.Sib" },
       node("QOU.A.x", "folio/paper/ch/sib.lean"),
       { ...node("Ch.Sib.t", "folio/paper/ch/sib.lean"), formalizes: [{ "@id": "block:stale", label: "stale", md: "x.md", via: "lean.ref" }] },
@@ -195,8 +196,8 @@ describe("lean-kg-ingest-paper-links", () => {
     expect(r.formalized).toBe(2);
     expect(r.block).toEqual({ label: "def:sib", md: "paper/ch/sib.md" });
     expect(graph[0].block).toEqual({ label: "def:sib", md: "paper/ch/sib.md" });
-    expect(graph[1].formalizes.map((e: any) => [e.label, e.via])).toEqual([["prop:lib", "lean.ref"], ["def:sib", "sibling"]]);
-    expect(graph[2].formalizes.map((e: any) => e.label)).toEqual(["def:sib"]);
+    expect(graph[1].formalizes?.map((e) => [e.label, e.via])).toEqual([["prop:lib", "lean.ref"], ["def:sib", "sibling"]]);
+    expect(graph[2].formalizes?.map((e) => e.label)).toEqual(["def:sib"]);
   });
 
   test("attachBlocksMarksTheModuleWhenTheBlockAlsoNamesItByLeanRef", () => {
@@ -205,14 +206,14 @@ describe("lean-kg-ingest-paper-links", () => {
     mkdirSync(ch, { recursive: true });
     writeFileSync(join(ch, "b.ts"), `export default { label: "prop:b", lean: { ref: "qou:Ch.B.t" } }`);
     writeFileSync(join(ch, "b.lean"), "");
-    const graph: any[] = [{ "@type": "LeanModule", name: "Ch.B" }, node("Ch.B.t", "folio/paper/ch/b.lean")];
+    const graph: Graph = [{ "@type": "LeanModule", name: "Ch.B" }, node("Ch.B.t", "folio/paper/ch/b.lean")];
     const r = attachBlocks(graph, collectContentBlocks(join(root, "folio"), "folio/"));
     expect(r.block).toEqual({ label: "prop:b", md: "paper/ch/b.md" });
     expect(graph[1].formalizes).toEqual([{ "@id": "block:prop:b", label: "prop:b", md: "paper/ch/b.md", via: "lean.ref" }]);
   });
 
   test("attachBlocksLeavesALibraryModuleUnmarked", () => {
-    const graph: any[] = [{ "@type": "LeanModule", name: "QOU.A", block: { label: "old", md: "x.md" } }, node("QOU.A.x", "folio/paper/lean/QOU/A.lean"), node("QOU.A.y", "folio/paper/lean/QOU/A.lean")];
+    const graph: Graph = [{ "@type": "LeanModule", name: "QOU.A", block: { label: "old", md: "x.md" } }, node("QOU.A.x", "folio/paper/lean/QOU/A.lean"), node("QOU.A.y", "folio/paper/lean/QOU/A.lean")];
     const r = attachBlocks(graph, collectContentBlocks(tree(), "folio/"));
     expect(r).toEqual({ formalized: 1 });
     expect(graph[0].block).toBeUndefined();
