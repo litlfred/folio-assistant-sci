@@ -30,7 +30,7 @@ layer, so a readability pass over it also runs these checks.
 Opening summary, overview, and key-results blocks (`0.0` blocks, paper and
 chapter introductions, and executive result tables) are the entry point for an
 outside mathematician or physicist who knows neither the paper's later notation
-nor the repository's working vocabulary. Apply all three rules below as hard
+nor the repository's working vocabulary. Apply all four rules below as hard
 readability gates on every opening block:
 
 1. **No `Status:` / `Class:` audit-speak fragments in prose.** Never paste
@@ -60,13 +60,36 @@ readability gates on every opening block:
    error, `within measurement uncertainty`, or `exceeding measurement
    uncertainty by a factor of ...`) so readers from pure mathematics or
    adjacent fields immediately grasp what agrees and what misses.
+4. **Timeless present — never narrate older/superseded failures of the current
+   paper (external literature distinct).** Readers of a published monograph care
+   about the **current** model and its **current** live comparison with
+   experiment (including live open misses of the current model), never the
+   authors' discarded drafts or deprecated internal iterations (see also
+   [`paper-voice-audit`](paper-voice-audit.md)):
+   - **Forbidden (One-Voice failure):** Narrating deprecated internal
+     prototypes, abandoned approximations, or earlier failures of *the current
+     paper* inside `.md` prose or key-results summaries—for example,
+     *"reproduces binding to $4.8\%$, improving on an earlier one-dimensional
+     chain that under-predicted heavy binding by $69\%$"*, *"replaces an earlier
+     two-parameter ansatz"*, or *"the older relation in this model"*. Internal
+     revision history belongs exclusively in `.ts` `authorNotes`, commit
+     messages, or audit logs.
+   - **Permitted (External literature contrast in remarks):** Contrasting the
+     live construction with **external** published models or historical failures
+     in the literature—for example, Kelvin's 1867 vortex-atom instability
+     `\cite{thomson1867vortexatoms}`, Bethe–Weizsäcker liquid-drop fits, or
+     Doplicher–Haag–Roberts symmetric categories
+     `\cite{doplicher-haag-roberts1971}`—is legitimate scholarly context and
+     belongs in `remark` blocks or literature-comparison prose with explicit
+     `\cite{...}` attribution.
 
 **Cold-reader gate before signing off an opening block:** verify that (a) an
 outside reader can state from the block alone what mathematical object is built
 and where empirical comparison enters, (b) zero colon-delimited `Status:` /
-`Class:` fragments remain, and (c) every symbol, coined phrase, and precision
-unit is either defined inline in plain terms or replaced by the concrete
-concept it stands for.
+`Class:` fragments remain, (c) every symbol, coined phrase, and precision unit
+is either defined inline in plain terms or replaced by the concrete concept it
+stands for, and (d) zero sentences narrate superseded drafts or earlier failures
+of the current paper.
 
 ## Blueprint and formal-proof cross-checks
 
