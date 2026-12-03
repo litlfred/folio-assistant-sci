@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: lean-library-ingestion\n"
-"POT-Creation-Date: 2026-12-03T16:56:26.611Z\n"
+"POT-Creation-Date: 2026-12-03T17:01:56.922Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: zh\n"
@@ -161,7 +161,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:80
 #. Diagram element documentation
-msgid "The editor reads `structure.md`: its headings, the source named for each, and the Unplaced list. They approve it, or say what to change (a different textbook, a regrouping, a ruling on how the subject is organised)."
+msgid "The editor reads `structure.md`: its headings, the source named for each, and the Unplaced list. They approve it, or say what to change (a different textbook, a regrouping, a ruling on how the subject is organised). When the owner has waived this review for the folio (recorded verbatim in structure.md), the agent records the waiver as the approval and the gateway reads it as approved."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:30
