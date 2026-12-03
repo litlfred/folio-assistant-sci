@@ -25,6 +25,16 @@ of them. What it lacks is a **reading order** and **prose**. This skill gives
 it both, without inventing either: the order is computed from the graph, and
 the prose is grounded in the library's own docstrings and formal statements.
 
+**Overlay, never modify** (owner, 2026-12-03; general rule: cat-harness
+[`content-overlay`](https://github.com/litlfred/cat-harness/blob/main/skills/kg/kg-core/content-overlay.md)).
+The library's `.lean` files, docstrings, `docs/*.yaml` and `docs/references.bib`
+stay byte-for-byte as upstream wrote them. Everything this skill produces
+(volumes, `structure.md`, glossary entries, narrative blocks, QA sidecars,
+excerpts) lives in an overlay beside the library under `folio/`, and points
+into it by `lean.ref` (`mathlib:<Decl>`) and by module path. The overlay
+reuses the existing block, glossary and library-entry schemas; it adds no
+schema of its own.
+
 What it does not ingest: tactic frameworks, metaprogramming, linters, file IO
 and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
 `Testing`, `Deprecated` and `Control`, passed as `--exclude`.
@@ -165,3 +175,7 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
 7. Writing narrative for a volume whose structure the owner has not approved.
 8. Citing a Bourbaki result without its fair-use excerpt in both French and
    English, or ingesting more of the *Éléments* than the results cited.
+9. Editing the library to carry knowledge-graph information (a tag in a
+   docstring, a field in `overview.yaml`, a new file in its tree), or
+   inventing a schema for the overlay when a block, glossary or library
+   schema already fits.
