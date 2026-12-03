@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: lean-library-ingestion\n"
-"POT-Creation-Date: 2026-12-03T16:55:33.690Z\n"
+"POT-Creation-Date: 2026-12-03T16:56:26.610Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: ru\n"
@@ -66,7 +66,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:93
 #. Diagram element documentation
-msgid "Each term the curriculum maps name (for example `ring: 'Ring'`) becomes a defined term (`defines`) of the block that narrates it, with `lean.ref` set to the declaration, so other folios can link to it."
+msgid "Each mathematical term a section of the approved structure introduces becomes a defined term (`defines`) of the block that narrates it, with `lean.ref` set to the declaration, so other folios can link to it. The curriculum maps may suggest candidate terms; they decide nothing."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:29
@@ -156,7 +156,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:61
 #. Diagram element documentation
-msgid "Take parts, chapters and sections from, in order of authority: author and editor guidance; the library's curriculum maps (mathlib `docs/overview.yaml`, `docs/undergrad.yaml`); Bourbaki's Éléments de mathématique first, then open-access textbooks in the subject, ingested into `library/` with licence and provenance (a table of contents only, cited, for a book that is not open access); best-practice principles. Assign every module to one section; inside a section, modules keep the import order. Write `folio/<Library>/structure.md`, each heading with the source it came from. On a return from review, apply the editor's changes and record the ruling."
+msgid "Take parts, chapters and sections from, in order of authority: author and editor guidance; Bourbaki's Éléments de mathématique first, then open-access textbooks in the subject, ingested into `library/` with licence and provenance (a table of contents only, cited, for a book that is not open access); best-practice principles. Assign every module to one section; inside a section, modules keep the import order. Write `folio/<Library>/structure.md`, each heading with the source it came from. On a return from review, apply the editor's changes and record the ruling."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:80
@@ -186,7 +186,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:13
 #. Diagram element documentation
-msgid "Turn one library of a Lean code base (a mathlib top-level library, or a Lake package) into a volume of a folio: a paper whose structure is chosen on purpose and whose results are narrated from what the library and its literature already say. Skill: `lean-library-ingestion`. Two levels, kept apart. GLOBAL: where a result sits in the broader corpus is decided by a semantic structure chosen from author and editor guidance, the library's own curriculum maps (for mathlib `docs/overview.yaml` and `docs/undergrad.yaml`), Bourbaki's Éléments de mathématique and open-access textbooks in the subject, in that order of authority. The import graph only constrains the order inside a section and places what no source covers. LOCAL: each result is drafted from its declaration and module docstrings and from the literature its module cites for the same result. The editor approves the structure before any narrative is written. A volume is ready only when the round-trip and glossary checks pass; the next library then starts this process again, in the order `libraries.md` gives."
+msgid "Turn one library of a Lean code base (a mathlib top-level library, or a Lake package) into a volume of a folio: a paper whose structure is chosen on purpose and whose results are narrated from what the library and its literature already say. Skill: `lean-library-ingestion`. Two levels, kept apart. GLOBAL: where a result sits in the broader corpus is decided by a semantic structure chosen from author and editor guidance, Bourbaki's Éléments de mathématique and open-access textbooks in the subject, in that order of authority. The library's own curriculum maps (mathlib `docs/overview.yaml`, `docs/undergrad.yaml`) are not a structural source (owner, 2026-12-03); they are linked from the rendered Lean documentation. The import graph only constrains the order inside a section and places what no source covers. LOCAL: each result is drafted from its declaration and module docstrings and from the literature its module cites for the same result. The editor approves the structure before any narrative is written. A volume is ready only when the round-trip and glossary checks pass; the next library then starts this process again, in the order `libraries.md` gives."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:117

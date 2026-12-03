@@ -32,7 +32,7 @@ Turn one library of a Lean code base (a mathlib top-level library, or a Lake pac
 
 - Who: the `Ingestion agent` lane (role `ingestion-agent`).
 - Skill: `lean-library-ingestion`.
-- What: Take parts, chapters and sections from, in order of authority: author and editor guidance; the library's curriculum maps (mathlib `docs/overview.yaml`, `docs/undergrad.yaml`); Bourbaki's Éléments de mathématique first, then open-access textbooks in the subject, ingested into `library/` with licence 
+- What: Take parts, chapters and sections from, in order of authority: author and editor guidance; Bourbaki's Éléments de mathématique first, then open-access textbooks in the subject, ingested into `library/` with licence and provenance (a table of contents only, cited, for a book that is not open access);
 - Record it: `workflow_complete` with `node: "Task_Structure"`.
 - next: → `GW_Placed` (Every module placed?)
 
@@ -70,7 +70,7 @@ Turn one library of a Lean code base (a mathlib top-level library, or a Lake pac
 
 - Who: the `Authoring agent` lane (role `authoring-agent`).
 - Skill: `lean-library-ingestion`.
-- What: Each term the curriculum maps name (for example `ring: 'Ring'`) becomes a defined term (`defines`) of the block that narrates it, with `lean.ref` set to the declaration, so other folios can link to it.
+- What: Each mathematical term a section of the approved structure introduces becomes a defined term (`defines`) of the block that narrates it, with `lean.ref` set to the declaration, so other folios can link to it.
 - Record it: `workflow_complete` with `node: "Task_Glossary"`.
 - next: → `Task_Narrate` (Narrate each result in its section)
 
