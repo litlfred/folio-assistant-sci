@@ -111,7 +111,11 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
 
 4. **Review the structure with the owner** before writing prose: the
    volume's `structure.md`, its sources, and its Unplaced list. Revise and
-   review again until it is approved.
+   review again until it is approved. The owner may waive this review for a
+   folio; record the waiver, dated and verbatim, in each `structure.md`, and
+   go on to the glossary and narrative on the agent's own judgment, keeping
+   the order of authority of step 3. (Waived for the mathlib4 fork, owner,
+   2026-12-03: *"I don't need approval on narrative for mathlib4 just go"*.)
 
 5. **Seed the glossary** from the approved structure. Each mathematical
    term a section introduces becomes a defined term (`defines`) of the block
@@ -172,7 +176,8 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
 5. Taking a library's directory layout, or its curriculum maps, as the
    book's structure.
 6. A heading in `structure.md` with no source named.
-7. Writing narrative for a volume whose structure the owner has not approved.
+7. Writing narrative for a volume whose structure the owner has neither
+   approved nor waived review of.
 8. Citing a Bourbaki result without its fair-use excerpt in both French and
    English, or ingesting more of the *Éléments* than the results cited.
 9. Editing the library to carry knowledge-graph information (a tag in a
