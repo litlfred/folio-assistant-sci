@@ -6,6 +6,9 @@ description: >
   as the knowledge graph it already is, and linearise it into a textbook
   paper under folio/: one paper per library, chapters and sections in an
   order the import graph allows, each section citing the module it narrates.
+  Each library becomes a volume whose structure is chosen from author and
+  editor guidance, the library's curriculum maps and open-access textbooks,
+  and whose results are drafted from their docstrings and cited literature.
   Use when a folio is given Lean content rather than prose, when asked to
   "harness" a Lean repository as a KG, or to write the narrative of a formal
   library.
@@ -60,19 +63,79 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    proposal, and an author may reorder within what the imports allow, writing
    down why.
 
-3. **Review the outline with the owner** before writing prose. The structural
-   references are the library's own curriculum maps (`docs/undergrad.yaml`,
-   gathered from the French agrégation syllabus, and `docs/overview.yaml`) and
-   the textbook-structure sources the voice cites.
+3. **Choose the semantic structure: one volume per library.** The import
+   graph says what may come before what; it does not say what a chapter is
+   about. A library's directories are often a random assortment of results,
+   so the outline of step 2 is a constraint and a fallback, not the book.
+   Give each library a **volume** (a paper of its own) whose parts, chapters
+   and sections are taken from a structure chosen on purpose, in this order
+   of authority:
 
-4. **Narrate** in the [`lean-textbook`](../voices/lean-textbook/SKILL.md)
-   voice together with [`milnor`](../voices/milnor/SKILL.md). Each section is
-   a content block whose provenance is its module; definitions, theorems and
-   proofs are blocks of the `mathpaper` kinds whose `lean.ref` names the
-   declaration, so the block's formal sibling is the library itself and
-   nothing is re-formalised.
+   1. **Author and editor guidance.** A ruling from the folio's owner or
+      editor on how a subject is organised overrides everything below.
+      Record it, dated and verbatim, in the volume's `structure.md`.
+   2. **The library's own curriculum maps.** For mathlib these are
+      `docs/overview.yaml` (topic → term → declaration) and
+      `docs/undergrad.yaml` (gathered from the French agrégation syllabus).
+      Their topic headings are curated, and each term in them already names
+      its declaration.
+   3. **Bourbaki's *Éléments de mathématique*, then open-access textbooks
+      in the subject.** Where a book of the *Éléments* covers the library,
+      its table of contents is the first textbook structure to consider
+      (owner, 2026-12-03: prioritise Bourbaki), cited by book, chapter and
+      section. For an open-access book, ingest it into `library/` with its
+      licence and provenance (`evidence-gathering-and-provenance`,
+      `document-intake`) and take its table of contents. For a book that is
+      not open access, use its table of contents only, cited, never its text.
+      Prefer a book whose order matches common teaching practice; when two
+      disagree, say which you followed and why.
+   4. **Best-practice principles**, when no source above covers a topic:
+      definitions before their use, the general before the special only when
+      the special is not needed to motivate it, and one subject per chapter.
 
-5. **Round-trip QA** (`lean-narrative-roundtrip`), two directions:
+   Write `folio/<Library>/structure.md`: every heading with the source it
+   came from, and every module of the library assigned to exactly one
+   section. Within a section, modules keep the import order of step 2. A
+   module no source places is listed under **Unplaced**, grouped by the
+   import graph and flagged, so nobody mistakes a fallback for a choice.
+
+4. **Review the structure with the owner** before writing prose: the
+   volume's `structure.md`, its sources, and its Unplaced list. Revise and
+   review again until it is approved.
+
+5. **Seed the glossary** from the curriculum maps and the structure. Each
+   term the maps name (for example `ring: 'Ring'`) becomes a defined term
+   (`defines`) of the block that narrates it, with `lean.ref` set to the
+   declaration, so other folios can link to it. A term used in the volume
+   that no map names gets an entry when its defining block is written.
+
+6. **Narrate** in the [`lean-textbook`](../voices/lean-textbook/SKILL.md)
+   voice together with [`milnor`](../voices/milnor/SKILL.md). Draft each
+   result from what the library already says about it, then place it:
+   - **The result itself:** the declaration's docstring, its module's
+     docstring, and the formal statement (hypotheses included).
+   - **The literature on the same result:** Bourbaki first (owner,
+     2026-12-03). When the *Éléments* states the result, ingest that
+     specific statement as a fair-use excerpt (the result and only what it
+     needs, never a chapter) into `library/` with its provenance (book,
+     chapter, section, numbered item, edition, page) and with **both the
+     French original and an English translation**, the translation going
+     through the harness's translation round trip. Then the `[Key2020]` references in
+     the module's *References* section, resolved through the library's
+     bibliography (for mathlib, `docs/references.bib`), and other published
+     statements of the same result found with
+     `evidence-gathering-and-provenance`. Cite them; do not restate a proof
+     the library does not formalise.
+   - **Its place in the volume:** the section `structure.md` assigns it,
+     and bridging prose that says why the results of a section belong
+     together and what the next section needs from this one.
+
+   Each section is a content block whose provenance is its module;
+   definitions, theorems and proofs are blocks of the `mathpaper` kinds whose
+   `lean.ref` names the declaration, so the block's formal sibling is the
+   library itself and nothing is re-formalised.
+
+7. **Round-trip QA** (`lean-narrative-roundtrip`), two directions:
    - **Lean to narrative (coverage):** every declaration a module docstring
      lists under *Main definitions / results / statements* is stated in the
      section, or excluded with a reason.
@@ -85,7 +148,7 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    Both directions write their verdicts into the block's `.qa.json` sidecar,
    like every other QA criterion.
 
-6. **Translate** from the English narration (the source text), through the
+8. **Translate** from the English narration (the source text), through the
    harness's translation round trip (forward translation, back-translation,
    adjudication). A source document in another language is cited in that
    language.
@@ -96,3 +159,9 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
 2. Stating a theorem by its Lean identifier.
 3. Re-formalising a result the library already proves: point `lean.ref` at it.
 4. Treating the import graph as the proof graph.
+5. Taking a library's directory layout as the book's structure when an
+   author ruling, a curriculum map or a textbook structure exists.
+6. A heading in `structure.md` with no source named.
+7. Writing narrative for a volume whose structure the owner has not approved.
+8. Citing a Bourbaki result without its fair-use excerpt in both French and
+   English, or ingesting more of the *Éléments* than the results cited.
