@@ -7,7 +7,7 @@ description: >
   paper under folio/: one paper per library, chapters and sections in an
   order the import graph allows, each section citing the module it narrates.
   Each library becomes a volume whose structure is chosen from author and
-  editor guidance, the library's curriculum maps and open-access textbooks,
+  editor guidance, Bourbaki and open-access textbooks,
   and whose results are drafted from their docstrings and cited literature.
   Use when a folio is given Lean content rather than prose, when asked to
   "harness" a Lean repository as a KG, or to write the narrative of a formal
@@ -74,12 +74,7 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    1. **Author and editor guidance.** A ruling from the folio's owner or
       editor on how a subject is organised overrides everything below.
       Record it, dated and verbatim, in the volume's `structure.md`.
-   2. **The library's own curriculum maps.** For mathlib these are
-      `docs/overview.yaml` (topic → term → declaration) and
-      `docs/undergrad.yaml` (gathered from the French agrégation syllabus).
-      Their topic headings are curated, and each term in them already names
-      its declaration.
-   3. **Bourbaki's *Éléments de mathématique*, then open-access textbooks
+   2. **Bourbaki's *Éléments de mathématique*, then open-access textbooks
       in the subject.** Where a book of the *Éléments* covers the library,
       its table of contents is the first textbook structure to consider
       (owner, 2026-12-03: prioritise Bourbaki), cited by book, chapter and
@@ -89,9 +84,14 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
       not open access, use its table of contents only, cited, never its text.
       Prefer a book whose order matches common teaching practice; when two
       disagree, say which you followed and why.
-   4. **Best-practice principles**, when no source above covers a topic:
+   3. **Best-practice principles**, when no source above covers a topic:
       definitions before their use, the general before the special only when
       the special is not needed to motivate it, and one subject per chapter.
+
+   The library's own curriculum maps (for mathlib `docs/overview.yaml` and
+   `docs/undergrad.yaml`) are **not** a structural source (owner,
+   2026-12-03): link them from the rendered Lean documentation, and use them
+   at most as a list of candidate glossary terms.
 
    Write `folio/<Library>/structure.md`: every heading with the source it
    came from, and every module of the library assigned to exactly one
@@ -103,11 +103,11 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    volume's `structure.md`, its sources, and its Unplaced list. Revise and
    review again until it is approved.
 
-5. **Seed the glossary** from the curriculum maps and the structure. Each
-   term the maps name (for example `ring: 'Ring'`) becomes a defined term
-   (`defines`) of the block that narrates it, with `lean.ref` set to the
-   declaration, so other folios can link to it. A term used in the volume
-   that no map names gets an entry when its defining block is written.
+5. **Seed the glossary** from the approved structure. Each mathematical
+   term a section introduces becomes a defined term (`defines`) of the block
+   that narrates it, with `lean.ref` set to the declaration, so other folios
+   can link to it. The curriculum maps' term-to-declaration lists may
+   suggest candidates; they decide nothing.
 
 6. **Narrate** in the [`lean-textbook`](../voices/lean-textbook/SKILL.md)
    voice together with [`milnor`](../voices/milnor/SKILL.md). Draft each
@@ -159,8 +159,8 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
 2. Stating a theorem by its Lean identifier.
 3. Re-formalising a result the library already proves: point `lean.ref` at it.
 4. Treating the import graph as the proof graph.
-5. Taking a library's directory layout as the book's structure when an
-   author ruling, a curriculum map or a textbook structure exists.
+5. Taking a library's directory layout, or its curriculum maps, as the
+   book's structure.
 6. A heading in `structure.md` with no source named.
 7. Writing narrative for a volume whose structure the owner has not approved.
 8. Citing a Bourbaki result without its fair-use excerpt in both French and
