@@ -5,6 +5,8 @@ description: >
   simplifications: shared lemmas, redundant constructions, factored
   abstractions, or shorter proof paths through the dependency graph.
 allowed-tools: Read Edit Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
 ---
 
 # Proof Simplifier

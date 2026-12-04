@@ -13,6 +13,8 @@ description: >
   "harness" a Lean repository as a KG, or to write the narrative of a formal
   library.
 allowed-tools: Bash Read Write
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean library ingestion: from a formal library to a textbook

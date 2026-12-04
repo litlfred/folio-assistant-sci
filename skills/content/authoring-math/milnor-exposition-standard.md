@@ -6,6 +6,8 @@ description: >
   author-facing half of the `expo-milnor-clarity` strict gate; three of its
   findings contradict the general house voice and say so.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # The Milnor exposition standard

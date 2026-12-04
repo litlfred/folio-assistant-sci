@@ -5,6 +5,8 @@ description: >
   notation consistency, compilation, layout, and visual output across both HTML
   and PDF pipelines. Used by author agents after edits and as part of QC reports.
 allowed-tools: Read Grep Glob Bash Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Rendering Auditor

@@ -5,6 +5,8 @@ description: >
   visualise — formulas and physical constants must be derived from the
   paper's canonical sources, never hardcoded in the visualisation.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Simulator Math Audit

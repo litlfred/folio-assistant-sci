@@ -11,6 +11,8 @@ description: >
 allowed-tools: Bash Read
 graph-typologies:
   - lean
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean HTML docs — a folio's Lean render, from its branch store to its site

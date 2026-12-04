@@ -5,6 +5,8 @@ description: >
   Tracks review scores from multiple reviewers (human and agentic) in
   proof-objects.json.  Integrates with the agent-review pipeline.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Lean Proof Review

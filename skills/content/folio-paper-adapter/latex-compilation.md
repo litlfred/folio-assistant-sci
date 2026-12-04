@@ -5,6 +5,8 @@ description: >
   Compile LaTeX source documents into PDF using latexmk and pdflatex,
   with safe shell-escape isolation across trusted and untrusted environments.
 allowed-tools: Bash run_command
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # LaTeX Compilation Skill

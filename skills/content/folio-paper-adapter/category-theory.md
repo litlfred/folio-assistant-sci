@@ -6,6 +6,8 @@ description: >
   with Mathlib's typeclass-centric category theory and provides tactic
   strategies for commutativity proofs.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Category Theory Formalization

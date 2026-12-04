@@ -7,6 +7,8 @@ description: >
   instructions to read.
 tested-by:
   - schemas/lean-toolchain-contract.test.ts
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
 ---
 
 # Lean toolchain — the role's contract

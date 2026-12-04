@@ -6,6 +6,8 @@ description: >
   level, Real-function bridges).  Decide what lives in `MathlibExt`
   vs inline, and tag candidates with `-- TODO upstream: …`.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # `MathlibExt` Curator Skill

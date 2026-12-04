@@ -8,6 +8,8 @@ description: >
   then a proof (cited-result-escalation). Integrates with proof-writer skills
   so imported theorems can inform and accelerate formalization of the main paper.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Paper Importer

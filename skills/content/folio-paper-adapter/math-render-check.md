@@ -4,6 +4,8 @@ description: >-
   The math half of the harness's markdown-render-check: grep checks for
   display math, KaTeX and LaTeX patterns that GitHub's renderer breaks, and
   the fix recipe for multi-line display equations.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Math render check

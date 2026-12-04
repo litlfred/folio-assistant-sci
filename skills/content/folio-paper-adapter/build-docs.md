@@ -5,6 +5,8 @@ description: >
   Builds the Lean HTML documentation (doc-gen4) locally in the workspace,
   for any paper folio's Lean package.
 allowed-tools: Bash AskUserQuestion run_command
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # /build-docs

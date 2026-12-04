@@ -8,6 +8,8 @@ description: >
   (which operates on 2-4 block local clusters) by considering the
   full dependency graph and all recently-added content.
 allowed-tools: Read Grep Glob Bash Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Proof Exposition Review

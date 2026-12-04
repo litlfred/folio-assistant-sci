@@ -5,6 +5,8 @@ description: >-
   one-voice-integration-watcher, and one-voice-style-guide: scholarly voice
   across proof bodies, pdflatex Unicode crash remediation, mathematical hedging
   patterns, conditional-theorem banners, and paper watcher triggers.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Paper voice audit and watcher rules
