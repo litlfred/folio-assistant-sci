@@ -5,6 +5,8 @@ description: >
   integrity, Lean proof rules, cross-reference consistency, status accuracy, and
   naming conventions. Flags violations with actionable diagnostics.
 allowed-tools: Read Grep Glob Bash Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Content Block Review

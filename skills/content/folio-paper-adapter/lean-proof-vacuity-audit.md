@@ -11,6 +11,8 @@ description: >-
   proof-statement-integrity normalization (the batch "wrap the conclusion in a
   structure field and project it" fix produces these), or when a "theorem" looks
   too easy. Emits per-block QA sidecar params under the `proof-no-*` criteria.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # lean-proof-vacuity-audit

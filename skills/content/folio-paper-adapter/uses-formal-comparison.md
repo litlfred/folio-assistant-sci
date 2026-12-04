@@ -5,6 +5,8 @@ description: >-
   editorial `uses[]` relation the harness's uses-editorial-review audits:
   why they diverge, why `uses[]` is never populated from Lean, and how to
   read the advisory `uses-formal-coverage` finding.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # `uses[]` against the formal graph

@@ -6,6 +6,8 @@ description: >
   correctness can actually affect a target theorem, so agent-adjudicated
   criteria are spent where they matter instead of swept in file order.
 allowed-tools: Bash Read
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Semantic review scoping

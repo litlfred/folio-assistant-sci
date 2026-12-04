@@ -4,6 +4,8 @@ description: >-
   What the harness's devils-advocate-watcher means for a paper folio: its
   claim-bearing kinds and formal tree, the Lean vacuity shapes the Formalist
   lens looks for, and the paper watchers the adversary sits beside.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Devil's advocate on a paper folio

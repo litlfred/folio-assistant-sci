@@ -6,6 +6,8 @@ description: >
   content blocks that require them, report formalization gaps, and
   detect stale witnesses.
 allowed-tools: Read Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Lean Completeness Audit Skill

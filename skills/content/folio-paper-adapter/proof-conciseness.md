@@ -9,6 +9,8 @@ description: >
   readability-editing (chapter prose); this skill operates on the
   proof block's `.md` specifically and preserves every logical step.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Proof Conciseness

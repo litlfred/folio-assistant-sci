@@ -10,6 +10,8 @@ description: >
   gives X against a measured Y" sentence, or any prediction a science folio
   quotes.
 allowed-tools: Bash Read Edit Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Model estimates with error

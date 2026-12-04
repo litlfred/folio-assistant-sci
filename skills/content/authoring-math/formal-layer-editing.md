@@ -4,6 +4,8 @@ description: >-
   The formal-layer half of the harness's editor: the heavy-proof discipline,
   the routing rows for formal requests, the proof-block workflow and the
   pre-merge formal audits, for a paper folio with a Lean layer.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Formal-layer editing

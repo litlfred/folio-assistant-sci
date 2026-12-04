@@ -11,6 +11,8 @@ description: >
   statements. Run after large-scale chapter work or when the user
   notices the exposition has accreted special cases.
 allowed-tools: Read Edit Write Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # /proposition-consolidation-audit

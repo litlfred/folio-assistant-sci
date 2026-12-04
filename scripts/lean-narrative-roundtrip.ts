@@ -142,7 +142,10 @@ export function judge(blocks: Block[], decls: Set<string>, moduleSrc: (m: string
     }
     for (const n of names) {
       const r = resolve(n, decls, namespaces);
-      if (r) (ok.push(r), stated.add(r));
+      if (r) {
+        ok.push(r);
+        stated.add(r);
+      }
       else problems.push(`\`${n}\` is declared nowhere in the source`);
     }
     if (!names.length) verdicts.push({ block: b, result: "n/a", notes: "states no Lean declaration" });

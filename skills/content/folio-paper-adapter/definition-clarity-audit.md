@@ -17,6 +17,8 @@ description: >-
   formal-math prose — no contractions, second-person, hype, colloquialism, or
   emoji). Emits per-block QA sidecar params under the `clarity-*` criteria via
   `content/pipeline/definition-clarity-audit.ts`.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # definition-clarity-audit

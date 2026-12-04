@@ -13,6 +13,8 @@ description: >
   "harness" a Lean repository as a KG, or to write the narrative of a formal
   library.
 allowed-tools: Bash Read Write
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean library ingestion: from a formal library to a textbook
@@ -267,8 +269,8 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    review becomes a new check here before it is fixed.
 
 10. **Translate** from the English narration (the source text), through the
-   harness's translation round trip (forward translation, back-translation,
-   adjudication). A source document in another language is cited in that
+    harness's translation round trip (forward translation, back-translation,
+    adjudication). A source document in another language is cited in that
    language.
 
 ## Anti-patterns

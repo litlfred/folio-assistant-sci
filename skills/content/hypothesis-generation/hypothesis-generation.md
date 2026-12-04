@@ -7,6 +7,8 @@ metadata:
   version: "2.2"
   skill-author: K-Dense Inc.
   last-reviewed: "2026-07-23"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Scientific Hypothesis Generation

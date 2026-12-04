@@ -6,6 +6,8 @@ description: >
   mathlib/library search, and escalates to a proof writer with similar-lemma
   suggestions when stuck.
 allowed-tools: Read Write Edit Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Proof Triage & Resolution

@@ -15,6 +15,8 @@ description: >
   flake, post-completion one-voice, sibling-PR comment protocol)
   from `integration-watcher`.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /proof-integration-watcher

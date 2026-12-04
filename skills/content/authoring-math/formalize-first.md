@@ -7,6 +7,8 @@ description: >
   discipline, the caveat for cheap decisive probes, and why scaffolding
   alone unlocks nothing downstream.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Formalize first, then narrow the search

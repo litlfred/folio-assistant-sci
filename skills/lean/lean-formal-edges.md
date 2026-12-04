@@ -8,6 +8,8 @@ description: >
   a blueprint's \uses), when `lean-formal-graph` reports source "scan",
   or before trusting a type/value split.
 allowed-tools: Bash Read
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean formal edges (elaborated)

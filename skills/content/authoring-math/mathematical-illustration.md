@@ -6,6 +6,8 @@ description: >
   generation with a witness, illustrative parameter values that are labelled as
   such, and design rules after Tufte, taken from open-access sources.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Mathematical illustration

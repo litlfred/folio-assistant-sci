@@ -6,7 +6,7 @@
 
 Set a model value beside a measured value, with error: observation (value, standard uncertainty, provenance) in; estimate with propagated uncertainty, comparison and a two-axis status (derivation status x agreement, estimate-status.dmn) out.
 
-## Begin — A model value is to be quoted (`Start_Value`)
+## Begin — Value to quote (`Start_Value`)
 
 - Begin here: A science folio is about to set a value its model computes beside a measured value: an accuracy table, a scorecard row, or a sentence in a block.
 - Call `workflow_start` with `process: "Process_EstimateWithError"` and the subject this run is about; keep the instance id it returns.

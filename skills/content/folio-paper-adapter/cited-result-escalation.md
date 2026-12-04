@@ -9,6 +9,8 @@ description: >
   at the external node, and what an ingest agent does when its request names a
   cited result. Tool `cited-result-audit` reports the rung of every citation.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Escalate a cited result: claim node, Lean statement, proof

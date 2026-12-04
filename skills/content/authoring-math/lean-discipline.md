@@ -8,6 +8,8 @@ description: >
   it. Also covers the generic-R versus ℝ base-ring rule, universe pinning, the
   tactic order and preferring Lean MCP tools over shell builds.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Lean discipline

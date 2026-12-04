@@ -7,6 +7,8 @@ description: >
   instructions to read.
 tested-by:
   - schemas/lean-toolchain-contract.test.ts
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Lean toolchain — the role's contract
