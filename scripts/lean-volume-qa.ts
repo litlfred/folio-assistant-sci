@@ -371,7 +371,80 @@ function summaryHtml(rs: Report[]): string {
 <table><tr><th>volume</th><th>status</th>${ids.map((i) => `<th>${i}</th>`).join("")}</tr>${rows}</table>${det}</body></html>`;
 }
 
-function main() {
+/** The groups of the shared QA page, by what the reader must do (chunk-capacity §QA reports). */
+export const GROUPS: [string, string[]][] = [
+  ["Sources and citations", ["no-source", "bare-citation", "site-bibliography", "literature-for-result"]],
+  ["Provenance and glossary", ["provenance", "glossary-term"]],
+  ["Links", ["cross-volume-link", "volume-cross-reference", "lean-only-link"]],
+  ["Structure and narrative", ["stub-chapter", "narrative-flow", "duplicate-heading", "blank-subject", "site-toc-markers"]],
+];
+
+const FIX: Record<string, string> = {
+  "stub-chapter": "Write the chapter: its formal results, each bracketed by prose, and an overview of your own words.",
+  "narrative-flow": "Put prose before and after each formal block; turn list-like prose into sentences; order sections by subject, not by kind.",
+  "no-source": "Cite, in the chapter overview, the source whose order of subjects the chapter follows.",
+  "bare-citation": "Replace the named source with a \\cite{key} that the bibliography resolves.",
+  "provenance": "Link the paragraph to the result it describes, a glossary term, or a \\cite of its source.",
+  "blank-subject": "Fill in the Subject cell of the module-table row.",
+  "lean-only-link": "Link the glossary entry or the result instead of the Lean documentation page.",
+  "cross-volume-link": "Point the link at the chapter or result meant, not the volume's front matter.",
+  "volume-cross-reference": "Make the mention of the other volume a link to it.",
+  "glossary-term": "Wrap the first use of the term in the block as :refterm[term]{#slug}.",
+  "duplicate-heading": "Rename or drop the heading that repeats its section's or chapter's title.",
+  "literature-for-result": "Add a \\cite of the literature for the result beside its Lean name.",
+  "site-bibliography": "Check the cited key exists in the bibliography and rebuild the site.",
+  "site-toc-markers": "Drop the list markers or the generated numbers in the contents card.",
+};
+
+/** The shared QA page model (cat-harness-tools `pipeline/qa-report-page.ts`) for one or more volumes. */
+export function qaPageModel(rs: Report[], opts: { title: string; crumb: string; axis: "chapter" | "volume"; blob?: string; report: (r: Report) => string }) {
+  const group: Record<string, string> = Object.fromEntries(GROUPS.flatMap(([g, cs]) => cs.map((c) => [c, g])));
+  const commit = opts.blob?.split("/").pop();
+  const edit = opts.blob?.replace("/blob/", "/edit/");
+  return {
+    title: opts.title,
+    crumb: opts.crumb,
+    groups: GROUPS.map(([g]) => g),
+    checks: CHECKS.filter((c) => c.severity !== "manual").map((c) => ({
+      id: c.id,
+      title: c.id.replace(/-/g, " "),
+      what: c.what,
+      severity: c.severity as "fail" | "advisory",
+      group: group[c.id] ?? "Structure and narrative",
+      tool: "folio-assistant-sci/scripts/lean-volume-qa.ts",
+      skill: "lean-library-ingestion",
+      fixProcess: "content-author (folio-assistant-core)",
+      fixSkill: "lean-library-ingestion",
+      fixHint: FIX[c.id],
+    })),
+    findings: rs.flatMap((r) =>
+      r.findings.map((f) => {
+        const p = f.file.split("/");
+        const slug = basename(r.volume);
+        return {
+          check: f.check,
+          severity: f.severity,
+          where: p.slice(p[0] === "folio" ? 2 : 0).join(" › "),
+          detail: f.problem,
+          axes: { chapter: p[0] === "folio" && p.length > 3 ? p[2] : "(volume)", volume: slug },
+          content: {
+            path: f.file,
+            rendered: `../${slug}/`,
+            view: opts.blob && p[0] === "folio" ? `${opts.blob}/${f.file}` : undefined,
+            edit: edit && p[0] === "folio" ? `${edit}/${f.file}` : undefined,
+          },
+          run: { report: opts.report(r), commit },
+        };
+      }),
+    ),
+    axes: [{ key: opts.axis, label: opts.axis }],
+    run: commit ? `commit ${commit.slice(0, 8)}` : undefined,
+    manual: CHECKS.filter((c) => c.severity === "manual").map((c) => c.what),
+    contract: { label: "lean-volume-qa/v1" },
+  };
+}
+
+async function main() {
   const a = process.argv.slice(2);
   const all = (k: string) => a.flatMap((x, i) => (x === k ? [a[i + 1]] : []));
   const get = (k: string) => all(k)[0];
@@ -386,11 +459,24 @@ function main() {
     for (const r of reports) writeFileSync(join(out, `${basename(r.volume)}.qa.json`), JSON.stringify({ $schema: "lean-volume-qa/v1", checks: CHECKS, ...r }, null, 2) + "\n");
     writeFileSync(join(out, "summary.json"), JSON.stringify({ $schema: "lean-volume-qa-summary/v1", checks: CHECKS, volumes: reports.map(({ findings, ...r }) => r) }, null, 2) + "\n");
     writeFileSync(join(out, "summary.md"), summaryMd(reports, get("--blob")));
-    writeFileSync(join(out, "index.html"), summaryHtml(reports));
+    // The shared QA page (cat-harness-tools pipeline/qa-report-page.ts): one
+    // page per volume, by chapter, and an index across volumes, by volume.
+    // A platform older than that module keeps the plain summary table.
+    const shared = await import("@litlfred/cat-harness-tools/pipeline/qa-report-page.ts").catch(() => null);
+    if (shared) {
+      const blob = get("--blob");
+      for (const r of reports) {
+        const slug = basename(r.volume);
+        const m = qaPageModel([r], { title: `${slug} — QA report`, crumb: `Lean volumes › ${slug}`, axis: "chapter", blob, report: () => `${slug}.qa.json` });
+        writeFileSync(join(out, `${slug}.html`), shared.renderQaReportPage({ ...m, rawHref: `${slug}.qa.json` }));
+      }
+      const all = qaPageModel(reports, { title: "Lean volumes — QA report", crumb: "Lean volumes", axis: "volume", blob, report: (r) => `${basename(r.volume)}.html` });
+      writeFileSync(join(out, "index.html"), shared.renderQaReportPage({ ...all, rawHref: "summary.json", delta: `${reports.filter((r) => r.status === "pass").length} of ${reports.length} volume(s) pass` }));
+    } else writeFileSync(join(out, "index.html"), summaryHtml(reports));
   }
   const failing = reports.filter((r) => r.status === "fail").length;
   console.log(`${reports.length - failing} of ${reports.length} volume(s) pass`);
   if (failing && a.includes("--strict")) process.exit(1);
 }
 
-if (import.meta.main) main();
+if (import.meta.main) await main();
