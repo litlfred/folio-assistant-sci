@@ -256,6 +256,22 @@ export function judgeVolume(repo: string, folio: string): Finding[] {
   return out;
 }
 
+/** The page less its script elements, for scanning text (not a sanitiser: nothing is rendered). */
+function withoutScripts(html: string): string {
+  const lower = html.toLowerCase();
+  let out = "";
+  let i = 0;
+  for (;;) {
+    const a = lower.indexOf("<script", i);
+    if (a < 0) return out + html.slice(i);
+    out += html.slice(i, a);
+    const b = lower.indexOf("</script", a);
+    if (b < 0) return out;
+    const c = lower.indexOf(">", b);
+    i = c < 0 ? html.length : c + 1;
+  }
+}
+
 /** Checks that need the built page. */
 export function judgeSite(site: string, slug: string): Finding[] {
   const out: Finding[] = [];
@@ -266,7 +282,7 @@ export function judgeSite(site: string, slug: string): Finding[] {
       const p = join(d, f);
       if (!existsSync(p)) continue;
       const html = readFileSync(p, "utf8");
-      const body = html.replace(/<script[\s\S]*?<\/script>/g, "");
+      const body = withoutScripts(html);
       if (/\\cite(\[[^\]]*\])?\{/.test(body)) out.push({ check: "site-bibliography", severity: "fail", file: relative(site, p), problem: "unrendered \\cite in the page" });
       for (const m of body.matchAll(/<span class="cite"[^>]*>([\s\S]*?)<\/span>/g))
         if (!/<a href=/.test(m[1])) out.push({ check: "site-bibliography", severity: "fail", file: relative(site, p), problem: `citation links nowhere: ${m[1].slice(0, 60)}` });
