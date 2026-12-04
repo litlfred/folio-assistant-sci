@@ -141,7 +141,7 @@
       const link = child.__mod
         ? el("a", { href: modulePage(name), "data-mod": name, text: key }, [" ", el("span", { class: "n", text: `(${count})` })])
         : el("span", { text: key }, [" ", el("span", { class: "n", text: `(${count})` })]);
-      if (subs.length === 0) frag.append(el("div", {}, [link]));
+      if (subs.length === 0) frag.append(el("div", { class: "lkg-leaf" }, [link]));
       else frag.append(lazyDetails(el("summary", {}, [link]), () => renderNs(child, name), { "data-ns": name }, openPath.has(name)));
     }
     return frag;

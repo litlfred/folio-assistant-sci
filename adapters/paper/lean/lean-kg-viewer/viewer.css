@@ -8,8 +8,12 @@
   --lkg-accent: #2a62c9;
   --lkg-badge: #e8f0fe;
 }
+/* The site's scheme wins over the OS: the chrome writes the reader's choice to
+   data-fa-scheme on <html> (cat-harness docs-ui.js, applyScheme). Owner,
+   2026-12-04: "rendered lean should have dark and light mode and follow site
+   preferences" — the viewer was dark under a light site whenever the OS was dark. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not([data-fa-scheme="light"]) {
     --lkg-bg: #16171a;
     --lkg-fg: #e8e8ea;
     --lkg-muted: #a0a3a8;
@@ -19,7 +23,8 @@
     --lkg-badge: #24324a;
   }
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+:root[data-fa-scheme="dark"] {
   --lkg-bg: #16171a;
   --lkg-fg: #e8e8ea;
   --lkg-muted: #a0a3a8;
@@ -45,8 +50,17 @@ body:has(nav.fa-nav) { padding-left: 56px; }
 .lkg-body { display: flex; min-height: calc(100vh - 3rem); }
 .lkg-tree { flex: 0 0 19rem; padding: .6rem; border-right: 1px solid var(--lkg-line); overflow: auto; max-height: calc(100vh - 3rem);
   position: sticky; top: 3rem; box-sizing: border-box; font-size: .88rem; }
-.lkg-tree details { margin-left: .6rem; }
-.lkg-tree summary { cursor: pointer; }
+/* A tree a reader can follow (owner, 2026-12-04: "libraries not indented ...
+   hard to follow triangle tree hierarchy openers"). Every row starts with a
+   1.1em gutter: a triangle on an opener, blank on a leaf, so names at one
+   level line up; a level's children sit one gutter in, on a guide line. */
+.lkg-tree details { margin: 0; }
+.lkg-tree summary { cursor: pointer; list-style: none; padding-left: 1.1em; text-indent: -1.1em; }
+.lkg-tree summary::-webkit-details-marker { display: none; }
+.lkg-tree summary::before { content: "\25B8"; display: inline-block; width: 1.1em; text-indent: 0; color: var(--lkg-muted); }
+.lkg-tree details[open] > summary::before { content: "\25BE"; }
+.lkg-tree .lkg-leaf { padding-left: 1.1em; }
+.lkg-tree details > :not(summary) { margin-left: .5em; padding-left: .6em; border-left: 1px solid var(--lkg-line); }
 .lkg-tree a { color: var(--lkg-fg); text-decoration: none; overflow-wrap: anywhere; }
 .lkg-tree a.cur { color: var(--lkg-accent); font-weight: 600; }
 .lkg-tree .n { color: var(--lkg-muted); font-size: .78rem; }
