@@ -32,13 +32,16 @@
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { DECL_RE } from "@litlfred/cat-harness-tools/pipeline/lean-lexer.ts";
 
 export type Role = "as printed" | "corrected" | "refutes printed";
 export interface ErratumDecl { id: string; role: Role; name: string; file: string; line: number; body: string }
 export interface Finding { id: string; rule: string; message: string; where?: string }
 
 const MARK = /Erratum:\s*(E[\w.-]+)\s*\((as printed|corrected|refutes printed)\)/;
-const DECL = /^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:noncomputable\s+)?(theorem|lemma|def|abbrev|instance|example)\s+([^\s:({[]+)/;
+/** One declaration line, by the shared lexer's pattern (group 2 is the name). */
+const DECL = new RegExp(DECL_RE.source);
+const ENDS = /^(\/--|\/-!|end |section |namespace )/;
 
 /** Erratum-marked declarations of one Lean source: a doc comment with a marker, then its declaration and body. */
 export function parseLean(text: string, file: string): ErratumDecl[] {
@@ -55,7 +58,7 @@ export function parseLean(text: string, file: string): ErratumDecl[] {
     i = j;
     if (!m || !d) continue;
     let e = k + 1;
-    while (e < lines.length && !/^(\/--|\/-!|theorem |lemma |def |noncomputable |abbrev |instance |end |section |namespace |@\[)/.test(lines[e]!)) e++;
+    while (e < lines.length && !ENDS.test(lines[e]!) && !DECL.test(lines[e]!)) e++;
     out.push({ id: m[1]!, role: m[2] as Role, name: d[2]!, file, line: k + 1, body: lines.slice(k, e).join("\n") });
   }
   return out;
@@ -119,7 +122,7 @@ function main(argv: string[]): number {
   const decls = walk(lean, ".lean").flatMap((p) => parseLean(readFileSync(p, "utf8"), relative(process.cwd(), p)));
   const ids = folio ? folioErratumIds(walk(folio, ".ts").map((p) => readFileSync(p, "utf8"))) : [];
   const findings = checkPairs(decls, ids);
-  if (argv.includes("--json")) console.log(JSON.stringify({ declarations: decls.map(({ body, ...d }) => d), findings }, null, 2));
+  if (argv.includes("--json")) console.log(JSON.stringify({ declarations: decls.map(({ body: _body, ...d }) => d), findings }, null, 2));
   else {
     for (const x of findings) console.error(`erratum-pairs: ${x.id} [${x.rule}]${x.where ? ` ${x.where}` : ""}: ${x.message}`);
     const n = new Set(decls.map((d) => d.id)).size;
