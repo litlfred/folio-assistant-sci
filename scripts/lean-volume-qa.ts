@@ -180,13 +180,19 @@ export function unlinkedTerms(md: string, terms: Iterable<string>, own: Set<stri
 /** Mentions of another volume by name ("the analysis volume") in a sentence that does not link it. */
 export function unlinkedVolumeMentions(md: string, volumes: Map<string, string>, self: string): string[] {
   const out: string[] = [];
+  // Longest title first, and each match is blanked, so "linear algebra volume"
+  // is not also read as "algebra volume".
+  const byLength = [...volumes].filter(([slug, t]) => slug !== self && t).sort((a, b) => b[1].length - a[1].length);
   for (const para of paragraphs(md))
-    for (const s of sentences(para))
-      for (const [slug, title] of volumes) {
-        if (slug === self || !title) continue;
-        const re = new RegExp(`\\b${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} volume\\b`, "i");
-        if (re.test(s) && !s.includes(`](../${slug}/`)) out.push(`mentions the ${title} volume without linking it: "${s.trim().slice(0, 120)}"`);
+    for (const s of sentences(para)) {
+      let rest = s;
+      for (const [slug, title] of byLength) {
+        const re = new RegExp(`(?<![\\w-])${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} volume\\b`, "gi");
+        if (!re.test(rest)) continue;
+        rest = rest.replace(re, (m) => " ".repeat(m.length));
+        if (!s.includes(`](../${slug}/`)) out.push(`mentions the ${title} volume without linking it: "${s.trim().slice(0, 120)}"`);
       }
+    }
   return out;
 }
 

@@ -39,6 +39,8 @@ describe("lean-volume-qa", () => {
     const vols = new Map([["mathlib-analysis", "analysis"]]);
     expect(unlinkedVolumeMentions("The norm is in the analysis volume.", vols, "mathlib-data")).toHaveLength(1);
     expect(unlinkedVolumeMentions("The norm is in the [analysis volume](../mathlib-analysis/index.html#chap:x).", vols, "mathlib-data")).toEqual([]);
+    const two = new Map([["mathlib-algebra", "algebra"], ["mathlib-linear-algebra", "linear algebra"]]);
+    expect(unlinkedVolumeMentions("See the [linear algebra volume](../mathlib-linear-algebra/index.html).", two, "mathlib-data")).toEqual([]);
   });
 
   test("definedTermsLinkTheGlossary", () => {
