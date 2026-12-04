@@ -48,6 +48,7 @@ describe("lean-volume-qa", () => {
     expect(unlinkedTerms("Every :refterm[monoid]{#monoid} has a unit.", ["monoid"], new Set())).toEqual([]);
     expect(unlinkedTerms("Every monoid has a unit.", ["monoid"], new Set(["monoid"]))).toEqual([]);
     expect(unlinkedTerms("This module proves it in group theory over finite-dimensional spaces; a Lean structure `X` carries it.", ["module", "group", "finite", "structure"], new Set())).toEqual([]);
+    expect(unlinkedTerms("A [field](../mathlib-algebra/index.html#term-field) is a ring; every field has two elements.", ["field"], new Set())).toEqual([]);
     expect(unlinkedTerms("A finite group acts on a module.", ["module", "group", "finite"], new Set())).toEqual(["module", "group", "finite"]);
   });
 });

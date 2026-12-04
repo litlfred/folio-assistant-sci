@@ -151,7 +151,11 @@ const QUALIFIED: Record<string, RegExp> = {
   structure: /(first-order|\bL-|\$L\$-|model-theoretic|\bsigma-)\s*structures?\b/i,
 };
 
-/** Defined terms used in a block's running prose without a glossary link. */
+/**
+ * Defined terms used in a block's running prose without a glossary link. One
+ * link per block suffices: a term linked once (`:refterm`, or a cross-volume
+ * `../<vol>/index.html#term-<slug>`) is not reported again in that block.
+ */
 export function unlinkedTerms(md: string, terms: Iterable<string>, own: Set<string>): string[] {
   const text = prose(md)
     .replace(/:(refterm|defterm)\[[^\]]*\](\{[^}]*\})?/g, " ")
@@ -172,7 +176,7 @@ export function unlinkedTerms(md: string, terms: Iterable<string>, own: Set<stri
     const re = new RegExp(`(?<![\\w-])${words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(s|es)?(?![\\w-])`, "i");
     const q = QUALIFIED[slug];
     if (q && !q.test(text)) continue;
-    if (re.test(text) && !new RegExp(`\\{#${slug}\\}|:(refterm|defterm)\\[${words}`, "i").test(md)) out.push(slug);
+    if (re.test(text) && !new RegExp(`\\{#${slug}\\}|#term-${slug}\\)|:(refterm|defterm)\\[${words}`, "i").test(md)) out.push(slug);
   }
   return out;
 }
