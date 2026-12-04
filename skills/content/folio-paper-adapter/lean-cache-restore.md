@@ -6,8 +6,8 @@ description: >
   contribute your build back when done. One command each. A restore is
   ~2 minutes; a cold Mathlib build is 30-60.
 allowed-tools: Bash Read
-input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
-output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Lean cache: the authoring loop
