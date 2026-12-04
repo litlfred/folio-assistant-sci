@@ -86,7 +86,7 @@ Turn one library of a Lean code base (a mathlib top-level library, or a Lake pac
 
 - Who: the `Authoring agent` lane (role `authoring-agent`).
 - Skill: `lean-library-ingestion`.
-- What: Tool `lean-narrative-roundtrip`: coverage (every main declaration a module docstring lists is stated or excluded with a reason) and fidelity (every stated result names a `lean.ref` that resolves at the pinned revision and says the same thing).
+- What: Tool `lean-narrative-flow` first: every formal block has explanatory prose (at least 25 words) immediately before and after it, no section groups blocks by kind, no prose block is mostly a list.
 - Record it: `workflow_complete` with `node: "Task_QA"`.
 - next: → `GW_QA` (Checks pass?)
 
