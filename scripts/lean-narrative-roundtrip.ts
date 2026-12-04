@@ -20,8 +20,8 @@
  * with `--payload` (criterion `lean-narrative-fidelity`).
  *
  * Usage:
- *   bun run lean-narrative-roundtrip.ts --root <lake-root> --folio folio/<slug> [--package mathlib] [--write]
- *   bun run lean-narrative-roundtrip.ts --payload <file.json>
+ *   bun run folio-assistant-sci/scripts/lean-narrative-roundtrip.ts --root <lake-root> --folio folio/<slug> [--package mathlib] [--write]
+ *   bun run folio-assistant-sci/scripts/lean-narrative-roundtrip.ts --payload <file.json>
  *
  * With `--write`, each verdict is written into the block's sidecar under
  * `test/results/block-qa/<folio path>/<root>.qa.json`, criterion
