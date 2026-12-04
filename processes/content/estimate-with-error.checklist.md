@@ -55,7 +55,7 @@ Set a model value beside a measured value, with error: observation (value, stand
 ### 6. Draw the table from the records (`Call_Visual`)
 
 - Who: the `Authoring agent` lane (role `authoring-agent`).
-- Skill: `visual-computed`.
+- Skill: `visual-development`.
 - What: Process_VisualComputed (folio-assistant-core), with the estimate records as the bound inputs: every row shows both axes, and the page links the estimate-status SKOS scheme.
 - A subprocess (`Process_VisualComputed`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Task_Review` (Review status against its basis)
@@ -63,7 +63,7 @@ Set a model value beside a measured value, with error: observation (value, stand
 ### 7. Review status against its basis (`Task_Review`)
 
 - Who: the `Reviewer / SME` lane (role `reviewer`).
-- Skill: `claim-status-discipline`, `devils-advocate-watcher`.
+- Skill: `claim-status-discipline`.
 - What: Read each record's basis, hypotheses, selection and witness.
 - Record it: `workflow_complete` with `node: "Task_Review"`.
 - next: → `GW_Disputed` (Status disputed?)
