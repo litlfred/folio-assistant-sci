@@ -8,7 +8,7 @@ description: >
   are a feature, not waste.
 allowed-tools: Read Grep Glob
 input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
-output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Critical distance and independent attack

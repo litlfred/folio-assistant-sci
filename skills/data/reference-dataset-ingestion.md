@@ -9,7 +9,7 @@ description: >
   is hard-coded in a script or registry, or before adding a "vendored
   snapshot" of someone else's numbers.
 allowed-tools: Bash Read
-input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 

@@ -10,7 +10,7 @@ description: >
   discipline. Sibling to `compute-audit` (post-hoc); this skill is
   pre-work.
 allowed-tools: Read Bash Grep Glob Edit Write Skill
-input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 

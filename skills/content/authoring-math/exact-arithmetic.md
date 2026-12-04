@@ -7,8 +7,8 @@ description: >
   exempt, and a red precision gate is fixed at the producer and never by
   widening a baseline.
 allowed-tools: Read Write Edit Bash Grep Glob
-input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
-output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Exact and arbitrary-precision arithmetic in compute
