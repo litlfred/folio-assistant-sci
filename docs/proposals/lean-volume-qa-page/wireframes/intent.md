@@ -79,3 +79,5 @@ Mockups from real data: `shared-lean-volume.by-{chapter,check}.html` (mathlib-al
 | qou precision and accuracy gates | qou `scripts/precision-gates.sh`, dashboards | precision, accuracy, conventions | observable, gate |
 
 Long flat indexes (swarm scoreboard, bean drain queue, merge conflict report) keep their own layout under the chunk-capacity exemption marker. Rules followed: cat-harness `skills/ui/ui-core/chunk-capacity.md` §QA reports.
+
+Owner, 08:15: long lists get "show more". Every list shows its first page (5 findings, 3 checks, 10-12 buckets) and a "Show N more" button that loads the next page in place, with "k of n shown" beside it.
