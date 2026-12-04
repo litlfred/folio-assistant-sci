@@ -1,0 +1,74 @@
+{
+  "$schema": "kg-qa/v1",
+  "subject": {
+    "kind": "requirement",
+    "id": "req:math-sci-discipline",
+    "path": "skills/requirements/math-sci-discipline.json"
+  },
+  "source_hash": "sha256:366651a236b4ff902c9a58135c490636b254bf9deea30315eba18adb294882ba",
+  "criteria": {
+    "requirement-statement-satisfied": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "req:math-sci-discipline/open-after-corpus-search",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#open-after-corpus-search` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/refutation-scoped",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#refutation-scoped` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/residual-not-decomposition",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#residual-not-decomposition` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/conditional-not-premise",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#conditional-not-premise` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/no-fitting-beyond-declared-calibration",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#no-fitting-beyond-declared-calibration` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/derive-then-check",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#derive-then-check` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/conjecture-propagates",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#conjecture-propagates` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/formalize-before-wide-search",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#formalize-before-wide-search` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/exact-arithmetic",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#exact-arithmetic` — nothing is recorded as discharging this statement."
+        },
+        {
+          "where": "req:math-sci-discipline/erratum-pair",
+          "detail": "no skill or capability declares `satisfies: req:math-sci-discipline#erratum-pair` — nothing is recorded as discharging this statement."
+        }
+      ]
+    },
+    "requirement-actors-resolve": {
+      "result": "pass",
+      "findings": []
+    },
+    "requirement-derived-from-resolves": {
+      "result": "pass",
+      "findings": []
+    },
+    "requirement-statements-graded": {
+      "result": "pass",
+      "findings": []
+    }
+  },
+  "totals": {
+    "pass": 3,
+    "fail": 1,
+    "n/a": 0,
+    "unknown": 0
+  }
+}
