@@ -43,3 +43,39 @@
 - **Shared** (`all-volumes.html`): the 26-volume dashboard both candidates link to.
 
 Data: the real `mathlib-algebra` and `summary.json` output of the 2026-12-04 build. Screenshots at 1280×800 and 390×844 are in `checks/`. Choice: the owner's, recorded in `reviews/`.
+
+## Revision 2 (owner, 2026-12-04): one shared page for every QA report
+
+Owner: combine A and B with a switch between two views; every finding expands, loaded on demand, into a panel saying what failed, where, which test and its source, which report, all linked; "not just lean, all QA reports"; link source content, test and QA report so a fix can start in the SDLC and content-authoring processes, and link the skill, tool and schema I/O contract.
+
+### Shared data shape (reuses `kg-qa/v1`, no new schema)
+
+The page reads `KgQaReportSchema` / `KgFindingSchema` (cat-harness-tools `schemas/sdlc/kg-qa.ts`): subject, source hash, `criteria[check].result` and `findings[{where, detail}]`, severity on the criterion definition. Three optional finding fields are to be proposed there: `source` (test tool + skill), `run` (report path, commit, time, log), `fix` (hint, process, skill). Each report adds a small adapter that maps its own output onto that shape, plus its group list (3-5 groups by what the reader must do) and its grouping axes.
+
+### The page
+
+- status line: pass/fail, failures, warnings, suggestions, delta since last run, run
+- one row per group with a bar on a common scale, suggestions beside
+- switch: "by <axis>" (chapter, volume, file, owner, …) and "by check"
+- buckets open into checks, checks into findings, sorted fail → warn → suggestion
+- a finding opens a detail panel: What failed · Source content (rendered, source, edit) · Test (check id, tool, skill, re-run) · QA report (file, run, raw entry, log, contract) · Fix in (process, skill, open a bean) · How to fix · History
+- checked-by-hand items as a checklist
+
+Mockups from real data: `shared-lean-volume.by-{chapter,check}.html` (mathlib-algebra) and `shared-qou-block-qa.by-{chapter,check}.html` (all qou qa-sweep sidecars).
+
+### Reports that would adopt it (from the Miller's-law thread's list, bean folio-assistant-k7rq)
+
+| Report | Repo, process | Groups | Axes |
+|---|---|---|---|
+| Lean volume QA (first adopter) | folio-assistant-sci `scripts/lean-volume-qa.ts`, `processes/content/lean-docs-publish.bpmn` | sources, provenance, links, structure (+ by hand) | chapter, check; volume on the index |
+| Block QA (qa-sweep sidecars) | cat-harness `sdlc/processes/qa-publish.bpmn`, `qa-report-signing.bpmn` | prose and voice, proofs and Lean, structure and links, compute and fitting | chapter, check |
+| Test report | cat-harness `sdlc/processes/test-plan-execution.bpmn` | by suite outcome | suite, test |
+| Lint counts | cat-harness `sdlc/processes/code-quality-gates.bpmn` | by rule family | file, rule |
+| Locale QA | cat-harness `library/processes/multi-locale-translation.bpmn`, `translation-refresh.bpmn` | missing, stale, wrong | locale, check |
+| CI health, repo health | cat-harness `sdlc/processes/ci-health-watch.bpmn`, `repository-health-watch.bpmn` | failing, flaky, never run | workflow, check |
+| IRIS CDN runs | who-iris `processes/iris-cdn-nightly.bpmn`, `iris-cdn-initial-load.bpmn` | fetch, parse, publish | collection, check |
+| FHIR IG cone report | fhir-harness `collab/processes/content/ig-incremental-build.bpmn` | errors, warnings, info | resource, check |
+| Editing HCI findings | folio-assistant-core `collab/processes/content/editing-hci-validation.bpmn` | by task stage | screen, check |
+| qou precision and accuracy gates | qou `scripts/precision-gates.sh`, dashboards | precision, accuracy, conventions | observable, gate |
+
+Long flat indexes (swarm scoreboard, bean drain queue, merge conflict report) keep their own layout under the chunk-capacity exemption marker. Rules followed: cat-harness `skills/ui/ui-core/chunk-capacity.md` §QA reports.
