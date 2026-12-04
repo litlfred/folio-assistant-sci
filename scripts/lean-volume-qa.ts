@@ -457,7 +457,7 @@ async function main() {
   if (out) {
     mkdirSync(out, { recursive: true });
     for (const r of reports) writeFileSync(join(out, `${basename(r.volume)}.qa.json`), JSON.stringify({ $schema: "lean-volume-qa/v1", checks: CHECKS, ...r }, null, 2) + "\n");
-    writeFileSync(join(out, "summary.json"), JSON.stringify({ $schema: "lean-volume-qa-summary/v1", checks: CHECKS, volumes: reports.map(({ findings, ...r }) => r) }, null, 2) + "\n");
+    writeFileSync(join(out, "summary.json"), JSON.stringify({ $schema: "lean-volume-qa-summary/v1", checks: CHECKS, volumes: reports.map(({ findings: _findings, ...r }) => r) }, null, 2) + "\n");
     writeFileSync(join(out, "summary.md"), summaryMd(reports, get("--blob")));
     // The shared QA page (cat-harness-tools pipeline/qa-report-page.ts): one
     // page per volume, by chapter, and an index across volumes, by volume.
