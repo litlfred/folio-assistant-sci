@@ -232,8 +232,12 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
      volume") links it, at the chapter or result meant.
    - **Every term linked to the glossary** (same day: *"also make sure all
      terms linked to glossary"*). A term some block of the folio `defines`
-     is wrapped as `:refterm[…]{#slug}` at its first use in each block that
-     does not define it.
+     is linked at its first use in each block that does not define it:
+     `:refterm[…]{#slug}` within the volume, or
+     `[…](../<vol>/index.html#term-<slug>)` to another volume's entry. One
+     link per block is enough. Words that are also ordinary prose (field,
+     module, measure, category) are linked too when used in the defined
+     sense; a subject name ("group theory") is not a use of its term.
    - **No repeated headings**: a section is not titled like its chapter, and
      a block does not open with its section's title.
 
