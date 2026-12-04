@@ -237,6 +237,36 @@ Only modules whose content hash differs from the base are written, plus
 `data/overlay.json`; the viewer loads changed modules from the branch and the
 rest from the base. A branch with no Lean change writes no module files.
 
+## 5. Declarations of a library the folio cites but does not build
+
+A folio whose blocks point their `lean.ref` at an upstream library
+(`mathlib:<Decl>`, `validation: "external"`, as the mathlib4 volumes do)
+builds no Lean, so §1 has nothing to run. Its ∀ pane still shows the rendered
+declaration (owner, 2026-12-04: *"this was all supposed to be rendered nice
+lean"*): read the declarations from the library's PUBLISHED doc-gen4 site and
+make the same KG render from them.
+
+```sh
+bun run folio-assistant-sci/adapters/paper/lean/lean-kg-external.ts \
+  --content-root folio --package mathlib --out _lean/doc-data
+bun run folio-assistant-sci/adapters/paper/lean/lean-kg-publish.ts \
+  --doc-data _lean/doc-data --site _lean/site --route lean \
+  --content-root folio --no-rail
+```
+
+`lean-kg-external` reads the site's `declarations/declaration-data.bmp` for
+each cited declaration's module, then that module's page for the
+declaration's `decl_header`, doc comment, kind and source link, and writes a
+doc-gen4 doc-data directory holding only the cited declarations. Pass no
+`--modules` to `lean-kg-publish`: every signature link then goes to the
+library's own site. Stage `_lean/site` as `--lean-docs-index` for the
+document build and copy its `lean/` into the site; the folio declares a `lean`
+directory whose visualiser is `lean/index.html`, as in §Declaring the store.
+
+Stated limit: the published site documents the library's current revision,
+not the one the folio pins. A declaration renamed since is listed as missing,
+and nothing is made up for it.
+
 ## Declaring the store
 
 A folio declares its Lean render as a directory of graph typology `lean`
