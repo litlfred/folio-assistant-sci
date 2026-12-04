@@ -376,7 +376,7 @@ export const constraintRules: ConstraintRule[] = [
       "named in `proofs[]`, a proof block `prf:<same stem>`, or an inline **Proof.** paragraph in the " +
       "block's own .md (warning). A Lean proof does not stand in for the narrative one.",
     appliesTo: ["theorem", "lemma", "proposition", "corollary"],
-    check: (block, ctx) => narrativeProofGap(block, ctx),
+    check: (block, ctx) => narrativeProofGap(block as unknown as ProvableBase, ctx),
   },
   {
     id: "lean-stub-conjecture-kind-check",
@@ -413,7 +413,7 @@ export const constraintRules: ConstraintRule[] = [
       "it must carry a valid provable or conjecture label prefix (`thm:`, `lem:`, `prop:`, `cor:`, `conj:`).",
     appliesTo: ["proof"],
     check: (block, _ctx) => {
-      const target = (block as ProofBlock).of;
+      const target = (block as unknown as ProofBlock).of;
       if (target === undefined) return null;
       if (!/^(?:thm|lem|prop|cor|conj):[A-Za-z0-9_-]+$/.test(target)) {
         return (
