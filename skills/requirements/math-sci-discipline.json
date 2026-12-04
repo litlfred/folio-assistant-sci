@@ -127,6 +127,24 @@
           "verification": "test"
         }
       ]
+    },
+    {
+      "key": "conditional-admission",
+      "label": "When a model variant may be shown as Conditional",
+      "conformance": "MAY",
+      "requirement": "A zero-fit model variant MAY be shown as a Conditional row beside the production model when it is more physically faithful to the particle interactions than production and its compute error stays on the same scale as production's; a slight loss in accuracy is allowed. The row SHALL name the paper conjecture it rests on, SHALL say in what way it is more faithful, and SHALL NOT be chosen or kept because of its error alone. Owner (litlfred/qou, 2026-12-04): \"if conditonal, improved compute and more phys accurate in terms of aprticle interaactions.. candidate to make CONDIATIONAl\"; \"slight failure on compute is ok.. if still in same scale of errors\"; \"records rule in KG\".",
+      "successCriteria": [
+        {
+          "key": "conditional-row-states-faithfulness",
+          "criterion": "Every Conditional row added under this statement names its conjecture and states the physical reason it is more faithful in its gloss.",
+          "verification": "inspection"
+        },
+        {
+          "key": "conditional-row-same-scale",
+          "criterion": "The row's headline error is reported beside production's and is of the same order of magnitude.",
+          "verification": "inspection"
+        }
+      ]
     }
   ],
   "tags": [
