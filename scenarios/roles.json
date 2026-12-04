@@ -17,6 +17,7 @@
         "chapter-analysis",
         "lean-generation",
         "lean-substantive-pass",
+        "cited-result-escalation",
         "lean-build-fix",
         "lean-cache-restore",
         "lean-environment-setup",
