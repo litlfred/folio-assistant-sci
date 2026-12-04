@@ -144,6 +144,25 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
      and bridging prose that says why the results of a section belong
      together and what the next section needs from this one.
 
+   **Weave, don't list** (owner, 2026-12-04: *"now reads just like a list
+   … Have to [alternate] theorem and definition with [prose] that
+   explains"*). A chapter is organised by its **threads** (the subjects a
+   reader follows, such as "the Yoneda lemma" or "limits from products"),
+   never by block kind: no section called *Definitions*, *Key results* or
+   *Examples*. Inside a thread, formal blocks alternate with prose:
+   - before every definition or theorem, a paragraph saying what problem it
+     answers and why the reader needs it now;
+   - after it (after its proof, if there is one), a paragraph saying what
+     it gives, how it connects to the previous result, and where it is used
+     next, in this volume or another (link it);
+   - the thread's modules are described in connected sentences that say
+     what each group of modules is *for* and how they build on one
+     another, with the module named and linked inline; a bullet list of
+     modules is an index, and belongs only in the chapter's module table.
+   A module whose own docstring is thin (for example a bare list of
+   declarations) still gets its *point* explained: what it is used to
+   prove, read off from the modules that import it.
+
    Each section is a content block whose provenance is its module;
    definitions, theorems and proofs are blocks of the `mathpaper` kinds whose
    `lean.ref` names the declaration, so the block's formal sibling is the
@@ -161,6 +180,20 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
 
    Both directions write their verdicts into the block's `.qa.json` sidecar,
    like every other QA criterion.
+
+   **Flow** (Tool `lean-narrative-flow`, mechanical, run before the round
+   trip): every formal block has an explanatory block of at least 25 words
+   immediately before and after it; no section is titled by block kind; no
+   prose block is mostly a list. It fails the chapter otherwise, and a
+   volume does not go out with a failing chapter:
+
+   ```sh
+   bun run folio-assistant-sci/scripts/lean-narrative-flow.ts --folio folio/<slug> [--write]
+   ```
+
+   The script checks shape, not quality: a reviewer still reads each
+   bridging paragraph and asks whether it explains the *point* of the
+   result it surrounds.
 
 8. **Translate** from the English narration (the source text), through the
    harness's translation round trip (forward translation, back-translation,
@@ -184,3 +217,7 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    docstring, a field in `overview.yaml`, a new file in its tree), or
    inventing a schema for the overlay when a block, glossary or library
    schema already fits.
+10. A chapter that groups its blocks by kind (*Definitions*, *Key results*,
+    *Examples*), two formal blocks with nothing between them, or a guide to
+    the modules written as a bullet list: each reads as an index, not a
+    paper (Tool `lean-narrative-flow` fails all three).
