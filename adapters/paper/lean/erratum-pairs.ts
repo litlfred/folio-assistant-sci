@@ -78,7 +78,7 @@ export function checkPairs(decls: ErratumDecl[], folioIds: string[] = []): Findi
       if (d.role === "as printed") {
         if (!hasSorry(d.body)) f.push({ id, rule: "as-printed-sorry", where: at(d), message: "the as-printed statement must be closed by sorry (it is the paper's claim, kept, not this edition's)" });
         if (!/--\s*Ref:/.test(d.body)) f.push({ id, rule: "as-printed-sorry", where: at(d), message: "the sorry has no `-- Ref:` line citing where the paper states it" });
-        if (!new RegExp(`--\\s*Erratum:\\s*${id.replace(/\./g, "\\.")}\\b`).test(d.body)) f.push({ id, rule: "as-printed-sorry", where: at(d), message: `the sorry has no \`-- Erratum: ${id}\` line saying why it stays` });
+        if (!new RegExp(`--\\s*Erratum:\\s*${escapeRegExp(id)}\\b`).test(d.body)) f.push({ id, rule: "as-printed-sorry", where: at(d), message: `the sorry has no \`-- Erratum: ${id}\` line saying why it stays` });
       } else if (hasSorry(d.body)) {
         f.push({ id, rule: "corrected-sorry-free", where: at(d), message: `the ${d.role} declaration uses sorry; it must be proved` });
       }
@@ -86,6 +86,9 @@ export function checkPairs(decls: ErratumDecl[], folioIds: string[] = []): Findi
   }
   return f;
 }
+
+/** Escape every regex metacharacter, backslash included, so an erratum id matches literally. */
+const escapeRegExp = (s: string) => s.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
 
 function walk(dir: string, ext: string): string[] {
   const out: string[] = [];
