@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: formalized-publication-authoring\n"
-"POT-Creation-Date: 2026-11-28T17:03:59.528Z\n"
+"POT-Creation-Date: 2026-12-04T20:27:18.467Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: es\n"
@@ -154,17 +154,17 @@ msgstr ""
 msgid "Mechanical checks green?"
 msgstr ""
 
-#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:185
+#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:183
 #. Diagram label
 msgid "Merge PR"
 msgstr ""
 
-#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:198
+#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:196
 #. Diagram label
 msgid "no"
 msgstr ""
 
-#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:203
+#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:201
 #. Diagram label
 msgid "no — fix"
 msgstr ""
@@ -184,7 +184,7 @@ msgstr ""
 msgid "Result intended"
 msgstr ""
 
-#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:191
+#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:189
 #. Diagram label
 msgid "Result published"
 msgstr ""
@@ -229,7 +229,7 @@ msgstr ""
 msgid "States what is to be proved and from which sources, and is the only lane that merges."
 msgstr ""
 
-#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:186
+#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:184
 #. Diagram element documentation
 msgid "The author inspects the block triple, its mechanical verdicts and the independent equivalence and adversarial review records on the pull request, and merges the change set."
 msgstr ""
@@ -254,7 +254,7 @@ msgstr ""
 msgid "Write the narrative statement and narrative proof in the block's `.md` and the formal statement and proof in its `.lean`. Write the Lean statement first and ask whether it could be false. Record source retrieval and verification provenance (database/API, DOI/arXiv/PMID, date, exact theorem/equation/dataset locator, and relevancy boundary) in authoring notes and attestations, and link formal citations (`\\cite{...}` / `cites`) and Liquid dataset or witness values (`{{ ... }}`). An unproved step is `sorry` with a citation; a dependence on a conjecture is an explicit class hypothesis."
 msgstr ""
 
-#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:197
+#: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:195
 #. Diagram label
 msgid "yes"
 msgstr ""
