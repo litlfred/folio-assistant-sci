@@ -142,18 +142,36 @@ export function glossaryOf(folioRoot: string): Map<string, string> {
   return terms;
 }
 
+/**
+ * Terms that are also ordinary words of mathematical prose: they count as a use
+ * of the glossary term only with the qualifier that makes them that term
+ * ("a unique structure" is not a first-order structure).
+ */
+const QUALIFIED: Record<string, RegExp> = {
+  structure: /(first-order|\bL-|\$L\$-|model-theoretic|\bsigma-)\s*structures?\b/i,
+};
+
 /** Defined terms used in a block's running prose without a glossary link. */
 export function unlinkedTerms(md: string, terms: Iterable<string>, own: Set<string>): string[] {
   const text = prose(md)
     .replace(/:(refterm|defterm)\[[^\]]*\](\{[^}]*\})?/g, " ")
     .replace(/\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\\cite(\[[^\]]*\])?\{[^}]*\}/g, " ")
-    .replace(/^\s*\|.*$/gm, " ");
+    .replace(/^\s*\|.*$/gm, " ")
+    // Subject names are not the terms inside them ("group theory", "linear algebra").
+    .replace(/\b[\w-]+ (theory|algebra|geometry|topology|analysis|combinatorics)\b/gi, " ")
+    // A Lean file and a Lean structure are not the mathematical module and structure.
+    .replace(/\b(this|these|those|each|every|its|their|other|remaining|principal|Mathlib|Lean|\d+)\s+(modules?)\b/gi, " ")
+    .replace(/\bmodules?\s+(of this|table|listed|in import order)\b/gi, " ")
+    .replace(/\b(Lean|Mathlib|bundled|a|the)\s+structures?\s+(`|\[|carrying|with fields|whose fields)/gi, " ")
+    .replace(/\b(Lean|Mathlib)\s+structures?\b/gi, " ");
   const out: string[] = [];
   for (const slug of terms) {
     if (own.has(slug) || slug.length < 4) continue;
     const words = slug.replace(/-/g, " ");
-    const re = new RegExp(`\\b${words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(s|es)?\\b`, "i");
+    const re = new RegExp(`(?<![\\w-])${words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(s|es)?(?![\\w-])`, "i");
+    const q = QUALIFIED[slug];
+    if (q && !q.test(text)) continue;
     if (re.test(text) && !new RegExp(`\\{#${slug}\\}|:(refterm|defterm)\\[${words}`, "i").test(md)) out.push(slug);
   }
   return out;
