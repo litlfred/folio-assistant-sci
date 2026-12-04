@@ -21,8 +21,9 @@
  *   sections follow the subject's threads.
  * - **not a list** — a prose or remark block whose non-blank lines are more
  *   than `MAX_LIST_SHARE` list items (and at least `MIN_LIST_ITEMS` of them)
- *   reads like an index. Tables and the chapter's module table are exempt:
- *   a section whose label ends in `-modules` is reference matter.
+ *   reads like an index. Tables are exempt, and so is reference matter: a
+ *   section whose label ends in `-modules`, and a References or
+ *   Bibliography section.
  *
  * Each failing block gets a `fail` verdict under criterion
  * `lean-narrative-flow` in its `.qa.json` sidecar (with `--write`); the exit
@@ -76,7 +77,7 @@ export function judgeChapter(sections: Section[]): Finding[] {
   const out: Finding[] = [];
   const explains = (it?: Item) => !!it && EXPLAIN.has(it.kind) && words(it.md) >= MIN_WORDS;
   for (const s of sections) {
-    if (/-modules$/.test(s.label)) continue;
+    if (/-modules$/.test(s.label) || /(^|-)(references|bibliography)$/i.test(s.label) || /^(references|bibliography)$/i.test(s.title.trim())) continue;
     if (BY_KIND.test(s.title.trim()))
       out.push({ block: s.items[0]?.name ?? s.label, problem: `section "${s.title}" groups blocks by kind; organise the chapter by its threads and put each result where the story needs it` });
     const it = s.items;
