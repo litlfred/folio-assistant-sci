@@ -7,8 +7,6 @@ allowed-tools: Read Write Edit Bash Glob Grep
 metadata:
   version: "1.2"
   skill-author: K-Dense Inc.
-input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
-output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Scientific Visualization
