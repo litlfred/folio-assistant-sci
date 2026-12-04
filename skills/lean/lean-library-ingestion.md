@@ -226,6 +226,14 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
      chapter or result meant, not on the other volume's front matter. In a
      branch preview, a volume not rewritten on that branch redirects to its
      own branch preview (`.github/folio-tools/build-site.sh`).
+   - **Volumes link the volumes they use** (owner, 2026-12-04: *"QA to make
+     sure cross references are there, like link to analysis vol."*). A
+     sentence that sends the reader to another volume ("in the analysis
+     volume") links it, at the chapter or result meant.
+   - **Every term linked to the glossary** (same day: *"also make sure all
+     terms linked to glossary"*). A term some block of the folio `defines`
+     is wrapped as `:refterm[…]{#slug}` at its first use in each block that
+     does not define it.
    - **No repeated headings**: a section is not titled like its chapter, and
      a block does not open with its section's title.
 
@@ -241,7 +249,8 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    and `index.html` (the dashboard page). Checks: `stub-chapter`,
    `narrative-flow`, `no-source`, `bare-citation`, `provenance`,
    `blank-subject`, `lean-only-link`, `cross-volume-link`,
-   `duplicate-heading`, advisory `literature-for-result`; with `--site`,
+   `volume-cross-reference`, `glossary-term`, `duplicate-heading`, advisory
+   `literature-for-result`; with `--site`,
    `site-bibliography` and `site-toc-markers`. The chrome checks (rail
    heading names the library, header `<library>: Vol. <Name>` with the
    locale picker on the right, one icon opening the combined panel, the

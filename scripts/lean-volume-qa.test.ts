@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { bareCitations, hasProvenance, judgeVolume } from "./lean-volume-qa.ts";
+import { bareCitations, hasProvenance, judgeVolume, unlinkedTerms, unlinkedVolumeMentions } from "./lean-volume-qa.ts";
 
 const LONG = "This paragraph explains the subject at length, saying why the reader needs the next statement and how the threads of the chapter meet here before the formal block arrives in turn";
 
@@ -33,5 +33,17 @@ describe("lean-volume-qa", () => {
     writeFileSync(join(ch, "01-c-modules.md"), "| Module | Subject | Lean |\n|---|---|---|\n| `Mathlib.X` |  | [docs](u) |\n");
     const checks = new Set(judgeVolume(repo, "folio/v").map((f) => f.check));
     for (const c of ["stub-chapter", "no-source", "blank-subject", "lean-only-link", "cross-volume-link", "duplicate-heading"]) expect(checks.has(c)).toBe(true);
+  });
+
+  test("volumeMentionsLinkTheVolume", () => {
+    const vols = new Map([["mathlib-analysis", "analysis"]]);
+    expect(unlinkedVolumeMentions("The norm is in the analysis volume.", vols, "mathlib-data")).toHaveLength(1);
+    expect(unlinkedVolumeMentions("The norm is in the [analysis volume](../mathlib-analysis/index.html#chap:x).", vols, "mathlib-data")).toEqual([]);
+  });
+
+  test("definedTermsLinkTheGlossary", () => {
+    expect(unlinkedTerms("Every monoid has a unit.", ["monoid"], new Set())).toEqual(["monoid"]);
+    expect(unlinkedTerms("Every :refterm[monoid]{#monoid} has a unit.", ["monoid"], new Set())).toEqual([]);
+    expect(unlinkedTerms("Every monoid has a unit.", ["monoid"], new Set(["monoid"]))).toEqual([]);
   });
 });

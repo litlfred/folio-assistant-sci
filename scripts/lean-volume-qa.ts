@@ -57,6 +57,8 @@ export const CHECKS: { id: string; severity: Severity | "manual"; what: string }
   { id: "blank-subject", severity: "fail", what: "every module-table row has a subject" },
   { id: "lean-only-link", severity: "fail", what: "prose links go to the glossary or the result, not straight to Lean docs" },
   { id: "cross-volume-link", severity: "fail", what: "links to other volumes resolve, and land on a chapter rather than front matter" },
+  { id: "volume-cross-reference", severity: "fail", what: "a mention of another volume (\"the analysis volume\") links to it" },
+  { id: "glossary-term", severity: "fail", what: "every defined term in prose links to its glossary entry (:refterm) at its first use in the block" },
   { id: "duplicate-heading", severity: "fail", what: "no heading repeats its section's or chapter's title" },
   { id: "literature-for-result", severity: "advisory", what: "results and definitions cite the literature as well as Lean" },
   { id: "site-bibliography", severity: "fail", what: "built pages render every \\cite as a linked citation" },
@@ -122,6 +124,54 @@ function moduleRows(md: string): { module: string; subject: string }[] {
   return rows;
 }
 
+
+/** Every term the folio defines (`defines` slugs, all volumes), slug → volume. */
+export function glossaryOf(folioRoot: string): Map<string, string> {
+  const terms = new Map<string, string>();
+  const walk = (d: string, vol: string) => {
+    for (const e of readdirSync(d)) {
+      const p = join(d, e);
+      if (statSync(p).isDirectory()) walk(p, vol);
+      else if (e.endsWith(".ts")) {
+        const m = readFileSync(p, "utf8").match(/["']?defines["']?\s*:\s*\[([^\]]*)\]/);
+        if (m) for (const t of m[1].matchAll(/["']([^"']+)["']/g)) if (!terms.has(t[1])) terms.set(t[1], vol);
+      }
+    }
+  };
+  for (const v of readdirSync(folioRoot)) if (statSync(join(folioRoot, v)).isDirectory() && existsSync(join(folioRoot, v, `${v}.ts`))) walk(join(folioRoot, v), v);
+  return terms;
+}
+
+/** Defined terms used in a block's running prose without a glossary link. */
+export function unlinkedTerms(md: string, terms: Iterable<string>, own: Set<string>): string[] {
+  const text = prose(md)
+    .replace(/:(refterm|defterm)\[[^\]]*\](\{[^}]*\})?/g, " ")
+    .replace(/\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\\cite(\[[^\]]*\])?\{[^}]*\}/g, " ")
+    .replace(/^\s*\|.*$/gm, " ");
+  const out: string[] = [];
+  for (const slug of terms) {
+    if (own.has(slug) || slug.length < 4) continue;
+    const words = slug.replace(/-/g, " ");
+    const re = new RegExp(`\\b${words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(s|es)?\\b`, "i");
+    if (re.test(text) && !new RegExp(`\\{#${slug}\\}|:(refterm|defterm)\\[${words}`, "i").test(md)) out.push(slug);
+  }
+  return out;
+}
+
+/** Mentions of another volume by name ("the analysis volume") in a sentence that does not link it. */
+export function unlinkedVolumeMentions(md: string, volumes: Map<string, string>, self: string): string[] {
+  const out: string[] = [];
+  for (const para of paragraphs(md))
+    for (const s of sentences(para))
+      for (const [slug, title] of volumes) {
+        if (slug === self || !title) continue;
+        const re = new RegExp(`\\b${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} volume\\b`, "i");
+        if (re.test(s) && !s.includes(`](../${slug}/`)) out.push(`mentions the ${title} volume without linking it: "${s.trim().slice(0, 120)}"`);
+      }
+  return out;
+}
+
 function chapterTitle(ts: string): string {
   return readFileSync(ts, "utf8").match(/title\s*:\s*"([^"]*)"/)?.[1] ?? "";
 }
@@ -133,6 +183,13 @@ export function judgeVolume(repo: string, folio: string): Finding[] {
   const add = (check: string, file: string, problem: string, severity: Severity = "fail") =>
     out.push({ check, severity, file: relative(repo, file), problem });
 
+  const terms = glossaryOf(dirname(root));
+  const volTitles = new Map<string, string>();
+  for (const v of volumes) {
+    const m = join(dirname(root), v, `${v}.ts`);
+    if (existsSync(m)) volTitles.set(v, (readFileSync(m, "utf8").match(/title\s*:\s*"([^"]*)"/)?.[1] ?? "").toLowerCase());
+  }
+  const self = basename(root);
   for (const ch of chaptersOf(root).sort()) {
     const dir = dirname(ch);
     const sections: Section[] = readChapter(ch);
@@ -167,6 +224,13 @@ export function judgeVolume(repo: string, folio: string): Finding[] {
           continue;
         }
         for (const b of bareCitations(it.md)) add("bare-citation", file, b);
+        for (const b of unlinkedVolumeMentions(it.md, volTitles, self)) add("volume-cross-reference", file, b);
+        if (it.kind !== "proof") {
+          const tsf = join(dir, `${it.name}.ts`);
+          const own = new Set<string>([...(existsSync(tsf) ? readFileSync(tsf, "utf8") : "").matchAll(/["']?defines["']?\s*:\s*\[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/["']([^"']+)["']/g)].map((t) => t[1])));
+          const un = unlinkedTerms(it.md, terms.keys(), own);
+          if (un.length) add("glossary-term", file, `defined term(s) used without a glossary link: ${un.slice(0, 12).join(", ")}${un.length > 12 ? ` … (${un.length})` : ""}`);
+        }
         if (!["proof"].includes(it.kind)) {
           for (const para of paragraphs(it.md)) {
             if (para.startsWith("|") || para.startsWith("*Lean:*") || para.startsWith("*Source:*")) continue;
