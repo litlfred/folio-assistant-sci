@@ -6,6 +6,8 @@ description: >
   tools are operational. Handles sandboxed/cloud environments where downloads
   may be restricted.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean Environment Setup

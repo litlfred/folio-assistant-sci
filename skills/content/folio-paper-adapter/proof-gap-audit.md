@@ -7,6 +7,8 @@ description: >
   and inter-proof gaps (missing bridging lemmas, broken chains of
   implication, unstated propositions needed to tie results together).
 allowed-tools: Read Grep Glob Bash Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Proof Gap Audit

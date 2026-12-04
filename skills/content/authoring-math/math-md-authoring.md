@@ -4,6 +4,8 @@ description: >-
   The math half of the harness's md-authoring: display and inline math,
   KaTeX limits, math in titles and table cells, and what the LaTeX pipeline
   does with tables, for a paper folio's .md blocks.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Math markdown authoring

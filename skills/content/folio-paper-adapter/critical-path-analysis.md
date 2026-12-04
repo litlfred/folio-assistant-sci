@@ -7,6 +7,8 @@ description: >
   context review" — classifying each result by whether its statement, proof,
   or both require specialisation assumptions.
 allowed-tools: Read Edit Write Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Critical Path Analysis & Context Review

@@ -4,6 +4,8 @@ description: >-
   The math half of the harness's readability-editing: math-specific style
   checks, the blueprint and formal-proof index cross-checks, and the
   mandatory TeX snippet validation after editing a paper folio's blocks.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Math readability editing

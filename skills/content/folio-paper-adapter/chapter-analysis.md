@@ -6,6 +6,8 @@ description: >
   missing glossary terms, writes comprehensive Lean stubs using mathlib, and
   proves limiting-case and structural theorems where possible.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Chapter Analysis & Formalization

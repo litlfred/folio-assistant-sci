@@ -4,6 +4,8 @@ description: >-
   The paper half of core's glossary-build: the typeset glossary chapter, the
   defined-term markers in `.tex`, and the formal synonyms module a paper with
   a Lean pipeline regenerates from `glossary.json`.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Paper glossary build

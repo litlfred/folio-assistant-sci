@@ -6,6 +6,8 @@ description: >
   instrumented project routine. Reduce words to normal form with
   step-by-step logging, extract invariants, and emit witness JSON.
 allowed-tools: Read Edit Bash Grep Glob Write Agent AskUserQuestion
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
 ---
 
 # Gröbner Basis Skill

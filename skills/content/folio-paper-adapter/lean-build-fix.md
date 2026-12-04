@@ -5,6 +5,8 @@ description: >
   passes cleanly. Uses MCP diagnostics when available, falls back to
   parsing lake build output.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean Build Fix Skill

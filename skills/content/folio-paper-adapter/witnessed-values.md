@@ -1,5 +1,7 @@
 ---
 name: witnessed-values
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json
 ---
 
 # Witnessed Values Skill

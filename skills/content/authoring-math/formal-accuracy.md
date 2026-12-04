@@ -5,6 +5,8 @@ description: >-
   harness's scientific-accuracy review: the consequence-versus-axiom audit,
   formal cross-references, and validation across the .ts / .md / formal
   triple.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Formal accuracy

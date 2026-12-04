@@ -5,6 +5,8 @@ description: >
   Builds a paper folio's PDF locally in the workspace — the monolithic
   PDF plus split per-chapter PDFs.
 allowed-tools: Bash AskUserQuestion run_command
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # /build-pdf

@@ -4,6 +4,8 @@ description: >-
   The paper-folio half of the harness's content-test: run Lean proof
   verification and LaTeX compilation, dispatch the repo's Lean CI, and check
   how much of the corpus a Lake build reaches before reading its numbers.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Lean content test

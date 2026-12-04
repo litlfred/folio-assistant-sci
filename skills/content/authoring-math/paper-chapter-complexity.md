@@ -5,6 +5,8 @@ description: >-
   block-density skills: the mathematical block-kind classifier for logical vs.
   storytelling backward edges, cross-paper uses[] filtering, and table-extraction
   and density rules for formal statement blocks.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Paper chapter complexity and block density

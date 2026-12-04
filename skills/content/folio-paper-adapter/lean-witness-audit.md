@@ -6,6 +6,8 @@ description: >
   paper notation, link to a content block, and emit Lean-compatible declarations.
   Detects staleness via script content hash and git commit SHA.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Lean Witness Audit Skill
