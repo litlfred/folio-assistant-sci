@@ -7,8 +7,6 @@ compatibility: Analytical guidance needs no network. Optional figures via the sc
 metadata:
   version: "1.3"
   skill-author: K-Dense Inc.
-input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
-output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Scientific Critical Thinking
