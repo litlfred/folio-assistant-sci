@@ -271,7 +271,7 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
 10. **Translate** from the English narration (the source text), through the
     harness's translation round trip (forward translation, back-translation,
     adjudication). A source document in another language is cited in that
-   language.
+    language.
 
 ## Anti-patterns
 
