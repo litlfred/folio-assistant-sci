@@ -4,7 +4,7 @@
 
 # sci-processes
 
-The BPMN and DMN this layer OWNS: the paper's content processes, grouped by concern exactly as the harness groups its own (`processes/<group>/`, a DMN in `processes/<group>/decisions/`). `content/atomic-mass-drift-check.bpmn`, `content/lean-docs-publish.bpmn` and `content/formalized-publication-authoring.bpmn`. They name Lean and paper skills that live here, which cat-harness cannot reach. Their calls and skill refs that stay generic point DOWN through core to the harness. `authoring-a-paper.bpmn` and its `lean-build-gate.dmn` run on the work plan, so they moved to the opt-in `collab/` sub-graph (owner, 2026-11-13).
+The BPMN and DMN this layer OWNS: the paper's content processes, grouped by concern exactly as the harness groups its own (`processes/<group>/`, a DMN in `processes/<group>/decisions/`). `content/atomic-mass-drift-check.bpmn`, `content/lean-docs-publish.bpmn`, `content/formalized-publication-authoring.bpmn`, and `content/formalise-literature-result.bpmn` with its sub-process `content/generalise-literature-result.bpmn` (one result of a published paper to a Lean declaration with a round-trip verdict, owner 2026-11-25), plus the processes added since. They name Lean and paper skills that live here, which cat-harness cannot reach. Their calls and skill refs that stay generic point DOWN through core to the harness. `authoring-a-paper.bpmn` and its `lean-build-gate.dmn` run on the work plan, so they moved to the opt-in `collab/` sub-graph (owner, 2026-11-13).
 
 Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `sci-processes`, holding `processes`.
 
