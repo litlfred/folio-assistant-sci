@@ -78,6 +78,9 @@ describe("the pieces", () => {
   test("layoutShimKeyedOnRailOnce", () => {
     const once = withRailOffset(page("x"));
     expect(once).toContain("body:has(nav.fa-nav)>nav.nav");
+    // The offset follows the rail's width at each size, never a fixed 56 px.
+    expect(once).toContain("var(--fa-nav-w,264px)");
+    expect(once).not.toContain("56px");
     expect(withRailOffset(once)).toBe(once);
   });
 
