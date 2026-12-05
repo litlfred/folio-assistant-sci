@@ -129,6 +129,29 @@
       ]
     },
     {
+      "key": "erratum-pair",
+      "label": "An erratum is formalised as a pair, the printed statement kept",
+      "conformance": "SHALL",
+      "requirement": "When a paper ingested into Lean states something this edition corrects, the Lean SHALL hold both the statement as printed, closed by sorry with a -- Ref: line and an -- Erratum: <id> line and marked `Erratum: <id> (as printed)`, and the corrected statement, proved with no sorry and marked `Erratum: <id> (corrected)`. The printed statement SHALL NOT be deleted or silently corrected. A counterexample SHALL be a sorry-free declaration marked `Erratum: <id> (refutes printed)`. The mechanical checks SHALL run before the author adjudicates (process Process_PaperErratumFormalisation; skill paper-importer, Phase 4b).",
+      "successCriteria": [
+        {
+          "key": "erratum-pairs-clean",
+          "criterion": "erratum-pairs --lean <package> --folio <paper> exits 0: every erratum id the paper's Lean or its errata chapter names has its as-printed declaration (sorry, Ref and Erratum lines) and its corrected declaration (no sorry).",
+          "verification": "test"
+        },
+        {
+          "key": "corrected-axioms-clean",
+          "criterion": "#print axioms on every corrected and refuting declaration lists no sorryAx.",
+          "verification": "test"
+        },
+        {
+          "key": "ruling-recorded",
+          "criterion": "Each settled erratum names the author's ruling and its date in the errata list and in the as-printed declaration's doc comment.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
       "key": "conditional-admission",
       "label": "When a model variant may be shown as Conditional",
       "conformance": "MAY",

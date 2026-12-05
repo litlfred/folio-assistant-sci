@@ -45,6 +45,12 @@ declaration name, root namespace) stays in that folio.
      bibliographic citation (§3). Its derived status is then "stated, not yet
      proved".
    - **Stop and report the gap** in chat.
+
+   One more `sorry` is honest, and only in an ingested paper: the paper's
+   statement **as printed**, kept beside its proved correction when the paper
+   is wrong (an erratum pair, `paper-importer` Phase 4b,
+   `req:math-sci-discipline#erratum-pair`). It carries `-- Ref:` and
+   `-- Erratum: <id>` lines, and `erratum-pairs` checks it.
 2. **An existing `sorry` is not an invitation.** A sorry-free file you touch
    stays sorry-free.
 3. **`sorry` is never a TODO marker.** If the proof is too hard right now,
