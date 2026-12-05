@@ -20,8 +20,8 @@
  * with `--payload` (criterion `lean-narrative-fidelity`).
  *
  * Usage:
- *   bun run lean-narrative-roundtrip.ts --root <lake-root> --folio folio/<slug> [--package mathlib] [--write]
- *   bun run lean-narrative-roundtrip.ts --payload <file.json>
+ *   bun run folio-assistant-sci/scripts/lean-narrative-roundtrip.ts --root <lake-root> --folio folio/<slug> [--package mathlib] [--write]
+ *   bun run folio-assistant-sci/scripts/lean-narrative-roundtrip.ts --payload <file.json>
  *
  * With `--write`, each verdict is written into the block's sidecar under
  * `test/results/block-qa/<folio path>/<root>.qa.json`, criterion
@@ -31,12 +31,20 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSy
 import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
 import { execFileSync } from "node:child_process";
+import { LEAN_DECL_KEYWORDS, LEAN_DECL_MODIFIERS } from "@litlfred/cat-harness-tools/pipeline/lean-lexer.js";
 
 export const CRITERION = "lean-narrative-roundtrip";
 export const FIDELITY = "lean-narrative-fidelity";
 
-const DECL_RE =
-  /^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|public)\s+)*(theorem|lemma|def|abbrev|instance|structure|class|inductive|axiom|opaque|alias)\s+([^\s:({[]+)/;
+/**
+ * A named declaration line. The keywords and modifiers are the shared
+ * lexer's (`lean-lexer.ts`, bean `bqrg`), less `example`, which has no name,
+ * and with `alias`, which names a declaration the narrative may cite.
+ */
+const KEYWORDS = [...LEAN_DECL_KEYWORDS.filter((k) => k !== "example"), "alias"];
+const DECL_RE = new RegExp(
+  `^(?:@\\[[^\\]]*\\]\\s*)*(?:(?:${LEAN_DECL_MODIFIERS.join("|")})\\s+)*(${KEYWORDS.join("|")})\\s+([^\\s:({[]+)`,
+);
 
 /** Every declared fully-qualified name in a directory of Lean source, tracking `namespace … end`. */
 export function declaredNames(files: string[]): Set<string> {

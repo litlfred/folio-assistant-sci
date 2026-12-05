@@ -137,9 +137,9 @@ declaration's page cannot drift. It tries the node, then the module shard and
 signature chunk, says which it is loading, and lists every source with its
 error when none loads.
 
-**Axioms** are not in doc-gen4's data. `lean-axioms.ts --lake-root <dir> --kg
-<viewer> --out axioms.json` runs `#print axioms` for every paged declaration
-with `lake env lean` (it needs the package built; it starts no build), and
+**Axioms** are not in doc-gen4's data.
+`lean-axioms.ts --lake-root <dir> --kg <viewer> --out axioms.json` runs
+`#print axioms` for every paged declaration with `lake env lean` (it needs the package built; it starts no build), and
 `lean-kg-publish.ts --axioms axioms.json` records them; with `--from-kg` the
 store's own `data/axioms.json` is carried. Until then a node says "not
 recorded", never "none". **Cited results** link to the library entry's
@@ -175,6 +175,19 @@ declaration's `coverage.visualiser` names. The site build's own rail pass
 puts the harness rail on the viewer page, so the rail's assets are the site's
 own and nothing extra lands at the site root. With the store not mounted the
 step has nothing to publish and must say so, not succeed quietly.
+
+**One viewer per Lake package, read rather than listed.** A folio with several
+paper packages publishes one sub-KG per package (owner, 2026-11-24) at
+`en/lean/<package>/`. Do not keep that list by hand in the site step: run
+`adapters/paper/lean/lean-subkgs.ts --instance <instance>.json --lakefile
+lakefile.toml --store <store path> --site <site> -- <lean-kg-publish args>`,
+which reads the packages from the root lakefile's local `[[require]]`s and
+each route from the `lean` directory the instance declares at that path.
+`--check` fails, naming the declaration to add, when a package has no viewer;
+put it in the folio's QA so a new paper's Lean cannot ship without one
+(owner, 2026-12-04: "make sure each paper in a repo/folio gets its lean
+visualiser"). A package the store does not yet hold gets a placeholder page
+that says so and links its source; refresh the store (§1, §2) to fill it.
 
 The document site's ∀ panel links each declaration to its page, `<route>/d/<stem>/`
 (else its module page's anchor, `<route>/m/<stem>/#<name>`; an older render,

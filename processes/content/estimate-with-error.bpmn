@@ -94,7 +94,7 @@
     <bpmn:callActivity id="Call_Visual" name="Draw the table from the records" calledElement="Process_VisualComputed">
       <bpmn:documentation>Process_VisualComputed (folio-assistant-core), with the estimate records as the bound inputs: every row shows both axes, and the page links the estimate-status SKOS scheme.</bpmn:documentation>
       <bpmn:extensionElements>
-        <bootstrap.processes:skill ref="visual-computed"/>
+        <bootstrap.processes:skill ref="visual-development"/>
       </bpmn:extensionElements>
       <bpmn:incoming>F6</bpmn:incoming>
       <bpmn:outgoing>F7</bpmn:outgoing>
@@ -103,7 +103,6 @@
       <bpmn:documentation>Read each record&#x27;s basis, hypotheses, selection and witness. Ask the devil&#x27;s-advocate question for every close agreement: was anything chosen because it lands near the measurement?</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="claim-status-discipline"/>
-        <bootstrap.processes:skill ref="devils-advocate-watcher"/>
       </bpmn:extensionElements>
       <bpmn:incoming>F7</bpmn:incoming>
       <bpmn:outgoing>F8</bpmn:outgoing>

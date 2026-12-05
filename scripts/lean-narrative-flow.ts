@@ -30,7 +30,7 @@
  * code is 1 when anything fails.
  *
  * Usage:
- *   bun run lean-narrative-flow.ts --folio folio/<slug> [--repo <root>] [--write]
+ *   bun run folio-assistant-sci/scripts/lean-narrative-flow.ts --folio folio/<slug> [--repo <root>] [--write]
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
