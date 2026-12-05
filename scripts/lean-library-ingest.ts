@@ -22,6 +22,7 @@
 import { readdirSync, readFileSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { execSync } from "node:child_process";
+import { LEAN_DECL_KEYWORDS, LEAN_DECL_MODIFIERS } from "@litlfred/cat-harness-tools/pipeline/lean-lexer.js";
 
 type Decl = { kind: string; name: string; line: number; doc?: string; attrs?: string[] };
 type Module = {
@@ -37,8 +38,15 @@ type Module = {
   decls: Decl[];
 };
 
-const DECL_RE =
-  /^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|public)\s+)*(theorem|lemma|def|abbrev|instance|structure|class|inductive|axiom|opaque)\b\s*([^\s:({[]*)/;
+/**
+ * A declaration line. The keywords and modifiers are the shared lexer's
+ * (`lean-lexer.ts`, bean `bqrg`), less `example`, which has no name to index;
+ * the name may be empty here, so an anonymous `instance` is still a row.
+ */
+const KEYWORDS = LEAN_DECL_KEYWORDS.filter((k) => k !== "example");
+const DECL_RE = new RegExp(
+  `^(?:@\\[[^\\]]*\\]\\s*)*(?:(?:${LEAN_DECL_MODIFIERS.join("|")})\\s+)*(${KEYWORDS.join("|")})\\b\\s*([^\\s:({[]*)`,
+);
 
 export function parseModule(root: string, file: string): Module {
   const src = readFileSync(file, "utf8");

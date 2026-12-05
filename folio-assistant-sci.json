@@ -274,6 +274,9 @@
     {
       "id": "attestations",
       "path": "test/attestations/",
+      "absent": {
+        "reason": "No judgement has been recorded on this layer yet; the first qa-attestations/v1 file creates the directory."
+      },
       "description": "The judgement half of this instance's QA verdicts, kept on main: the `pair_attestations` that were carried inside its `kg-qa/v1` sidecars, one `qa-attestations/v1` file per subject at `kg-qa/<mirrored subject path>.attestations.json`. Schema: cat-harness `schemas/qa-attestations.ts`. dependents: reproduce, for the reason the `qa` entry gives.",
       "graphTypologies": [
         "attestations"

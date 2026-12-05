@@ -40,7 +40,8 @@
       "source": {
         "instance": "litlfred/mathlib4",
         "path": "Mathlib/InformationTheory/Hamming.lean",
-        "quote": "## Main definitions\n\n* `hammingDist x y`: the Hamming distance between `x` and `y`, the number of entries which differ.\n* `hammingNorm x`: the Hamming norm of `x`, the number of non-zero entries."
+        "quote": "## Main definitions\n\n* `hammingDist x y`: the Hamming distance between `x` and `y`, the number of entries which differ.\n* `hammingNorm x`: the Hamming norm of `x`, the number of non-zero entries.",
+        "url": "https://github.com/litlfred/mathlib4/blob/c3e54ab/Mathlib/InformationTheory/Hamming.lean"
       },
       "judgementOnly": true
     },
@@ -55,7 +56,8 @@
       "source": {
         "instance": "litlfred/mathlib4",
         "path": "Mathlib/InformationTheory/Coding/Kraft.lean",
-        "quote": "* `IsPrefixFree.finsetSum_one_div_card_pow_length_le_one`: the Kraft sum of a finite prefix-free\n  code is at most one."
+        "quote": "* `IsPrefixFree.finsetSum_one_div_card_pow_length_le_one`: the Kraft sum of a finite prefix-free\n  code is at most one.",
+        "url": "https://github.com/litlfred/mathlib4/blob/c3e54ab/Mathlib/InformationTheory/Coding/Kraft.lean"
       },
       "judgementOnly": true
     },
@@ -68,7 +70,8 @@
       "source": {
         "instance": "litlfred/mathlib4",
         "path": "Mathlib/InformationTheory/Hamming.lean",
-        "quote": "This is a useful notion in various applications, but in particular it is relevant\nin coding theory, in which it is fundamental for defining the minimum distance of a\ncode."
+        "quote": "This is a useful notion in various applications, but in particular it is relevant\nin coding theory, in which it is fundamental for defining the minimum distance of a\ncode.",
+        "url": "https://github.com/litlfred/mathlib4/blob/c3e54ab/Mathlib/InformationTheory/Hamming.lean"
       },
       "judgementOnly": true
     },
@@ -81,7 +84,8 @@
       "source": {
         "instance": "litlfred/mathlib4",
         "path": "docs/undergrad.yaml",
-        "quote": "# The list of topics was originally gathered from\n# http://media.devenirenseignant.gouv.fr/file/agreg_externe/59/7/p2020_agreg_ext_maths_1107597.pdf"
+        "quote": "# The list of topics was originally gathered from\n# http://media.devenirenseignant.gouv.fr/file/agreg_externe/59/7/p2020_agreg_ext_maths_1107597.pdf",
+        "url": "https://github.com/litlfred/mathlib4/blob/c3e54ab/docs/undergrad.yaml"
       },
       "judgementOnly": true
     },
@@ -96,7 +100,8 @@
       "source": {
         "instance": "litlfred/mathlib4",
         "path": "Mathlib/InformationTheory/KullbackLeibler/ChainRule.lean",
-        "quote": "This version avoids the issue of measurability of the function `x ↦ klDiv (κ x) (η x)`, which is not\nalways guaranteed, and thus holds for all measurable spaces `𝓧` and `𝓨`, without any assumptions."
+        "quote": "This version avoids the issue of measurability of the function `x ↦ klDiv (κ x) (η x)`, which is not\nalways guaranteed, and thus holds for all measurable spaces `𝓧` and `𝓨`, without any assumptions.",
+        "url": "https://github.com/litlfred/mathlib4/blob/c3e54ab/Mathlib/InformationTheory/KullbackLeibler/ChainRule.lean"
       },
       "judgementOnly": true
     },
@@ -109,7 +114,8 @@
       "source": {
         "instance": "litlfred/mathlib4",
         "path": "Mathlib/InformationTheory/Hamming.lean",
-        "quote": "/-- Corresponds to `dist_comm`. -/\ntheorem hammingDist_comm (x y : ∀ i, β i) : hammingDist x y = hammingDist y x := by"
+        "quote": "/-- Corresponds to `dist_comm`. -/\ntheorem hammingDist_comm (x y : ∀ i, β i) : hammingDist x y = hammingDist y x := by",
+        "url": "https://github.com/litlfred/mathlib4/blob/c3e54ab/Mathlib/InformationTheory/Hamming.lean"
       },
       "judgementOnly": true
     },
@@ -122,7 +128,8 @@
       "source": {
         "instance": "litlfred/mathlib4",
         "path": "Mathlib/InformationTheory/KullbackLeibler/ChainRule.lean",
-        "quote": "The main ingredient is the chain rule for Radon-Nikodym derivatives:\n`∂(μ ⊗ₘ κ)/∂(ν ⊗ₘ η) = ∂μ/∂ν * ∂(μ ⊗ₘ κ)/∂(μ ⊗ₘ η)`."
+        "quote": "The main ingredient is the chain rule for Radon-Nikodym derivatives:\n`∂(μ ⊗ₘ κ)/∂(ν ⊗ₘ η) = ∂μ/∂ν * ∂(μ ⊗ₘ κ)/∂(μ ⊗ₘ η)`.",
+        "url": "https://github.com/litlfred/mathlib4/blob/c3e54ab/Mathlib/InformationTheory/KullbackLeibler/ChainRule.lean"
       },
       "judgementOnly": true
     },
@@ -135,7 +142,8 @@
       "source": {
         "instance": "litlfred/mathlib4",
         "path": "Mathlib/InformationTheory/Coding/Kraft.lean",
-        "quote": "## References\n\n* Cover and Thomas, *Elements of Information Theory*, Chapter 5."
+        "quote": "## References\n\n* Cover and Thomas, *Elements of Information Theory*, Chapter 5.",
+        "url": "https://github.com/litlfred/mathlib4/blob/c3e54ab/Mathlib/InformationTheory/Coding/Kraft.lean"
       },
       "judgementOnly": true
     },

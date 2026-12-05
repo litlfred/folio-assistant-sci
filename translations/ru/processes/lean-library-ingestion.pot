@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: lean-library-ingestion\n"
-"POT-Creation-Date: 2026-12-03T17:01:56.922Z\n"
+"POT-Creation-Date: 2026-12-04T20:27:18.471Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: ru\n"
@@ -61,7 +61,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:99
 #. Diagram element documentation
-msgid "Draft each result from its declaration and module docstrings and its formal statement; cite Bourbaki first, as a fair-use excerpt of the specific result in French and English (owner, 2026-12-03), then the module's `[Key2020]` references and other published statements of the same result (`evidence-gathering-and-provenance`); then write the bridging prose that places it in the section `structure.md` assigns. Voices `lean-textbook` and `milnor`. Blocks point `lean.ref` at the library's declarations; nothing is re-formalised."
+msgid "Draft each result from its declaration and module docstrings and its formal statement; cite Bourbaki first, as a fair-use excerpt of the specific result in French and English (owner, 2026-12-03), then the module's `[Key2020]` references and other published statements of the same result (`evidence-gathering-and-provenance`); then weave it into its thread: a paragraph before each definition or theorem saying why it is needed, one after saying what it gives and where it leads, and the modules described in connected sentences, never a bullet list; no section is titled by block kind (owner, 2026-12-04). Voices `lean-textbook` and `milnor`. Blocks point `lean.ref` at the library's declarations; nothing is re-formalised."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:93
@@ -181,7 +181,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:106
 #. Diagram element documentation
-msgid "Tool `lean-narrative-roundtrip`: coverage (every main declaration a module docstring lists is stated or excluded with a reason) and fidelity (every stated result names a `lean.ref` that resolves at the pinned revision and says the same thing). Glossary coverage: every mathematical term the volume uses is a defined term with a `lean.ref`. Verdicts go to each block's `.qa.json` sidecar."
+msgid "Tool `lean-narrative-flow` first: every formal block has explanatory prose (at least 25 words) immediately before and after it, no section groups blocks by kind, no prose block is mostly a list. Then tool `lean-narrative-roundtrip`: coverage (every main declaration a module docstring lists is stated or excluded with a reason) and fidelity (every stated result names a `lean.ref` that resolves at the pinned revision and says the same thing). Glossary coverage: every mathematical term the volume uses is a defined term with a `lean.ref`. Verdicts go to each block's `.qa.json` sidecar."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:13
