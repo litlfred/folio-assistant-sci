@@ -197,10 +197,81 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    bridging paragraph and asks whether it explains the *point* of the
    result it surrounds.
 
-8. **Translate** from the English narration (the source text), through the
-   harness's translation round trip (forward translation, back-translation,
-   adjudication). A source document in another language is cited in that
-   language.
+8. **Cite and link** (owner, 2026-12-04: *"these should be proper
+   references, linked, in side panel"* and *"all content in narrative should
+   have explicit provenance to results in source docs"*):
+   - **Every source is a `\cite`.** A book or paper named in prose is a
+     `\cite[<locator>]{<key>}` whose key is a `folio-reference/v1` CSL-JSON
+     file in the folio's references directory (a directory with
+     `graphTypologies: ["references"]`), so the citation renders linked,
+     author-year, and lists in the block's side panel. Bourbaki first, each
+     French volume paired with its English translation
+     (`\cite{bourbaki-alg,bourbaki-algebra-en}`); EGA and SGA through Numdam
+     and the IHES. Metadata not confirmed against a catalogue is marked
+     unverified in the entry's `note`. An open-access source may be hosted
+     with its URL and licence in `sources`; anything not clearly open access
+     is cited and linked, never hosted, and flagged.
+   - **Every chapter names its source.** Its overview says which work its
+     order of subjects follows, as a citation. "Follows best practice" is not
+     a source: name the textbook.
+   - **Every narrative paragraph has provenance**: a link to the result it
+     discusses (`[title](#thm:…)`), a glossary term (`:refterm`), or a
+     citation. A paragraph that states mathematics with none of them is
+     unsourced.
+   - **Links go through the glossary.** Prose links a module or declaration
+     to its glossary entry or result block, which links on to Lean; prose
+     never links straight to the Lean documentation. Only a formal block's
+     *In Mathlib:* line and the chapter's module table link to Lean.
+   - **The module table has a subject for every module**: the module
+     docstring's title, else one written from what imports it.
+   - **Cross-volume links resolve** to a volume of the folio and land on the
+     chapter or result meant, not on the other volume's front matter. In a
+     branch preview, a volume not rewritten on that branch redirects to its
+     own branch preview (`.github/folio-tools/build-site.sh`).
+   - **Volumes link the volumes they use** (owner, 2026-12-04: *"QA to make
+     sure cross references are there, like link to analysis vol."*). A
+     sentence that sends the reader to another volume ("in the analysis
+     volume") links it, at the chapter or result meant.
+   - **Every term linked to the glossary** (same day: *"also make sure all
+     terms linked to glossary"*). A term some block of the folio `defines`
+     is linked at its first use in each block that does not define it:
+     `:refterm[…]{#slug}` within the volume, or
+     `[…](../<vol>/index.html#term-<slug>)` to another volume's entry. One
+     link per block is enough. Words that are also ordinary prose (field,
+     module, measure, category) are linked too when used in the defined
+     sense; a subject name ("group theory") is not a use of its term.
+   - **No repeated headings**: a section is not titled like its chapter, and
+     a block does not open with its section's title.
+
+9. **QA report** (Tool `lean-volume-qa`). One named check per defect class
+   found in review, one report per volume, one summary across volumes:
+
+   ```sh
+   bun run folio-assistant-sci/scripts/lean-volume-qa.ts --repo . \
+     [--folio folio/<slug> ...] [--site _site] --out _site/en/qa --strict
+   ```
+
+   It writes `<slug>.qa.json` per volume and `summary.json`, `summary.md`
+   and `index.html` (the dashboard page). Checks: `stub-chapter`,
+   `narrative-flow`, `no-source`, `bare-citation`, `provenance`,
+   `blank-subject`, `lean-only-link`, `cross-volume-link`,
+   `volume-cross-reference`, `glossary-term`, `duplicate-heading`, advisory
+   `literature-for-result`; with `--site`,
+   `site-bibliography` and `site-toc-markers`. The chrome checks (rail
+   heading names the library, header `<library>: Vol. <Name>` with the
+   locale picker on the right, one icon opening the combined panel, the
+   sidebar showing the open volume's own contents, rendered Lean following
+   dark and light mode with an indented library tree, no stale preview of
+   another volume) are listed as `manual` and made on the deployed preview
+   with `rendered-verification`. The site build runs the tool and publishes
+   the dashboard with every preview; `--strict` fails the build, so a
+   failing volume neither merges nor deploys. A new defect class found in
+   review becomes a new check here before it is fixed.
+
+10. **Translate** from the English narration (the source text), through the
+    harness's translation round trip (forward translation, back-translation,
+    adjudication). A source document in another language is cited in that
+    language.
 
 ## Anti-patterns
 
@@ -223,3 +294,12 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
     *Examples*), two formal blocks with nothing between them, or a guide to
     the modules written as a bullet list: each reads as an index, not a
     paper (Tool `lean-narrative-flow` fails all three).
+11. A source named in prose without a `\cite`, a chapter that "follows best
+    practice", or a narrative paragraph with no link, glossary term or
+    citation (Tool `lean-volume-qa`: `bare-citation`, `no-source`,
+    `provenance`).
+12. Prose that links straight to Lean documentation, a module-table row with
+    no subject, or a link to another volume's front matter instead of the
+    result meant (`lean-only-link`, `blank-subject`, `cross-volume-link`).
+13. Fixing a defect found in review without first adding the check that
+    would have caught it.

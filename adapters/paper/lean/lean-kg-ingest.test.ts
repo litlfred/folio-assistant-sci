@@ -185,6 +185,14 @@ describe("lean-kg-ingest-paper-links", () => {
     expect([...b.bySource]).toEqual([["folio/paper/ch/sib.lean", { label: "def:sib", md: "paper/ch/sib.md" }]]);
   });
 
+  test("collectContentBlocksReadsJsonStyleKeys", () => {
+    // The mathlib4 volumes write their manifests as JSON inside the builder call.
+    const root = mkdtempSync(join(tmpdir(), "lkg-json-"));
+    mkdirSync(join(root, "v", "ch"), { recursive: true });
+    writeFileSync(join(root, "v", "ch", "def-fderiv.ts"), `export default definition({\n  "label": "def:fderiv",\n  "lean": {\n    "ref": "mathlib:fderiv",\n    "validation": "external"\n  }\n});`);
+    expect(collectContentBlocks(root).byRef.get("fderiv")).toEqual([{ label: "def:fderiv", md: "v/ch/def-fderiv.md" }]);
+  });
+
   test("attachBlocksLinksSiblingAndRefAndMarksTheModule", () => {
     const blocks = collectContentBlocks(tree(), "folio/");
     const graph: Graph = [

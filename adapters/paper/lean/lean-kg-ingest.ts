@@ -199,11 +199,13 @@ export function collectContentBlocks(contentRoot: string, contentPrefix = ""): C
       if (e.isDirectory()) walk(abs);
       else if (e.name.endsWith(".ts")) {
         const src = readFileSync(abs, "utf-8");
-        const label = /\blabel:\s*"([^"]+)"/.exec(src);
+        // A manifest written as a JS object (`label: "x"`) or as JSON inside the
+        // builder call (`"label": "x"`, the mathlib4 volumes): both are read.
+        const label = /(?:\blabel|"label")\s*:\s*"([^"]+)"/.exec(src);
         if (!label) continue;
         const md = relative(contentRoot, abs.replace(/\.ts$/, ".md")).split(sep).join("/");
         const block = { label: label[1]!, md };
-        const ref = /\bref:\s*"[a-z0-9]+:([^"]+)"/.exec(src);
+        const ref = /(?:\bref|"ref")\s*:\s*"[a-z0-9]+:([^"]+)"/.exec(src);
         if (ref) {
           const list = byRef.get(ref[1]!) ?? [];
           list.push(block);
