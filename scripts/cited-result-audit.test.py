@@ -61,7 +61,9 @@ def main() -> int:
     failures: list[str] = []
     with tempfile.TemporaryDirectory() as root:
         write(f"{root}/folio/references/held.json",
-              {"$schema": "folio-reference/v1", "id": "held", "title": "t", "library": {"dir": "library/doc1"}})
+              {"$schema": "folio-reference/v1", "id": "held", "title": "t", "library": {"dir": "library/doc1"},
+               "author": [{"family": "Smith", "given": "A."}], "issued": {"date-parts": [[2024]]},
+               "URL": "https://arxiv.org/abs/2401.01234"})
         write(f"{root}/folio/references/nothold.json", {"$schema": "folio-reference/v1", "id": "nothold", "title": "u"})
         write(f"{root}/library/doc1/candidates.json", {"_schema": "ingest-candidates/v1", "candidates": [
             {"kind": "theorem", "number": "2.1", "statement": "Weyl.", "section_file": "sections/a.md",
@@ -87,6 +89,7 @@ def main() -> int:
         write(f"{root}/folio/paper/y.md", MD)
         res = CRA.audit(root, f"{root}/folio/references", f"{root}/library", [f"{root}/folio"])
         real = CRA.realisations(res, root, CRA.Library(f"{root}/library"), [f"{root}/folio"])
+        attached = CRA.attach_sources(real, CRA.load_references(f"{root}/folio/references"))
     by = {r.get("claim_id") or r.get("doc") or r.get("key"): r for r in res["results"]}
     want = {
         "doc1#theorem:2.1": "defect",        # a sorry carries it
@@ -122,6 +125,10 @@ def main() -> int:
         failures.append(f"the source's statement is quoted beside it: {pent}")
     if res["summary"]["proved"] != 2 or res["summary"]["stated"] != 1:
         failures.append(f"summary: {res['summary']}")
+    want_src = {"title": "t", "reference": "held", "authors": ["A. Smith"], "issued": "2024",
+                "url": "https://arxiv.org/abs/2401.01234"}
+    if attached != 1 or real.get("doc1", {}).get("source") != want_src:
+        failures.append(f"the entry names its source and links to it: {real.get('doc1', {}).get('source')}")
     if failures:
         print("FAIL")
         for f in failures:
