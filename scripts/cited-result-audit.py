@@ -456,6 +456,42 @@ def realisations(res: dict[str, Any], root: str, lib: "Library", scan: list[str]
     return docs
 
 
+def attach_sources(docs: dict[str, dict[str, Any]], refs: dict[str, dict[str, Any]]) -> int:
+    """Give each realisation file its source's attribution: title, authors, venue, year
+    and the URL to read it at, from the folio's reference record (owner, 2026-12-04:
+    "only fair use for lean w/ links back to source"). Returns how many got one."""
+    by_doc: dict[str, tuple[str, dict[str, Any]]] = {}
+    for key, ref in sorted(refs.items()):
+        d = library_doc(ref)
+        if d and d not in by_doc:
+            by_doc[d] = (ref.get("id") or key, ref)
+    n = 0
+    for doc_id, d in docs.items():
+        if doc_id not in by_doc:
+            continue
+        key, ref = by_doc[doc_id]
+        csl = ref.get("csl") if isinstance(ref.get("csl"), dict) else ref
+        title = csl.get("title")
+        if not title:
+            continue
+        src: dict[str, Any] = {"title": title, "reference": key}
+        authors = [" ".join(x for x in (a.get("given"), a.get("family")) if x) or a.get("literal", "")
+                   for a in csl.get("author") or [] if isinstance(a, dict)]
+        if any(authors):
+            src["authors"] = [a for a in authors if a]
+        parts = (csl.get("issued") or {}).get("date-parts") or []
+        if parts and parts[0]:
+            src["issued"] = str(parts[0][0])
+        if csl.get("container-title"):
+            src["container"] = csl["container-title"]
+        url = csl.get("URL") or ref.get("url") or (f"https://doi.org/{csl['DOI']}" if csl.get("DOI") else None)
+        if url:
+            src["url"] = url
+        d["source"] = src
+        n += 1
+    return n
+
+
 def source_pdf(lib: "Library", doc: str, pdf_dir: str | None, fetch_cache: str | None) -> str | None:
     """A PDF of the entry to crop snapshots from: one given (`<pdf_dir>/<doc>.pdf`),
     one the library holds, or (with `fetch_cache`) its open arXiv copy, fetched once."""
@@ -575,6 +611,7 @@ def main(argv: list[str]) -> int:
             k = add_snapshots(docs, Library(a.library or os.path.join(root, "library")), a.realisations,
                               a.realisations_route, a.pdf_dir, a.fetch_open)
             print(f"snapshots: {k} statement(s) cropped from their source", file=sys.stderr)
+        attach_sources(docs, load_references(a.references or os.path.join(root, "folio", "references")))
         n = write_realisations(docs, a.realisations)
         print(f"realisations: {len(n)} library entr(ies) -> {a.realisations}", file=sys.stderr)
     if a.queue:
