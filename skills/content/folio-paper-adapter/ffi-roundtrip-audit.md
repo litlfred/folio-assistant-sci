@@ -7,6 +7,8 @@ description: >
   meaningful fraction of wall time to marshalling + script-side combine
   overhead. Performance-only — no correctness change.
 allowed-tools: Read Bash Grep Glob Edit Write Agent
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # FFI roundtrip audit

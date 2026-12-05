@@ -7,6 +7,8 @@ description: >
   editorial. Use for impact analysis, exposition gaps, and declaration
   ownership.
 allowed-tools: Bash Read
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Lean formal dependency graph

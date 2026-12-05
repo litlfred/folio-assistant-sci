@@ -11,8 +11,8 @@
  * proposal for an author, never a claim about what a proof uses.
  *
  * Usage:
- *   bun run scripts/lean-library-ingest.ts --root <lake-root> --lib <Mathlib/Dir> [--out <dir>] [--exclude Tactic,Util]
- *   bun run scripts/lean-library-ingest.ts --root <lake-root> --lib Mathlib --libraries [--out <dir>]
+ *   bun run folio-assistant-sci/scripts/lean-library-ingest.ts --root <lake-root> --lib <Mathlib/Dir> [--out <dir>] [--exclude Tactic,Util]
+ *   bun run folio-assistant-sci/scripts/lean-library-ingest.ts --root <lake-root> --lib Mathlib --libraries [--out <dir>]
  *
  * Writes `<out>/kg.json` (modules, declarations, edges, provenance) and
  * `<out>/outline.md` (the linearisation). With `--libraries`, treats every
@@ -22,6 +22,7 @@
 import { readdirSync, readFileSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { execSync } from "node:child_process";
+import { LEAN_DECL_KEYWORDS, LEAN_DECL_MODIFIERS } from "@litlfred/cat-harness-tools/pipeline/lean-lexer.js";
 
 type Decl = { kind: string; name: string; line: number; doc?: string; attrs?: string[] };
 type Module = {
@@ -37,8 +38,15 @@ type Module = {
   decls: Decl[];
 };
 
-const DECL_RE =
-  /^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|public)\s+)*(theorem|lemma|def|abbrev|instance|structure|class|inductive|axiom|opaque)\b\s*([^\s:({[]*)/;
+/**
+ * A declaration line. The keywords and modifiers are the shared lexer's
+ * (`lean-lexer.ts`, bean `bqrg`), less `example`, which has no name to index;
+ * the name may be empty here, so an anonymous `instance` is still a row.
+ */
+const KEYWORDS = LEAN_DECL_KEYWORDS.filter((k) => k !== "example");
+const DECL_RE = new RegExp(
+  `^(?:@\\[[^\\]]*\\]\\s*)*(?:(?:${LEAN_DECL_MODIFIERS.join("|")})\\s+)*(${KEYWORDS.join("|")})\\b\\s*([^\\s:({[]*)`,
+);
 
 export function parseModule(root: string, file: string): Module {
   const src = readFileSync(file, "utf8");
@@ -222,7 +230,10 @@ const SUBSECTION_SKIP = /^(main (definitions|results|statements|theorems|declara
 const roman = (n: number) => {
   let r = "";
   for (const [v, t] of [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]] as const)
-    while (n >= v) (r += t), (n -= v);
+    while (n >= v) {
+      r += t;
+      n -= v;
+    }
   return r;
 };
 

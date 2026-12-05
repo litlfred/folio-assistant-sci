@@ -98,20 +98,23 @@ export function shouldDeclineRail(html: string): boolean {
 /**
  * The layout shim a railed doc-gen4 page needs, keyed on the rail being there.
  *
- * The rail is a fixed 56 px column on the left and offsets the page with
- * `body { padding-left: 56px }` (`navbar.css`). doc-gen4 positions its header
- * and its left sidebar (`nav.nav`, which holds the module-tree iframe) with
- * `position: fixed`, which body padding does not move, so without this the
- * rail covers the first 56 px of the sidebar — measured in Chromium on qou's
- * render: rail 0–56 px, doc-gen4 sidebar iframe from 7.8 px.
+ * The rail's width depends on the screen (navbar.css): pinned open at
+ * `--fa-nav-w` (default 264 px) from 1064 px wide, and below that a 44 px
+ * corner button with the body at no inline padding. doc-gen4 positions its
+ * header and its left sidebar (`nav.nav`, which holds the module-tree iframe)
+ * with `position: fixed`, which body padding does not move, so each must be
+ * offset by the rail's width AT THAT SIZE. A single 56 px offset (the rail's
+ * old collapsed width) left the pinned rail covering ~208 px of both.
  *
  * `body:has(nav.fa-nav)`, so a page staged with `--no-rail` and never railed
  * keeps doc-gen4's own layout rather than a gap where a rail would be.
  */
 export const RAIL_OFFSET_STYLE =
   `<style data-lean-render="rail-offset">` +
-  `body:has(nav.fa-nav)>header{left:56px;width:calc(100% - 56px)}` +
-  `body:has(nav.fa-nav)>nav.nav{left:calc(56px + 1ex)}` +
+  `body:has(nav.fa-nav)>header{left:44px;width:calc(100% - 44px)}` +
+  `body:has(nav.fa-nav)>nav.nav{left:1ex}` +
+  `@media(min-width:1064px){body:has(nav.fa-nav)>header{left:var(--fa-nav-w,264px);width:calc(100% - var(--fa-nav-w,264px))}` +
+  `body:has(nav.fa-nav)>nav.nav{left:calc(var(--fa-nav-w,264px) + 1ex)}}` +
   `@media print{body:has(nav.fa-nav)>header{left:0;width:100%}body:has(nav.fa-nav)>nav.nav{left:1ex}}` +
   `</style>`;
 

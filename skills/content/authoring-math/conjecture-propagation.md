@@ -7,6 +7,8 @@ description: >
   dependent conjectures derived from instance binders; carriers must assert
   content; and every remark needs formal backing.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Conjecture propagation and formal backing

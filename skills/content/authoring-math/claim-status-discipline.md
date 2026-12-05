@@ -8,6 +8,8 @@ description: >
   derived decomposition, why a conditional lemma never establishes its
   premise, and checking a claim's arity, not only its topic.
 allowed-tools: Read Grep Glob Bash
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Claim-status discipline: open, refuted, decomposed, established

@@ -5,6 +5,8 @@ description: >
   Agents should consult this when editing content blocks to avoid introducing
   issues and to fix flagged problems efficiently.
 consulted: true
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Rendering Fixes

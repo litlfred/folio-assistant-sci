@@ -12,7 +12,7 @@
  * |---|---|
  * | `index.html` | the home page (config `lean-kg-page`, view `home`); an old `#/m/<Module>[/<decl>]` link redirects to the module page |
  * | `m/<stem>/index.html` | one thin page per module, declaring `data/m/<Module>` (`typeof` `LeanModule`) |
- * | `d/<stem>/index.html` | one thin page per PAGED declaration, declaring `data/d/<stem>` (`LeanDeclaration`) |
+ * | `d/<stem>/index.html` | one thin page per PAGED declaration, declaring itself, `d/<stem>/` (`LeanDeclaration`), the node's IRI |
  * | `data/d/<stem>.jsonld` | the paged declaration's node: the rendered declaration itself, the node the ∀ panel loads |
  *
  * The rendered content is a node of the graph: doc-gen4's signature HTML, the
@@ -257,7 +257,11 @@ export function writePages(o: PagesOptions): PagesReport {
       const up = "../../";
       const node = {
         "@context": { "@vocab": LEAN_NS, lean: LEAN_NS, dcterms: "http://purl.org/dc/terms/" },
-        "@id": ds,
+        // The node's IRI is its page, which the site serves (owner ruling
+        // 2026-11-30, "3A Lean IRI → page"). The bare stem resolved against
+        // this file's URL to data/d/<stem>, a path nothing serves, so every
+        // declaration IRI failed check-site-iris on qou's site.
+        "@id": `${up}d/${ds}/`,
         "@type": "LeanDeclaration",
         name,
         kind: d.kind,
@@ -276,7 +280,7 @@ export function writePages(o: PagesOptions): PagesReport {
       report.nodes++;
       const dir = join(o.dest, "d", ds);
       mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, "index.html"), viewerPage({ title: name, root: "../../", config: { view: "decl", module: m.name, decl: name }, node: { iri: `../../data/d/${ds}`, type: "LeanDeclaration", jsonld: `../../data/d/${ds}.jsonld` } }));
+      writeFileSync(join(dir, "index.html"), viewerPage({ title: name, root: "../../", config: { view: "decl", module: m.name, decl: name }, node: { iri: `../../d/${ds}/`, type: "LeanDeclaration", jsonld: `../../data/d/${ds}.jsonld` } }));
       report.declPages++;
     }
   }

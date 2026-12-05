@@ -8,6 +8,8 @@ description: >
   then a proof (cited-result-escalation). Integrates with proof-writer skills
   so imported theorems can inform and accelerate formalization of the main paper.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: schemas/skills/paper-importer/output.schema.json
 ---
 
 # Paper Importer
@@ -177,6 +179,69 @@ hypothesis linked to the claim node first, a proof as the goal.
 
 `cited-result-audit` reports the rung of every cited result.
 
+### Phase 4b: Errata — the printed statement and its correction, as a pair
+
+Owner, 2026-12-04: *"should do a 'lean statement as is w/ sorry' and updated 'erratum
+statement' that is sorry free/proved"*. Process
+[`paper-erratum-formalisation.bpmn`](../../../processes/content/paper-erratum-formalisation.bpmn)
+(`Process_PaperErratumFormalisation`); requirement `req:math-sci-discipline#erratum-pair`.
+
+When a statement of the paper being formalised does not hold as printed (a counterexample, two
+of its statements disagreeing, a sign or a constant off), its Lean is a **pair**, linked by the
+erratum id of the paper's errata list:
+
+| declaration | doc-comment marker | body | name |
+|---|---|---|---|
+| the statement **as printed**, unchanged in meaning and in the paper's setting | `Erratum: E3.1 (as printed)` | `sorry`, with `-- Ref: [key] Lemma 3.6` and `-- Erratum: E3.1 ...` lines | `<name>_as_printed` |
+| the **corrected** statement: the least change that holds, or the negation when the statement is withdrawn | `Erratum: E3.1 (corrected)` | proved, no `sorry` | `<name>_corrected`, or what it states |
+| optional: a **refutation** of the printed statement (the counterexample) | `Erratum: E3.1 (refutes printed)` | proved, no `sorry` | `<name>_false` |
+
+```lean
+/-- **Lemma 3.6, as printed.** ...
+Erratum: E3.1 (as printed). False: `lemma_3_6_false`. Adjudicated by the author 2026-12-04. -/
+theorem lemma_3_6_as_printed (ξ) (hξ : ξ ∈ ⋀[K]^4 V) : 4 ∣ rankOf K ξ := by
+  -- Ref: [fothleitner2003] Lemma 3.6
+  -- Erratum: E3.1 (as printed). The statement is false; see `lemma_3_6_false`.
+  sorry
+
+/-- **Lemma 3.6, corrected.** ... Erratum: E3.1 (corrected). -/
+theorem lemma_3_6_false : ¬ ∀ ξ, ξ ∈ ⋀[K]^4 V → 4 ∣ rankOf K ξ := ...
+```
+
+Rules:
+
+1. **The printed statement is kept.** Never delete it, never weaken it until it holds, never
+   edit it into the correction. Its `sorry` is the record of what the paper claims, cited by its
+   `-- Ref:`; it is not a gap to fill. This is the one place a `sorry` stands for a claim
+   believed false, and the `-- Erratum:` line says so. (A *cited* result from another paper is
+   different: it is a named hypothesis, Phase 4.)
+2. **The corrected statement is proved.** No `sorry`, and `#print axioms` lists no `sorryAx`.
+3. **A counterexample is a proof.** A refuting declaration states that the printed statement
+   fails and proves it; no measured value enters it.
+4. **The paper shows the pair too.** The block keeps its printed text, then an
+   `Erratum <id>` blockquote, then a `Corrected ... (this edition, erratum <id>)` section. The
+   errata chapter lists the erratum (marked *proposed*, then *settled* with the ruling) and holds
+   a remark `Erratum <id>, formalised`, tagged `erratum` and `lean`, interpreting the block, whose
+   `lean.ref` is the corrected declaration and whose text names all of the pair. In the Lean
+   viewer the pair sits side by side in the module, found by its erratum id.
+5. **Mechanical checks run before the author rules**, and again at merge:
+   `erratum-pairs --lean <package> --folio <paper>` (every erratum a pair; the printed one
+   `sorry` with its `Ref` and `Erratum` lines; the corrected and refuting ones without `sorry`),
+   lean-direct on each changed file (`-DautoImplicit=false -s 65536`), `#print axioms` on the
+   corrected and refuting declarations, and the folio validator. The report goes to the author
+   with the pair.
+6. **The author rules** (`Process_Adjudication`): false as stated, which of two statements is
+   right, or no erratum. Record the ruling, with its date, in the errata list (*settled*), in the
+   as-printed doc comment, in the folio's owner rulings, and on the issue. A ruling that changes
+   the correction sends the pair back to step 2.
+7. **An erratum with no Lean statement** (a misdated reference, a missing citation) stays a
+   prose erratum; it needs no pair. Its remark has no `lean` tag, so `erratum-pairs --folio`
+   does not ask for one.
+
+The output contract records each pair: `errata[]` in
+[`output.schema.json`](../../../schemas/skills/paper-importer/output.schema.json) (id, block,
+as-printed and corrected refs, refutation, status, ruling, checks).
+
 ### Phase 5: Todo Suggestions (NOT Auto-Created)
 
 The importer **suggests** todos to the user but does NOT create them
@@ -336,6 +401,9 @@ Before completing an import:
 - [ ] Any `.lean` statement of a cited result is a named hypothesis or a
       theorem whose doc comment says `Cited result: <claim id>` — no `sorry`,
       no `axiom` ([`cited-result-escalation`](cited-result-escalation.md))
+- [ ] Every erratum the Lean formalises is a pair: the as-printed statement kept with `sorry`,
+      `-- Ref:` and `-- Erratum:` lines, the corrected one proved (Phase 4b); `erratum-pairs`
+      exits 0 and was RUN before the author ruled
 - [ ] `.ts` manifests have `lean.ref` URI set for definition blocks
 - [ ] Todo suggestions presented to user (NOT auto-created)
 - [ ] Chapter manifest references all blocks in order

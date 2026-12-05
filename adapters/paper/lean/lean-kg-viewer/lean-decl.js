@@ -110,7 +110,7 @@
     try {
       var u = new URL(url, base || location.href);
       return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
-    } catch (e) { return null; }
+    } catch { return null; }
   }
   /** Resolve every link inside `node` against `base`; a link that does not resolve to http(s) loses its href. */
   function resolveLinks(node, base) {

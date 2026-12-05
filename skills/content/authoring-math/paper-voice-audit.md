@@ -5,6 +5,8 @@ description: >-
   one-voice-integration-watcher, and one-voice-style-guide: scholarly voice
   across proof bodies, pdflatex Unicode crash remediation, mathematical hedging
   patterns, conditional-theorem banners, and paper watcher triggers.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Paper voice audit and watcher rules
@@ -43,6 +45,27 @@ these paper-specific rules alongside them (and alongside
 - **Category J — Precision propositions.** Empirical-fit phrasing (`within X%`,
   `matches to Y ppm`) is removed from published blocks unless the block itself
   is a `proposition` whose formal statement establishes a precision bound.
+- **Category L — Timeless present: never narrate older/superseded failures of
+  the current paper (external literature distinct).** A published monograph is
+  written in the timeless present about **the current model** and its **current
+  live comparison with experiment** (including live open discrepancies of the
+  current model). Never narrate the authors' discarded prototypes, deprecated
+  internal approximations, or superseded failures of the current work inside
+  `.md` prose or key-results summaries:
+  - **Forbidden (One-Voice failure):** *"reproduces binding to $4.8\%$,
+    improving on an earlier one-dimensional chain that under-predicted heavy
+    binding by $69\%$"*, *"replaces an earlier two-parameter ansatz"*, *"the
+    older relation in this model"*, *"an earlier version of this paper assumed
+    ..."*. Strip the self-revision clause from `.md` prose and move any needed
+    provenance note to `.ts` `authorNotes`, commit messages, or audit logs.
+  - **Permitted (External literature contrast in remarks):** Contrasting the
+    live construction with **external** published models or historical failures
+    in the literature (for example, Kelvin's 1867 vortex-atom instability
+    `\cite{thomson1867vortexatoms}`, Bethe–Weizsäcker liquid-drop fits, or
+    Doplicher–Haag–Roberts symmetric categories
+    `\cite{doplicher-haag-roberts1971}`) is legitimate scholarly context and
+    belongs in `remark` blocks or literature-comparison prose with explicit
+    `\cite{...}` attribution.
 - **Kickbacks and proof trimming.** In expository proofs, phrases like "We have
   shown…" or "It remains to verify…" that serve as proof structure require
   author judgement rather than mechanical deletion. For proofs containing genuine

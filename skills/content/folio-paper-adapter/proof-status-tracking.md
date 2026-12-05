@@ -5,6 +5,8 @@ description: >
   review records, and LaTeX-to-Lean linkages.  Generate status dashboards
   and enforce review policies.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Proof Status Tracking

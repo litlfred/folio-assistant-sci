@@ -27,7 +27,11 @@ was read from. This file does not restate them; it says how to use them.
 2. For each section, read the module docstring first, then the declaration
    docstrings, then the formal statements. The docstrings are provenance for
    the prose; the formal statements are what the prose must agree with.
-3. Read the two `counterintuitive` rules before drafting: identifiers belong in
+3. Weave: never two formal blocks in a row. Each definition and theorem
+   sits between a paragraph saying why it is needed and one saying what it
+   gives and where it leads; modules are described in sentences, not
+   bullets. Tool `lean-narrative-flow` checks the shape.
+4. Read the two `counterintuitive` rules before drafting: identifiers belong in
    source lines, and implementation belongs in formalisation asides.
 
 ## Review and QC
@@ -35,7 +39,8 @@ was read from. This file does not restate them; it says how to use them.
 A finding is upheld by opening the cited file at the cited revision. Round-trip
 QA for this voice is the `lean-narrative-roundtrip` check described in
 [`lean-library-ingestion`](../../lean/lean-library-ingestion.md): every stated
-result resolves to a declaration, and every main declaration is stated.
+result resolves to a declaration, and every main declaration is stated; and
+`lean-narrative-flow`: every formal block is bracketed by explanation.
 
 ## Translation
 

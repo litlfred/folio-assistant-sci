@@ -23,6 +23,7 @@
     "schemas/conjecture-register.ts",
     "schemas/editor-checker.ts",
     "schemas/mathpaper-vocabulary.ts",
+    "schemas/model-estimate.ts",
     "schemas/precision-scalar.ts"
   ]
 }
