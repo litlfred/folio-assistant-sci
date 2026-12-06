@@ -61,7 +61,7 @@ bun run folio-assistant-sci/pipeline/codata-ingest.ts \
 `https://physics.nist.gov/cuu/Constants/Table/allascii.txt`. When the publisher
 is unreachable, a verbatim copy from a named, versioned distribution is
 acceptable **if `--obtained-from` says so**. The CODATA 2022 entry here was
-built from SciPy 1.17.1's `scipy/constants/_codata.py` (`txt2022`), because
+built from SciPy 1.18.1's `scipy/constants/_codata.py` (`txt2022`), because
 `physics.nist.gov` is blocked by this environment's network policy; the entry
 says exactly that. Never record the publisher as where you got it from when you
 did not.
@@ -81,10 +81,23 @@ did not.
 - **Licence: record what you know.** `unknown` with the places searched is a
   finding; an absent record is a gap; a guessed `stated` is worse than both.
 
+## Instances and the general process
+
+This skill is the dataset instance of `remote-data-access`: that skill and
+its schema (`folio-remote-access/v1`) govern fetching, route, hash, terms,
+format declaration, selection and checks. The three tables here:
+
+| entry | source format | route | selection |
+|---|---|---|---|
+| `codata-2018`, `codata-2022` | `fixed-width` (NIST allascii) | SciPy 1.18.1 `_codata.py` embed | all rows |
+| `ame-2020` | `fixed-width` (`mass_1.mas20.txt`, Fortran format in the record) | file committed at `library/mass_1.mas20.txt`, from the IAEA AMDC | all 3558 rows |
+| `pdg-2024` | `sqlite` (`pdg.sqlite`) | PyPI `pdg==0.1.4` | SQL: 936 summary-table masses, widths, lifetimes |
+
 ## Known limits
 
-- Only NIST's fixed-width `allascii` format is parsed. AME and PDG tables need
-  their own parsers; the entry shape and the address rule stay the same.
+- `codata-ingest.ts` parses only NIST's fixed-width `allascii` format. AME
+  and PDG are parsed by qou's `scripts/ingest-reference-datasets.py`, with the
+  same entry shape and address rule.
 - The raw source text is identified by sha256, not committed: re-fetch it from
   `primaryUrl` (or the named distribution) to verify.
 - The tabular rung still records no cells for other datasets; `values.json` is
