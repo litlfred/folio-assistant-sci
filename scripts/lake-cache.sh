@@ -526,12 +526,40 @@ Known packages: $(cmd_list_names | tr '\n' ' ')"
   # surfacing as `gzip: not in gzip format`, i.e. exactly like a corrupt
   # cache. This is the race the old copy-paste recipe warned about and
   # could not actually prevent.
+  #
+  # Look the branch up first, and keep git's error. `ls-remote --exit-code`
+  # returns 2 for "no such ref" and something else for "could not ask"
+  # (network, auth). Until 2026-12-07 this ran `git fetch ... 2>/dev/null`
+  # and printed "not found on origin" for ANY failure, so a lock held by a
+  # concurrent fetch, a network error or a full disk all read as a missing
+  # branch (same defect as litlfred/qou#10987, fixed there in #10989).
   git update-ref -d "$PRIVATE_REF" 2>/dev/null || true
-  if ! git fetch --depth=1 origin "+$br:$PRIVATE_REF" 2>/dev/null; then
+  local lookup_err lookup_rc
+  lookup_err=$(git ls-remote --exit-code --heads origin "$br" 2>&1 >/dev/null)
+  lookup_rc=$?
+  if [ "$lookup_rc" -eq 2 ]; then
     warn "cache branch '$br' not found on origin."
     info "Available: $(cmd_list_names | tr '\n' ' ')"
     info "A build is required. Afterwards run: $PROG seed"
     return 1
+  elif [ "$lookup_rc" -ne 0 ]; then
+    warn "could not look up '$br' on origin (git ls-remote exit $lookup_rc):"
+    printf '%s\n' "$lookup_err" | sed 's/^/    /' >&2
+    return 2
+  fi
+  # The branch exists, so a fetch failure is a lock, the network or the
+  # disk: retry once, then print git's own words, which name the fix.
+  local fetch_err="" attempt
+  for attempt in 1 2; do
+    if fetch_err=$(git fetch --depth=1 origin "+$br:$PRIVATE_REF" 2>&1); then
+      fetch_err=""; break
+    fi
+    [ "$attempt" = 1 ] && sleep 10
+  done
+  if [ -n "$fetch_err" ]; then
+    warn "cache branch '$br' exists on origin, but fetching it failed:"
+    printf '%s\n' "$fetch_err" | sed 's/^/    /' >&2
+    return 2
   fi
 
   local tmp; tmp=$(mktemp -d) || die "mktemp failed"
