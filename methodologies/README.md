@@ -7,7 +7,7 @@ generated: "scripts/subgraph-readmes.ts of the bootstrap toolset (https://github
 
 # sci-methodologies
 
-The methodologies this layer adopts from its own library: external, named methods for authoring, refereeing, and formalising mathematics in Lean (`knuth-mathematical-writing`, `blueprint-driven-formalization`, `process-driven-autoformalization`, and `bidirectional-agentic-autoformalization`). A method belongs to the layer whose job it describes (`methodology-adoption` §4), so these sit apart from cat-harness's and core's methodologies. Each node renders the METHOD and states where the rendering stops; the paper's tools and numbers are not adopted.
+The methodologies this layer adopts from its own library: external, named methods for authoring, refereeing, and formalising mathematics in Lean (`knuth-mathematical-writing`, `trent-mathematical-writing`, `blueprint-driven-formalization`, `process-driven-autoformalization`, and `bidirectional-agentic-autoformalization`). A method belongs to the layer whose job it describes (`methodology-adoption` §4), so these sit apart from cat-harness's and core's methodologies. Each node renders the METHOD and states where the rendering stops; the paper's tools and numbers are not adopted.
 
 Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `sci-methodologies`, holding `methodology`.
 
@@ -20,5 +20,7 @@ Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `sci-methodologie
 | [`knuth-mathematical-writing.md`](knuth-mathematical-writing.md) | Knuth–Larrabee–Roberts mathematical writing |  |
 | [`knuth-mathematical-writing.prov.jsonld`](knuth-mathematical-writing.prov.jsonld) | data |  |
 | [`process-driven-autoformalization.md`](process-driven-autoformalization.md) | [Process](https://litlfred.github.io/bootstrap/schemas/#process)-driven autoformalization |  |
+| [`trent-mathematical-writing.md`](trent-mathematical-writing.md) | Trent University mathematical writing |  |
+| [`trent-mathematical-writing.prov.jsonld`](trent-mathematical-writing.prov.jsonld) | data |  |
 
 <!-- kg:subgraph:end -->

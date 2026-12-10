@@ -15,7 +15,13 @@
           "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/knuth-larrabee-roberts-1988-mathematical-writing"
         },
         {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/trent-university-2003-how-to-write-mathematics"
+        },
+        {
           "@id": "methodologies/knuth-mathematical-writing.md"
+        },
+        {
+          "@id": "methodologies/trent-mathematical-writing.md"
         }
       ],
       "prov:wasInfluencedBy": [
@@ -32,7 +38,7 @@
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "owner-decision",
       "cat-harness:section": "(top of file)",
-      "prov:value": "Created 2026-12-09 per owner directive to ingest Knuth mathematical writing style as a first-class `folio-voice-skill/v1` authoring voice (`provenance: \"evidence\"`), citing verbatim passages from `library/knuth-larrabee-roberts-1988-mathematical-writing` (§1 pp. 1–4 and §20 p. 40) and designed to overlay orthogonally alongside `milnor`.",
+      "prov:value": "Created 2026-12-09 per owner directive to ingest Knuth mathematical writing style and the companion Trent University mathematical writing guide as a first-class `folio-voice-skill/v1` authoring voice (`provenance: \"evidence\"`), citing verbatim passages from `library/knuth-larrabee-roberts-1988-mathematical-writing` (rules K1–K16, §1 pp. 1–4 and §20 p. 40) and `library/trent-university-2003-how-to-write-mathematics` (rules K17–K20, pp. 1–5) and designed to overlay orthogonally alongside `milnor`.",
       "cat-harness:refs": [
         "STAN-CS-88-1193",
         "2026-12-09"

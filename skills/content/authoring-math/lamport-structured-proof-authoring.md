@@ -8,6 +8,7 @@ description: >-
   a Lean 4 `have`/`calc` tree, or repairing proof-completeness gaps.
 uses-methodology:
   - knuth-mathematical-writing
+  - trent-mathematical-writing
 allowed-tools: Read Edit Bash Grep Glob
 input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
 output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
@@ -16,10 +17,12 @@ output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/fin
 # Lamport structured proof authoring
 
 Applies Herb Wilf's *two-extremes* diagnosis (`STAN-CS-88-1193` §27–§29,
-pp. 59–66) and Leslie Lamport's *hierarchical statement–reason proof method* and
-*unnecessary-prose trimming* (§31–§33, pp. 69–78), together with Knuth's
-partial-order dependency rule (§38, p. 93), to construct rigorous, readable
-proof blocks whose logical spine aligns one-to-one with Lean 4 tactic trees.
+pp. 59–66), Leslie Lamport's *hierarchical statement–reason proof method* and
+*unnecessary-prose trimming* (§31–§33, pp. 69–78), Knuth's partial-order
+dependency rule (§38, p. 93), and the Trent University *intuition-pump* and
+*anti-"abracadabra" subroutine-module* principles (*How to write mathematics*,
+2003, pp. 2–3) to construct rigorous, readable proof blocks whose logical spine
+aligns one-to-one with Lean 4 tactic trees.
 
 ## 1. Why linear proof paragraphs hide bugs
 
@@ -33,13 +36,17 @@ showing the macro-bridge that makes the calculation sufficient.
 
 ## 2. Three-step structured proof workflow
 
-### Step 1 — State the top-level proof strategy first
+### Step 1 — Open with a low-notation intuition pump and forbid "abracadabra" modules
 
 Open every non-trivial proof by naming what intermediate object or decomposition
-will be established and why that closes the theorem (harmonizing Wilf §27 with
+will be established and why that closes the theorem — giving a brief,
+low-notation **intuition pump** (Trent p. 3, explicitly noting any boundary
+technicality simplified in the sketch; harmonizing Wilf §27 with
 [`milnor-exposition-standard`](milnor-exposition-standard.md) **H6: Strategy
-before execution**). Never open directly with a cold algebraic identity whose
-destination arrives only on the last line.
+before execution**). Never use the **"abracadabra" style** (Trent pp. 2–3, K19)
+of presenting twenty lines of unmotivated technicalities and revealing only on
+the last line what claim they were proving; open every subroutine proof module
+with its explicit claim (`Claim 1` $\supset$ `Claim 1.1`, `Claim 1.2`).
 
 ### Step 2 — Build the `<k>m` statement–reason skeleton (aligned with Lean 4)
 

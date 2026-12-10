@@ -25,5 +25,6 @@ Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `library`, holdin
 | [`codata-2022/`](codata-2022/README.md) | _No disposition is recorded for `codata-2022`._ _(from `README.md`)_ | |
 | [`knuth-larrabee-roberts-1988-mathematical-writing/`](knuth-larrabee-roberts-1988-mathematical-writing/README.md) | proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean _(from `README.md`)_ | |
 | [`milnorlink/`](milnorlink/README.md) | ingested source material — attributed to its document, not folio content _(from `README.md`)_ | |
+| [`trent-university-2003-how-to-write-mathematics/`](trent-university-2003-how-to-write-mathematics/README.md) | ingested source material — attributed to its document, not folio content _(from `README.md`)_ | |
 
 <!-- kg:subgraph:end -->

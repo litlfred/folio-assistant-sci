@@ -1,12 +1,23 @@
 {
   "$schema": "folio-image-verdicts/v1",
-  "_comment": "Bean d5f1. One agent's INSPECTION of every extracted image, as data rather than code, so the judgement can be reviewed line by line and re-run. `saw` is the REASON for the role, not the description; `draft` is the description. Every entry here was produced by looking at the image. Applied by scripts/apply-image-verdicts.ts, which writes an `inspection` basis naming this agent and leaves every narrative in `draft` — only a human may confirm one (schemas/narrative.ts). SPLIT 2026-09-20 (bean frs5): this file judged documents that now live in TWO libraries, so it became two files, each beside the documents it judges. A single verdict file spanning libraries is how one library's judgement comes to rewrite another's `images.json` -- `apply-image-verdicts` resolves each document against the library its verdict file is IN, and could not do that from one shared file. Nothing was re-judged: every verdict below is byte-identical to the one it was split from, and `inspected_by`/`inspected_at` are carried over unchanged because the inspection they record actually happened, once, before the split. ADDED 2026-09-29: verdicts for arxiv-2601.22554v1, arxiv-2406.01940v2 and arxiv-2602.16554v1, each produced by opening the image. The file-level `inspected_at` still names the milnorlink inspection because the schema carries one date per file; the three arXiv documents were inspected on 2026-09-29, and this sentence is where that is recorded rather than restamping milnorlink's date. ADDED 2026-10-12 (owner ruling 2026-10-12, litlfred/qou#7735): verdicts for arxiv-2003.08005v1, arxiv-2512.09874v3 and arxiv-2604.00554v1, 34 images, all `figure`. Carried byte-for-byte from litlfred/qou library/image-verdicts.json at commit 2bd612e3ef (PR litlfred/qou#7608, bean qou-v9av), where each was produced by an agent (claude-opus-5-5) opening the image on 2026-10-11; nothing was re-judged here. As with the 2026-09-29 additions, the file-level `inspected_by`/`inspected_at` still name the milnorlink inspection, and this sentence is where the later inspection is recorded.",
+  "_comment": "Bean d5f1. One agent's INSPECTION of every extracted image, as data rather than code, so the judgement can be reviewed line by line and re-run. `saw` is the REASON for the role, not the description; `draft` is the description. Every entry here was produced by looking at the image. Applied by scripts/apply-image-verdicts.ts, which writes an `inspection` basis naming this agent and leaves every narrative in `draft` — only a human may confirm one (schemas/narrative.ts). SPLIT 2026-09-20 (bean frs5): this file judged documents that now live in TWO libraries, so it became two files, each beside the documents it judges. A single verdict file spanning libraries is how one library's judgement comes to rewrite another's `images.json` -- `apply-image-verdicts` resolves each document against the library its verdict file is IN, and could not do that from one shared file. Nothing was re-judged: every verdict below is byte-identical to the one it was split from, and `inspected_by`/`inspected_at` are carried over unchanged because the inspection they record actually happened, once, before the split. ADDED 2026-09-29: verdicts for arxiv-2601.22554v1, arxiv-2406.01940v2 and arxiv-2602.16554v1, each produced by opening the image. The file-level `inspected_at` still names the milnorlink inspection because the schema carries one date per file; the three arXiv documents were inspected on 2026-09-29, and this sentence is where that is recorded rather than restamping milnorlink's date. ADDED 2026-10-12 (owner ruling 2026-10-12, litlfred/qou#7735): verdicts for arxiv-2003.08005v1, arxiv-2512.09874v3 and arxiv-2604.00554v1, 34 images, all `figure`. Carried byte-for-byte from litlfred/qou library/image-verdicts.json at commit 2bd612e3ef (PR litlfred/qou#7608, bean qou-v9av), where each was produced by an agent (claude-opus-5-5) opening the image on 2026-10-11; nothing was re-judged here. As with the 2026-09-29 additions, the file-level `inspected_by`/`inspected_at` still name the milnorlink inspection, and this sentence is where the later inspection is recorded. ADDED 2026-12-10: verdicts for trent-university-2003-how-to-write-mathematics (10 VTeX 1-bit stipple/hatch fill masks `img-p006-1`..`img-p006-10` on page 6 plus vector render `vfig-p006` showing Figure 1A-D), each produced by opening the rendered PNG; attributed via per-document `attribution`.",
   "inspected_by": {
     "kind": "agent",
     "id": "claude",
     "model": "claude-opus-5"
   },
   "inspected_at": "2026-09-20",
+  "attribution": {
+    "trent-university-2003-how-to-write-mathematics": {
+      "inspected_by": {
+        "kind": "agent",
+        "id": "antigravity",
+        "model": "not-disclosed",
+        "session": "92bff8c9-777d-458a-a380-8dd5bf5cc0f3"
+      },
+      "inspected_at": "2026-12-10"
+    }
+  },
   "verdicts": {
     "milnorlink": {
       "img-p001-1": {
@@ -270,6 +281,141 @@
         "role": "figure",
         "saw": "Scanned review page with a red highlight box and a small 'title' tag; Figure 6 CV model output.",
         "draft": "Figure 6: scan of review page 35 where the computer-vision model has drawn one red box (labelled 'title') around the Fröhlich and Shepherdson title line; the other two titles on the page (Yoshida, Auslander and Buchsbaum) are not boxed."
+      }
+    },
+    "trent-university-2003-how-to-write-mathematics": {
+      "img-p006-1": {
+        "role": "decorative",
+        "saw": "a narrow horizontal 1-bit bitmap of staggered white stipple dots on black with no borders, text, or arrows -- a VTeX shading mask clipped inside the base bar H of Figure 1(C), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A narrow horizontal 1-bit stipple-dot fill mask used by VTeX to shade the horizontal bar H in Figure 1(C); the figure's borders, points, and labels are drawn as vector graphics on top of it.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت أفقي ضيق يستخدمه VTeX لتظليل الشريط الأفقي H في الشكل 1(C)؛ أما حدود الشكل ونقاطه وتسمياته فهي مرسومة كرسوميات متجهة فوقه.",
+          "zh": "VTeX 用于为图 1(C) 中水平条 H 着色的窄水平 1 位点状填充蒙版；图形的边框、点和标签以矢量图形形式绘制在其上方。",
+          "fr": "Un masque de remplissage horizontal étroit à points tramés 1 bit utilisé par VTeX pour ombrer la barre horizontale H de la Figure 1(C) ; les bordures, les points et les étiquettes sont dessinés en vectoriel par-dessus.",
+          "ru": "Узкая горизонтальная однобитная точечная маска заливки, используемая VTeX для штриховки горизонтальной полосы H на рисунке 1(C); границы, точки и подписи нарисованы поверх неё в виде векторной графики.",
+          "es": "Una máscara de relleno punteada de 1 bit horizontal y estrecha usada por VTeX para sombrear la barra horizontal H en la Figura 1(C); los bordes, puntos y etiquetas están dibujados como gráficos vectoriales encima."
+        }
+      },
+      "img-p006-2": {
+        "role": "decorative",
+        "saw": "a small vertical 1-bit bitmap of widely spaced staggered white stipple dots on black with no borders or labels -- a VTeX shading mask clipped into one region of Figure 1, whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A small vertical 1-bit stipple-dot fill mask used by VTeX to shade an interior region of Figure 1; the figure's outlines and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت عمودي صغير يستخدمه VTeX لتظليل منطقة داخلية في الشكل 1؛ أما حدود الشكل وتسمياته فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1 内部区域着色的小型垂直 1 位点状填充蒙版；图形的轮廓和标签作为矢量图形单独提取。",
+          "fr": "Un petit masque de remplissage vertical à points tramés 1 bit utilisé par VTeX pour ombrer une région intérieure de la Figure 1 ; les contours et étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Небольшая вертикальная однобитная точечная маска заливки, используемая VTeX для затенения внутренней области рисунка 1; контуры и подписи захвачены отдельно как векторная графика.",
+          "es": "Una pequeña máscara de relleno punteada vertical de 1 bit usada por VTeX para sombrear una región interior de la Figura 1; los contornos y etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-3": {
+        "role": "decorative",
+        "saw": "a rectangular 1-bit bitmap of staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside the upper rectangle G of Figure 1(C), whose outlines, fibers, and labels are vector graphics captured in vfig-p006",
+        "draft": "A rectangular 1-bit stipple-dot fill mask used by VTeX to shade the group rectangle G in Figure 1(C); the rectangle border, vertical fibers K and gK, and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت مستطيل يستخدمه VTeX لتظليل مستطيل الزمرة G في الشكل 1(C)؛ أما إطار المستطيل والألياف العمودية K وgK والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(C) 中群矩形 G 着色的矩形 1 位点状填充蒙版；矩形边框、垂直纤维 K 与 gK 以及标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage rectangulaire à points tramés 1 bit utilisé par VTeX pour ombrer le rectangle du groupe G dans la Figure 1(C) ; la bordure, les fibres verticales K et gK et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Прямоугольная однобитная точечная маска заливки, используемая VTeX для затенения прямоугольника группы G на рисунке 1(C); рамка, вертикальные слои K и gK и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno punteada rectangular de 1 bit usada por VTeX para sombrear el rectángulo del grupo G en la Figura 1(C); el borde, las fibras verticales K y gK y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-4": {
+        "role": "decorative",
+        "saw": "a square 1-bit bitmap of widely spaced staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside domain circle A of Figure 1(B), whose circle outline, points, arrows, and labels are vector graphics captured in vfig-p006",
+        "draft": "A square 1-bit stipple-dot fill mask used by VTeX to shade circle A in Figure 1(B); the circle border, points, arrows, and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت مربع يستخدمه VTeX لتظليل الدائرة A في الشكل 1(B)؛ أما محيط الدائرة والنقاط والأسهم والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(B) 中圆 A 着色的方形 1 位点状填充蒙版；圆边框、点、箭头和标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage carré à points tramés 1 bit utilisé par VTeX pour ombrer le cercle A de la Figure 1(B) ; le contour du cercle, les points, les flèches et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Квадратная однобитная точечная маска заливки, используемая VTeX для затенения круга A на рисунке 1(B); контур круга, точки, стрелки и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno punteada cuadrada de 1 bit usada por VTeX para sombrear el círculo A en la Figura 1(B); el contorno del círculo, los puntos, las flechas y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-5": {
+        "role": "decorative",
+        "saw": "a square 1-bit bitmap of parallel bottom-left-to-top-right white diagonal hatch lines on black with no borders or labels -- the VTeX hatching mask clipped inside codomain circle B of Figure 1(B), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A square 1-bit diagonal-hatch fill mask used by VTeX to shade circle B in Figure 1(B); the circle outline, nested image circle C, arrows, and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة بتظليل قطري أحادي البت مربع يستخدمه VTeX لتظليل الدائرة B في الشكل 1(B)؛ أما محيط الدائرة ودائرة الصورة المتداخلة C والأسهم والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(B) 中圆 B 着色的方形 1 位斜线填充蒙版；圆轮廓、嵌套像圆 C、箭头和标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage carré à hachures diagonales 1 bit utilisé par VTeX pour ombrer le cercle B de la Figure 1(B) ; le contour du cercle, le cercle image imbriqué C, les flèches et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Квадратная однобитная маска диагональной штриховки, используемая VTeX для затенения круга B на рисунке 1(B); контур круга, вложенный круг образа C, стрелки и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno cuadrada de rayado diagonal de 1 bit usada por VTeX para sombrear el círculo B en la Figura 1(B); el contorno del círculo, el círculo imagen anidado C, las flechas y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-6": {
+        "role": "decorative",
+        "saw": "a small square 1-bit bitmap of staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside image circle C of Figure 1(B), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A small square 1-bit stipple-dot fill mask used by VTeX to shade the image circle C inside B in Figure 1(B); the circle border, points, and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت مربع صغير يستخدمه VTeX لتظليل دائرة الصورة C داخل B في الشكل 1(B)؛ أما محيط الدائرة والنقاط والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(B) 中位于 B 内的像圆 C 着色的小型方形 1 位点状填充蒙版；圆边框、点和标签作为矢量图形单独提取。",
+          "fr": "Un petit masque de remplissage carré à points tramés 1 bit utilisé par VTeX pour ombrer le cercle image C à l'intérieur de B dans la Figure 1(B) ; le contour, les points et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Небольшая квадратная однобитная точечная маска заливки, используемая VTeX для затенения круга образа C внутри B на рисунке 1(B); контур круга, точки и подписи захвачены отдельно как векторная графика.",
+          "es": "Una pequeña máscara de relleno punteada cuadrada de 1 bit usada por VTeX para sombrear el círculo imagen C dentro de B en la Figura 1(B); el borde del círculo, los puntos y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-7": {
+        "role": "decorative",
+        "saw": "a small square 1-bit bitmap of dense staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside subset circle C of Figure 1(A), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A small square 1-bit dense stipple-dot fill mask used by VTeX to shade subset circle C inside B \\ A in Figure 1(A); the circle outlines and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي كثيف أحادي البت مربع صغير يستخدمه VTeX لتظليل دائرة المجموعة الجزئية C داخل B \\ A في الشكل 1(A)؛ أما محيطات الدوائر والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(A) 中位于 B \\ A 内的子集圆 C 着色的小型方形 1 位密集点状填充蒙版；圆轮廓和标签作为矢量图形单独提取。",
+          "fr": "Un petit masque de remplissage carré à points tramés denses 1 bit utilisé par VTeX pour ombrer le cercle du sous-ensemble C dans B \\ A de la Figure 1(A) ; les contours et étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Небольшая квадратная однобитная плотная точечная маска заливки, используемая VTeX для затенения круга подмножества C внутри B \\ A на рисунке 1(A); контуры кругов и подписи захвачены отдельно как векторная графика.",
+          "es": "Una pequeña máscara de relleno cuadrada de punteado denso de 1 bit usada por VTeX para sombrear el círculo del subconjunto C dentro de B \\ A en la Figura 1(A); los contornos y etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-8": {
+        "role": "decorative",
+        "saw": "a square 1-bit bitmap of parallel bottom-left-to-top-right white diagonal hatch lines on black with no borders or labels -- the VTeX hatching mask clipped inside circle B of Figure 1(A), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A square 1-bit upward-diagonal hatch fill mask used by VTeX to shade circle B in Figure 1(A); the Venn-diagram circles and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة بتظليل قطري صاعد أحادي البت مربع يستخدمه VTeX لتظليل الدائرة B في الشكل 1(A)؛ أما دوائر مخطط فن والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(A) 中圆 B 着色的方形 1 位右上斜线填充蒙版；文氏图的圆和标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage carré à hachures diagonales montantes 1 bit utilisé par VTeX pour ombrer le cercle B de la Figure 1(A) ; les cercles du diagramme de Venn et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Квадратная однобитная маска восходящей диагональной штриховки, используемая VTeX для затенения круга B на рисунке 1(A); круги диаграммы Венна и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno cuadrada de rayado diagonal ascendente de 1 bit usada por VTeX para sombrear el círculo B en la Figura 1(A); los círculos del diagrama de Venn y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-9": {
+        "role": "decorative",
+        "saw": "a rectangular 1-bit bitmap of parallel top-left-to-bottom-right white diagonal hatch lines on black with no borders or labels -- the VTeX hatching mask clipped inside circle A of Figure 1(A), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A rectangular 1-bit downward-diagonal hatch fill mask used by VTeX to shade circle A in Figure 1(A); the Venn-diagram circles and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة بتظليل قطري هابط أحادي البت مستطيل يستخدمه VTeX لتظليل الدائرة A في الشكل 1(A)؛ أما دوائر مخطط فن والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(A) 中圆 A 着色的矩形 1 位右下斜线填充蒙版；文氏图的圆和标签作为矢量图形单独提取。",
+          "fr": "Un masque de remplissage rectangulaire à hachures diagonales descendantes 1 bit utilisé par VTeX pour ombrer le cercle A de la Figure 1(A) ; les cercles du diagramme de Venn et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Прямоугольная однобитная маска нисходящей диагональной штриховки, используемая VTeX для затенения круга A на рисунке 1(A); круги диаграммы Венна и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno rectangular de rayado diagonal descendente de 1 bit usada por VTeX para sombrear el círculo A en la Figura 1(A); los círculos del diagrama de Venn y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "img-p006-10": {
+        "role": "decorative",
+        "saw": "a large square 1-bit bitmap of staggered white stipple dots on black with no borders or labels -- the VTeX shading mask clipped inside outer ambient circle X of Figure 1(A), whose outlines and labels are vector graphics captured in vfig-p006",
+        "draft": "A large square 1-bit stipple-dot fill mask used by VTeX to shade the ambient circle X in Figure 1(A); the Venn-diagram circles and labels are vector graphics captured separately.",
+        "translations": {
+          "ar": "قناع تعبئة نقطي أحادي البت مربع كبير يستخدمه VTeX لتظليل الدائرة المحيطة X في الشكل 1(A)؛ أما دوائر مخطط فن والتسميات فهي رسوميات متجهة ملتقطة بشكل منفصل.",
+          "zh": "VTeX 用于为图 1(A) 中外围全集圆 X 着色的大型方形 1 位点状填充蒙版；文氏图的圆和标签作为矢量图形单独提取。",
+          "fr": "Un grand masque de remplissage carré à points tramés 1 bit utilisé par VTeX pour ombrer le cercle ambiant X de la Figure 1(A) ; les cercles du diagramme de Venn et les étiquettes sont des graphiques vectoriels capturés séparément.",
+          "ru": "Большая квадратная однобитная точечная маска заливки, используемая VTeX для затенения объемлющего круга X на рисунке 1(A); круги диаграммы Венна и подписи захвачены отдельно как векторная графика.",
+          "es": "Una máscara de relleno punteada cuadrada grande de 1 bit usada por VTeX para sombrear el círculo ambiente X en la Figura 1(A); los círculos del diagrama de Venn y las etiquetas son gráficos vectoriales capturados por separado."
+        }
+      },
+      "vfig-p006": {
+        "role": "figure",
+        "shows": ["1"],
+        "saw": "Figure 1 on page 6: four framed panels (A), (B), (C), and (D) illustrating set, function, group-homomorphism coset-fiber, and commuting diagrams in abstract mathematics",
+        "draft": "Figure 1: four side-by-side framed panels (A)-(D) illustrating visual diagrams in abstract mathematics. Panel (A) is a Venn diagram inside a stippled outer circle X containing two overlapping diagonally hatched circles A and B with marked point x in their intersection, and a smaller stippled circle C inside B \\ A. Panel (B) depicts a function f from a stippled circle A (with marked points a_1, a_2) into a diagonally hatched circle B, mapping A onto a nested stippled image circle C with f(a_1) = b_1 and f(a_2) = b_2. Panel (C) depicts a group homomorphism phi from a stippled upper rectangle G onto a lower horizontal stippled bar H: two bold vertical fibers in G -- the kernel K through marked identity e_G and the coset gK through marked element g -- project by downward dashed arrows onto marked points e_H and h in H. Panel (D) is a commuting square with diagonal: vertices A_1 (top left), A_2 (top right), B_1 (bottom left), and B_2 (bottom right), top arrow phi : A_1 -> A_2, left arrow psi_1 : A_1 -> B_1, right arrow psi_2 : A_2 -> B_2, bottom arrow tilde-phi : B_1 -> B_2, and diagonal arrow chi : A_1 -> B_2.",
+        "translations": {
+          "ar": "الشكل 1: أربع لوحات متجاورة مؤطرة (A)–(D) توضح المخططات البصرية في الرياضيات المجردة. اللوحة (A) مخطط فن داخل دائرة خارجية منقطة X تحتوي على دائرتين متقاطعتين مظللتين قطرياً A وB مع نقطة x في تقاطعهما ودائرة أصغر C داخل B \\ A. اللوحة (B) تصور دالة f من دائرة منقطة A (تحوي النقطتين a_1 وa_2) إلى دائرة B، ترسل A إلى دائرة الصورة C بحيث f(a_1) = b_1 وf(a_2) = b_2. اللوحة (C) تصور تشاكلاً زمرياً phi من مستطيل علوي G إلى شريط أفقي سفلي H مع ليفين عموديين في G هما النواة K المارة بـ e_G والمجموعة المرافقة gK المارة بـ g يسقطان بأسهم متقطعة على e_H وh. اللوحة (D) مربع تبديلي مع قطر بين الرؤوس A_1 وA_2 وB_1 وB_2 والأسهم phi وpsi_1 وpsi_2 وtilde-phi والقطر chi : A_1 -> B_2.",
+          "zh": "图 1：并排四个带框面板 (A)–(D)，展示抽象数学中的可视化图示。面板 (A) 为点状外圆 X 内的文氏图，包含两个斜线填充的相交圆 A 与 B（交集中标有点 x）以及位于 B \\ A 内的较小点状圆 C。面板 (B) 描绘从点状圆 A（标有点 a_1, a_2）到斜线圆 B 的函数 f，将 A 映到嵌套像圆 C 且 f(a_1) = b_1、f(a_2) = b_2。面板 (C) 描绘从上方点状矩形 G 到下方水平条 H 的群同态 phi：G 中两条粗垂直纤维（过单位元 e_G 的核 K 与过元素 g 的陪集 gK）经向下虚线箭头投射到 H 中的 e_H 与 h。面板 (D) 为带对角线的交换方块：顶点 A_1、A_2、B_1、B_2 由箭头 phi : A_1 -> A_2、psi_1 : A_1 -> B_1、psi_2 : A_2 -> B_2、tilde-phi : B_1 -> B_2 及对角线箭头 chi : A_1 -> B_2 连接。",
+          "fr": "Figure 1 : quatre panneaux encadrés côte à côte (A)-(D) illustrant des diagrammes visuels en mathématiques abstraites. Le panneau (A) est un diagramme de Venn dans un cercle extérieur pointillé X contenant deux cercles hachurés A et B qui se coupent (avec un point x dans leur intersection) et un petit cercle pointillé C dans B \\ A. Le panneau (B) représente une fonction f d'un cercle pointillé A (avec les points a_1, a_2) vers un cercle hachuré B, envoyant A sur un cercle image imbriqué C avec f(a_1) = b_1 et f(a_2) = b_2. Le panneau (C) représente un homomorphisme de groupes phi d'un rectangle supérieur G sur une barre horizontale inférieure H : deux fibres verticales en gras dans G — le noyau K passant par e_G et la classe gK passant par g — se projettent par des flèches pointillées vers e_H et h. Le panneau (D) est un carré commutatif avec diagonale reliant A_1, A_2, B_1 et B_2 par les flèches phi, psi_1, psi_2, tilde-phi et la diagonale chi : A_1 -> B_2.",
+          "ru": "Рисунок 1: четыре расположенные рядом панели в рамках (A)–(D), иллюстрирующие диаграммы в абстрактной математике. Панель (A) — диаграмма Венна внутри внешнего круга X с двумя пересекающимися заштрихованными кругами A и B (с точкой x в пересечении) и меньшим кругом C внутри B \\ A. Панель (B) изображает функцию f из круга A (с точками a_1, a_2) в заштрихованный круг B с вложенным кругом образа C, где f(a_1) = b_1 и f(a_2) = b_2. Панель (C) изображает гомоморфизм групп phi из верхнего прямоугольника G на нижнюю горизонтальную полосу H: два жирных вертикальных слоя в G — ядро K через e_G и смежный класс gK через g — проектируются пунктирными стрелками в точки e_H и h. Панель (D) — коммутативный квадрат с диагональю между вершинами A_1, A_2, B_1 и B_2 со стрелками phi, psi_1, psi_2, tilde-phi и диагональю chi : A_1 -> B_2.",
+          "es": "Figura 1: cuatro paneles enmarcados contiguos (A)-(D) que ilustran diagramas visuales en matemáticas abstractas. El panel (A) es un diagrama de Venn dentro de un círculo exterior punteado X que contiene dos círculos rayados superpuestos A y B (con el punto x en su intersección) y un círculo menor C dentro de B \\ A. El panel (B) representa una función f de un círculo punteado A (con puntos a_1, a_2) hacia un círculo rayado B, enviando A sobre un círculo imagen anidado C con f(a_1) = b_1 y f(a_2) = b_2. El panel (C) representa un homomorfismo de grupos phi desde un rectángulo superior G sobre una barra horizontal inferior H: dos fibras verticales gruesas en G — el núcleo K que pasa por e_G y la clase lateral gK que pasa por g — se proyectan mediante flechas discontinuas sobre e_H y h. El panel (D) es un cuadrado conmutativo con diagonal entre los vértices A_1, A_2, B_1 y B_2 con flechas phi, psi_1, psi_2, tilde-phi y la diagonal chi : A_1 -> B_2."
+        }
       }
     }
   }

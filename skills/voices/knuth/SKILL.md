@@ -1,19 +1,23 @@
 ---
 name: voice-knuth
 description: >
-  Applies and audits the Knuth mathematical writing voice across 16 cited micro-grammar and notation rules from STAN-CS-88-1193. Use when drafting, editing, or reviewing mathematical prose, definitions, theorem statements, or displays.
+  Applies and audits the Knuth mathematical writing voice across 20 cited micro-grammar, proof-module, and notation rules from STAN-CS-88-1193 and the companion Trent mathematical writing guide. Use when drafting, editing, or reviewing mathematical prose, definitions, theorem statements, proof modules, or displays.
 uses-methodology:
   - knuth-mathematical-writing
+  - trent-mathematical-writing
 allowed-tools: Read Grep Glob
 ---
 
 # Knuth mathematical writing standard
 
-The voice derived from Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts,
+The voice synthesized from Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts,
 *Mathematical Writing* (Stanford Computer Science Report `STAN-CS-88-1193`,
-January 1988): every rule cites its section, page, and passage in
-`library/knuth-larrabee-roberts-1988-mathematical-writing`. The methodology node
-is `knuth-mathematical-writing`, and the companion authoring rubric is
+January 1988; `library/knuth-larrabee-roberts-1988-mathematical-writing`) and
+the companion Trent University guide *How to write mathematics* (March 2003;
+`library/trent-university-2003-how-to-write-mathematics`): every rule cites its
+exact section, page, and verbatim passage in `library/`. The parallel
+methodology nodes are `knuth-mathematical-writing` and
+`trent-mathematical-writing`, and the companion authoring rubric is
 `knuth-mathematical-writing-standard`.
 
 ## How this voice composes with `milnor`
@@ -32,7 +36,7 @@ activates both `milnor` and `knuth`:
 
 ## What this file is, against `voice.json`
 
-`voice.json` beside this file holds the sixteen cited rules, their instinct-trap
+`voice.json` beside this file holds the twenty cited rules, their instinct-trap
 warnings, and their lexical patterns. **This instruction body never enumerates
 or paraphrases those rules** (`check:voice-skills` enforces zero duplication).
 Inspect `voice.json` directly or run `bun run cat check:voices` before drafting
@@ -49,9 +53,9 @@ cleanly on the first pass.
 
 ## Review and QC
 
-Upheld findings must cite the exact page of `STAN-CS-88-1193` recorded on the
-rule's `source` object and verify the context in the resolved `library/` section
-file. When a passage legitimately falls under an exception documented in the
+Upheld findings must cite the exact `libraryId`, `sectionId`, and `pages`
+recorded on the rule's `source` object and verify the context in the resolved
+`library/` section file. When a passage legitimately falls under an exception documented in the
 source (for example, formal-logic formulas in a section whose subject is formal
 logic itself, or literal symbol strings in quotation marks), record the scope
 exception rather than mangling the mathematics.

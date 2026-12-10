@@ -9,6 +9,7 @@ description: >-
   automated `qa-checkers-knuth` hygiene.
 uses-methodology:
   - knuth-mathematical-writing
+  - trent-mathematical-writing
 allowed-tools: Read Edit Bash Grep Glob
 input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
 output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
@@ -17,11 +18,14 @@ output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/fin
 # The Knuth mathematical writing standard
 
 Author-facing rubric and editing workflow for the `knuth` voice skill
-([`skills/voices/knuth/`](../../voices/knuth/)) and the
+([`skills/voices/knuth/`](../../voices/knuth/)) and the parallel
 [`knuth-mathematical-writing`](../../../methodologies/knuth-mathematical-writing.md)
-methodology, derived from Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts,
+and [`trent-mathematical-writing`](../../../methodologies/trent-mathematical-writing.md)
+methodologies, derived from Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts,
 *Mathematical Writing* (`STAN-CS-88-1193`, January 1988; held in
-[`library/knuth-larrabee-roberts-1988-mathematical-writing/`](../../../library/knuth-larrabee-roberts-1988-mathematical-writing/)).
+[`library/knuth-larrabee-roberts-1988-mathematical-writing/`](../../../library/knuth-larrabee-roberts-1988-mathematical-writing/))
+and the companion Trent University guide *How to write mathematics* (March 2003;
+held in [`library/trent-university-2003-how-to-write-mathematics/`](../../../library/trent-university-2003-how-to-write-mathematics/)).
 
 ## 1. Division of labor with `milnor-exposition-standard`
 
@@ -63,10 +67,19 @@ Run these five checks whenever drafting or revising a mathematical block:
    - Lead section and block openings with the named subject rather than an
      inverted `"An x is y"` copula or stacked noun-as-adjective chains (§1.24,
      §1.26).
-3. **The `"blah"` skimming pass (§1.10, §1.13).**
+3. **The `"blah"` skimming, logical-role signpost, and forward-equality pass (Knuth §1.10, §1.13; Trent pp. 1–2).**
    - Mentally replace every non-trivial inline and displayed formula by `"blah"`
      and read the block aloud. Every sentence must remain grammatical and convey
      how each step connects to the next; bare stacks of displays fail immediately.
+   - Prefix every assertion in a proof with an explicit **logical-role signpost**
+     naming whether it is a hypothesis (*Assume that…*, *Let…*), a consequence
+     (*It follows that…*, *Thus…*, *Therefore…*), a contradistinction (*However…*,
+     *On the other hand…*), a reminder (*Recall…*, *Observe that…*), a subgoal
+     (*We want to show that…*, *We claim that…*), or a conclusion (*We conclude
+     that…*; Trent pp. 1–2, K17).
+   - Prove identities $A = B$ in a single **forward-chained equality**
+     $A = \cdots = B$ (matching Lean 4 `calc`), never by writing the target
+     $A = B$ first and reducing downward to $1 = 1$ (Trent p. 2, K18).
 4. **Dual-definition and self-contained-statement pass (§1.5, §1.11).**
    - State load-bearing definitions twice in complementary ways — pairing the
      symbolic construction with a verbal or extremal characterization — and

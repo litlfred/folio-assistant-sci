@@ -7,7 +7,7 @@
     "spdx": "http://spdx.org/rdf/terms#",
     "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
   },
-  "dcterms:description": "W3C PROV-O provenance log for methodologies/knuth-mathematical-writing.md: records owner directive, L1 PDF intake and SHA-256 checksum of STAN-CS-88-1193, Literature-Search Outcome-2 records for the two HTTP 403 mathstat.tcnj.edu URLs, and methodology-adoption scope decisions.",
+  "dcterms:description": "W3C PROV-O provenance log for methodologies/knuth-mathematical-writing.md: records owner directive, L1 PDF intake and SHA-256 checksums of both the MIT CSAIL 119-page pdfTeX distribution and the owner-delivered 118-page TCNJ dvi2pdf distribution of STAN-CS-88-1193, companion L1 ingestion of Trent_University_How_To_Write.pdf, and methodology-adoption scope decisions.",
   "@graph": [
     {
       "@id": "methodologies/knuth-mathematical-writing.md",
@@ -47,6 +47,20 @@
       }
     },
     {
+      "@id": "https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Knuth-Mathematical-Writing.pdf",
+      "@type": [
+        "prov:Entity",
+        "dcat:Distribution"
+      ],
+      "dcterms:title": "Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts, Mathematical Writing (STAN-CS-88-1193, January 1988, 118-page dvi2pdf/Acrobat Distiller distribution hosted at TCNJ, 667,991 bytes)",
+      "dcat:downloadURL": "https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Knuth-Mathematical-Writing.pdf",
+      "spdx:checksum": {
+        "@type": "spdx:Checksum",
+        "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+        "spdx:checksumValue": "875451f7e19fa38e45fe0567fe3fc6fa999331a6f48f5ec1ceaf720c50b1b9ab"
+      }
+    },
+    {
       "@id": "methodologies/knuth-mathematical-writing.md#provenance-1",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "owner-decision",
@@ -78,7 +92,7 @@
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "history",
       "cat-harness:section": "6 — Where this rendering stops",
-      "prov:value": "Literature-search Outcome 2 (Found, located at direct URL, blocked by host `HTTP 403 Forbidden` on 2026-12-09): `https://mathstat.tcnj.edu/resources/writing-resources/` and `https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Trent_University_How_To_Write.pdf` could not be fetched without bypassing host access controls, and open-access mirror searches on `trentu.ca` returned no public copy of `Trent_University_How_To_Write.pdf`. Per `literature-search` ('Never fill the gap with recall'), zero rules, summaries, or quotes from `Trent_University_How_To_Write.pdf` are asserted anywhere in this bundle; once dropped into `uploads/` by a human browser download, it can be promoted as a companion `library/` entry.",
+      "prov:value": "Companion TCNJ PDF delivery & corroboration (2026-12-09 / 2026-12-10): after `mathstat.tcnj.edu` returned `HTTP 403 Forbidden` to automated clients, the owner provided both `/tmp/Knuth-Mathematical-Writing.pdf` (667,991 bytes, 118 pp., `dvi2pdf`/Acrobat Distiller build of `STAN-CS-88-1193`, SHA-256 `875451f7e19fa38e45fe0567fe3fc6fa999331a6f48f5ec1ceaf720c50b1b9ab`, verified text-identical to the MIT CSAIL 119-page `pdfTeX` build) and `/tmp/Trent_University_How_To_Write.pdf` (95,168 bytes, 6 pp., SHA-256 `b410f1952c2408be24f3a1b4c71577495c87c7d3f2b823d3cd283c87243449d6`), which is now L1-ingested at `library/trent-university-2003-how-to-write-mathematics` and adopted in parallel as `methodologies/trent-mathematical-writing.md`.",
       "cat-harness:refs": [
         "2026-12-09"
       ],
