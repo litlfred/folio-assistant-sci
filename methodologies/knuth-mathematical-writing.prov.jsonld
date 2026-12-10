@@ -1,0 +1,103 @@
+{
+  "@context": {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/"
+  },
+  "dcterms:description": "W3C PROV-O provenance log for methodologies/knuth-mathematical-writing.md: records owner directive, L1 PDF intake and SHA-256 checksum of STAN-CS-88-1193, Literature-Search Outcome-2 records for the two HTTP 403 mathstat.tcnj.edu URLs, and methodology-adoption scope decisions.",
+  "@graph": [
+    {
+      "@id": "methodologies/knuth-mathematical-writing.md",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/knuth-larrabee-roberts-1988-mathematical-writing"
+        }
+      ],
+      "prov:wasInfluencedBy": [
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md#provenance-1"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md#provenance-2"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md#provenance-3"
+        },
+        {
+          "@id": "methodologies/knuth-mathematical-writing.md#provenance-4"
+        }
+      ]
+    },
+    {
+      "@id": "https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf",
+      "@type": [
+        "prov:Entity",
+        "dcat:Distribution"
+      ],
+      "dcterms:title": "Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts, Mathematical Writing (Stanford Computer Science Report STAN-CS-88-1193, January 1988, 119 pp.)",
+      "dcat:downloadURL": "https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf",
+      "spdx:checksum": {
+        "@type": "spdx:Checksum",
+        "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+        "spdx:checksumValue": "9bf404c2c75633a1f39aae97af0b2e9335ce6d83cf386c84906654589b4e82e6"
+      }
+    },
+    {
+      "@id": "methodologies/knuth-mathematical-writing.md#provenance-1",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Owner directive (2026-12-09): ingest Knuth mathematical writing style as a first-class methodology, automated QA audit, authoring voice, and concrete `folio-assistant-sci` authoring skills, ingested into the L1 library knowledge graph (`library/knuth-larrabee-roberts-1988-mathematical-writing`, 44 sections, 109 JSON-LD nodes) and documented with W3C PROV logs.",
+      "cat-harness:refs": [
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "@id": "methodologies/knuth-mathematical-writing.md#provenance-2",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "(top of file)",
+      "prov:value": "Primary source intake (2026-12-09): `https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Knuth-Mathematical-Writing.pdf` returned `HTTP 403 Forbidden` to non-browser clients; fetched the identical open-access Stanford technical report `STAN-CS-88-1193` (January 1988, 119 pp., 555,031 bytes, SHA-256 `9bf404c2c75633a1f39aae97af0b2e9335ce6d83cf386c84906654589b4e82e6`) directly from MIT CSAIL / JMLR (`https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf`) and promoted through `ingest-document.ts` (`library/knuth-larrabee-roberts-1988-mathematical-writing`).",
+      "cat-harness:refs": [
+        "STAN-CS-88-1193",
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "@id": "methodologies/knuth-mathematical-writing.md#provenance-3",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "6 — Where this rendering stops",
+      "prov:value": "Literature-search Outcome 2 (Found, located at direct URL, blocked by host `HTTP 403 Forbidden` on 2026-12-09): `https://mathstat.tcnj.edu/resources/writing-resources/` and `https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Trent_University_How_To_Write.pdf` could not be fetched without bypassing host access controls, and open-access mirror searches on `trentu.ca` returned no public copy of `Trent_University_How_To_Write.pdf`. Per `literature-search` ('Never fill the gap with recall'), zero rules, summaries, or quotes from `Trent_University_How_To_Write.pdf` are asserted anywhere in this bundle; once dropped into `uploads/` by a human browser download, it can be promoted as a companion `library/` entry.",
+      "cat-harness:refs": [
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "@id": "methodologies/knuth-mathematical-writing.md#provenance-4",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "6 — Where this rendering stops",
+      "prov:value": "Per `methodology-adoption` ('Parallel, not composable' and 'Extract the PROCESS, not the paper's tools'), `knuth-mathematical-writing` is kept strictly parallel to `milnor` and to the three Lean autoformalization methodologies (`blueprint-driven-formalization`, `process-driven-autoformalization`, `bidirectional-agentic-autoformalization`), while `WEB`/Pascal/`TANGLE` tools and the §1 point 20 maxims retracted by Knuth in §43 (pp. 113–114) are explicitly excluded.",
+      "cat-harness:refs": [
+        "2026-12-09"
+      ],
+      "dcterms:date": [
+        "2026-12-09"
+      ]
+    }
+  ]
+}

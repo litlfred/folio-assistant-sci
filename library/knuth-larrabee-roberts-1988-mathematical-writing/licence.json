@@ -1,0 +1,21 @@
+{
+  "status": "unknown",
+  "searched": [
+    {
+      "where": "the ingested text of the PDF (pp. 1-119, Stanford CS 209 lecture report supported in part by NSF grant CCR-8610181)",
+      "result": "no SPDX, Creative Commons, or redistribution licence statement printed in the technical report",
+      "on": "2026-12-09"
+    },
+    {
+      "where": "https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf (MIT CSAIL / JMLR open-access archive)",
+      "result": "publicly hosted open-access PDF with no separate licence metadata file",
+      "on": "2026-12-09"
+    },
+    {
+      "where": "https://mathstat.tcnj.edu/wp-content/uploads/sites/200/2011/08/Knuth-Mathematical-Writing.pdf",
+      "result": "HTTP 403 Forbidden from mathstat.tcnj.edu to non-browser agent client",
+      "on": "2026-12-09"
+    }
+  ],
+  "note": "Stanford Department of Computer Science technical report STAN-CS-88-1193 (January 1988); later published commercially in MAA Notes No. 14 (1989)."
+}

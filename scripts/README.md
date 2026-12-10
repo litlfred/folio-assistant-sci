@@ -11,40 +11,59 @@ This instance's scripts: its checkout checks (`check-lean-dirs.ts`, `check-edito
 
 Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `sci-scripts`, holding `code`.
 
+**See it rendered:** Code (_could not determine its address: no published site address is configured (`readme.pagesBaseUrl`), and no git remote names one_)
+
 | file | what it is | used by |
 |---|---|---|
 | [`check-duplicate-decls.ts`](check-duplicate-decls.ts) | a file |  |
-| [`check-editor-checkers.feature`](check-editor-checkers.feature) | a file |  |
+| [`check-editor-checkers.feature`](check-editor-checkers.feature) | check-editor-checkers — an editor-checkers node is judged on what the runtime loads |  |
 | [`check-editor-checkers.test.ts`](check-editor-checkers.test.ts) | a file |  |
-| [`check-editor-checkers.ts`](check-editor-checkers.ts) | a file |  |
-| [`check-lean-dirs.feature`](check-lean-dirs.feature) | a file |  |
+| [`check-editor-checkers.ts`](check-editor-checkers.ts) | check-editor-checkers.ts — every declared `editor-checkers` node parses, and every piece of code it names is there to load. |  |
+| [`check-lean-dirs.feature`](check-lean-dirs.feature) | check-lean-dirs — a lean directory holds what its kind says, and nothing orphaned |  |
 | [`check-lean-dirs.test.ts`](check-lean-dirs.test.ts) | a file |  |
-| [`check-lean-dirs.ts`](check-lean-dirs.ts) | a file |  |
-| [`check-self-discharging-instances.ts`](check-self-discharging-instances.ts) | a file |  |
-| [`check-workflows-security.feature`](check-workflows-security.feature) | a file |  |
-| [`check-workflows-security.test.ts`](check-workflows-security.test.ts) | a file |  |
-| [`check-workflows-security.ts`](check-workflows-security.ts) | a file |  |
-| [`extract-references.feature`](extract-references.feature) | a file |  |
-| [`extract-references.test.ts`](extract-references.test.ts) | a file |  |
-| [`extract-references.ts`](extract-references.ts) | a file |  |
-| [`lake-cache-fetch-multi.py`](lake-cache-fetch-multi.py) | a file |  |
+| [`check-lean-dirs.ts`](check-lean-dirs.ts) | check-lean-dirs.ts — every declared `lean` directory holds what its kind says it holds, and nothing in it is an orphan. |  |
+| [`check-self-discharging-instances.ts`](check-self-discharging-instances.ts) | check-self-discharging-instances — find class hypotheses that are free. |  |
+| [`check-workflows-security.feature`](check-workflows-security.feature) | check-workflows-security — the security gate over this repository's workflows, sources and lockfile |  |
+| [`check-workflows-security.test.ts`](check-workflows-security.test.ts) | Tests for `scripts/check-workflows-security.ts` — the security gate over `folio-assistant-sci`'s own `.github/workflows/`, source tree and lockfile (beans… |  |
+| [`check-workflows-security.ts`](check-workflows-security.ts) | check-workflows-security.ts — run the security gate over `folio-assistant-sci`'s own `.github/workflows/`, source tree and lockfile (beans… |  |
+| [`cited-result-audit.py`](cited-result-audit.py) | cited-result-audit: every external result a paper folio cites, and how far up the escalation ladder it has been taken. |  |
+| [`cited-result-audit.test.py`](cited-result-audit.test.py) | Exercise `cited-result-audit.py` on a fixture folio with one citation at every rung of the escalation ladder (cited-result-escalation.md). |  |
+| [`extract-references.feature`](extract-references.feature) | extract-references — the library papers' reference lists, split into folio-reference/v1 nodes |  |
+| [`extract-references.test.ts`](extract-references.test.ts) | extract-references.ts: the reference lists of the library's papers, split into folio-reference/v1 nodes (bean folio-assistant-63q4). |  |
+| [`extract-references.ts`](extract-references.ts) | extract-references.ts — split the reference lists of this instance's library papers into `folio-reference/v1` nodes, one per entry (bean folio-assistant-63q4… |  |
+| [`lake-cache-fetch-multi.py`](lake-cache-fetch-multi.py) | scripts/lake-cache-fetch-multi.py — multi-package lake-cache restore. |  |
 | [`lake-cache-fetch.bat`](lake-cache-fetch.bat) | a file |  |
-| [`lake-cache-fetch.sh`](lake-cache-fetch.sh) | a file |  |
-| [`lake-cache-produce.py`](lake-cache-produce.py) | a file |  |
+| [`lake-cache-fetch.sh`](lake-cache-fetch.sh) | scripts/lake-cache-fetch.sh — agent-side Tier-2 cache fetch Fetches the pre-built `.lake/` artifacts from the populated orphan branch… |  |
+| [`lake-cache-produce.py`](lake-cache-produce.py) | scripts/lake-cache-produce.py — per-package lake-cache producer. |  |
 | [`lake-cache.bat`](lake-cache.bat) | a file |  |
-| [`lake-cache.sh`](lake-cache.sh) | a file |  |
-| [`lean-audit.ts`](lean-audit.ts) | a file |  |
-| [`lean-coverage.ts`](lean-coverage.ts) | a file |  |
-| [`lsi-lean-decls.ts`](lsi-lean-decls.ts) | a file |  |
-| [`math-heat.ts`](math-heat.ts) | a file |  |
-| [`refresh-authors-note.ts`](refresh-authors-note.ts) | a file |  |
+| [`lake-cache.sh`](lake-cache.sh) | Lake / olean cache service — restore, verify, seed, and diagnose the prebuilt `.lake/` artifacts for a Lean package. |  |
+| [`lean-audit.ts`](lean-audit.ts) | Deep Lean content block audit. |  |
+| [`lean-coverage.ts`](lean-coverage.ts) | lean-coverage.ts — Compute Lean formalization coverage stats. |  |
+| [`lean-library-ingest.feature`](lean-library-ingest.feature) | lean-library-ingest — a Lean library is linearised in an order its imports allow |  |
+| [`lean-library-ingest.test.ts`](lean-library-ingest.test.ts) | a file |  |
+| [`lean-library-ingest.ts`](lean-library-ingest.ts) | lean-library-ingest — read a Lean 4 library (a directory of modules, such as `Mathlib/InformationTheory`) as the knowledge graph it already is, and linearise… |  |
+| [`lean-narrative-flow.feature`](lean-narrative-flow.feature) | lean-narrative-flow — a volume reads as a paper, not a list of formal blocks |  |
+| [`lean-narrative-flow.test.ts`](lean-narrative-flow.test.ts) | a file |  |
+| [`lean-narrative-flow.ts`](lean-narrative-flow.ts) | lean-narrative-flow — the exposition check for a volume narrating a Lean library (skill `lean-library-ingestion`, step 6, "Weave"). |  |
+| [`lean-narrative-roundtrip.feature`](lean-narrative-roundtrip.feature) | lean-narrative-roundtrip — a narrative names only declarations its library proves |  |
+| [`lean-narrative-roundtrip.test.ts`](lean-narrative-roundtrip.test.ts) | a file |  |
+| [`lean-narrative-roundtrip.ts`](lean-narrative-roundtrip.ts) | lean-narrative-roundtrip — the mechanical half of the round trip between a Lean library and the textbook narration of it (skill `lean-library-ingestion`, ste… |  |
+| [`lsi-lean-decls.ts`](lsi-lean-decls.ts) | LSI over Lean DECLARATIONS — bean `folio-assistant-ec2a`, second step. |  |
+| [`math-heat.ts`](math-heat.ts) | A paper's math-progress heat map: one row per chapter, one column per measure of how far its mathematics has got. |  |
+| [`paper-render-qa.feature`](paper-render-qa.feature) | paper-render-qa — what a reader of the rendered paper would trip on, on the rendering QA axis |  |
+| [`paper-render-qa.test.ts`](paper-render-qa.test.ts) | a file |  |
+| [`paper-render-qa.ts`](paper-render-qa.ts) | paper-render-qa — the RENDERING axis of a paper folio's integrated QA page: what a reader of the generated LaTeX/PDF would trip on. |  |
+| [`refresh-authors-note.ts`](refresh-authors-note.ts) | refresh-authors-note.ts — Rewrite the QOU authors-note.md with current Lean coverage stats. |  |
 | [`reseed-lean-cache.bat`](reseed-lean-cache.bat) | a file |  |
-| [`reseed-lean-cache.sh`](reseed-lean-cache.sh) | a file |  |
+| [`reseed-lean-cache.sh`](reseed-lean-cache.sh) | Rebuild a Lean cache branch from scratch, safely and resumably. |  |
 | [`setup-lean-toolchain.bat`](setup-lean-toolchain.bat) | a file |  |
-| [`setup-lean-toolchain.sh`](setup-lean-toolchain.sh) | a file |  |
-| [`witness-audit.ts`](witness-audit.ts) | a file |  |
-| [`docker-latex-build/`](docker-latex-build/) | _nothing declares what this holds_ | |
-| [`extractors/`](extractors/) | _nothing declares what this holds_ | |
-| [`tests/`](tests/) | _nothing declares what this holds_ | |
+| [`setup-lean-toolchain.sh`](setup-lean-toolchain.sh) | Install the Lean toolchain pinned in lean-toolchain, working around `release.lean-lang.org` being unreachable from this container. |  |
+| [`statement_snapshot.py`](statement_snapshot.py) | A PNG snapshot of a statement as the source prints it: the L1 layer, as an image. |  |
+| [`statement_snapshot.test.py`](statement_snapshot.test.py) | Exercise `statement_snapshot.py`, and `cited-result-audit.py --snapshots`, on a two-page PDF made here: a statement is found and cropped from its own page, a… |  |
+| [`witness-audit.ts`](witness-audit.ts) | Unified witness audit — checks staleness for BOTH Lean and Python witnesses. |  |
+| [`__pycache__/`](__pycache__/) | _holds `.pyc` files_ | |
+| [`docker-latex-build/`](docker-latex-build/) | _holds (no extension), `.sh` and `.ts` files_ | |
+| [`extractors/`](extractors/) | _holds `.py` and `.pyc` files_ | |
+| [`tests/`](tests/) | _holds `.feature` and `.ts` files_ | |
 
 <!-- kg:subgraph:end -->

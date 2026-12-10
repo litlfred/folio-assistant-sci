@@ -17,8 +17,9 @@ and [`one-voice-style-guide`](../../../../cat-harness/skills/authoring/authoring
 govern voice consistency and multi-reviewer `<block>.qa.json` sidecars across any
 folio. For a paper folio with LaTeX compilation and a Lean 4 formal layer, apply
 these paper-specific rules alongside them (and alongside
-[`milnor-exposition-standard`](milnor-exposition-standard.md) and
-[`math-readability-editing`](math-readability-editing.md)).
+[`milnor-exposition-standard`](milnor-exposition-standard.md),
+[`knuth-mathematical-writing-standard`](knuth-mathematical-writing-standard.md),
+and [`math-readability-editing`](math-readability-editing.md)).
 
 ## 1. Proof bodies and mathematical hedging (`one-voice-audit`)
 
