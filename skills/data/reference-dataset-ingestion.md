@@ -81,6 +81,37 @@ did not.
 - **Licence: record what you know.** `unknown` with the places searched is a
   finding; an absent record is a gap; a guessed `stated` is worse than both.
 
+## Extracts: a few rows from a web database (benchmark targets)
+
+Spectroscopy and chemistry benchmarks need a handful of rows from a query
+form (NIST ASD, the Chemistry WebBook, CCCBDB), not a whole file. They are
+ingested here, **once, for every folio**, never hand-copied into a script.
+The list of every benchmark source, its licence position and whether it is
+ingested is [`library/benchmark-sources.json`](../../library/benchmark-sources.json).
+
+1. Write `library/<entry>/extract.json` (`folio-reference-extract/v1`): the
+   source (publisher, database, edition, citation, DOI, `primaryUrl`,
+   `obtainedFrom`, `retrievedAt`, `transport`, the checks you ran), the
+   licence record, and the rows. Each row has a `slug`, the `quantity` in
+   words, the `value` and `uncertainty` **exactly as the page prints them**
+   (blank → `null`), the `unit`, the `species` and a `locator`: the query or
+   page that shows that row.
+2. Run `bun run pipeline/reference-extract-ingest.ts --all`. It refuses a
+   value that is not a plain decimal, a duplicate slug, an entry name with a
+   dot, and a row without a locator, then writes `values.json`,
+   `tabular.jsonld`, `licence.json`, `manifest.jsonld` and the table block.
+   `--check` fails when any of them is stale.
+3. Every row carries `use: "comparison-target"`. A measured value is a
+   comparison target and never enters a derivation or a formal proof.
+4. Read each value from the publisher, and read it twice where the tool lets
+   you (two output formats). Where you could not, say so in the row's `note`.
+5. **Licence.** NIST SRD products may be copyrighted (15 U.S.C. 290e). Store a
+   cited extract, not the database. A source that needs registration (HITRAN)
+   is not ingested by an agent: a user who registers hands over the export.
+
+A folio reads a row as `{{ folio-assistant-sci.library.<entry>.<slug> }}`, or
+through its own reader if it has one.
+
 ## Known limits
 
 - Only NIST's fixed-width `allascii` format is parsed. AME and PDG tables need
