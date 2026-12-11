@@ -42,3 +42,19 @@ Feature: lean-kg-viewer — static guards on the published viewer's source
     Then a module with no declarations is listed only when the reader asks for empty modules
     And the library tree holds only modules that are not a block's own Lean file
     And block files are listed under "Formalized blocks"
+
+  @test:adapters/paper/lean/lean-kg-viewer.test.ts::lean-kg-viewer::declStatusNamesWhatTheDeclarationEstablishes
+  Scenario: a declaration's status chip says what it establishes, in the paper's words
+    Given a declaration node's build status, recorded axioms and formalized blocks
+    Then a failed build reads "does not build"
+    And no recorded axioms reads "status not recorded"
+    And a sorryAx axiom reads "pending (sorry)"
+    And a declaration formalizing a conj: block reads "conjecture", and a hyp: block "named hypothesis"
+    And axioms beyond propext, Classical.choice and Quot.sound read "proved from named axioms", listing them
+    And otherwise it reads "proved"
+
+  @test:adapters/paper/lean/lean-kg-viewer.test.ts::lean-kg-viewer::declCardShowsTheStatusChipAndBlockTitles
+  Scenario: the declaration card shows the status chip and each formalized block's title
+    Given the source of lean-decl.js
+    Then the card's first row carries the status chip, styled by its state
+    And a formalized block's badge reads "<label>: <title>" when the block has a title

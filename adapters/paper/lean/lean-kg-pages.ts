@@ -148,7 +148,7 @@ interface ShardNode {
   doc?: string;
   signatureChunk?: number;
   imports?: string[];
-  formalizes?: Array<{ "@id"?: string; label: string; md: string; via?: string }>;
+  formalizes?: Array<{ "@id"?: string; label: string; md: string; title?: string; via?: string }>;
   block?: { label: string; md: string };
 }
 
