@@ -310,6 +310,16 @@ export function writePages(o: PagesOptions): PagesReport {
     if (s !== undefined) row[3] = s;
     else row.length = 3;
   }
+  // Per module, how many declarations still depend on sorry: the tree's "pending only" view (qou-uiln).
+  if (axioms) {
+    const pending = new Map<number, number>();
+    for (const [name, mi] of names) if (axioms[name]?.some((a) => /sorryAx$/.test(a))) pending.set(mi, (pending.get(mi) ?? 0) + 1);
+    index.modules.forEach((m, i) => {
+      const k = pending.get(i);
+      if (k) (m as { pending?: number }).pending = k;
+      else delete (m as { pending?: number }).pending;
+    });
+  }
   (index as { pages?: unknown }).pages = { schema: "folio-lean-kg-pages/v1", declPages: mode, ...(overlay ? { overlay: true } : {}) };
   writeFileSync(join(data, "index.json"), JSON.stringify(index));
   writeFileSync(join(data, "names.json"), JSON.stringify(names));

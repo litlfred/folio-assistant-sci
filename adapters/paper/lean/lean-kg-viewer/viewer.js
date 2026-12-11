@@ -39,7 +39,7 @@
   const DATA = `${ROOT}data/`;
   const $ = (id) => document.getElementById(id);
   const el = L.el;
-  const state = { showEmpty: false, index: null, names: null, overlay: null, config: {}, shards: new Map(), chunks: new Map() };
+  const state = { showEmpty: false, pendingOnly: false, index: null, names: null, overlay: null, config: {}, shards: new Map(), chunks: new Map() };
 
   async function getJSON(url) {
     const r = await fetch(url);
@@ -111,7 +111,7 @@
   const REASON = { error: "Lean reports an error", killed: "Lean was killed (exit 137, usually out of memory)", failed: "the build failed" };
   function brokenBadge(n) { return el("span", { class: "lkg-badge lkg-broken", title: n.detail ?? REASON[n.reason] ?? "", text: "does not build" }); }
   /** Modules the tree lists: no empty ones unless asked. */
-  function listed() { return state.index.modules.filter((m) => state.showEmpty || m.decls > 0); }
+  function listed() { return state.index.modules.filter((m) => (state.showEmpty || m.decls > 0) && (!state.pendingOnly || m.pending > 0)); }
 
   // ── Module tree ───────────────────────────────────────────────────────────
   function countMods(node) {
@@ -137,7 +137,7 @@
       const child = node[key];
       const name = prefix ? `${prefix}.${key}` : key;
       const subs = Object.keys(child).filter((k) => k !== "__mod");
-      const count = subs.length ? `${countMods(child)} modules` : `${child.__mod?.decls ?? 0}`;
+      const count = subs.length ? `${countMods(child)} modules` : `${child.__mod?.decls ?? 0}${child.__mod?.pending ? `, ${child.__mod.pending} pending` : ""}`;
       const link = child.__mod
         ? el("a", { href: modulePage(name), "data-mod": name, text: key }, [" ", el("span", { class: "n", text: `(${count})` })])
         : el("span", { text: key }, [" ", el("span", { class: "n", text: `(${count})` })]);
@@ -184,6 +184,13 @@
       const toggle = el("a", { href: "#", text: state.showEmpty ? "hide empty modules" : `show ${hidden} empty module(s)` });
       toggle.addEventListener("click", (e) => { e.preventDefault(); state.showEmpty = !state.showEmpty; buildTree(); markCurrent(); });
       kids.push(el("p", { class: "lkg-note" }, [toggle]));
+    }
+    const pendingMods = state.index.modules.filter((m) => m.pending > 0);
+    if (pendingMods.length || state.pendingOnly) {
+      const sum = pendingMods.reduce((a, m) => a + m.pending, 0);
+      const only = el("a", { href: "#", class: "lkg-pending-toggle", text: state.pendingOnly ? "show all modules" : `pending only (${sum} sorry in ${pendingMods.length} module(s))` });
+      only.addEventListener("click", (e) => { e.preventDefault(); state.pendingOnly = !state.pendingOnly; buildTree(); markCurrent(); });
+      kids.unshift(el("p", { class: "lkg-note" }, [only]));
     }
     $("tree").replaceChildren(...kids);
   }

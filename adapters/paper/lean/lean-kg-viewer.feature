@@ -59,3 +59,9 @@ Feature: lean-kg-viewer — static guards on the published viewer's source
     Then the card's first row carries the status chip, styled by its state
     And a formalized block's badge reads "<label>: <title>" when the block has a title
     And a node with boundary: true gets an "archimedean step" badge
+
+  @test:adapters/paper/lean/lean-kg-viewer.test.ts::lean-kg-viewer::treeOffersAPendingOnlyView
+  Scenario: the module tree offers a "pending only" view
+    Given the source of viewer.js
+    Then when any module has pending declarations, a toggle lists only those modules
+    And the toggle says how many sorry declarations there are, in how many modules

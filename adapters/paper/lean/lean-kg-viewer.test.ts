@@ -75,6 +75,11 @@ describe("lean-kg-viewer", () => {
     expect(st({ axioms: [] })).toEqual({ key: "ok", text: "proved" });
   });
 
+  test("treeOffersAPendingOnlyView", () => {
+    expect(js).toMatch(/\(!state\.pendingOnly \|\| m\.pending > 0\)/);
+    expect(js).toMatch(/pending only \(\$\{sum\} sorry in \$\{pendingMods\.length\} module\(s\)\)/);
+  });
+
   test("declCardShowsTheStatusChipAndBlockTitles", () => {
     expect(decl).toMatch(/var st = declStatus\(n\); return el\("span", \{ class: "lkg-badge lkg-status lkg-st-" \+ st\.key, text: st\.text/);
     expect(decl).toMatch(/n\.boundary \? el\("span", \{ class: "lkg-badge lkg-status lkg-st-boundary", text: "archimedean step"/);

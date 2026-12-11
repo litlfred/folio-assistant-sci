@@ -113,6 +113,16 @@ describe("lean-kg-pages", () => {
     expect(JSON.parse(readFileSync(join(plain, "data/d/QOU.A.x.jsonld"), "utf-8")).boundary).toBeUndefined();
   });
 
+  test("indexCountsPendingDeclarationsPerModule", () => {
+    const dest = viewer();
+    writePages({ dest, axioms: { schema: "folio-lean-axioms/v1", axioms: { "QOU.A.x": ["propext", "sorryAx"], "QOU.A.y": ["sorryAx"], "QOU.B.z": ["propext"] } } });
+    const idx = JSON.parse(readFileSync(join(dest, "data/index.json"), "utf-8")) as { modules: Array<{ name: string; pending?: number }> };
+    expect(idx.modules.map((m) => [m.name, m.pending])).toEqual([["QOU.A", 2], ["QOU.B", undefined]]);
+    const none = viewer();
+    writePages({ dest: none });
+    expect((JSON.parse(readFileSync(join(none, "data/index.json"), "utf-8")) as { modules: Array<{ pending?: number }> }).modules.every((m) => m.pending === undefined)).toBe(true);
+  });
+
   test("indexAndNamesCarryPagesAndStems", () => {
     const dest = viewer();
     writePages({ dest });

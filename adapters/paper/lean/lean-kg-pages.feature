@@ -54,3 +54,9 @@ Feature: lean-kg-pages — the Lean KG's thin pages and declaration nodes
     Then a declaration in one of those modules, or below one, gets boundary: true on its node
     And a module that only shares a name prefix is not flagged
     And without the option no node carries boundary
+
+  @test:adapters/paper/lean/lean-kg-pages.test.ts::lean-kg-pages::indexCountsPendingDeclarationsPerModule
+  Scenario: index.json counts, per module, the declarations that still depend on sorry
+    Given a recorded axioms file in which two declarations of QOU.A use sorryAx
+    Then QOU.A carries pending: 2 and QOU.B carries no pending
+    And without an axioms file no module carries pending
