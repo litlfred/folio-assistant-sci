@@ -137,6 +137,17 @@ export interface PagesOptions {
   ref?: string;
   contentPrefix?: string;
   axioms?: AxiomsFile;
+  /**
+   * Module roots where the folio keeps its one archimedean (analytic) step
+   * (qou: `QOU.Transcendental`): a declaration in one of them, or below it,
+   * gets `boundary: true`, and the card flags it.
+   */
+  boundaryModules?: string[];
+}
+
+/** Whether `module` is one of `roots` or sits below one. */
+export function inBoundary(module: string, roots: readonly string[] | undefined): boolean {
+  return (roots ?? []).some((r) => module === r || module.startsWith(`${r}.`));
 }
 
 interface ShardNode {
@@ -272,6 +283,7 @@ export function writePages(o: PagesOptions): PagesReport {
         signature: rebaseSignature(chunk(k)[i - k * index.chunkSize] ?? "", up),
         build: { status: "elaborated", ...(o.ref ? { ref: o.ref } : {}) },
         ...(axioms && name in axioms ? { axioms: axioms[name] } : {}),
+        ...(inBoundary(m.name, o.boundaryModules) ? { boundary: true } : {}),
         ...(d.formalizes?.length ? { formalizes: d.formalizes.map((f) => ({ ...f, ...(blockHref(f, o, up) ? { href: blockHref(f, o, up) } : {}) })) } : {}),
         ...(cites.length ? { citesResult: cites.map((c) => ({ claim: c, ...(o.libraryBase !== undefined ? { href: `${up}${o.libraryBase}${c.split("#")[0]}/#${claimAnchor(c)}` } : {}) })) } : {}),
         page: `${up}d/${ds}/`,

@@ -58,3 +58,4 @@ Feature: lean-kg-viewer — static guards on the published viewer's source
     Given the source of lean-decl.js
     Then the card's first row carries the status chip, styled by its state
     And a formalized block's badge reads "<label>: <title>" when the block has a title
+    And a node with boundary: true gets an "archimedean step" badge

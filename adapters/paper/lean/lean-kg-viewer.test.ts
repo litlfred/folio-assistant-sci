@@ -77,6 +77,7 @@ describe("lean-kg-viewer", () => {
 
   test("declCardShowsTheStatusChipAndBlockTitles", () => {
     expect(decl).toMatch(/var st = declStatus\(n\); return el\("span", \{ class: "lkg-badge lkg-status lkg-st-" \+ st\.key, text: st\.text/);
+    expect(decl).toMatch(/n\.boundary \? el\("span", \{ class: "lkg-badge lkg-status lkg-st-boundary", text: "archimedean step"/);
     expect(decl).toMatch(/var text = f\.title \? f\.label \+ ": " \+ f\.title : f\.label;/);
   });
 });

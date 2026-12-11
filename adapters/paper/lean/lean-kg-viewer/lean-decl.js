@@ -142,7 +142,7 @@
     ".lkg-declcard a.lkg-badge{color:var(--lkg-accent,#2a62c9)}.lkg-declcard .lkg-broken{background:#b3261e;color:#fff}.lkg-declcard .lkg-ok{background:#2e7d32;color:#fff}" +
     ".lkg-declcard .lkg-status{font-weight:600;margin-left:.4rem}.lkg-declcard .lkg-st-broken,.lkg-declcard .lkg-st-pending{background:#b3261e;color:#fff}" +
     ".lkg-declcard .lkg-st-open{background:#6a1b9a;color:#fff}.lkg-declcard .lkg-st-axiom{background:#8d6e00;color:#fff}.lkg-declcard .lkg-st-ok{background:#2e7d32;color:#fff}" +
-    ".lkg-declcard .lkg-st-unknown{background:#5f6368;color:#fff}.lkg-declcard .lkg-block{white-space:normal;text-align:left}" +
+    ".lkg-declcard .lkg-st-unknown{background:#5f6368;color:#fff}.lkg-declcard .lkg-st-boundary{background:#fff;color:#8d6e00;border:1px solid #8d6e00}.lkg-declcard .lkg-block{white-space:normal;text-align:left}" +
     ".lkg-declcard .lkg-sig{overflow-x:auto;margin:.4rem 0}.lkg-declcard.compact .lkg-sig{font-size:.85em;overflow-wrap:anywhere}" +
     ".lkg-declcard .lkg-src{font-size:.78rem;color:var(--lkg-muted,#5f6368)}.lkg-declcard .lkg-name{font-weight:600;overflow-wrap:anywhere}";
   function style() {
@@ -249,6 +249,7 @@
     card.append(el("div", { class: "lkg-meta" }, [
       el("span", { class: "lkg-badge", text: n.kind || "declaration" }),
       page && !here ? el("a", { class: "lkg-name", href: page, text: n.name }) : el("span", { class: "lkg-name", text: n.name }),
+      n.boundary ? el("span", { class: "lkg-badge lkg-status lkg-st-boundary", text: "archimedean step", title: "this declaration sits where the folio keeps its one analytic (archimedean) step; everything else is algebraic" }) : null,
       (function () { var st = declStatus(n); return el("span", { class: "lkg-badge lkg-status lkg-st-" + st.key, text: st.text, title: STATUS_TITLE[st.key] + (st.axioms ? ": " + st.axioms.join(", ") : "") }); })(),
     ]));
     var sig = el("div", { class: "lkg-sig" });
