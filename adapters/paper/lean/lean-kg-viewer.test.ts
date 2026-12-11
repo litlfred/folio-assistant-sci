@@ -59,4 +59,30 @@ describe("lean-kg-viewer", () => {
     expect(decl).toMatch(/else node\.textContent = htmlText\(html\)/);
     expect(decl).toMatch(/if \(window\.marked && window\.DOMPurify\)/);
   });
+
+  test("declStatusNamesWhatTheDeclarationEstablishes", () => {
+    const win: { faLeanDecl?: { declStatus: (n: unknown) => { key: string; text: string; axioms?: string[] } } } = {};
+    new Function("window", "document", "location", decl)(win, {}, { href: "https://x.test/" });
+    const st = (n: unknown) => win.faLeanDecl!.declStatus(n);
+    const std = ["propext", "Classical.choice", "Quot.sound"];
+    expect(st({ build: { status: "not-built" }, axioms: [] })).toMatchObject({ key: "broken", text: "does not build" });
+    expect(st({ build: { status: "elaborated" } })).toMatchObject({ key: "unknown", text: "status not recorded" });
+    expect(st({ axioms: [...std, "sorryAx"], formalizes: [{ label: "conj:x" }] })).toMatchObject({ key: "pending", text: "pending (sorry)" });
+    expect(st({ axioms: std, formalizes: [{ label: "conj:x" }] })).toMatchObject({ key: "open", text: "conjecture" });
+    expect(st({ axioms: [], formalizes: [{ label: "hyp:y" }] })).toMatchObject({ key: "open", text: "named hypothesis" });
+    expect(st({ axioms: [...std, "QOU.Coev"] })).toEqual({ key: "axiom", text: "proved from named axioms", axioms: ["QOU.Coev"] });
+    expect(st({ axioms: std, formalizes: [{ label: "prop:z" }] })).toEqual({ key: "ok", text: "proved" });
+    expect(st({ axioms: [] })).toEqual({ key: "ok", text: "proved" });
+  });
+
+  test("treeOffersAPendingOnlyView", () => {
+    expect(js).toMatch(/\(!state\.pendingOnly \|\| m\.pending > 0\)/);
+    expect(js).toMatch(/pending only \(\$\{sum\} sorry in \$\{pendingMods\.length\} module\(s\)\)/);
+  });
+
+  test("declCardShowsTheStatusChipAndBlockTitles", () => {
+    expect(decl).toMatch(/var st = declStatus\(n\); return el\("span", \{ class: "lkg-badge lkg-status lkg-st-" \+ st\.key, text: st\.text/);
+    expect(decl).toMatch(/n\.boundary \? el\("span", \{ class: "lkg-badge lkg-status lkg-st-boundary", text: "archimedean step"/);
+    expect(decl).toMatch(/var text = f\.title \? f\.label \+ ": " \+ f\.title : f\.label;/);
+  });
 });

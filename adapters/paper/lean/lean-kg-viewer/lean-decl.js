@@ -140,6 +140,9 @@
     ".lkg-declcard .lkg-facts dt{color:var(--lkg-muted,#5f6368)}.lkg-declcard .lkg-facts dd{margin:0;overflow-wrap:anywhere}" +
     ".lkg-declcard .lkg-badge{background:var(--lkg-badge,#e8f0fe);border-radius:999px;padding:0 .55rem;text-decoration:none;color:inherit;display:inline-block;margin:0 .25rem .2rem 0}" +
     ".lkg-declcard a.lkg-badge{color:var(--lkg-accent,#2a62c9)}.lkg-declcard .lkg-broken{background:#b3261e;color:#fff}.lkg-declcard .lkg-ok{background:#2e7d32;color:#fff}" +
+    ".lkg-declcard .lkg-status{font-weight:600;margin-left:.4rem}.lkg-declcard .lkg-st-broken,.lkg-declcard .lkg-st-pending{background:#b3261e;color:#fff}" +
+    ".lkg-declcard .lkg-st-open{background:#6a1b9a;color:#fff}.lkg-declcard .lkg-st-axiom{background:#8d6e00;color:#fff}.lkg-declcard .lkg-st-ok{background:#2e7d32;color:#fff}" +
+    ".lkg-declcard .lkg-st-unknown{background:#5f6368;color:#fff}.lkg-declcard .lkg-st-boundary{background:#fff;color:#8d6e00;border:1px solid #8d6e00}.lkg-declcard .lkg-block{white-space:normal;text-align:left}" +
     ".lkg-declcard .lkg-sig{overflow-x:auto;margin:.4rem 0}.lkg-declcard.compact .lkg-sig{font-size:.85em;overflow-wrap:anywhere}" +
     ".lkg-declcard .lkg-src{font-size:.78rem;color:var(--lkg-muted,#5f6368)}.lkg-declcard .lkg-name{font-weight:600;overflow-wrap:anywhere}";
   function style() {
@@ -198,6 +201,40 @@
     return next(0);
   }
 
+  // Lean's own three axioms: a proof that uses only these is a proof.
+  var STANDARD_AXIOMS = ["propext", "Classical.choice", "Quot.sound"];
+  /**
+   * The one status a reader needs first (owner, 2026-12-11, qou-uiln): what this
+   * declaration establishes, in the paper's status words. In order:
+   *   - "does not build"              the build failed;
+   *   - "status not recorded"         no `#print axioms` run for this render;
+   *   - "pending (sorry)"             an axiom is sorryAx;
+   *   - "conjecture" / "named hypothesis"
+   *                                   it formalizes a conj: / hyp: block, so it
+   *                                   states the claim and does not prove it;
+   *   - "proved from named axioms"    axioms beyond propext, Classical.choice and
+   *                                   Quot.sound (each is listed below);
+   *   - "proved"                      only those three, or none.
+   * `key` is the CSS state: broken, pending, open, axiom, ok, unknown.
+   */
+  function declStatus(n) {
+    var b = (n && n.build) || {};
+    if (b.status === "not-built") return { key: "broken", text: "does not build" };
+    var ax = n && n.axioms;
+    if (!Array.isArray(ax)) return { key: "unknown", text: "status not recorded" };
+    if (ax.some(function (a) { return /sorryAx$/.test(a); })) return { key: "pending", text: "pending (sorry)" };
+    var labels = (n.formalizes || []).map(function (f) { return String(f.label || ""); });
+    if (labels.some(function (l) { return /^conj:/.test(l); })) return { key: "open", text: "conjecture" };
+    if (labels.some(function (l) { return /^hyp:/.test(l); })) return { key: "open", text: "named hypothesis" };
+    var extra = ax.filter(function (a) { return STANDARD_AXIOMS.indexOf(a) < 0; });
+    if (extra.length) return { key: "axiom", text: "proved from named axioms", axioms: extra };
+    return { key: "ok", text: "proved" };
+  }
+  var STATUS_TITLE = {
+    broken: "the Lean does not build", pending: "the proof still uses sorry", open: "the Lean states this claim; it does not prove it",
+    axiom: "proved, using axioms beyond Lean's standard three", ok: "proved, using only Lean's standard axioms", unknown: "no #print axioms run is recorded for this render",
+  };
+
   function fact(dl, term, kids) {
     if (!kids || kids.length === 0) return;
     dl.append(el("dt", { text: term }), el("dd", {}, kids));
@@ -212,6 +249,8 @@
     card.append(el("div", { class: "lkg-meta" }, [
       el("span", { class: "lkg-badge", text: n.kind || "declaration" }),
       page && !here ? el("a", { class: "lkg-name", href: page, text: n.name }) : el("span", { class: "lkg-name", text: n.name }),
+      n.boundary ? el("span", { class: "lkg-badge lkg-status lkg-st-boundary", text: "archimedean step", title: "this declaration sits where the folio keeps its one analytic (archimedean) step; everything else is algebraic" }) : null,
+      (function () { var st = declStatus(n); return el("span", { class: "lkg-badge lkg-status lkg-st-" + st.key, text: st.text, title: STATUS_TITLE[st.key] + (st.axioms ? ": " + st.axioms.join(", ") : "") }); })(),
     ]));
     var sig = el("div", { class: "lkg-sig" });
     setSafeHTML(sig, n.signature || "");
@@ -240,7 +279,8 @@
     fact(dl, "Formalizes", (n.formalizes || []).map(function (f) {
       var h = f.href ? safeHref(f.href, url) : null;
       var title = f.via === "sibling" ? "the content block whose Lean file holds this declaration" : "the content block whose lean.ref names this declaration";
-      return h ? el("a", { class: "lkg-badge", href: h, title: title, text: f.label }) : el("span", { class: "lkg-badge", title: title, text: f.label });
+      var text = f.title ? f.label + ": " + f.title : f.label;
+      return h ? el("a", { class: "lkg-badge lkg-block", href: h, title: title, text: text }) : el("span", { class: "lkg-badge lkg-block", title: title, text: text });
     }));
     fact(dl, "Cited results", (n.citesResult || []).map(function (c) {
       var h = c.href ? safeHref(c.href, url) : null;
@@ -272,7 +312,7 @@
     });
   }
 
-  window.faLeanDecl = { NS: NS, render: render, declStem: declStem, setSafeHTML: setSafeHTML, safeHref: safeHref, resolveLinks: resolveLinks, renderDoc: renderDoc, ready: ready, typeset: typeset, el: el };
+  window.faLeanDecl = { NS: NS, render: render, declStatus: declStatus, declStem: declStem, setSafeHTML: setSafeHTML, safeHref: safeHref, resolveLinks: resolveLinks, renderDoc: renderDoc, ready: ready, typeset: typeset, el: el };
   // On a thin page: the generic renderer hands over every element declaring a LeanDeclaration.
   (window.kgRenderers = window.kgRenderers || []).push({
     match: NS + "LeanDeclaration",

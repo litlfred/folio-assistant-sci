@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pageNodeProblems } from "@litlfred/cat-harness-tools/scripts/thin-page.ts";
 import { ingest, type IndexFile } from "./lean-kg-ingest.ts";
-import { CONFIG_ID, citedResults, claimAnchor, declStem, rebaseSignature, routeToPath, writePages } from "./lean-kg-pages.ts";
+import { CONFIG_ID, citedResults, claimAnchor, declStem, inBoundary, rebaseSignature, routeToPath, writePages } from "./lean-kg-pages.ts";
 
 const decl = (name: string, kind = "theorem", doc = `doc of ${name}`) => ({
   header: `<div class="decl_header"><span class="decl_kind">${kind}</span> <a href="./QOU/A.html#${name}">${name}</a> <a href="./Mathlib/Algebra/Field/Defs.html#Field">Field</a></div>`,
@@ -98,6 +98,29 @@ describe("lean-kg-pages", () => {
     expect(s.citesResult).toEqual([{ claim: "arxiv-2401.01234v2#theorem:3.2", href: "../../../../cat-harness/library/qou/arxiv-2401.01234v2/#real-arxiv-2401-01234v2-theorem-3-2" }]);
     expect(s.axioms).toBeUndefined();
     expect(JSON.parse(readFileSync(join(dest, "data/axioms.json"), "utf-8")).axioms["QOU.A.x"]).toEqual(["propext", "Classical.choice"]);
+  });
+
+  test("boundaryModulesFlagTheirDeclarations", () => {
+    expect(inBoundary("QOU.Transcendental", ["QOU.Transcendental"])).toBe(true);
+    expect(inBoundary("QOU.Transcendental.Periods.Li2", ["QOU.Transcendental"])).toBe(true);
+    expect(inBoundary("QOU.TranscendentalX", ["QOU.Transcendental"])).toBe(false);
+    expect(inBoundary("QOU.A", undefined)).toBe(false);
+    const dest = viewer();
+    writePages({ dest, boundaryModules: ["QOU.A"] });
+    expect(JSON.parse(readFileSync(join(dest, "data/d/QOU.A.x.jsonld"), "utf-8")).boundary).toBe(true);
+    const plain = viewer();
+    writePages({ dest: plain });
+    expect(JSON.parse(readFileSync(join(plain, "data/d/QOU.A.x.jsonld"), "utf-8")).boundary).toBeUndefined();
+  });
+
+  test("indexCountsPendingDeclarationsPerModule", () => {
+    const dest = viewer();
+    writePages({ dest, axioms: { schema: "folio-lean-axioms/v1", axioms: { "QOU.A.x": ["propext", "sorryAx"], "QOU.A.y": ["sorryAx"], "QOU.B.z": ["propext"] } } });
+    const idx = JSON.parse(readFileSync(join(dest, "data/index.json"), "utf-8")) as { modules: Array<{ name: string; pending?: number }> };
+    expect(idx.modules.map((m) => [m.name, m.pending])).toEqual([["QOU.A", 2], ["QOU.B", undefined]]);
+    const none = viewer();
+    writePages({ dest: none });
+    expect((JSON.parse(readFileSync(join(none, "data/index.json"), "utf-8")) as { modules: Array<{ pending?: number }> }).modules.every((m) => m.pending === undefined)).toBe(true);
   });
 
   test("indexAndNamesCarryPagesAndStems", () => {
