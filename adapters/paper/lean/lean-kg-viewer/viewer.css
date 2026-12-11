@@ -71,7 +71,12 @@ body { margin: 0; background: var(--lkg-bg); color: var(--lkg-fg); font: 15px/1.
 .lkg-doc pre { overflow-x: auto; }
 @media (max-width: 760px) {
   .lkg-body { flex-direction: column; }
-  .lkg-tree { position: static; max-height: 40vh; flex-basis: auto; border-right: 0; border-bottom: 1px solid var(--lkg-line); }
+  /* On a phone the page's content comes first and the module tree after it
+     (qou-uimb, 2026-12-11: at 390 px the tree pushed the content below the fold). */
+  .lkg-main { order: 1; }
+  .lkg-tree { order: 2; position: static; max-height: none; flex-basis: auto; border-right: 0; border-top: 1px solid var(--lkg-line); }
+  .lkg-search { flex-basis: 100%; max-width: none; }
+  .lkg-tree a, .lkg-tree summary { display: inline-block; min-height: 32px; line-height: 32px; }
 }
 .lkg-tree-h { margin: .8rem 0 .25rem; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--lkg-muted); }
 .lkg-tree-h:first-child { margin-top: .4rem; }
