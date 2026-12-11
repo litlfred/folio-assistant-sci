@@ -40,7 +40,8 @@
       "entry": null,
       "edition": "HITRAN2020 (Gordon et al., JQSRT 277 (2022) 107949)",
       "licence": "Free to use after registration; the HITRAN citation policy applies; no open licence was found. Not ingested: an agent must not register an account on a user's behalf.",
-      "access": "needs a registered user to export; a user who registers can hand the export to this ingester with obtainedFrom saying so."
+      "access": "needs a registered user to export; a user who registers can hand the export to this ingester with obtainedFrom saying so.",
+      "wanted": "13C16O2 nu2 and nu3 band centres (qou bean qou-zf3d, test B3): not in WebBook or CCCBDB; HITRAN or a cited paper. Until then B3 stays unscored."
     },
     {
       "id": "kovats-ri",
