@@ -11,7 +11,7 @@
     "doco:Table"
   ],
   "kind": "table",
-  "label": "NIST Chemistry WebBook: vibrational fundamentals (extract)",
+  "label": "NIST Chemistry WebBook: vibrational fundamentals and diatomic constants (extract)",
   "headers": [
     "Slug",
     "Quantity",

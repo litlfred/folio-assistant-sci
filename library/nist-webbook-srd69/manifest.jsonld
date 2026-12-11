@@ -9,7 +9,7 @@
   "@type": [
     "cat-harness:SourceDocument"
   ],
-  "title": "NIST Chemistry WebBook: vibrational fundamentals (extract)",
+  "title": "NIST Chemistry WebBook: vibrational fundamentals and diatomic constants (extract)",
   "contains": [
     "library/nist-webbook-srd69/blocks/table-001"
   ],

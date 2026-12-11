@@ -14,7 +14,7 @@
       "id": "nist-webbook",
       "name": "NIST Chemistry WebBook (SRD 69)",
       "entry": "nist-webbook-srd69",
-      "edition": "vibrational data: Shimanouchi 1972",
+      "edition": "vibrational data: Shimanouchi 1972; diatomic constants: Huber-Herzberg 1979",
       "licence": "SRD, as above. Store cited extracts only.",
       "access": "server-side fetch tool. Gas-chromatography retention indices (Kovats RI) are on the same site and go in this entry when a benchmark needs them."
     },
@@ -25,6 +25,14 @@
       "edition": "Release 22 (May 2022)",
       "licence": "SRD, as above. Store cited extracts only.",
       "access": "server-side fetch tool."
+    },
+    {
+      "id": "komasa-2011",
+      "name": "Komasa et al., J. Chem. Theory Comput. 7 (2011) 3105: H2/D2 rovibrational levels (theory)",
+      "entry": "komasa-2011-jctc",
+      "edition": "2011",
+      "licence": "Journal article; a few cited numbers, not the article. Article licence not read.",
+      "access": "transcribed from the paper by a qou thread; not re-read here."
     },
     {
       "id": "hitran",
