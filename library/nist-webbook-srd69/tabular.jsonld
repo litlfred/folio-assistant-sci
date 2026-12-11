@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-tabular-records/v1",
+  "@id": "library/nist-webbook-srd69/tabular",
+  "format": "json-extract",
+  "source": {
+    "file": "extract.json",
+    "sha256": "0da50d35d5696de5f514704ed1127bfb8841235f8dd2c6be5bdd8d9f2a2a0418",
+    "bytes": 2661,
+    "mtime": "2026-12-11T00:00:00Z",
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised",
+    "edition": "WebBook SRD 69, vibrational data of Shimanouchi 1972",
+    "publisher": "NIST",
+    "database": "NIST Chemistry WebBook (SRD 69)",
+    "citation": "Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, National Bureau of Standards, 1972, pp. 1-160; as served by the NIST Chemistry WebBook, NIST Standard Reference Database Number 69 (P.J. Linstrom and W.G. Mallard, eds.), https://doi.org/10.18434/T4D303",
+    "doi": "https://doi.org/10.18434/T4D303",
+    "primaryUrl": "https://webbook.nist.gov/chemistry/",
+    "obtainedFrom": "the WebBook species pages (Mask=800, vibrational and/or electronic energy levels), read through a server-side web fetch tool",
+    "transport": "web-page-read",
+    "retrievedAt": "2026-12-11"
+  },
+  "sheets": [
+    {
+      "name": "NIST Chemistry WebBook: vibrational fundamentals (extract)",
+      "headers": [
+        "Slug",
+        "Quantity",
+        "Species",
+        "Value",
+        "Uncertainty",
+        "Unit",
+        "Locator"
+      ],
+      "rows": 6,
+      "columns": 7,
+      "shape_source": "counted",
+      "delimiter": null,
+      "delimiter_source": "undetermined"
+    }
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Slug",
+    "Quantity",
+    "Species",
+    "Value",
+    "Uncertainty",
+    "Unit",
+    "Locator"
+  ],
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  }
+}

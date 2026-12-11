@@ -1,0 +1,90 @@
+{
+  "$schema": "folio-reference-extract/v1",
+  "title": "NIST Chemistry WebBook: vibrational fundamentals (extract)",
+  "use": "comparison-target",
+  "source": {
+    "publisher": "NIST",
+    "database": "NIST Chemistry WebBook (SRD 69)",
+    "edition": "WebBook SRD 69, vibrational data of Shimanouchi 1972",
+    "citation": "Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, National Bureau of Standards, 1972, pp. 1-160; as served by the NIST Chemistry WebBook, NIST Standard Reference Database Number 69 (P.J. Linstrom and W.G. Mallard, eds.), https://doi.org/10.18434/T4D303",
+    "doi": "https://doi.org/10.18434/T4D303",
+    "primaryUrl": "https://webbook.nist.gov/chemistry/",
+    "obtainedFrom": "the WebBook species pages (Mask=800, vibrational and/or electronic energy levels), read through a server-side web fetch tool",
+    "retrievedAt": "2026-12-11",
+    "transport": "web-page-read"
+  },
+  "licence": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+        "result": "For Standard Reference Data the Secretary of Commerce may secure copyright (15 U.S.C. 290e); licence terms for a given SRD product are pointed to at nist.gov/srd. Non-SRD NIST data is generally not subject to US copyright, with a request to acknowledge NIST as the source.",
+        "on": "2026-12-11"
+      }
+    ],
+    "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, NIST Chemistry WebBook, NIST Standard Reference Database Number 69, https://webbook.nist.gov. Values reproduced with attribution as comparison targets.",
+    "note": "This entry is an EXTRACT of a few values, not a copy of the database: each row is cited to the query that shows it, and nothing else of the database is stored. Whether the SRD copyright notice restricts a cited extract of this size is not established here; the written terms of this SRD product were not found. For litlfred/qou the owner ruled on 2026-12-06 that NIST data published on its website is open access as a US government work (qou docs/coordination/owner-rulings.md); that ruling is recorded here and not extended to other folios. Do not grow this entry into a bulk copy without the product's terms."
+  },
+  "rows": [
+    {
+      "slug": "h2o-nu1-gas-ir",
+      "quantity": "H2O fundamental nu1 (a1, symmetric stretch), gas-phase IR value",
+      "value": "3656.65",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "H2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+    },
+    {
+      "slug": "h2o-nu2-gas-ir",
+      "quantity": "H2O fundamental nu2 (a1, bend), gas-phase IR value",
+      "value": "1594.59",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "H2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+    },
+    {
+      "slug": "h2o-nu3-gas-ir",
+      "quantity": "H2O fundamental nu3 (b1, antisymmetric stretch), gas-phase IR value",
+      "value": "3755.79",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "H2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+    },
+    {
+      "slug": "d2o-nu1-gas-ir",
+      "quantity": "D2O fundamental nu1 (a1, symmetric stretch), gas-phase IR value",
+      "value": "2671.46",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "D2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+    },
+    {
+      "slug": "d2o-nu2-gas-ir",
+      "quantity": "D2O fundamental nu2 (a1, bend), gas-phase IR value",
+      "value": "1178.33",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "D2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+    },
+    {
+      "slug": "d2o-nu3-gas-ir",
+      "quantity": "D2O fundamental nu3 (b1, antisymmetric stretch), gas-phase IR value",
+      "value": "2788.05",
+      "uncertainty": null,
+      "unit": "cm-1",
+      "species": "D2O",
+      "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+      "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+    }
+  ]
+}

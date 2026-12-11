@@ -1,0 +1,68 @@
+{
+  "d2o-nu1-gas-ir": {
+    "quantity": "D2O fundamental nu1 (a1, symmetric stretch), gas-phase IR value",
+    "value": "2671.46",
+    "uncertainty": null,
+    "unit": "cm-1",
+    "exact": false,
+    "species": "D2O",
+    "use": "comparison-target",
+    "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+    "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+  },
+  "d2o-nu2-gas-ir": {
+    "quantity": "D2O fundamental nu2 (a1, bend), gas-phase IR value",
+    "value": "1178.33",
+    "uncertainty": null,
+    "unit": "cm-1",
+    "exact": false,
+    "species": "D2O",
+    "use": "comparison-target",
+    "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+    "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+  },
+  "d2o-nu3-gas-ir": {
+    "quantity": "D2O fundamental nu3 (b1, antisymmetric stretch), gas-phase IR value",
+    "value": "2788.05",
+    "uncertainty": null,
+    "unit": "cm-1",
+    "exact": false,
+    "species": "D2O",
+    "use": "comparison-target",
+    "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789200&Mask=800",
+    "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-09-23 (fetch tool cache)."
+  },
+  "h2o-nu1-gas-ir": {
+    "quantity": "H2O fundamental nu1 (a1, symmetric stretch), gas-phase IR value",
+    "value": "3656.65",
+    "uncertainty": null,
+    "unit": "cm-1",
+    "exact": false,
+    "species": "H2O",
+    "use": "comparison-target",
+    "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+    "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+  },
+  "h2o-nu2-gas-ir": {
+    "quantity": "H2O fundamental nu2 (a1, bend), gas-phase IR value",
+    "value": "1594.59",
+    "uncertainty": null,
+    "unit": "cm-1",
+    "exact": false,
+    "species": "H2O",
+    "use": "comparison-target",
+    "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+    "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+  },
+  "h2o-nu3-gas-ir": {
+    "quantity": "H2O fundamental nu3 (b1, antisymmetric stretch), gas-phase IR value",
+    "value": "3755.79",
+    "uncertainty": null,
+    "unit": "cm-1",
+    "exact": false,
+    "species": "H2O",
+    "use": "comparison-target",
+    "locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+    "note": "WebBook rates the selected value class A (0-1 cm-1); no per-value uncertainty printed. Page copy as served on 2026-12-09 (fetch tool cache)."
+  }
+}
