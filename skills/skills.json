@@ -7,7 +7,7 @@
       "id": "voices",
       "path": "voices",
       "subgraph": true,
-      "description": "The `milnor` voice skill — a mathematics-exposition voice derived from the exemplar paper, as `voice.json` (12 rules, each citing what it was read from) beside `SKILL.md` — and the `address-*` voices, each saying how to write for the scenario role it names. Under `skills/` because a voice is a skill.",
+      "description": "The `milnor` and `knuth` voice skills — mathematics-exposition voices derived from their ingested primary texts (`library/milnorlink` and `library/knuth-larrabee-roberts-1988-mathematical-writing`), each as `voice.json` beside `SKILL.md` — and the `address-*` voices, each saying how to write for the scenario role it names. Under `skills/` because a voice is a skill.",
       "graphTypologies": [
         "voices"
       ]

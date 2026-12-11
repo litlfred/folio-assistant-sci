@@ -42,12 +42,13 @@ reason to say so, not a reason to file it under the nearest one.
 
 <!-- skills:index:begin -->
 
-_84 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_89 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
-**`skills/content/authoring-math/`** (20)
+**`skills/content/authoring-math/`** (25)
 
 | Skill | What it is for |
 |---|---|
+| [`algorithm-and-literate-exposition`](skills/content/authoring-math/algorithm-and-literate-exposition.md) | Structures mathematical algorithms, exact-arithmetic probes, and multi-module constructions using Knuth's invariant-annotated step format, psychological exposition order, and real running test data… |
 | [`claim-status-discipline`](skills/content/authoring-math/claim-status-discipline.md) | Before a durable artifact calls something open, refuted, decomposed or established, check that the corpus supports that status. |
 | [`conjecture-propagation`](skills/content/authoring-math/conjecture-propagation.md) | How conjectures propagate through a paper folio's block graph and its Lean: a claim downstream of a conjecture is a conjecture unless it is a conditional-class result; when that exception holds;… |
 | [`critical-distance`](skills/content/authoring-math/critical-distance.md) | Standing red-team permission for a research folio: challenge its claims on the merits, say plainly when something looks fitted or numerological, give unsoftened outside-view forecasts, and do it in… |
@@ -56,6 +57,8 @@ _84 skills in 7 directories, generated from each skill's front matter. `bun run 
 | [`formal-accuracy`](skills/content/authoring-math/formal-accuracy.md) | The accuracy checks a content type with a formal-proof layer adds to the harness's scientific-accuracy review: the consequence-versus-axiom audit, formal cross-references, and validation across the… |
 | [`formal-layer-editing`](skills/content/authoring-math/formal-layer-editing.md) | The formal-layer half of the harness's editor: the heavy-proof discipline, the routing rows for formal requests, the proof-block workflow and the pre-merge formal audits, for a paper folio with a… |
 | [`formalize-first`](skills/content/authoring-math/formalize-first.md) | Start a new derivation with its Lean structure, not with a fitting script or prose, and before any wide or expensive numerical search find the invariant that prunes the hypothesis class first. |
+| [`knuth-mathematical-writing-standard`](skills/content/authoring-math/knuth-mathematical-writing-standard.md) | Audits and edits mathematical prose, definitions, theorem statements, and displays against the Knuth–Larrabee–Roberts mathematical writing standard (STAN-CS-88-1193). |
+| [`lamport-structured-proof-authoring`](skills/content/authoring-math/lamport-structured-proof-authoring.md) | Decomposes and audits non-trivial mathematical proofs using Herb Wilf's architecture-before-verification split and Leslie Lamport's hierarchical statement–reason proof trees (STAN-CS-88-1193 §27–29,… |
 | [`latex-authoring`](skills/content/authoring-math/latex-authoring.md) | Get a paper folio through LaTeX to a PDF, and keep the TeX a folio's own rather than the platform's. |
 | [`lean-discipline`](skills/content/authoring-math/lean-discipline.md) | The honesty rules for any Lean a folio writes, in chat as well as in PRs: an axiom or conditional class is not a proof, sorry-free by default with every sorry cited, no trivial-True or tautological… |
 | [`lean-formalization`](skills/content/authoring-math/lean-formalization.md) | Take a block whose assertion is a formal mathematical claim and give it a `.lean` sibling that Lean 4 accepts. |
@@ -64,7 +67,9 @@ _84 skills in 7 directories, generated from each skill's front matter. `bun run 
 | [`math-md-authoring`](skills/content/authoring-math/math-md-authoring.md) | The math half of the harness's md-authoring: display and inline math, KaTeX limits, math in titles and table cells, and what the LaTeX pipeline does with tables, for a paper folio's .md blocks. |
 | [`math-readability-editing`](skills/content/authoring-math/math-readability-editing.md) | The math half of the harness's readability-editing: math-specific style checks, the blueprint and formal-proof index cross-checks, and the mandatory TeX snippet validation after editing a paper… |
 | [`mathematical-illustration`](skills/content/authoring-math/mathematical-illustration.md) | Decide where a mathematics paper needs a figure, then build that figure from the paper's own exact algebra: placement rules of thumb, exact-arithmetic generation with a witness, illustrative… |
+| [`mathematical-refereeing-audit`](skills/content/authoring-math/mathematical-refereeing-audit.md) | Executes a cooperative adversarial refereeing and exposition QA audit over mathematical chapters or blocks using Knuth's refereeing checklist, Pólya's facile-generalization filter,… |
 | [`milnor-exposition-standard`](skills/content/authoring-math/milnor-exposition-standard.md) | The eight hallmarks of mathematical exposition, scored 0-2 with sixteen the only passing total, derived from John Milnor's "Link Groups" (1954). |
+| [`notation-and-subscript-economy`](skills/content/authoring-math/notation-and-subscript-economy.md) | Refactors mathematical notation to eliminate premature set indexing, double subscripts, subscripted superscripts, index-domain drift, and stacked inline fractions following the… |
 | [`paper-chapter-complexity`](skills/content/authoring-math/paper-chapter-complexity.md) | The paper-folio half of the harness's chapter-complexity-review and block-density skills: the mathematical block-kind classifier for logical vs. |
 | [`paper-voice-audit`](skills/content/authoring-math/paper-voice-audit.md) | The paper-folio half of the harness's one-voice-audit, one-voice-integration-watcher, and one-voice-style-guide: scholarly voice across proof bodies, pdflatex Unicode crash remediation, mathematical… |
 | [`proof-verification`](skills/content/authoring-math/proof-verification.md) | Decide, and record, whether a block's formal claim is actually verified — separately from whether it builds. |

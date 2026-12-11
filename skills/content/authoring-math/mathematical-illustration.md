@@ -51,6 +51,13 @@ two or more is a strong candidate, one is a candidate, none is not.
    with the same name in different senses (a cusp shape versus a shape
    parameter), or a coordinate choice that distorts (an ellipse that is a circle
    in the invariant metric).
+7. **An algebraic quotient, fibration, or multi-map factorization is obscured by
+   linear notation.** Following [`trent-mathematical-writing`](../../../methodologies/trent-mathematical-writing.md)
+   (§6, pp. 5–6, Figure 1C–D), abstract algebra and category theory benefit from
+   explicit kernel/coset fiber diagrams (`φ : G → H` displaying `K = ker(φ)` over
+   `e_H` and coset `gK` over `h = φ(g)`) and commuting diagrams (`ψ_2 ∘ φ = χ =
+   φ̃ ∘ ψ_1`) whenever three or more morphisms compose across quotient or base-change
+   squares.
 
 Rules of thumb that override the count:
 

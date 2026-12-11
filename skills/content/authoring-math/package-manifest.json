@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Formal mathematics authoring skills for Lean 4 proofs, LaTeX documents, and category theory formalization",
   "skills": [
+    "algorithm-and-literate-exposition",
     "claim-status-discipline",
     "conjecture-propagation",
     "critical-distance",
@@ -11,6 +12,8 @@
     "formal-accuracy",
     "formal-layer-editing",
     "formalize-first",
+    "knuth-mathematical-writing-standard",
+    "lamport-structured-proof-authoring",
     "latex-authoring",
     "lean-discipline",
     "lean-formalization",
@@ -19,7 +22,9 @@
     "math-md-authoring",
     "math-readability-editing",
     "mathematical-illustration",
+    "mathematical-refereeing-audit",
     "milnor-exposition-standard",
+    "notation-and-subscript-economy",
     "paper-chapter-complexity",
     "paper-voice-audit",
     "proof-verification"
