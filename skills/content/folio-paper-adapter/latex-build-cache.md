@@ -57,6 +57,7 @@ plain inline-preamble + full latexmk.
 | **Preamble format** (`mylatexformat` → `paper.fmt`, `%&paper`) | ❌ unusable | mylatexformat **gobbles everything between `%&fmt` and `\begin{document}`** (log: *"start reading document on input line N (\begin{document})"*). That silently drops the per-paper **manifest macros** (`\mymacro` …) AND any per-render `\usepackage` (memoize). A format can only carry what's dumped from `latex/preamble.tex`; per-paper/per-render preamble content can't ride along. |
 | **memoize** (per-box diagram cache) | ❌ unusable for tikzcd | This TeXLive's memoize **lacks its tikz library** (`\usetikzlibrary{memoize}` → "I did not find the tikz library"). The manual `memoize` environment **breaks tikzcd's `&` catcode**. Extraction is also a 2-pass tool needing `pdfrw` (python) or `PDF::API2` (perl) — installable, but moot without box marking. The diagrams are `tikzcd`, so no boxes cache. |
 | **tikz externalization** (`\tikzexternalize`) | ❌ aborts on tikzcd | The `external` library collects until `\end{tikzpicture}`; tikzcd ends with `\end{tikzcd}` → *"File ended while scanning…"* fatal. Only hooks `tikzpicture`. |
+| **fixed numbering + per-section `\clearpage`** | reverted | These were *enablers* for block-level caching (deterministic block output) that none of the above delivered; without a working cache they are pure overhead plus a layout change. |
 
 **`standalone` externalization *works* but is NOT worth doing** (measured
 2026-06-15, real engine): render each `tikzcd` to its own `.tex` → `.pdf`
@@ -143,7 +144,7 @@ the result, and skips only the PDFs. By hand, from the folio:
 P=folio-assistant
 cat $P/folio-assistant-sci/adapters/paper/latex/paper-preamble.tex \
     <paper dir>/latex/notation-preamble.tex > /tmp/fb/preamble.tex
-bun run --preload scripts/preload-registry.ts $P/cat-harness-tools/pipeline/build.ts \
+bun run --preload ./scripts/preload-registry.ts $P/cat-harness-tools/pipeline/build.ts \
   <paper dir>/<paper>.ts --out-dir /tmp/fb/chapters \
   --generate-main --main-out /tmp/fb/main.tex --preamble /tmp/fb/preamble.tex
 bun run $P/folio-assistant-sci/pipeline/latex-preflight.ts /tmp/fb/main.tex   # exit 0 = no fatal classes
