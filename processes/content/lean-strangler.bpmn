@@ -79,136 +79,86 @@
       <bpmn:outgoing>Flow_11</bpmn:outgoing>
       <bpmn:outgoing>Flow_12</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:subProcess id="SubProcess_TranscendentalBoundary" name="Transcendental boundary" triggeredByEvent="false">
+    <bpmn:task id="SubProcess_TranscendentalBoundary" name="Transcendental boundary">
       <bpmn:documentation>Real and complex analysis (real powers, derivatives, integrals, limits, `Real.*`) appears only inside one boundary directory of the Lean package. Technique skill: lean-strangler-transcendental-boundary.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-transcendental-boundary"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_3</bpmn:incoming>
       <bpmn:outgoing>Flow_13</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_TranscendentalBoundary_S" name="Finding"><bpmn:outgoing>SubProcess_TranscendentalBoundary_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_TranscendentalBoundary_T" name="Transcendental boundary: apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-transcendental-boundary"/></bpmn:extensionElements><bpmn:incoming>SubProcess_TranscendentalBoundary_F0</bpmn:incoming><bpmn:outgoing>SubProcess_TranscendentalBoundary_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_TranscendentalBoundary_E" name="Shard moved"><bpmn:incoming>SubProcess_TranscendentalBoundary_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_TranscendentalBoundary_F0" sourceRef="SubProcess_TranscendentalBoundary_S" targetRef="SubProcess_TranscendentalBoundary_T"/>
-      <bpmn:sequenceFlow id="SubProcess_TranscendentalBoundary_F1" sourceRef="SubProcess_TranscendentalBoundary_T" targetRef="SubProcess_TranscendentalBoundary_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_TranscendentalPerTheorem" name="Per-theorem transcendental strangler" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_TranscendentalPerTheorem" name="Per-theorem transcendental strangler">
       <bpmn:documentation>Each module inside the boundary reduces to ONE archimedean statement; everything algebraic in it lives in Core over a commutative ring. Technique skill: lean-strangler-transcendental-per-theorem.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-transcendental-per-theorem"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_4</bpmn:incoming>
       <bpmn:outgoing>Flow_14</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_TranscendentalPerTheorem_S" name="Finding"><bpmn:outgoing>SubProcess_TranscendentalPerTheorem_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_TranscendentalPerTheorem_T" name="Per-theorem transcendental strangler: apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-transcendental-per-theorem"/></bpmn:extensionElements><bpmn:incoming>SubProcess_TranscendentalPerTheorem_F0</bpmn:incoming><bpmn:outgoing>SubProcess_TranscendentalPerTheorem_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_TranscendentalPerTheorem_E" name="Shard moved"><bpmn:incoming>SubProcess_TranscendentalPerTheorem_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_TranscendentalPerTheorem_F0" sourceRef="SubProcess_TranscendentalPerTheorem_S" targetRef="SubProcess_TranscendentalPerTheorem_T"/>
-      <bpmn:sequenceFlow id="SubProcess_TranscendentalPerTheorem_F1" sourceRef="SubProcess_TranscendentalPerTheorem_T" targetRef="SubProcess_TranscendentalPerTheorem_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_CoevRouting" name="Coev routing" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_CoevRouting" name="Coev routing">
       <bpmn:documentation>Non-constructive content inside the boundary goes through a rate, a resolution, a located cut or one named conjecture class, never an ad hoc choice. Technique skill: lean-strangler-coev-routing.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-coev-routing"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_5</bpmn:incoming>
       <bpmn:outgoing>Flow_15</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_CoevRouting_S" name="Finding"><bpmn:outgoing>SubProcess_CoevRouting_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_CoevRouting_T" name="Coev routing: apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-coev-routing"/></bpmn:extensionElements><bpmn:incoming>SubProcess_CoevRouting_F0</bpmn:incoming><bpmn:outgoing>SubProcess_CoevRouting_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_CoevRouting_E" name="Shard moved"><bpmn:incoming>SubProcess_CoevRouting_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_CoevRouting_F0" sourceRef="SubProcess_CoevRouting_S" targetRef="SubProcess_CoevRouting_T"/>
-      <bpmn:sequenceFlow id="SubProcess_CoevRouting_F1" sourceRef="SubProcess_CoevRouting_T" targetRef="SubProcess_CoevRouting_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_DividedPowers" name="Divided powers (no fractions)" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_DividedPowers" name="Divided powers (no fractions)">
       <bpmn:documentation>No factorial or rational constant is inverted until the archimedean layer: no `⅟n`, `Invertible n` or `Ring.inverse n` in a ring statement. Technique skill: lean-strangler-divided-powers.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-divided-powers"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_6</bpmn:incoming>
       <bpmn:outgoing>Flow_16</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_DividedPowers_S" name="Finding"><bpmn:outgoing>SubProcess_DividedPowers_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_DividedPowers_T" name="Divided powers (no fractions): apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-divided-powers"/></bpmn:extensionElements><bpmn:incoming>SubProcess_DividedPowers_F0</bpmn:incoming><bpmn:outgoing>SubProcess_DividedPowers_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_DividedPowers_E" name="Shard moved"><bpmn:incoming>SubProcess_DividedPowers_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_DividedPowers_F0" sourceRef="SubProcess_DividedPowers_S" targetRef="SubProcess_DividedPowers_T"/>
-      <bpmn:sequenceFlow id="SubProcess_DividedPowers_F1" sourceRef="SubProcess_DividedPowers_T" targetRef="SubProcess_DividedPowers_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_BaseRing" name="Generic base ring" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_BaseRing" name="Generic base ring">
       <bpmn:documentation>Algebraic-side Lean is stated over `[CommRing R]` (units where one divided), not over ℝ, ℂ or a field, unless an archimedean or order construct is genuinely used. Technique skill: lean-strangler-base-ring.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-base-ring"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_7</bpmn:incoming>
       <bpmn:outgoing>Flow_17</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_BaseRing_S" name="Finding"><bpmn:outgoing>SubProcess_BaseRing_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_BaseRing_T" name="Generic base ring: apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-base-ring"/></bpmn:extensionElements><bpmn:incoming>SubProcess_BaseRing_F0</bpmn:incoming><bpmn:outgoing>SubProcess_BaseRing_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_BaseRing_E" name="Shard moved"><bpmn:incoming>SubProcess_BaseRing_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_BaseRing_F0" sourceRef="SubProcess_BaseRing_S" targetRef="SubProcess_BaseRing_T"/>
-      <bpmn:sequenceFlow id="SubProcess_BaseRing_F1" sourceRef="SubProcess_BaseRing_T" targetRef="SubProcess_BaseRing_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_NamespaceHygiene" name="Mathlib-contrib namespace hygiene" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_NamespaceHygiene" name="Mathlib-contrib namespace hygiene">
       <bpmn:documentation>Files in the Mathlib-contribution extension directory carry no folio namespace, so they can be lifted into Mathlib unchanged. Technique skill: lean-strangler-namespace-hygiene.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-namespace-hygiene"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_8</bpmn:incoming>
       <bpmn:outgoing>Flow_18</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_NamespaceHygiene_S" name="Finding"><bpmn:outgoing>SubProcess_NamespaceHygiene_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_NamespaceHygiene_T" name="Mathlib-contrib namespace hygiene: apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-namespace-hygiene"/></bpmn:extensionElements><bpmn:incoming>SubProcess_NamespaceHygiene_F0</bpmn:incoming><bpmn:outgoing>SubProcess_NamespaceHygiene_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_NamespaceHygiene_E" name="Shard moved"><bpmn:incoming>SubProcess_NamespaceHygiene_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_NamespaceHygiene_F0" sourceRef="SubProcess_NamespaceHygiene_S" targetRef="SubProcess_NamespaceHygiene_T"/>
-      <bpmn:sequenceFlow id="SubProcess_NamespaceHygiene_F1" sourceRef="SubProcess_NamespaceHygiene_T" targetRef="SubProcess_NamespaceHygiene_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_PreTranscription" name="Pre-transcription stages T0 to T5" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_PreTranscription" name="Pre-transcription stages T0 to T5">
       <bpmn:documentation>Lean modules sit in functor-boundary stages (Bruguières–Bressler): the fewer the structures assumed, the lower the stage, and a tracked module never regresses to a higher one. Technique skill: lean-strangler-pre-transcription.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-pre-transcription"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_9</bpmn:incoming>
       <bpmn:outgoing>Flow_19</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_PreTranscription_S" name="Finding"><bpmn:outgoing>SubProcess_PreTranscription_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_PreTranscription_T" name="Pre-transcription stages T0 to T5: apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-pre-transcription"/></bpmn:extensionElements><bpmn:incoming>SubProcess_PreTranscription_F0</bpmn:incoming><bpmn:outgoing>SubProcess_PreTranscription_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_PreTranscription_E" name="Shard moved"><bpmn:incoming>SubProcess_PreTranscription_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_PreTranscription_F0" sourceRef="SubProcess_PreTranscription_S" targetRef="SubProcess_PreTranscription_T"/>
-      <bpmn:sequenceFlow id="SubProcess_PreTranscription_F1" sourceRef="SubProcess_PreTranscription_T" targetRef="SubProcess_PreTranscription_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_MatrixToEnd" name="Matrix to End" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_MatrixToEnd" name="Matrix to End">
       <bpmn:documentation>Structural statements about matrices are restated about endomorphisms, `Module.End R M`, so that they hold over any commutative ring and any module, with freeness assumed only where a trace or determinant needs it. Technique skill: lean-strangler-matrix-to-end.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-matrix-to-end"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_10</bpmn:incoming>
       <bpmn:outgoing>Flow_20</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_MatrixToEnd_S" name="Finding"><bpmn:outgoing>SubProcess_MatrixToEnd_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_MatrixToEnd_T" name="Matrix to End: apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-matrix-to-end"/></bpmn:extensionElements><bpmn:incoming>SubProcess_MatrixToEnd_F0</bpmn:incoming><bpmn:outgoing>SubProcess_MatrixToEnd_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_MatrixToEnd_E" name="Shard moved"><bpmn:incoming>SubProcess_MatrixToEnd_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_MatrixToEnd_F0" sourceRef="SubProcess_MatrixToEnd_S" targetRef="SubProcess_MatrixToEnd_T"/>
-      <bpmn:sequenceFlow id="SubProcess_MatrixToEnd_F1" sourceRef="SubProcess_MatrixToEnd_T" targetRef="SubProcess_MatrixToEnd_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_LocalClassical" name="Local classical use" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_LocalClassical" name="Local classical use">
       <bpmn:documentation>Proofs do not use the `classical` tactic, `open Classical`, `Classical.*` constants or `Exists.choose` when a decidability hypothesis or an explicit witness will do. Technique skill: lean-strangler-local-classical.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-local-classical"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_11</bpmn:incoming>
       <bpmn:outgoing>Flow_21</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_LocalClassical_S" name="Finding"><bpmn:outgoing>SubProcess_LocalClassical_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_LocalClassical_T" name="Local classical use: apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-local-classical"/></bpmn:extensionElements><bpmn:incoming>SubProcess_LocalClassical_F0</bpmn:incoming><bpmn:outgoing>SubProcess_LocalClassical_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_LocalClassical_E" name="Shard moved"><bpmn:incoming>SubProcess_LocalClassical_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_LocalClassical_F0" sourceRef="SubProcess_LocalClassical_S" targetRef="SubProcess_LocalClassical_T"/>
-      <bpmn:sequenceFlow id="SubProcess_LocalClassical_F1" sourceRef="SubProcess_LocalClassical_T" targetRef="SubProcess_LocalClassical_E"/>
-    </bpmn:subProcess>
-    <bpmn:subProcess id="SubProcess_AxiomStrata" name="Axiom strata (constructive stratification)" triggeredByEvent="false">
+    </bpmn:task>
+    <bpmn:task id="SubProcess_AxiomStrata" name="Axiom strata (constructive stratification)">
       <bpmn:documentation>Every declaration is placed in a stratum by the axioms its own term and its dependencies reach (constructive, choice only in proofs, Zorn, noncomputable data, project axioms), and each stratum count only falls. Technique skill: lean-strangler-axiom-strata.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-strangler-axiom-strata"/>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_12</bpmn:incoming>
       <bpmn:outgoing>Flow_22</bpmn:outgoing>
-      <bpmn:startEvent id="SubProcess_AxiomStrata_S" name="Finding"><bpmn:outgoing>SubProcess_AxiomStrata_F0</bpmn:outgoing></bpmn:startEvent>
-      <bpmn:task id="SubProcess_AxiomStrata_T" name="Axiom strata (constructive stratification): apply the technique"><bpmn:extensionElements><bootstrap.processes:skill ref="lean-strangler-axiom-strata"/></bpmn:extensionElements><bpmn:incoming>SubProcess_AxiomStrata_F0</bpmn:incoming><bpmn:outgoing>SubProcess_AxiomStrata_F1</bpmn:outgoing></bpmn:task>
-      <bpmn:endEvent id="SubProcess_AxiomStrata_E" name="Shard moved"><bpmn:incoming>SubProcess_AxiomStrata_F1</bpmn:incoming></bpmn:endEvent>
-      <bpmn:sequenceFlow id="SubProcess_AxiomStrata_F0" sourceRef="SubProcess_AxiomStrata_S" targetRef="SubProcess_AxiomStrata_T"/>
-      <bpmn:sequenceFlow id="SubProcess_AxiomStrata_F1" sourceRef="SubProcess_AxiomStrata_T" targetRef="SubProcess_AxiomStrata_E"/>
-    </bpmn:subProcess>
+    </bpmn:task>
     <bpmn:task id="T_Diff" name="Ratchet diff on the PR&#10;head (background)">
       <bpmn:documentation>One shard per PR, from its own worktree. Run the diff-scoped ratchet runner against the merge base in the background. Exit 1 blocks; exit 3 is unknown.</bpmn:documentation>
       <bpmn:extensionElements>
@@ -277,16 +227,16 @@
       <bpmndi:BPMNShape id="Shape_T_Census" bpmnElement="T_Census"><dc:Bounds x="340" y="120" width="130" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_T_Rank" bpmnElement="T_Rank"><dc:Bounds x="530" y="120" width="130" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_X_Pick" bpmnElement="X_Pick"><dc:Bounds x="760" y="135" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="725" y="189" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_TranscendentalBoundary" bpmnElement="SubProcess_TranscendentalBoundary" isExpanded="false"><dc:Bounds x="910" y="120" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_TranscendentalPerTheorem" bpmnElement="SubProcess_TranscendentalPerTheorem" isExpanded="false"><dc:Bounds x="910" y="320" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_CoevRouting" bpmnElement="SubProcess_CoevRouting" isExpanded="false"><dc:Bounds x="910" y="520" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_DividedPowers" bpmnElement="SubProcess_DividedPowers" isExpanded="false"><dc:Bounds x="1100" y="120" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_BaseRing" bpmnElement="SubProcess_BaseRing" isExpanded="false"><dc:Bounds x="1100" y="320" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_NamespaceHygiene" bpmnElement="SubProcess_NamespaceHygiene" isExpanded="false"><dc:Bounds x="1100" y="520" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_PreTranscription" bpmnElement="SubProcess_PreTranscription" isExpanded="false"><dc:Bounds x="1290" y="120" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_MatrixToEnd" bpmnElement="SubProcess_MatrixToEnd" isExpanded="false"><dc:Bounds x="1290" y="320" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_LocalClassical" bpmnElement="SubProcess_LocalClassical" isExpanded="false"><dc:Bounds x="1290" y="520" width="130" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SubProcess_AxiomStrata" bpmnElement="SubProcess_AxiomStrata" isExpanded="false"><dc:Bounds x="1480" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_TranscendentalBoundary" bpmnElement="SubProcess_TranscendentalBoundary"><dc:Bounds x="910" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_TranscendentalPerTheorem" bpmnElement="SubProcess_TranscendentalPerTheorem"><dc:Bounds x="910" y="320" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_CoevRouting" bpmnElement="SubProcess_CoevRouting"><dc:Bounds x="910" y="520" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_DividedPowers" bpmnElement="SubProcess_DividedPowers"><dc:Bounds x="1100" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_BaseRing" bpmnElement="SubProcess_BaseRing"><dc:Bounds x="1100" y="320" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_NamespaceHygiene" bpmnElement="SubProcess_NamespaceHygiene"><dc:Bounds x="1100" y="520" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_PreTranscription" bpmnElement="SubProcess_PreTranscription"><dc:Bounds x="1290" y="120" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_MatrixToEnd" bpmnElement="SubProcess_MatrixToEnd"><dc:Bounds x="1290" y="320" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_LocalClassical" bpmnElement="SubProcess_LocalClassical"><dc:Bounds x="1290" y="520" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SubProcess_AxiomStrata" bpmnElement="SubProcess_AxiomStrata"><dc:Bounds x="1480" y="120" width="130" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_T_Diff" bpmnElement="T_Diff"><dc:Bounds x="1670" y="120" width="130" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_C_Merge" bpmnElement="C_Merge"><dc:Bounds x="1860" y="720" width="130" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_X_Done" bpmnElement="X_Done"><dc:Bounds x="2090" y="135" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2055" y="189" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
