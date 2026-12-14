@@ -82,6 +82,8 @@ export interface BlockRef {
   label: string;
   /** Path of the block's `.md`, relative to the content root. */
   md: string;
+  /** The block's title, when its `.ts` gives one: shown beside the label on a declaration page. */
+  title?: string;
 }
 
 /** `QOU/Mass/X.html#QOU.Mass.X.y` → `{ module: "QOU.Mass.X", frag: "QOU.Mass.X.y" }`, or undefined for non-module pages. */
@@ -171,6 +173,7 @@ export interface FormalizesEdge {
   "@id": string;
   label: string;
   md: string;
+  title?: string;
   via: "lean.ref" | "sibling";
 }
 
@@ -202,7 +205,8 @@ export function collectContentBlocks(contentRoot: string, contentPrefix = ""): C
         const label = /\blabel:\s*"([^"]+)"/.exec(src);
         if (!label) continue;
         const md = relative(contentRoot, abs.replace(/\.ts$/, ".md")).split(sep).join("/");
-        const block = { label: label[1]!, md };
+        const title = /\btitle:\s*"((?:[^"\\]|\\.)*)"/.exec(src);
+        const block: BlockRef = { label: label[1]!, md, ...(title ? { title: JSON.parse(`"${title[1]}"`) as string } : {}) };
         const ref = /\bref:\s*"[a-z0-9]+:([^"]+)"/.exec(src);
         if (ref) {
           const list = byRef.get(ref[1]!) ?? [];
@@ -256,7 +260,7 @@ export function attachBlocks(graph: GraphNode[], blocks: ContentBlocks): { forma
     const add = (b: BlockRef, via: FormalizesEdge["via"]): void => {
       if (seen.has(b.label)) return;
       seen.add(b.label);
-      edges.push({ "@id": `block:${b.label}`, label: b.label, md: b.md, via });
+      edges.push({ "@id": `block:${b.label}`, label: b.label, md: b.md, ...(b.title ? { title: b.title } : {}), via });
     };
     for (const b of blocks.byRef.get(n.name) ?? []) add(b, "lean.ref");
     const path = sourcePath(n.sourceLink);

@@ -212,6 +212,18 @@ describe("lean-kg-ingest-paper-links", () => {
     expect(graph[1].formalizes).toEqual([{ "@id": "block:prop:b", label: "prop:b", md: "paper/ch/b.md", via: "lean.ref" }]);
   });
 
+  test("blockTitleRidesOnTheFormalizesEdge", () => {
+    const root = mkdtempSync(join(tmpdir(), "lkg-title-"));
+    const ch = join(root, "folio", "paper", "ch");
+    mkdirSync(ch, { recursive: true });
+    writeFileSync(join(ch, "t.ts"), `export default { label: "prop:t", title: "The \\"$A_2$\\" root system", lean: { ref: "qou:Ch.T.t" } }`);
+    const blocks = collectContentBlocks(join(root, "folio"), "folio/");
+    expect(blocks.byRef.get("Ch.T.t")).toEqual([{ label: "prop:t", md: "paper/ch/t.md", title: 'The "$A_2$" root system' }]);
+    const graph: Graph = [{ "@type": "LeanModule", name: "Ch.T" }, node("Ch.T.t", "folio/paper/ch/other.lean")];
+    attachBlocks(graph, blocks);
+    expect(graph[1].formalizes).toEqual([{ "@id": "block:prop:t", label: "prop:t", md: "paper/ch/t.md", title: 'The "$A_2$" root system', via: "lean.ref" }]);
+  });
+
   test("attachBlocksLeavesALibraryModuleUnmarked", () => {
     const graph: Graph = [{ "@type": "LeanModule", name: "QOU.A", block: { label: "old", md: "x.md" } }, node("QOU.A.x", "folio/paper/lean/QOU/A.lean"), node("QOU.A.y", "folio/paper/lean/QOU/A.lean")];
     const r = attachBlocks(graph, collectContentBlocks(tree(), "folio/"));

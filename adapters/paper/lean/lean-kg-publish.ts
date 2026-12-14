@@ -52,6 +52,8 @@
  * (`folio-lean-axioms/v1`, `lean-axioms.ts`) records each declaration's axioms,
  * and with `--from-kg` the store's own `data/axioms.json` is carried.
  *
+ * `--boundary-modules QOU.Transcendental[,…]` names the modules where the folio
+ * keeps its one archimedean step; their declarations are flagged on their cards.
  * `--doc-style` defaults to `<doc-data>/../doc/style.css` (doc-gen4's own); the
  * viewer still works without it, signatures just lose doc-gen4's styling.
  *
@@ -131,7 +133,7 @@ async function main(): Promise<number> {
   const fromKg = at("--from-kg");
   const site = at("--site");
   if ((!docData && !fromKg) || (docData && fromKg) || !site) {
-    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--decl-pages paper|all|none] [--library-base <rel dir>] [--axioms <file>] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
+    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--decl-pages paper|all|none] [--library-base <rel dir>] [--axioms <file>] [--boundary-modules A.B[,…]] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
     return 2;
   }
   const route = (at("--route") ?? "lean").replace(/^\/+|\/+$/g, "");
@@ -246,7 +248,12 @@ async function main(): Promise<number> {
       (kgData !== undefined ? ` (split from ${kgData})` : "") +
       (r.overlay ? `; overlay of ${r.written} changed module(s) on ${base}` : ""),
   );
-  const pages = writePages({ dest, pages: declPages, ...(paperBase !== undefined ? { paperBase } : {}), ...(libraryBase !== undefined ? { libraryBase } : {}), repo: at("--repo"), ref: at("--ref"), contentPrefix: at("--content-prefix"), ...(axioms ? { axioms } : {}) });
+  const boundaryModules = (at("--boundary-modules") ?? "").split(",").map((r) => r.trim()).filter(Boolean);
+  if (boundaryModules.some((r) => !/^[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)*$/.test(r))) {
+    console.error(`? --boundary-modules takes Lean module names separated by commas (e.g. QOU.Transcendental), got "${at("--boundary-modules")}"`);
+    process.exit(2);
+  }
+  const pages = writePages({ dest, pages: declPages, ...(boundaryModules.length ? { boundaryModules } : {}), ...(paperBase !== undefined ? { paperBase } : {}), ...(libraryBase !== undefined ? { libraryBase } : {}), repo: at("--repo"), ref: at("--ref"), contentPrefix: at("--content-prefix"), ...(axioms ? { axioms } : {}) });
   console.log(`  thin pages: ${pages.modulePages} module page(s), ${pages.declPages} declaration page(s) (--decl-pages ${declPages}), ${pages.nodes} declaration node(s)${axioms ? `, axioms for ${Object.keys(axioms.axioms).length}` : ", axioms not recorded"}`);
   const nb = (JSON.parse(readFileSync(join(dest, "data", "index.json"), "utf-8")) as IndexFile).notBuilt ?? [];
   if (nb.length) console.log(`  ${nb.length} module(s) do not build and are badged: ${nb.map((n) => `${n.name} (${n.reason})`).join(", ")}`);

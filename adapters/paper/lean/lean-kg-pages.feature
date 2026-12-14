@@ -47,3 +47,16 @@ Feature: lean-kg-pages — the Lean KG's thin pages and declaration nodes
   Scenario: lean-axioms reads Lean's #print axioms answers
     Then a wrapped "depends on axioms" list, "does not depend on any axioms" and sorryAx are read by name
     And names are written with guillemets where a component is not a plain identifier
+
+  @test:adapters/paper/lean/lean-kg-pages.test.ts::lean-kg-pages::boundaryModulesFlagTheirDeclarations
+  Scenario: declarations in the folio's archimedean-step modules are flagged
+    Given --boundary-modules names module roots such as QOU.Transcendental
+    Then a declaration in one of those modules, or below one, gets boundary: true on its node
+    And a module that only shares a name prefix is not flagged
+    And without the option no node carries boundary
+
+  @test:adapters/paper/lean/lean-kg-pages.test.ts::lean-kg-pages::indexCountsPendingDeclarationsPerModule
+  Scenario: index.json counts, per module, the declarations that still depend on sorry
+    Given a recorded axioms file in which two declarations of QOU.A use sorryAx
+    Then QOU.A carries pending: 2 and QOU.B carries no pending
+    And without an axioms file no module carries pending
