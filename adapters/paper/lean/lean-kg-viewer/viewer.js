@@ -18,7 +18,8 @@
 //   data/index.json            modules (each with its `page`), totals, notBuilt
 //   data/names.json            [name, moduleIdx, kindIdx, stem?] — stem when the declaration has a page
 //   data/m/<Module>.jsonld     module graph: module node + declaration nodes
-//   data/m/<Module>.<k>.sig.json  rendered signatures, fetched as cards scroll in
+//   data/m/<Module>.<k>.sig.json.gz  rendered signatures, gzip-compressed, fetched
+//                                 as cards scroll in (faLeanDecl.getSigChunk)
 //   data/d/<stem>.jsonld       a paged declaration's node
 //   data/overlay.json          optional: a branches/ overlay; modules not in
 //                              `changed` are fetched from `base` instead
@@ -63,7 +64,7 @@
   }
   function chunk(name, k) {
     const key = `${name}#${k}`;
-    if (!state.chunks.has(key)) state.chunks.set(key, getJSON(`${moduleBase(name)}m/${name}.${k}.sig.json`));
+    if (!state.chunks.has(key)) state.chunks.set(key, L.getSigChunk(`${moduleBase(name)}m/${name}`, k));
     return state.chunks.get(key);
   }
 

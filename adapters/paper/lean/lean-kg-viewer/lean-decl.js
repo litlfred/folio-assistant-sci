@@ -135,6 +135,20 @@
       return r.json();
     });
   }
+  /** A signature chunk, `<stem>.<k>.sig.json.gz` (lean-kg-ingest stores it compressed), else an older render's `.sig.json`.
+   *  A static host serves the .gz as bytes, so it is decompressed here; a host that already decoded it (gzip magic absent) is read as is. */
+  function getSigChunk(stemUrl, k) {
+    var base = stemUrl + "." + k + ".sig.json";
+    return fetch(base + ".gz").then(function (r) {
+      if (!r.ok) return getJSON(base);
+      return r.arrayBuffer().then(function (buf) {
+        var b = new Uint8Array(buf);
+        if (b.length < 2 || b[0] !== 0x1f || b[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(b));
+        if (typeof DecompressionStream !== "function") throw new Error("this browser cannot decompress " + base + ".gz");
+        return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+      });
+    });
+  }
 
   var STYLE = ".lkg-declcard .lkg-facts{display:grid;grid-template-columns:max-content 1fr;gap:.2rem .8rem;margin:.6rem 0 0;font-size:.85rem}" +
     ".lkg-declcard .lkg-facts dt{color:var(--lkg-muted,#5f6368)}.lkg-declcard .lkg-facts dd{margin:0;overflow-wrap:anywhere}" +
@@ -164,7 +178,7 @@
       return getJSON(new URL("../index.json", shardUrl).href).catch(function () { return {}; }).then(function (idx) {
         var size = idx.chunkSize || 500;
         var k = d.signatureChunk || 0;
-        return getJSON(stem + "." + k + ".sig.json").then(function (sigs) {
+        return getSigChunk(stem, k).then(function (sigs) {
           return {
             url: shardUrl,
             node: {
@@ -312,7 +326,7 @@
     });
   }
 
-  window.faLeanDecl = { NS: NS, render: render, declStatus: declStatus, declStem: declStem, setSafeHTML: setSafeHTML, safeHref: safeHref, resolveLinks: resolveLinks, renderDoc: renderDoc, ready: ready, typeset: typeset, el: el };
+  window.faLeanDecl = { NS: NS, render: render, declStatus: declStatus, declStem: declStem, setSafeHTML: setSafeHTML, getSigChunk: getSigChunk, safeHref: safeHref, resolveLinks: resolveLinks, renderDoc: renderDoc, ready: ready, typeset: typeset, el: el };
   // On a thin page: the generic renderer hands over every element declaring a LeanDeclaration.
   (window.kgRenderers = window.kgRenderers || []).push({
     match: NS + "LeanDeclaration",

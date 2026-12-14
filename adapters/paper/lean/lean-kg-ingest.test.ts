@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CHUNK_SIZE, attachBlocks, collectContentBlocks, ingest, linkFor, parseLakeFailures, moduleOfDocPath, parseSiblings, rerouteSignature, rewriteHeader, sourcePath, splitFromKg, type IndexFile } from "./lean-kg-ingest.ts";
+import { CHUNK_SIZE, attachBlocks, readSigChunkText, writeSigChunk, collectContentBlocks, ingest, linkFor, parseLakeFailures, moduleOfDocPath, parseSiblings, rerouteSignature, rewriteHeader, sourcePath, splitFromKg, type IndexFile } from "./lean-kg-ingest.ts";
 import { signatureStyles } from "./lean-kg-publish.ts";
 
 const decl = (name: string, kind = "theorem") => ({
@@ -47,7 +47,7 @@ describe("lean-kg-ingest", () => {
     const index = JSON.parse(readFileSync(join(out, "index.json"), "utf-8")) as IndexFile;
     expect(index.modules.map((m) => m.name)).toEqual(["QOU.A", "QOU.Big"]);
     expect(index.modules[1]!.chunks).toBe(2);
-    expect(readdirSync(join(out, "m")).filter((f) => f.startsWith("QOU.Big.")).sort()).toEqual(["QOU.Big.0.sig.json", "QOU.Big.1.sig.json", "QOU.Big.jsonld"]);
+    expect(readdirSync(join(out, "m")).filter((f) => f.startsWith("QOU.Big.")).sort()).toEqual(["QOU.Big.0.sig.json.gz", "QOU.Big.1.sig.json.gz", "QOU.Big.jsonld"]);
     const shard = JSON.parse(readFileSync(join(out, "m", "QOU.A.jsonld"), "utf-8"));
     const x = shard["@graph"].find((n: { name?: string }) => n.name === "QOU.A.x");
     expect(x.formalizes).toEqual([{ "@id": "block:prop:x", label: "prop:x", md: "ch/blk.md", via: "lean.ref" }]);
@@ -117,7 +117,7 @@ describe("lean-kg-ingest — one sub-KG per package (root bases, split)", () => 
     const combined = join(root, "combined");
     ingest({ docData, out: combined, modules: ["QOU", "Fred2005"] });
     // The combined graph routes the Fred2005 → QOU link inside itself.
-    expect(readFileSync(join(combined, "m", "Fred2005.F.0.sig.json"), "utf-8")).toContain(`#/m/QOU.A/QOU.A.x`);
+    expect(readSigChunkText(combined, "Fred2005.F", 0)).toContain(`#/m/QOU.A/QOU.A.x`);
 
     const out = join(root, "fred");
     const r = splitFromKg({ kg: combined, out, modules: ["Fred2005"], externalBase: "https://ext/", rootBases: parseSiblings(["qou/QOU"]) });
@@ -126,7 +126,7 @@ describe("lean-kg-ingest — one sub-KG per package (root bases, split)", () => 
     expect(index.modules.map((m) => m.name)).toEqual(["Fred2005.F"]);
     expect(index.totals).toEqual({ modules: 1, decls: 1, formalized: 0 });
     expect(JSON.parse(readFileSync(join(out, "names.json"), "utf-8"))).toEqual([["Fred2005.F.t", 0, 0]]);
-    const sig = readFileSync(join(out, "m", "Fred2005.F.0.sig.json"), "utf-8");
+    const sig = readSigChunkText(out, "Fred2005.F", 0)!;
     expect(sig).toContain(`../qou/#/m/QOU.A/QOU.A.x`);
     expect(sig).toContain(`#/m/Fred2005.F/Fred2005.F.t`);
     expect(readdirSync(join(out, "m")).some((f) => f.startsWith("QOU."))).toBe(false);
@@ -292,5 +292,24 @@ describe("lean-kg-ingest-not-built", () => {
     splitFromKg({ kg: combined, out: join(root, "qou"), modules: ["QOU"] });
     const idx = JSON.parse(readFileSync(join(root, "qou", "index.json"), "utf-8")) as IndexFile;
     expect(idx.notBuilt).toEqual([{ name: "QOU.Huge", reason: "killed" }]);
+  });
+});
+
+describe("sigChunk", () => {
+  test("sigChunkGzipRoundTripReplacesPlain", () => {
+    const dir = mkdtempSync(join(tmpdir(), "lkg-sig-"));
+    mkdirSync(join(dir, "m"));
+    const json = JSON.stringify(Array.from({ length: 200 }, (_, i) => `<span class="fn">x${i % 3}</span>`));
+    // An older render's uncompressed chunk is read as is…
+    writeFileSync(join(dir, "m", "M.0.sig.json"), json);
+    expect(readSigChunkText(dir, "M", 0)).toBe(json);
+    // …and writing the chunk stores it compressed and removes the plain copy.
+    writeSigChunk(dir, "M", 0, json);
+    expect(readdirSync(join(dir, "m"))).toEqual(["M.0.sig.json.gz"]);
+    const gz = readFileSync(join(dir, "m", "M.0.sig.json.gz"));
+    expect([gz[0], gz[1]]).toEqual([0x1f, 0x8b]);
+    expect(gz.length).toBeLessThan(json.length / 10);
+    expect(readSigChunkText(dir, "M", 0)).toBe(json);
+    expect(readSigChunkText(dir, "M", 1)).toBeUndefined();
   });
 });

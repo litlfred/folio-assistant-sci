@@ -21,13 +21,26 @@
  *                              `formalizes` edges to the content blocks whose
  *                              `lean.ref` names it, and the chunk holding its
  *                              rendered signature)
- *   m/<Module>.<k>.sig.json    rendered signature HTML, CHUNK_SIZE declarations
- *                              per chunk, links rewritten for the viewer
+ *   m/<Module>.<k>.sig.json.gz rendered signature HTML, CHUNK_SIZE declarations
+ *                              per chunk, links rewritten for the viewer, stored
+ *                              gzip-compressed (see "Stored compressed" below)
  *
  * Signatures are chunked because one module can be enormous: qou's
  * `QOU.BraidKnot.AllKnownIsotopesUniqueness` carries 12,804 declarations and
  * ~50 MB of signature HTML. The shard itself stays small enough to list the
  * module at once; the viewer fetches signature chunks as they scroll in.
+ *
+ * ## Stored compressed
+ *
+ * doc-gen4's signature HTML repeats itself: the same `<span class="fn">`
+ * wrappers, the same external-docs URLs, near-identical signatures across a
+ * generated module. Measured on qou's published render (2026-12-14): 254 MB of
+ * the 350 MB published Lean was signature chunks, and a sample of them gzips to
+ * 3.9 % of its size. A static host serves a `.gz` file as bytes and does not
+ * decompress it, so the chunk is written as `.sig.json.gz` and the viewer
+ * (`lean-decl.js` `getSigChunk`) decompresses it in the browser. Readers that
+ * meet an older render read `.sig.json` ({@link readSigChunk}), and writing one
+ * form removes the other, so a store refreshed in place does not keep both.
  *
  * ## Incremental (branches/) mode
  *
@@ -61,9 +74,36 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { DEFAULT_EXTERNAL_BASE } from "./lean-render.ts";
 
 export const CHUNK_SIZE = 500;
+
+/** A signature chunk's file: `m/<Module>.<k>.sig.json.gz` (written), `.sig.json` (an older render). */
+export function sigChunkFile(dir: string, module: string, k: number, gz = true): string {
+  return join(dir, "m", `${module}.${k}.sig.json${gz ? ".gz" : ""}`);
+}
+
+/** Write a chunk's JSON text compressed, and remove an uncompressed copy left by an older render. */
+export function writeSigChunk(dir: string, module: string, k: number, json: string): void {
+  writeFileSync(sigChunkFile(dir, module, k), gzipSync(Buffer.from(json, "utf-8"), { level: 9 }));
+  rmSync(sigChunkFile(dir, module, k, false), { force: true });
+}
+
+/** Read a chunk's JSON text, compressed or (an older render) not; undefined when neither exists. */
+export function readSigChunkText(dir: string, module: string, k: number): string | undefined {
+  const gz = sigChunkFile(dir, module, k);
+  if (existsSync(gz)) return gunzipSync(readFileSync(gz)).toString("utf-8");
+  const plain = sigChunkFile(dir, module, k, false);
+  return existsSync(plain) ? readFileSync(plain, "utf-8") : undefined;
+}
+
+/** A chunk's signatures; throws naming the file when the chunk is absent. */
+export function readSigChunk(dir: string, module: string, k: number): string[] {
+  const t = readSigChunkText(dir, module, k);
+  if (t === undefined) throw new Error(`${sigChunkFile(dir, module, k)}: listed in index.json but absent`);
+  return JSON.parse(t) as string[];
+}
 export const KINDS = ["theorem", "def", "structure", "class", "instance", "inductive", "ctor", "axiom", "opaque", "other"] as const;
 
 export interface DocGenDecl {
@@ -438,7 +478,7 @@ export function ingest(o: IngestOptions): IngestReport {
     }
     changed.push(mod.name);
     writeFileSync(join(out, "m", `${mod.name}.jsonld`), shardText);
-    sigText.forEach((s, c) => writeFileSync(join(out, "m", `${mod.name}.${c}.sig.json`), s));
+    sigText.forEach((s, c) => writeSigChunk(out, mod.name, c, s));
     report.written++;
   });
 
@@ -519,13 +559,11 @@ export function splitFromKg(o: SplitOptions): IngestReport {
     }
     const sigText: string[] = [];
     for (let c = 0; c < m.chunks; c++) {
-      const f = join(kg, "m", `${m.name}.${c}.sig.json`);
-      if (!existsSync(f)) throw new Error(`${f}: listed in index.json but absent`);
-      const sigs = JSON.parse(readFileSync(f, "utf-8")) as string[];
+      const sigs = readSigChunk(kg, m.name, c);
       sigText.push(JSON.stringify(sigs.map((h) => rerouteSignature(h, keep, externalBase, o.rootBases))));
     }
     writeFileSync(join(out, "m", `${m.name}.jsonld`), shardText);
-    sigText.forEach((t, c) => writeFileSync(join(out, "m", `${m.name}.${c}.sig.json`), t));
+    sigText.forEach((t, c) => writeSigChunk(out, m.name, c, t));
     newIdx.set(i, index.modules.length);
     index.modules.push({ name: m.name, decls: m.decls, chunks: m.chunks, hash: sha12(shardText + sigText.join("\n")), ...(block ? { block } : {}) });
     report.modules++;
