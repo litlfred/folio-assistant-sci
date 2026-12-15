@@ -90,10 +90,13 @@ export function signatureStyles(css: string): string {
     if (clean[i] === "{") depth++;
     else if (clean[i] === "}") { depth--; if (depth === 0) { top.push(clean.slice(start, i + 1)); start = i + 1; } }
   }
+  let scheme: "dark" | undefined;
   const rule = (r: string, inner: boolean): string | undefined => {
     const b = r.indexOf("{");
     const sel = r.slice(0, b).trim(), body = r.slice(b);
     if (sel.startsWith("@media") || sel.startsWith("@supports")) {
+      const outer = scheme;
+      scheme = /prefers-color-scheme:\s*dark/.test(sel) ? "dark" : scheme;
       const inside: string[] = [];
       let d = 0, s0 = 0;
       const content = body.slice(1, -1);
@@ -101,9 +104,19 @@ export function signatureStyles(css: string): string {
         if (content[i] === "{") d++;
         else if (content[i] === "}") { d--; if (d === 0) { const x = rule(content.slice(s0, i + 1), true); if (x) inside.push(x); s0 = i + 1; } }
       }
+      scheme = outer;
       return inside.length ? `${sel}{${inside.join("")}}` : undefined;
     }
     if (sel.startsWith("@")) return inner ? undefined : undefined;
+    // doc-gen4 picks its palette by the OS (`@media (prefers-color-scheme:
+    // dark) { :root {…} }`) and by its own `[data-theme]` switch. On a folio
+    // page the reader's choice is `data-fa-scheme` on <html> (cat-harness
+    // docs-ui.js), so the OS palette yields to it and the switch's palettes
+    // are kept and keyed on it too (owner, 2026-12-15: "lean rendering still
+    // does not respect light/dark mode").
+    const theme = /^\[data-theme="(light|dark)"\]$/.exec(sel);
+    if (theme) return `:root[data-fa-scheme="${theme[1]}"],:root[data-theme="${theme[1]}"]${body}`;
+    if (/^:root$/.test(sel) && inner && scheme === "dark") return `:root:not([data-fa-scheme="light"]):not([data-theme="light"])${body}`;
     if (/^:root\b/.test(sel)) return `${sel}${body}`;
     const sels = sel.split(",").map((x) => x.trim()).filter((x) => SIG.test(x) && !/^(body|header|nav|main|html)\b/.test(x));
     if (!sels.length) return undefined;
