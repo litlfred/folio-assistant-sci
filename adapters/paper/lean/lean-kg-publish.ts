@@ -64,7 +64,7 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { collectContentBlocks, ingest, parseLakeFailures, parseSiblings, splitFromKg, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
+import { collectContentBlocks, collectFormalUses, ingest, parseLakeFailures, parseSiblings, splitFromKg, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
 import { writePages, type AxiomsFile } from "./lean-kg-pages.ts";
 import { RAIL_SCRIPTS, findPlatform, runRail } from "./lean-render.ts";
 import { kgRenderScript } from "@litlfred/cat-harness-tools/scripts/thin-page.ts";
@@ -245,13 +245,18 @@ async function main(): Promise<number> {
   if (fromKg !== undefined && notBuilt.length) { console.error("? --lake-log/--not-built apply to --doc-data; --from-kg carries the store's own list"); return 2; }
   const contentRoot = at("--content-root");
   const blocks = contentRoot !== undefined ? collectContentBlocks(resolve(contentRoot), at("--content-prefix")) : undefined;
+  // The folio's formal cache gives each declaration its used-in edges: the
+  // blocks whose Lean invokes it. Default: docs/audits/lean-atlas-deps.json
+  // beside the content root, when it is there.
+  const formalDeps = at("--formal-deps") ?? (contentRoot !== undefined && existsSync(join(resolve(contentRoot), "..", "docs", "audits", "lean-atlas-deps.json")) ? join(resolve(contentRoot), "..", "docs", "audits", "lean-atlas-deps.json") : undefined);
+  if (blocks && formalDeps !== undefined) collectFormalUses(blocks, resolve(formalDeps));
 
   let r;
   try {
     r =
       kgData !== undefined
         ? splitFromKg({ kg: kgData, out: join(dest, "data"), modules, externalBase: at("--external-base"), rootBases, blocks })
-        : ingest({ docData: docData!, out: join(dest, "data"), modules, contentRoot, contentPrefix: at("--content-prefix"), externalBase: at("--external-base"), rootBases, base, baseIndex: base ? await loadBase(base) : undefined, notBuilt });
+        : ingest({ docData: docData!, out: join(dest, "data"), modules, contentRoot, contentPrefix: at("--content-prefix"), formalDeps, externalBase: at("--external-base"), rootBases, base, baseIndex: base ? await loadBase(base) : undefined, notBuilt });
   } catch (e) {
     console.error(`? ${(e as Error).message}`);
     return 2;

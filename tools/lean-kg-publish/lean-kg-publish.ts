@@ -18,6 +18,7 @@ export default toolFactory((t) =>
         { name: "route", schema: t("Slug"), required: false, arg: { flag: "--route" }, description: "Where under the site. Default `lean`." },
         { name: "module", schema: t("PackageName"), required: false, arg: { flag: "--module" }, description: "A module root to keep (`qou` keeps `QOU`). Repeat for several." },
         { name: "contentRoot", schema: t("RepoPath"), required: false, arg: { flag: "--content-root" }, description: "Content tree whose blocks' `lean.ref` become `formalizes` edges." },
+        { name: "formalDeps", schema: t("RepoPath"), required: false, arg: { flag: "--formal-deps" }, description: "The folio's formal cache (`lean-atlas-deps/v1`): each declaration lists the blocks whose Lean uses it. Default `docs/audits/lean-atlas-deps.json` beside the content root, when present." },
         { name: "repo", schema: t("RepoFullName"), required: false, arg: { flag: "--repo" }, description: "`owner/repo` for block links." },
         { name: "ref", schema: t("Branch"), required: false, arg: { flag: "--ref" }, description: "Branch or sha for block links." },
         { name: "contentPrefix", schema: t("RepoPath"), required: false, arg: { flag: "--content-prefix" }, description: "Path of the content root inside the repo, for block links." },
