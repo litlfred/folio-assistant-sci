@@ -42,9 +42,9 @@ reason to say so, not a reason to file it under the nearest one.
 
 <!-- skills:index:begin -->
 
-_84 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_96 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
-**`skills/content/authoring-math/`** (20)
+**`skills/content/authoring-math/`** (21)
 
 | Skill | What it is for |
 |---|---|
@@ -65,6 +65,7 @@ _84 skills in 7 directories, generated from each skill's front matter. `bun run 
 | [`math-readability-editing`](skills/content/authoring-math/math-readability-editing.md) | The math half of the harness's readability-editing: math-specific style checks, the blueprint and formal-proof index cross-checks, and the mandatory TeX snippet validation after editing a paper… |
 | [`mathematical-illustration`](skills/content/authoring-math/mathematical-illustration.md) | Decide where a mathematics paper needs a figure, then build that figure from the paper's own exact algebra: placement rules of thumb, exact-arithmetic generation with a witness, illustrative… |
 | [`milnor-exposition-standard`](skills/content/authoring-math/milnor-exposition-standard.md) | The eight hallmarks of mathematical exposition, scored 0-2 with sixteen the only passing total, derived from John Milnor's "Link Groups" (1954). |
+| [`misstatement-audit-folio-assistant-sci`](skills/content/authoring-math/misstatement-audit-folio-assistant-sci.md) | The mathematics and physics overlay of core's `misstatement-audit`: which authority answers each kind of factual assertion in a paper folio (knot and link names, braid closures, invariants, integer… |
 | [`paper-chapter-complexity`](skills/content/authoring-math/paper-chapter-complexity.md) | The paper-folio half of the harness's chapter-complexity-review and block-density skills: the mathematical block-kind classifier for logical vs. |
 | [`paper-voice-audit`](skills/content/authoring-math/paper-voice-audit.md) | The paper-folio half of the harness's one-voice-audit, one-voice-integration-watcher, and one-voice-style-guide: scholarly voice across proof bodies, pdflatex Unicode crash remediation, mathematical… |
 | [`proof-verification`](skills/content/authoring-math/proof-verification.md) | Decide, and record, whether a block's formal claim is actually verified — separately from whether it builds. |
@@ -155,12 +156,23 @@ _84 skills in 7 directories, generated from each skill's front matter. `bun run 
 | [`model-estimates-with-error`](skills/data/model-estimates-with-error.md) | Set a value a model computes beside a measured value, with error: record the observation with its standard uncertainty and provenance, propagate the inputs' uncertainty into the estimate, compare,… |
 | [`reference-dataset-ingestion`](skills/data/reference-dataset-ingestion.md) | Ingest a published REFERENCE dataset — a constants table such as CODATA, AME or PDG — into a library entry whose values are addressable in prose as {{ <instance>.library.<entry>.<slug> }}, with… |
 
-**`skills/lean/`** (3)
+**`skills/lean/`** (14)
 
 | Skill | What it is for |
 |---|---|
 | [`lean-formal-edges`](skills/lean/lean-formal-edges.md) | Extract ELABORATED formal dependencies between a folio's lean.ref declarations — the trustworthy replacement for the lexical `--scan` cache. |
 | [`lean-html-docs`](skills/lean/lean-html-docs.md) | Build a folio's Lean render (the Lean knowledge-graph viewer made from doc-gen4's declaration data for its Lake packages), keep it on the folio's branch-mounted Lean store, and publish it under the… |
 | [`lean-library-ingestion`](skills/lean/lean-library-ingestion.md) | Ingest a Lean 4 library (a mathlib top-level library, or any Lake package) as the knowledge graph it already is, and linearise it into a textbook paper under folio/: one paper per library, chapters… |
+| [`lean-strangler-axiom-strata`](skills/lean/lean-strangler-axiom-strata.md) | Axiom strata (constructive stratification): Every declaration is placed in a stratum by the axioms its own term and its dependencies reach (constructive, choice only in proofs, Zorn, noncomputable… |
+| [`lean-strangler-base-ring`](skills/lean/lean-strangler-base-ring.md) | Generic base ring: Algebraic-side Lean is stated over `[CommRing R]` (units where one divided), not over ℝ, ℂ or a field, unless an archimedean or order construct is genuinely used. |
+| [`lean-strangler-coev-routing`](skills/lean/lean-strangler-coev-routing.md) | Coev routing: Non-constructive content inside the boundary goes through a rate, a resolution, a located cut or one named conjecture class, never an ad hoc choice. |
+| [`lean-strangler-divided-powers`](skills/lean/lean-strangler-divided-powers.md) | Divided powers (no fractions): No factorial or rational constant is inverted until the archimedean layer: no `⅟n`, `Invertible n` or `Ring.inverse n` in a ring statement. |
+| [`lean-strangler-local-classical`](skills/lean/lean-strangler-local-classical.md) | Local classical use: Proofs do not use the `classical` tactic, `open Classical`, `Classical.*` constants or `Exists.choose` when a decidability hypothesis or an explicit witness will do. |
+| [`lean-strangler-matrix-to-end`](skills/lean/lean-strangler-matrix-to-end.md) | Matrix to End: Structural statements about matrices are restated about endomorphisms, `Module.End R M`, so that they hold over any commutative ring and any module, with freeness assumed only where a… |
+| [`lean-strangler-namespace-hygiene`](skills/lean/lean-strangler-namespace-hygiene.md) | Mathlib-contrib namespace hygiene: Files in the Mathlib-contribution extension directory carry no folio namespace, so they can be lifted into Mathlib unchanged. |
+| [`lean-strangler-pre-transcription`](skills/lean/lean-strangler-pre-transcription.md) | Pre-transcription stages T0 to T5: Lean modules sit in functor-boundary stages (Bruguières–Bressler): the fewer the structures assumed, the lower the stage, and a tracked module never regresses to a… |
+| [`lean-strangler-transcendental-boundary`](skills/lean/lean-strangler-transcendental-boundary.md) | Transcendental boundary: Real and complex analysis (real powers, derivatives, integrals, limits, `Real.*`) appears only inside one boundary directory of the Lean package. |
+| [`lean-strangler-transcendental-per-theorem`](skills/lean/lean-strangler-transcendental-per-theorem.md) | Per-theorem transcendental strangler: Each module inside the boundary reduces to ONE archimedean statement; everything algebraic in it lives in Core over a commutative ring. |
+| [`lean-strangler`](skills/lean/lean-strangler.md) | The Lean strangler process: how a Lean folio moves its backlog across the lines that only drain (analysis, choice, fields, matrices, fractions, stage boundaries). |
 
 <!-- skills:index:end -->
