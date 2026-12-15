@@ -96,6 +96,21 @@
       "layer": "folio-assistant-sci"
     },
     {
+      "@id": "folio-assistant-sci:Identification",
+      "@type": [
+        "rdfs:Class",
+        "skos:Concept"
+      ],
+      "label": "Identification",
+      "comment": "A reading that maps a proved, cited or defined algebraic object to a physical thing, or a numerical match: tested by measurement, never proved, so neither a provable nor a conjecture (owner ruling, litlfred/qou, 2026-12-15).",
+      "prefLabel": "Identification",
+      "definition": "A reading that maps a proved, cited or defined algebraic object to a physical thing, or a numerical match: tested by measurement, never proved, so neither a provable nor a conjecture (owner ruling, litlfred/qou, 2026-12-15).",
+      "notation": "folio-assistant-sci:Identification",
+      "inScheme": "https://litlfred.github.io/folio-assistant-sci/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/folio-assistant-sci/v0/ns/",
+      "layer": "folio-assistant-sci"
+    },
+    {
       "@id": "folio-assistant-sci:Lemma",
       "@type": [
         "rdfs:Class",
