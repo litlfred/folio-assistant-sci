@@ -114,6 +114,24 @@ export interface ProofBlock extends BlockBase {
   computation?: Computation;
 }
 
+/**
+ * Identification — a reading that maps a proved, cited or defined algebraic
+ * object to a physical thing (a particle, a measured quantity, a phase), or a
+ * numerical match. It can be compared with measurement but never proved inside
+ * the model, so it is neither a provable nor a conjecture. Any provable
+ * mathematics it contains is split into its own proposition first; what it
+ * reads is named in `reads`. Owner ruling, litlfred/qou, 2026-12-15:
+ * "when it is an identification, we should move them away from Conjecture or
+ * Conditional to Identification".
+ */
+export interface IdentificationBlock extends BlockBase {
+  kind: "identification";
+  /** Labels of the proved, cited or defined blocks whose objects this block reads. */
+  reads?: string[];
+  /** Optional Lean carrier (a named-hypothesis class for the reading). */
+  lean?: LeanRef;
+}
+
 /** A block of this vocabulary. */
 export type MathpaperBlock =
   | DefinitionBlock
@@ -122,6 +140,7 @@ export type MathpaperBlock =
   | PropositionBlock
   | CorollaryBlock
   | ConjectureBlock
+  | IdentificationBlock
   | ProofBlock;
 
 // ── Schemas ───────────────────────────────────────────────────────
@@ -161,6 +180,13 @@ export const ConjectureSchema = BlockBaseSchema.extend({
   formality: ConjectureClaimKindSchema.optional(),
 });
 
+export const IdentificationSchema = BlockBaseSchema.extend({
+  kind: z.literal("identification"),
+  label: labelForKind("identification"),
+  reads: z.array(z.string().min(1)).optional(),
+  lean: LeanRefSchema.optional(),
+});
+
 export const ProofSchema = BlockBaseSchema.extend({
   kind: z.literal("proof"),
   label: labelForKind("proof"),
@@ -179,6 +205,7 @@ export const blockSchemas = [
   PropositionSchema,
   CorollarySchema,
   ConjectureSchema,
+  IdentificationSchema,
   ProofSchema,
 ] as const;
 
@@ -232,12 +259,16 @@ export function conjecture(data: Omit<ConjectureBlock, "kind">): ConjectureBlock
   });
 }
 
+export function identification(data: Omit<IdentificationBlock, "kind">): IdentificationBlock {
+  return validated(IdentificationSchema, { kind: "identification" as const, ...data });
+}
+
 export function proof(data: Omit<ProofBlock, "kind">): ProofBlock {
   return validated(ProofSchema, { kind: "proof" as const, ...data });
 }
 
 /** The vocabulary's builders, by name: what a folio's builders shim re-exports. */
-export const builders = { definition, theorem, lemma, proposition, corollary, conjecture, proof };
+export const builders = { definition, theorem, lemma, proposition, corollary, conjecture, identification, proof };
 
 // ── Constraint context ────────────────────────────────────────────
 

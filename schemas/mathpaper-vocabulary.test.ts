@@ -45,6 +45,17 @@ describe("the mathpaper vocabulary module", () => {
     for (const name of Object.keys(mathpaper.builders)) expect(declared).toContain(name);
   });
 
+  test("identificationIsItsOwnKindWithIdentPrefix", () => {
+    const id = mathpaper.identification({
+      label: "ident:higgs-torus-link",
+      title: "The Higgs scalar is T(2,8)",
+      reads: ["prop:torus-link-genera"],
+    });
+    expect(id.kind).toBe("identification");
+    expect(id.reads).toEqual(["prop:torus-link-genera"]);
+    expect(() => mathpaper.identification({ label: "conj:higgs-torus-link" })).toThrow();
+  });
+
   test("conjectureClassificationRejectsConflicts", () => {
     const bare = mathpaper.conjecture({ label: "conj:bare", title: "Bare" });
     expect(bare.kind).toBe("conjecture");
