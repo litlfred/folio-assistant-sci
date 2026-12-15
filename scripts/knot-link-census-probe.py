@@ -48,6 +48,15 @@ except ImportError:  # pragma: no cover - environment dependent
 
 SCHEMA = "knot-link-census-witness/v1"
 
+# A file that names a knot or link at all. Every such file is recorded in the
+# witness, with its hash, even when no line pairs two objects, so the sweep
+# checker can tell "checked, nothing paired" from "never checked". Keep in
+# step with NAMES_A_KNOT in pipeline/qa-checkers-misstatement.ts.
+NAMES_A_KNOT = re.compile(
+    r"\d\^\{?\d\}?_\{?\d|(?<![\w\\^{}])\d{1,2}_\{?\d|(?<![\w])[LK]\d{1,2}[an]\d|\\sigma_|T[_(]\{?\(?\d,\s*\d"
+    r"|[Ww]hitehead|[Bb]orromean|figure[- ]eight|trefoil|cinquefoil|Hopf link|Solomon"
+)
+
 SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 SUB = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
 
@@ -496,6 +505,8 @@ def main(argv: list[str] | None = None) -> int:
                 lines = f.read().split("\n")
         except (OSError, UnicodeDecodeError):
             continue
+        if not NAMES_A_KNOT.search("\n".join(lines)):
+            continue
         assertions = []
         for n, line in enumerate(lines, 1):
             if "\\sigma" not in line and not re.search(r"\d|[Ww]hitehead|[Bb]orromean|foil|eight|Hopf|Solomon", line):
@@ -505,8 +516,6 @@ def main(argv: list[str] | None = None) -> int:
                 a["line"] = n
                 a["text"] = line.strip()[:240]
                 assertions.append(a)
-        if not assertions:
-            continue
         rel = os.path.relpath(path, root)
         witness_files[rel] = {"md_sha": sha12(path), "assertions": assertions}
         counts["files"] += 1
