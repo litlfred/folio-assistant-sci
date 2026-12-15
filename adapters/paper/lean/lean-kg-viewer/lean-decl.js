@@ -289,6 +289,15 @@
       var text = f.title ? f.label + ": " + f.title : f.label;
       return h ? el("a", { class: "lkg-badge lkg-block", href: h, title: title, text: text }) : el("span", { class: "lkg-badge lkg-block", title: title, text: text });
     }));
+    // Back-references (owner, 2026-12-15): the paper blocks whose Lean
+    // invokes this declaration, in a statement or a proof.
+    var used = n.usedIn || [];
+    fact(dl, "Used in", used.map(function (u) {
+      var h = u.href ? safeHref(u.href, url) : null;
+      var title = "used in " + (u.how === "type" ? "the statement" : "the proof") + " of " + u.decl + (u.source === "scan" ? " (found by a text scan of the Lean source, so the list can be incomplete)" : "");
+      var text = u.title ? u.label + ": " + u.title : u.label;
+      return h ? el("a", { class: "lkg-badge lkg-block", href: h, title: title, text: text }) : el("span", { class: "lkg-badge lkg-block", title: title, text: text });
+    }));
     fact(dl, "Cited results", (n.citesResult || []).map(function (c) {
       var h = c.href ? safeHref(c.href, url) : null;
       return h ? el("a", { class: "lkg-badge", href: h, title: "the library statement this declaration states", text: c.claim }) : el("span", { class: "lkg-badge", text: c.claim });

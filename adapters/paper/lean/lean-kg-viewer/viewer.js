@@ -106,6 +106,13 @@
     const h = blockHref(b);
     return h ? el("a", { class: "lkg-badge lkg-block", href: safeHref(h), title, text: b.label }) : el("span", { class: "lkg-badge lkg-block", title, text: b.label });
   }
+  /** A block whose Lean uses this declaration (`usedIn`, from the folio's formal cache). */
+  function usedInBadge(u) {
+    const title = `used in ${u.how === "type" ? "the statement" : "the proof"} of ${u.decl}` + (u.source === "scan" ? " (found by a text scan of the Lean source, so the list can be incomplete)" : "");
+    const h = blockHref(u);
+    const text = `\u21a9 ${u.label}`;
+    return h ? el("a", { class: "lkg-badge lkg-block lkg-used", href: safeHref(h), title, text }) : el("span", { class: "lkg-badge lkg-block lkg-used", title, text });
+  }
   /** The build failure recorded for a module, if it has one. */
   function notBuilt(name) { return (state.index.notBuilt ?? []).find((n) => n.name === name) ?? null; }
   const REASON = { error: "Lean reports an error", killed: "Lean was killed (exit 137, usually out of memory)", failed: "the build failed" };
@@ -333,6 +340,7 @@
         stem ? el("a", { href: `${ROOT}d/${stem}/`, title: "this declaration's own page: its build status, axioms, blocks and cited results", text: "page" }) : null,
         safeHref(d.sourceLink) ? el("a", { href: safeHref(d.sourceLink), target: "_blank", rel: "noopener", text: `source${d.line ? ` L${d.line}` : ""}` }) : null,
         ...(d.formalizes ?? []).map(blockBadge),
+        ...((d.usedIn ?? []).length ? [el("span", { class: "lkg-used-h", text: "used in" }), ...d.usedIn.map(usedInBadge)] : []),
       ]);
       const card = el("section", { class: "lkg-decl", id: d.name, "data-i": String(i), "data-k": String(d.signatureChunk) },
         [meta, el("div", { class: "lkg-sig pending", text: "signature loading…" })]);
