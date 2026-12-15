@@ -155,7 +155,16 @@ describe("signatureStyles", () => {
     expect(out).toContain(".lkg-sig .decl_header");
     expect(out).toContain(".lkg-sig .impl_arg");
     expect(out).not.toMatch(/(^|[},\n])\s*(body|nav|\*)\s*\{/);
-    expect(out).toContain("@media (prefers-color-scheme: dark){:root{ --x: 2 }}");
+    expect(out).toContain('@media (prefers-color-scheme: dark){:root:not([data-fa-scheme="light"]):not([data-theme="light"]){ --x: 2 }}');
+  });
+  test("signatureStylesFollowTheSiteScheme", () => {
+    // doc-gen4's own [data-theme] palettes are kept and keyed on the site's
+    // data-fa-scheme too; the OS palette yields to a site that chose light.
+    const css = `:root { --x: 1 }\n@media (prefers-color-scheme: dark) { :root { --x: 2 } }\n[data-theme="light"] { --x: 1 }\n[data-theme="dark"] { --x: 2 }`;
+    const out = signatureStyles(css);
+    expect(out).toContain(':root[data-fa-scheme="light"],:root[data-theme="light"]{ --x: 1 }');
+    expect(out).toContain(':root[data-fa-scheme="dark"],:root[data-theme="dark"]{ --x: 2 }');
+    expect(out.indexOf("@media")).toBeLessThan(out.indexOf(':root[data-fa-scheme="dark"]'));
   });
 });
 
