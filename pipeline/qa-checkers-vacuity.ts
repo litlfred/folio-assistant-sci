@@ -337,7 +337,7 @@ const HONESTY_CLAIM =
  * quoting the false claim being corrected.
  */
 const NEGATED_HONESTY_CLAIM =
-  /\b(?:no\s+`?sorry`?|not\s+a\s+`?sorry`?|without\s+(?:a\s+)?`?sorry`?|there\s+is\s+no\s+`?sorry`?|contains?\s+(?:no|neither)\b|sorry-free|rather\s+than\s+(?:as\s+)?a\s+`?sorry`?|not\s+by\s+a\s+`?sorry`?)/i;
+  /\b(?:no\s+`?sorry`?|not\s+a\s+`?sorry`?|without\s+(?:a\s+)?`?sorry`?|there\s+is\s+no\s+`?sorry`?|contains?\s+(?:no|neither)\b|sorry-free|rather\s+than\s+(?:(?:carried|kept|left|stated)\s+)?(?:as\s+)?a\s+`?sorry`?|not\s+by\s+a\s+`?sorry`?)/i;
 
 /**
  * A *past-tense* mention: the term used to carry a `sorry` and no longer does.
