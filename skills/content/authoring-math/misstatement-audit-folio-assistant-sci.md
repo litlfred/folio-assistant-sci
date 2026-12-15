@@ -80,7 +80,47 @@ record it as a `misstatement` of the node's status, not only of the value.
 
 ## Mechanical seed checks
 
-Planned, and not yet built: a probe that extracts every braid word, knot or
-link name and quoted volume from a folio's prose, and checks each against
-SnapPy. Its output is evidence for step 1 of the core process. It never
-writes the `misstatement` verdict.
+**The probe**, `scripts/knot-link-census-probe.py` (needs SnapPy), runs on
+demand. It reads a folio's Markdown, outside `library/`, and on each line
+pairs the things the sentence says are the same object:
+
+- a nickname and the census name next to it ("Whitehead link $5^2_1$",
+  "$7^2_1$ (Whitehead-pair)");
+- a braid word and the name it is said to close to (`=`, `\to`, "closure
+  of", "(Hopf closure $T(2,2)$)", or a table's next column when that cell
+  opens with the name);
+- a quoted volume and the object whose volume it is (`Vol(4_1) \approx
+  2.0299`, "$7^2_1$, volume $\approx 4.74950$").
+
+It checks each pair with SnapPy, and records the result in a witness,
+`knot-link-census-witness/v1`, keyed by file and the file's hash. A barred
+letter (`\bar\sigma`) is checked on both uniform branches, words are
+Markov-destabilised, and torus links are recognised from their words, so a
+non-hyperbolic closure still gets an answer. A pair it cannot settle is
+`agree: null`, never agreement.
+
+It is deliberately strict about what counts as a pairing: two knots named in
+one sentence are not an identification, and a parenthesis after a braid
+("($4_1$ period coupling)") names another object. On its first run over a
+folio of about 300 such pairings, it raised three candidates and left none
+unsettled: the 7²₁ "Whitehead-pair", and two words called the trefoil
+$T_{2,3}$ whose closures on three strands are the Hopf link.
+
+Run it, then commit the witness at
+`<site dir>/audits/knot-link-census.witness.json`:
+
+```sh
+pip install snappy
+python3 -I <sci>/scripts/knot-link-census-probe.py --root . \
+    --out <site dir>/audits/knot-link-census.witness.json
+```
+
+**The sweep checker**, criterion `misstatement-knot-link-census`, reads that
+witness for each block: `warn` on a disagreement, with the line and what
+SnapPy found; `warn` when the block changed since the witness was written, or
+names a census object and is not in it; `pass` when every pairing agrees;
+`n/a` when the block names no knot or link. It needs no SnapPy.
+
+Both are evidence for step 1 of the core process. Neither writes the
+`misstatement` verdict: a candidate goes to a reviewer, who reads the
+sentence.
