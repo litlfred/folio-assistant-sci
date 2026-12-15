@@ -7,7 +7,7 @@
  * axes comes out:
  *
  * - `derivationStatus`: how the value was made (calibration, derived,
- *   conditional, selected, unclassified);
+ *   conditional, identification, selected, unclassified);
  * - `agreement`: how well it matches (by-construction, within-1-sigma,
  *   within-3-sigma, discrepant, not-compared).
  *
@@ -37,6 +37,7 @@ export const DERIVATION_STATUSES = [
   "calibration",
   "derived",
   "conditional",
+  "identification",
   "selected",
   "unclassified",
 ] as const;
@@ -124,8 +125,20 @@ export const ModelEstimateSchema = z
       .object({
         status: z.enum(DERIVATION_STATUSES),
         basis: BasisSchema.optional(),
-        /** The stated, unproved hypotheses the value rests on. */
-        hypotheses: z.array(z.object({ id: z.string().min(1), ref: z.string().min(1) }).strict()),
+        /**
+         * The stated, unproved hypotheses the value rests on. `kind` is
+         * `identification` for a reading of proved algebra as a physical
+         * quantity (testable, never provable); absent means a conjecture.
+         */
+        hypotheses: z.array(
+          z
+            .object({
+              id: z.string().min(1),
+              ref: z.string().min(1),
+              kind: z.enum(["conjecture", "identification"]).optional(),
+            })
+            .strict(),
+        ),
         /** What was chosen by closeness to the observation, and from how many alternatives. */
         selection: z
           .object({ what: z.string().min(1), alternatives: z.number().int().min(2).optional(), basis: BasisSchema })
@@ -168,6 +181,8 @@ export interface EstimateFacts {
   hasSelection: boolean;
   classified: boolean;
   openHypotheses: number;
+  /** Open hypotheses that are conjectures, not identifications. */
+  openConjectures: number;
   observationIsInput: boolean;
   compared: boolean;
   absPull: number | null;
@@ -183,6 +198,7 @@ export function estimateFacts(e: Omit<ModelEstimate, "derivation" | "agreement">
     hasSelection: e.derivation.selection !== undefined,
     classified: e.derivation.basis !== undefined,
     openHypotheses: e.derivation.hypotheses.length,
+    openConjectures: e.derivation.hypotheses.filter((h) => h.kind !== "identification").length,
     observationIsInput: e.observation !== undefined && e.inputs.some((i) => i.ref === e.observation!.ref),
     compared: e.comparison !== undefined,
     absPull: e.comparison ? Math.abs(Number(e.comparison.pull)) : null,
@@ -201,9 +217,11 @@ export function deriveStatusSync(f: EstimateFacts): { derivationStatus: Derivati
       ? "selected"
       : !f.classified
         ? "unclassified"
-        : f.openHypotheses > 0
+        : f.openConjectures > 0
           ? "conditional"
-          : "derived";
+          : f.openHypotheses > 0
+            ? "identification"
+            : "derived";
   const agreement: Agreement = f.observationIsInput
     ? "by-construction"
     : !f.compared || f.absPull === null
@@ -238,6 +256,7 @@ export async function evaluateEstimateStatus(f: EstimateFacts): Promise<{
     hasSelection: f.hasSelection,
     classified: f.classified,
     openHypotheses: f.openHypotheses,
+    openConjectures: f.openConjectures,
   });
   const a = evaluate(await agreementTable, {
     observationIsInput: f.observationIsInput,
