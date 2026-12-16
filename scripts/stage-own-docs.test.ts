@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { extname, join, relative } from "node:path";
 
 import {
   readGuideFrontMatter,
@@ -133,5 +133,57 @@ describe("stageOwnDocsSite writes guide forwarding pages and release-IRI library
     expect(runCli(["--source", srcOut, "--root", inst])).toBe(0);
     expect(runCli(["--site", siteOut, "--root", inst])).toBe(0);
     expect(renderGuideForwardHtml('../folio-assistant-sci/guides/a"b.html')).toContain("&quot;");
+  });
+});
+
+const FORBIDDEN_TUTORIAL_HANDLE_RE =
+  /(?:^|\/\/|[^A-Za-z0-9-])(?:alice|bob|student)\.github\.io\b|github\.com\/(?:alice|bob|student)(?:\/|$)/gi;
+
+function findForbiddenTutorialHandles(text: string): string[] {
+  return Array.from(text.matchAll(FORBIDDEN_TUTORIAL_HANDLE_RE), (m) => m[0]);
+}
+
+function walkFilesWithExts(dir: string, exts: ReadonlySet<string>, out: string[] = []): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFilesWithExts(full, exts, out);
+    } else if (entry.isFile() && exts.has(extname(entry.name))) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+describe("tutorial handle and broken-link refusal guards", () => {
+  test("enforcesLinksRefuseAndFictionalTutorialHandles", () => {
+    const repoRoot = join(import.meta.dir, "..");
+    const indexConfig = JSON.parse(readFileSync(join(repoRoot, "index.config.json"), "utf-8")) as {
+      layers?: Array<{ name?: string; site?: { build?: { links?: string } } }>;
+    };
+    const sciLayer = indexConfig.layers?.find((l) => l.name === "folio-assistant-sci");
+    expect(sciLayer?.site?.build?.links).toBe("refuse");
+
+    expect(findForbiddenTutorialHandles("https://example-math-student.github.io/even-integers-note/")).toEqual([]);
+    expect(findForbiddenTutorialHandles("https://github.com/example-math-student/even-integers-note")).toEqual([]);
+    expect(findForbiddenTutorialHandles("https://alice.github.io/demo").length).toBe(1);
+    expect(findForbiddenTutorialHandles("https://bob.github.io/demo").length).toBe(1);
+    expect(findForbiddenTutorialHandles("https://student.github.io/demo").length).toBe(1);
+    expect(findForbiddenTutorialHandles("https://github.com/alice/demo").length).toBe(1);
+    expect(findForbiddenTutorialHandles("https://github.com/bob/demo").length).toBe(1);
+    expect(findForbiddenTutorialHandles("https://github.com/student/demo").length).toBe(1);
+
+    const docsSourceRoot = join(repoRoot, "docs", "source");
+    const scanned = walkFilesWithExts(docsSourceRoot, new Set([".md", ".ts", ".html"])).sort();
+    expect(scanned.length).toBeGreaterThan(0);
+
+    const offenders: string[] = [];
+    for (const file of scanned) {
+      const hits = findForbiddenTutorialHandles(readFileSync(file, "utf-8"));
+      if (hits.length > 0) {
+        offenders.push(`${relative(repoRoot, file)}: ${hits.join(", ")}`);
+      }
+    }
+    expect(offenders).toEqual([]);
   });
 });
