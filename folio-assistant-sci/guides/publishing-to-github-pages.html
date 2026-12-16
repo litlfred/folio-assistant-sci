@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Publishing your paper to GitHub Pages | folio-assistant-sci</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Publishing your paper to GitHub Pages" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<meta name="twitter:description" property="og:description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<link rel="canonical" href="https://litlfred.github.io/folio-assistant-sci/folio-assistant-sci/guides/publishing-to-github-pages.html" />
+<meta property="og:url" content="https://litlfred.github.io/folio-assistant-sci/folio-assistant-sci/guides/publishing-to-github-pages.html" />
+<meta property="og:site_name" content="folio-assistant-sci" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Publishing your paper to GitHub Pages" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material.","headline":"Publishing your paper to GitHub Pages","url":"https://litlfred.github.io/folio-assistant-sci/folio-assistant-sci/guides/publishing-to-github-pages.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": ["en"],
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "folio-assistant-sci-guides-publishing-to-github-pages",
+    "src": "../../assets/qa/folio-assistant-sci-guides-publishing-to-github-pages/page.translation.json",
+    "index": "../../assets/qa/folio-assistant-sci-guides-publishing-to-github-pages/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "folio-assistant-sci publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/","jsonld":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld","source":"https://github.com/litlfred/folio-assistant-sci"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
+
+<meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../assets/css/docs-ui.css?v=507a17028836"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=feee8143bc4f"><script type="application/json" id="fa-declared-kinds">["attestations","block-kinds","cat-harness","code","content-adapters","docs","editor-checkers","glossary","lean","library","methodology","pipeline-plugins","processes","qa","qa-checkers","references","scenarios","schemas","skills","software-library","tools","translation-sources","typologies","validators"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../assets/js/docs-ui.js?v=d8480cf38aa7" defer></script><script src="../../assets/js/edit-links.js?v=92e5a27eafb6" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../.."></head>
+
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-igvh2sp8v0","here":"/folio-assistant-sci/guides/publishing-to-github-pages.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#step-1-workflow-permissions","label":"Step 1 — Enable GitHub Actions workflow write permissions"},{"href":"#step-2-enable-github-pages","label":"Step 2 — Enable GitHub Pages on the gh-pages branch"},{"href":"#step-3-workflow-and-config","label":"Step 3 — Add site-publish.yml and site.build in index.config.json","children":[{"href":"#1-githubworkflowssite-publishyml","label":".github/workflows/site-publish.yml","icon":"1","depth":1},{"href":"#2-sitebuild-inside-indexconfigjson","label":"site.build inside index.config.json","icon":"2","depth":1}],"fold":"2 sub-sections"},{"href":"#step-4-published-urls","label":"Step 4 — What your published URLs will be","children":[{"href":"#how-pull-request--branch-previews-work-without-touching-your-live-site","label":"How Pull-Request / branch previews work without touching your live site","depth":1}],"fold":"1 sub-section"},{"href":"#step-5-troubleshooting","label":"Step 5 — Troubleshooting common first-time GitHub Pages pitfalls"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">folio-assistant-sci</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">folio-assistant-sci</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant-sci" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search folio-assistant-sci</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="../../folio-assistant-sci/guides/">Authoring guides</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Publishing your paper to GitHub Pages</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <!-- Generated by scripts/gen-docs-pages.ts from docs/source/guides-publishing-to-github-pages/. Do not hand-edit: the next run overwrites it, and `docs:pages:check` fails on the difference. -->
+<h1 class="no_toc" id="tutorial--publishing-your-paper-to-github-pages">
+  
+  
+    <a href="#tutorial--publishing-your-paper-to-github-pages" class="anchor-heading" aria-labelledby="tutorial--publishing-your-paper-to-github-pages"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tutorial — publishing your paper to GitHub Pages
+  
+  
+</h1>
+    
+
+<p><span class="fa-qa-badges fa-page-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="page.translation" data-qa-label="Translation QA" data-qa-noun="page" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/page.translation.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span></p>
+
+<details open="">
+  <summary class="text-delta">On this page</summary>
+<ol id="markdown-toc">
+  <li><a href="#step-1-workflow-permissions" id="markdown-toc-step-1-workflow-permissions">Step 1 — Enable GitHub Actions workflow write permissions</a></li>
+  <li><a href="#step-2-enable-github-pages" id="markdown-toc-step-2-enable-github-pages">Step 2 — Enable GitHub Pages on the <code class="language-plaintext highlighter-rouge">gh-pages</code> branch</a></li>
+  <li><a href="#step-3-workflow-and-config" id="markdown-toc-step-3-workflow-and-config">Step 3 — Add <code class="language-plaintext highlighter-rouge">site-publish.yml</code> and <code class="language-plaintext highlighter-rouge">site.build</code> in <code class="language-plaintext highlighter-rouge">index.config.json</code></a>    <ol>
+      <li><a href="#1-githubworkflowssite-publishyml" id="markdown-toc-1-githubworkflowssite-publishyml">1. <code class="language-plaintext highlighter-rouge">.github/workflows/site-publish.yml</code></a></li>
+      <li><a href="#2-sitebuild-inside-indexconfigjson" id="markdown-toc-2-sitebuild-inside-indexconfigjson">2. <code class="language-plaintext highlighter-rouge">site.build</code> inside <code class="language-plaintext highlighter-rouge">index.config.json</code></a></li>
+    </ol>
+  </li>
+  <li><a href="#step-4-published-urls" id="markdown-toc-step-4-published-urls">Step 4 — What your published URLs will be</a>    <ol>
+      <li><a href="#how-pull-request--branch-previews-work-without-touching-your-live-site" id="markdown-toc-how-pull-request--branch-previews-work-without-touching-your-live-site">How Pull-Request / branch previews work without touching your live site</a></li>
+    </ol>
+  </li>
+  <li><a href="#step-5-troubleshooting" id="markdown-toc-step-5-troubleshooting">Step 5 — Troubleshooting common first-time GitHub Pages pitfalls</a></li>
+</ol>
+
+</details>
+
+<p><em>This page is generated from <a href="https://github.com/litlfred/folio-assistant-sci/tree/main/docs/source/guides-publishing-to-github-pages"><code class="language-plaintext highlighter-rouge">docs/source/guides-publishing-to-github-pages/</code></a> — each section below links to its own source.</em></p>
+
+<p><a href="https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-publishing-to-github-pages/overview.md" class="fa-node-edit" title="Edit docs/source/guides-publishing-to-github-pages/overview.md" data-fa-link="edit" data-src="docs/source/guides-publishing-to-github-pages/overview.md" data-repo="litlfred/folio-assistant-sci">✎ Edit</a> <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="overview.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/overview.block.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="overview.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/overview.translation.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span></p>
+
+<p>Every <code class="language-plaintext highlighter-rouge">folio-assistant-sci</code> paper repository can publish its interactive web
+edition, typeset LaTeX PDF, Lean 4 formalization badges, QA reports, and JSON-LD
+knowledge graph to <strong>GitHub Pages</strong> for free — automatically updating the live
+site whenever a Pull Request merges to <code class="language-plaintext highlighter-rouge">main</code>, and publishing isolated branch
+previews before you merge.</p>
+
+<p>This companion guide to
+<a href="../../folio-assistant-sci/guides/writing-a-paper.html">Writing a paper with folio-assistant</a>
+walks through the two one-time GitHub repository settings, the workflow and
+<code class="language-plaintext highlighter-rouge">index.config.json</code> configuration, <strong>exact URLs for every published route</strong>, and
+quick fixes for common first-time GitHub Pages pitfalls.</p>
+<h2 id="step-1-workflow-permissions" data-fa-label="sec:guides-publishing-to-github-pages-step-1-workflow-permissions">
+  
+  
+    <a href="#step-1-workflow-permissions" class="anchor-heading" aria-labelledby="step-1-workflow-permissions"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Step 1 — Enable GitHub Actions workflow write permissions
+  
+  
+</h2>
+    
+
+<p><a href="https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-publishing-to-github-pages/step-1-workflow-permissions.md" class="fa-node-edit" title="Edit docs/source/guides-publishing-to-github-pages/step-1-workflow-permissions.md" data-fa-link="edit" data-src="docs/source/guides-publishing-to-github-pages/step-1-workflow-permissions.md" data-repo="litlfred/folio-assistant-sci">✎ Edit</a> <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-1-workflow-permissions.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-1-workflow-permissions.block.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-1-workflow-permissions.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-1-workflow-permissions.translation.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span></p>
+
+<p>By default, newly created GitHub repositories give GitHub Actions a read-only
+<code class="language-plaintext highlighter-rouge">GITHUB_TOKEN</code>. Because <code class="language-plaintext highlighter-rouge">.github/workflows/site-publish.yml</code> (calling the
+reusable <code class="language-plaintext highlighter-rouge">folio-site-publish.yml</code> / <code class="language-plaintext highlighter-rouge">stage-local.ts</code> publisher) pushes the built
+static website to your repository’s <code class="language-plaintext highlighter-rouge">gh-pages</code> branch and refreshes derived QA
+verdicts on the <code class="language-plaintext highlighter-rouge">qa-reports</code> store branch, you must enable workflow write
+permissions once:</p>
+
+<ol>
+  <li>Open your repository on GitHub (<code class="language-plaintext highlighter-rouge">https://github.com/&lt;your-username&gt;/&lt;repo-name&gt;</code>).</li>
+  <li>Click <strong>Settings</strong> in the top repository tab bar.</li>
+  <li>In the left sidebar under <strong>Code and automation</strong>, click <strong>Actions → General</strong>.</li>
+  <li>Scroll down to <strong>Workflow permissions</strong>, select <strong>Read and write permissions</strong>,
+and click <strong>Save</strong>.</li>
+</ol>
+<h2 id="step-2-enable-github-pages" data-fa-label="sec:guides-publishing-to-github-pages-step-2-enable-github-pages">
+  
+  
+    <a href="#step-2-enable-github-pages" class="anchor-heading" aria-labelledby="step-2-enable-github-pages"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Step 2 — Enable GitHub Pages on the <code class="language-plaintext highlighter-rouge">gh-pages</code> branch
+  
+  
+</h2>
+    
+
+<p><a href="https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-publishing-to-github-pages/step-2-enable-github-pages.md" class="fa-node-edit" title="Edit docs/source/guides-publishing-to-github-pages/step-2-enable-github-pages.md" data-fa-link="edit" data-src="docs/source/guides-publishing-to-github-pages/step-2-enable-github-pages.md" data-repo="litlfred/folio-assistant-sci">✎ Edit</a> <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-2-enable-github-pages.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-2-enable-github-pages.block.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-2-enable-github-pages.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-2-enable-github-pages.translation.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span></p>
+
+<p>Next, tell GitHub Pages to serve your site from the root of the <code class="language-plaintext highlighter-rouge">gh-pages</code>
+branch:</p>
+
+<ol>
+  <li>Still inside <strong>Settings</strong>, click <strong>Pages</strong> in the left sidebar (under <strong>Code
+and automation</strong>).</li>
+  <li>Under <strong>Build and deployment → Source</strong>, choose <strong>Deploy from a branch</strong>.</li>
+  <li>Under <strong>Branch</strong>, select <strong><code class="language-plaintext highlighter-rouge">gh-pages</code></strong> and folder <strong><code class="language-plaintext highlighter-rouge">/ (root)</code></strong>, then click
+<strong>Save</strong>.</li>
+</ol>
+
+<blockquote>
+  <p><strong>Brand-new repository tip — what if <code class="language-plaintext highlighter-rouge">gh-pages</code> is not in the branch dropdown yet?</strong>
+On a freshly created repository, the <code class="language-plaintext highlighter-rouge">gh-pages</code> branch does not exist until
+your first publish runs. Push (or merge) <code class="language-plaintext highlighter-rouge">site-publish.yml</code> to <code class="language-plaintext highlighter-rouge">main</code> — or
+click <strong>Actions → Site publish → Run workflow</strong> — and <code class="language-plaintext highlighter-rouge">stage-local.ts</code> will
+automatically create an orphan <code class="language-plaintext highlighter-rouge">gh-pages</code> branch containing <code class="language-plaintext highlighter-rouge">.nojekyll</code> and
+your built site! Refresh <strong>Settings → Pages</strong>, select <strong><code class="language-plaintext highlighter-rouge">gh-pages</code></strong> / <strong><code class="language-plaintext highlighter-rouge">/ (root)</code></strong>,
+and click <strong>Save</strong> (GitHub often auto-selects <code class="language-plaintext highlighter-rouge">gh-pages</code> as soon as it is
+pushed).</p>
+</blockquote>
+
+<p><img src="../../folio-assistant-sci/assets/img/tutorial/06-gh-pages-settings.png" alt="GitHub repository Settings showing Actions Workflow permissions set to Read and write permissions and GitHub Pages configured to Deploy from a branch on gh-pages / (root)" />
+<em>Figure 1 — The two one-time GitHub repository settings: <strong>Actions → General → Read and write permissions</strong> and <strong>Pages → Deploy from a branch (<code class="language-plaintext highlighter-rouge">gh-pages</code>, <code class="language-plaintext highlighter-rouge">/ (root)</code>)</strong>.</em></p>
+<h2 id="step-3-workflow-and-config" data-fa-label="sec:guides-publishing-to-github-pages-step-3-workflow-and-config">
+  
+  
+    <a href="#step-3-workflow-and-config" class="anchor-heading" aria-labelledby="step-3-workflow-and-config"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Step 3 — Add <code class="language-plaintext highlighter-rouge">site-publish.yml</code> and <code class="language-plaintext highlighter-rouge">site.build</code> in <code class="language-plaintext highlighter-rouge">index.config.json</code>
+  
+  
+</h2>
+    
+
+<p><a href="https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-publishing-to-github-pages/step-3-workflow-and-config.md" class="fa-node-edit" title="Edit docs/source/guides-publishing-to-github-pages/step-3-workflow-and-config.md" data-fa-link="edit" data-src="docs/source/guides-publishing-to-github-pages/step-3-workflow-and-config.md" data-repo="litlfred/folio-assistant-sci">✎ Edit</a> <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-3-workflow-and-config.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-3-workflow-and-config.block.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-3-workflow-and-config.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-3-workflow-and-config.translation.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span></p>
+
+<p>When you scaffold a paper folio (or ask Claude Web / Google Antigravity to add
+GitHub Pages publishing), two files drive the build:</p>
+<h3 id="1-githubworkflowssite-publishyml">
+  
+  
+    <a href="#1-githubworkflowssite-publishyml" class="anchor-heading" aria-labelledby="1-githubworkflowssite-publishyml"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1. <code class="language-plaintext highlighter-rouge">.github/workflows/site-publish.yml</code>
+  
+  
+</h3>
+    
+
+<p>This thin caller runs on every push to <code class="language-plaintext highlighter-rouge">main</code> (each merged Pull Request) and can
+also be triggered manually from the <strong>Actions</strong> tab:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">name</span><span class="pi">:</span> <span class="s">Site publish</span>
+
+<span class="na">on</span><span class="pi">:</span>
+  <span class="na">push</span><span class="pi">:</span>
+    <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">main</span><span class="pi">]</span>
+  <span class="na">workflow_dispatch</span><span class="pi">:</span>
+    <span class="na">inputs</span><span class="pi">:</span>
+      <span class="na">plan</span><span class="pi">:</span>
+        <span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Only</span><span class="nv"> </span><span class="s">print</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">(--plan)"</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">boolean</span>
+        <span class="na">default</span><span class="pi">:</span> <span class="kc">false</span>
+
+<span class="na">permissions</span><span class="pi">:</span>
+  <span class="na">contents</span><span class="pi">:</span> <span class="s">write</span>
+  <span class="na">actions</span><span class="pi">:</span> <span class="s">read</span>
+
+<span class="na">jobs</span><span class="pi">:</span>
+  <span class="na">publish</span><span class="pi">:</span>
+    <span class="na">uses</span><span class="pi">:</span> <span class="s">litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@main</span>
+    <span class="na">with</span><span class="pi">:</span>
+      <span class="na">plan</span><span class="pi">:</span> <span class="s">$</span>
+</code></pre></div></div>
+<h3 id="2-sitebuild-inside-indexconfigjson">
+  
+  
+    <a href="#2-sitebuild-inside-indexconfigjson" class="anchor-heading" aria-labelledby="2-sitebuild-inside-indexconfigjson"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2. <code class="language-plaintext highlighter-rouge">site.build</code> inside <code class="language-plaintext highlighter-rouge">index.config.json</code>
+  
+  
+</h3>
+    
+
+<p>Both CI (<code class="language-plaintext highlighter-rouge">folio-site-publish.yml</code>) and local agent runs (<code class="language-plaintext highlighter-rouge">stage-local.ts</code> /
+<code class="language-plaintext highlighter-rouge">build-instance-site.ts</code>) read the exact same <code class="language-plaintext highlighter-rouge">site.build</code> recipe from your root
+<code class="language-plaintext highlighter-rouge">index.config.json</code>:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"$schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"folio-index-config/v1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"instances"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"even-integers"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"local"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"."</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"contentType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"paper"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"adapter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"paper"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"site"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"build"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"extends"</span><span class="p">:</span><span class="w"> </span><span class="s2">"folio-base"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"links"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refuse"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"keep"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"v0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ns"</span><span class="p">,</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"site"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"landing"</span><span class="p">:</span><span class="w"> </span><span class="s2">"even-integers"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Setting <code class="language-plaintext highlighter-rouge">"links": "refuse"</code> instructs the publisher’s HTML parser
+(<code class="language-plaintext highlighter-rouge">HTMLRewriter</code>) to verify every internal <code class="language-plaintext highlighter-rouge">href</code> and <code class="language-plaintext highlighter-rouge">src</code> across every built
+page before touching <code class="language-plaintext highlighter-rouge">gh-pages</code>, so a broken link or missing image is caught
+immediately rather than published as a 404.</p>
+<h2 id="step-4-published-urls" data-fa-label="sec:guides-publishing-to-github-pages-step-4-published-urls">
+  
+  
+    <a href="#step-4-published-urls" class="anchor-heading" aria-labelledby="step-4-published-urls"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Step 4 — What your published URLs will be
+  
+  
+</h2>
+    
+
+<p><a href="https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-publishing-to-github-pages/step-4-published-urls.md" class="fa-node-edit" title="Edit docs/source/guides-publishing-to-github-pages/step-4-published-urls.md" data-fa-link="edit" data-src="docs/source/guides-publishing-to-github-pages/step-4-published-urls.md" data-repo="litlfred/folio-assistant-sci">✎ Edit</a> <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-4-published-urls.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-4-published-urls.block.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-4-published-urls.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-4-published-urls.translation.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span></p>
+
+<p>Once <code class="language-plaintext highlighter-rouge">Site publish</code> finishes and GitHub’s built-in <code class="language-plaintext highlighter-rouge">pages build and deployment</code>
+job turns green (typically 30–60 seconds), your paper is live!</p>
+
+<p>For a GitHub user or organization <code class="language-plaintext highlighter-rouge">&lt;user&gt;</code> and repository <code class="language-plaintext highlighter-rouge">&lt;repo-name&gt;</code> (for
+example, <code class="language-plaintext highlighter-rouge">alice/even-integers-note</code> with paper slug <code class="language-plaintext highlighter-rouge">even-integers</code>), GitHub
+Pages serves your publication under the base URL
+<code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/</code>:</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Published surface</th>
+      <th>URL pattern</th>
+      <th>Concrete example (<code class="language-plaintext highlighter-rouge">alice/even-integers-note</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Main site landing page (<code class="language-plaintext highlighter-rouge">main</code>)</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/</code></td>
+    </tr>
+    <tr>
+      <td><strong>User/org root repo (<code class="language-plaintext highlighter-rouge">&lt;user&gt;.github.io</code>)</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/</code> <em>(only if the repo itself is named <code class="language-plaintext highlighter-rouge">alice.github.io</code>)</em></td>
+    </tr>
+    <tr>
+      <td><strong>Custom domain (<code class="language-plaintext highlighter-rouge">CNAME</code> configured)</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;custom-domain&gt;/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://papers.example.edu/</code> <em>(when configured under <strong>Settings → Pages → Custom domain</strong>)</em></td>
+    </tr>
+    <tr>
+      <td><strong>English paper reader edition</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/en/&lt;paper-slug&gt;/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/en/even-integers/</code></td>
+    </tr>
+    <tr>
+      <td><strong>Translated paper editions (when present)</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/&lt;locale&gt;/&lt;paper-slug&gt;/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.../fr/even-integers/</code> (<code class="language-plaintext highlighter-rouge">/ar/</code>, <code class="language-plaintext highlighter-rouge">/es/</code>, <code class="language-plaintext highlighter-rouge">/fr/</code>, <code class="language-plaintext highlighter-rouge">/ru/</code>, <code class="language-plaintext highlighter-rouge">/zh/</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Typeset LaTeX PDF</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/papers/&lt;paper-slug&gt;.pdf</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/papers/even-integers.pdf</code></td>
+    </tr>
+    <tr>
+      <td><strong>Integrated QA dashboard</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/en/cat-harness/qa/</code> <em>(alias <code class="language-plaintext highlighter-rouge">/qa/</code>)</em></td>
+      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/qa/</code></td>
+    </tr>
+    <tr>
+      <td><strong>Lean 4 formalization render (doc-gen4)</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/lean/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/lean/</code> <em>(when <code class="language-plaintext highlighter-rouge">lean-html-docs</code> is enabled)</em></td>
+    </tr>
+    <tr>
+      <td><strong>JSON-LD <code class="language-plaintext highlighter-rouge">@context</code> &amp; release IRIs</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/ns/context/v1.jsonld</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/ns/context/v1.jsonld</code> and <code class="language-plaintext highlighter-rouge">.../v0/...</code></td>
+    </tr>
+    <tr>
+      <td><strong>Pull-request / branch preview (pre-merge!)</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/branches/&lt;branch-leaf&gt;/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/branches/add-double-sum-corollary/</code></td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="how-pull-request--branch-previews-work-without-touching-your-live-site">
+  
+  
+    <a href="#how-pull-request--branch-previews-work-without-touching-your-live-site" class="anchor-heading" aria-labelledby="how-pull-request--branch-previews-work-without-touching-your-live-site"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> How Pull-Request / branch previews work without touching your live site
+  
+  
+</h3>
+    
+
+<p>When <code class="language-plaintext highlighter-rouge">stage-local.ts</code> or <code class="language-plaintext highlighter-rouge">folio-site-publish.yml</code> runs on a <strong>feature branch</strong>
+(or a Pull Request labelled <code class="language-plaintext highlighter-rouge">preview</code>) rather than <code class="language-plaintext highlighter-rouge">main</code>, it writes <strong>only</strong>
+into the <code class="language-plaintext highlighter-rouge">branches/&lt;sanitized-branch&gt;/</code> subdirectory on <code class="language-plaintext highlighter-rouge">gh-pages</code> and injects a
+staging banner at the top of every preview page linking back to the PR diff and
+comparing against <code class="language-plaintext highlighter-rouge">main</code>. When a subsequent merge to <code class="language-plaintext highlighter-rouge">main</code> publishes the root
+site, <code class="language-plaintext highlighter-rouge">publish-site</code> explicitly <strong>keeps <code class="language-plaintext highlighter-rouge">branches/</code> intact</strong>, so in-flight PR
+previews and your canonical <code class="language-plaintext highlighter-rouge">main</code> publication never overwrite each other.</p>
+
+<p><img src="../../folio-assistant-sci/assets/img/tutorial/07-gh-pages-live-urls.png" alt="GitHub Pages live deployment banner and complete URL map showing the main paper URL, English reader route, typeset PDF URL, QA dashboard, and isolated PR branch preview URL" />
+<em>Figure 2 — Live GitHub Pages deployment banner and URL map: canonical <code class="language-plaintext highlighter-rouge">main</code> paper, <code class="language-plaintext highlighter-rouge">/en/&lt;paper-slug&gt;/</code> reader view, <code class="language-plaintext highlighter-rouge">/papers/&lt;paper-slug&gt;.pdf</code>, and isolated <code class="language-plaintext highlighter-rouge">/branches/&lt;branch&gt;/</code> Pull Request previews.</em></p>
+<h2 id="step-5-troubleshooting" data-fa-label="sec:guides-publishing-to-github-pages-step-5-troubleshooting">
+  
+  
+    <a href="#step-5-troubleshooting" class="anchor-heading" aria-labelledby="step-5-troubleshooting"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Step 5 — Troubleshooting common first-time GitHub Pages pitfalls
+  
+  
+</h2>
+    
+
+<p><a href="https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-publishing-to-github-pages/step-5-troubleshooting.md" class="fa-node-edit" title="Edit docs/source/guides-publishing-to-github-pages/step-5-troubleshooting.md" data-fa-link="edit" data-src="docs/source/guides-publishing-to-github-pages/step-5-troubleshooting.md" data-repo="litlfred/folio-assistant-sci">✎ Edit</a> <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-5-troubleshooting.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-5-troubleshooting.block.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-5-troubleshooting.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/step-5-troubleshooting.translation.json" data-qa-index="../../assets/qa/folio-assistant-sci/guides-publishing-to-github-pages/qa-index.json" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span></p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Symptom</th>
+      <th>Cause</th>
+      <th>Quick fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code class="language-plaintext highlighter-rouge">404 There isn't a GitHub Pages site here</code> right after merging</strong></td>
+      <td>GitHub’s built-in <code class="language-plaintext highlighter-rouge">pages build and deployment</code> Action is still deploying the first <code class="language-plaintext highlighter-rouge">gh-pages</code> push to the CDN (usually 30–60 seconds).</td>
+      <td>Open your repo’s <strong>Actions</strong> tab, wait for <strong><code class="language-plaintext highlighter-rouge">pages build and deployment</code></strong> to show a green checkmark ✓, then hard-refresh (<code class="language-plaintext highlighter-rouge">Cmd+Shift+R</code> / <code class="language-plaintext highlighter-rouge">Ctrl+Shift+R</code>).</td>
+    </tr>
+    <tr>
+      <td><strong><code class="language-plaintext highlighter-rouge">Site publish</code> fails with <code class="language-plaintext highlighter-rouge">HTTP 403</code> / <code class="language-plaintext highlighter-rouge">Permission denied to github-actions[bot]</code></strong></td>
+      <td>Workflow permissions are still on <em>Read repository contents and packages permissions</em>.</td>
+      <td>Go to <strong>Settings → Actions → General → Workflow permissions</strong>, select <strong>Read and write permissions</strong>, click <strong>Save</strong>, and click <strong>Re-run failed jobs</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Live URL shows your raw <code class="language-plaintext highlighter-rouge">README.md</code> instead of the rendered paper site</strong></td>
+      <td><strong>Settings → Pages</strong> is deploying from the <code class="language-plaintext highlighter-rouge">main</code> branch instead of <code class="language-plaintext highlighter-rouge">gh-pages</code>.</td>
+      <td>Go to <strong>Settings → Pages → Build and deployment</strong>, change <strong>Branch</strong> from <code class="language-plaintext highlighter-rouge">main</code> to <strong><code class="language-plaintext highlighter-rouge">gh-pages</code></strong> (<code class="language-plaintext highlighter-rouge">/ (root)</code>), and click <strong>Save</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong><code class="language-plaintext highlighter-rouge">Site publish</code> fails with <code class="language-plaintext highlighter-rouge">unresolved internal link(s) (links: refuse)</code></strong></td>
+      <td>A block or guide links to a relative path or image that does not exist in the built site.</td>
+      <td>Read the unresolved URL printed in the Action annotation (or <code class="language-plaintext highlighter-rouge">assets/site-qa/links.json</code> locally), fix the path, and push to the PR.</td>
+    </tr>
+    <tr>
+      <td><strong><code class="language-plaintext highlighter-rouge">Settings → Pages</code> says upgrade required on a private repository</strong></td>
+      <td>Free personal GitHub accounts serve GitHub Pages on <strong>public</strong> repositories only.</td>
+      <td>Make the repository Public (<strong>Settings → General → Danger Zone → Change visibility</strong>), or use GitHub Education Student Developer Pack / GitHub Pro / Team.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Ready to author and formalize your first paper? Head back to
+<strong><a href="../../folio-assistant-sci/guides/writing-a-paper.html">Writing a paper with folio-assistant</a></strong>!</p>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">folio-assistant-sci — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

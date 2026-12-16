@@ -303,10 +303,12 @@
 </div>
 
 <ul class="subs">
-<li><a href="collab-processes/">collab-processes</a> <span class="p">collab/processes</span> <span class="n" data-da-count="index/dmn/collab-processes" data-da-count-state="pending">…</span></li>
+<li><a href="collab-processes/">collab-processes</a> <span class="p">folio-assistant-core/collab/processes</span> <span class="n" data-da-count="index/dmn/collab-processes" data-da-count-state="pending">…</span></li>
 <li><a href="core-processes/">core-processes</a> <span class="p">folio-assistant-core/processes</span> <span class="n" data-da-count="index/dmn/core-processes" data-da-count-state="pending">…</span></li>
+<li><a href="folio-assistant-sci-collab-processes/">folio-assistant-sci-collab-processes</a> <span class="p">collab/processes</span> <span class="n" data-da-count="index/dmn/folio-assistant-sci-collab-processes" data-da-count-state="pending">…</span></li>
 <li><a href="library-processes/">library-processes</a> <span class="p">cat-harness/library/processes</span> <span class="n" data-da-count="index/dmn/library-processes" data-da-count-state="pending">…</span></li>
 <li><a href="processes/">processes</a> <span class="p">cat-harness/processes</span> <span class="n" data-da-count="index/dmn/processes" data-da-count-state="pending">…</span></li>
+<li><a href="sdlc-processes/">sdlc-processes</a> <span class="p">cat-harness/sdlc/processes</span> <span class="n" data-da-count="index/dmn/sdlc-processes" data-da-count-state="pending">…</span></li>
 </ul>
 
 
@@ -346,8 +348,48 @@
   <td>Back-translation: the checker sees only the target text and writes it back in the source language; the adjudicator compares source with back-translation and never sees the target (Process_TranslationRoundTrip).</td>
 </tr>
 <tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/sdlc/processes/decisions/merge-authorisation.dmn"><code>Is this merge authorised?</code></a><br><span class="p">cat-harness/sdlc/processes/decisions/merge-authorisation.dmn</span></td>
+  <td>The owner's own words name this merge. For a head with no CI, the question they answered said so in words.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/sdlc/processes/decisions/merge-evidence.dmn"><code>What does the head's evidence say?</code></a><br><span class="p">cat-harness/sdlc/processes/decisions/merge-evidence.dmn</span></td>
+  <td>On a release, a red owed job is a defect in the PR: it goes back to its owner.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/sdlc/processes/decisions/merge-priority.dmn"><code>Where does this PR go?</code></a><br><span class="p">cat-harness/sdlc/processes/decisions/merge-priority.dmn</span></td>
+  <td>(e) The owner placed it. The queue entry carries the position and the reason; a reason is required by the schema.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/sdlc/processes/decisions/preview-check.dmn"><code>Is the before/after preview ready to show?</code></a><br><span class="p">cat-harness/sdlc/processes/decisions/preview-check.dmn</span></td>
+  <td>The shots do not line up: retake them. Do not caption around the mismatch.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/sdlc/processes/decisions/signing-route.dmn"><code>Which signing route?</code></a><br><span class="p">cat-harness/sdlc/processes/decisions/signing-route.dmn</span></td>
+  <td>An air-gapped actor cannot call any endpoint, however well configured.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/sdlc/processes/decisions/test-certification.dmn"><code>Are the plan's exit criteria met?</code></a><br><span class="p">cat-harness/sdlc/processes/decisions/test-certification.dmn</span></td>
+  <td>The run has not finished, or stopped before answering. <code>running</code> is never a pass, and an aborted run did not answer.</td>
+</tr>
+<tr>
   <td><a href="https://github.com/litlfred/folio-assistant/blob/main/collab/processes/content/decisions/lean-build-gate.dmn"><code>Build green, no sorries?</code></a><br><span class="p">collab/processes/content/decisions/lean-build-gate.dmn</span></td>
   <td>A red build is not a proof state to reason about.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/collab/processes/conduct/decisions/folio-intent.dmn"><code>What is the user asking for?</code></a><br><span class="p">folio-assistant-core/collab/processes/conduct/decisions/folio-intent.dmn</span></td>
+  <td>The user said they want a fresh folio in a new repository.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/collab/processes/conduct/decisions/pages-live-gate.dmn"><code>Is the published site answering?</code></a><br><span class="p">folio-assistant-core/collab/processes/conduct/decisions/pages-live-gate.dmn</span></td>
+  <td>No gh-pages branch, and the route deploys from it. Provision it first (A_ProvisionGhPages); Pages cannot be switched on until it exists.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/collab/processes/content/decisions/draft-qa-gate.dmn"><code>Draft QA green?</code></a><br><span class="p">folio-assistant-core/collab/processes/content/decisions/draft-qa-gate.dmn</span></td>
+  <td>Any critical QA failure holds the draft.</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/collab/processes/content/decisions/review-coverage-gate.dmn"><code>Every changed block and rendered page reviewed?</code></a><br><span class="p">folio-assistant-core/collab/processes/content/decisions/review-coverage-gate.dmn</span></td>
+  <td>A changed block nobody has given a verdict on, and nobody waived with a reason, means the review is not complete.</td>
 </tr>
 <tr>
   <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/decisions/visual-finding-route.dmn"><code>Where is the fault?</code></a><br><span class="p">folio-assistant-core/processes/content/decisions/visual-finding-route.dmn</span></td>

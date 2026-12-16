@@ -237,12 +237,13 @@
 
 <p>Check that <code class="language-plaintext highlighter-rouge">AtomicMass.lean</code> is still in sync with the data table it is generated from: the job regenerates and diffs, and any difference fails.</p>
 
-<p>The check itself is the shared <code class="language-plaintext highlighter-rouge">generated-file-drift</code> process (Process_GeneratedFileDrift), drawn once for every drift check. Its workflow’s job names Start_Change (<code class="language-plaintext highlighter-rouge"># bpmn-node:</code>), which is how check:workflow-coverage sees the job.</p>
+<p>The check itself is the shared <code class="language-plaintext highlighter-rouge">generated-file-drift</code> process (<a href="generated-file-drift.html">Process_GeneratedFileDrift</a>), drawn once for every drift check. Its workflow’s job names Start_Change (<code class="language-plaintext highlighter-rouge"># bpmn-node:</code>), which is how check:workflow-coverage sees the job.</p>
 <style>.pt-diagram{position:relative;width:100%;overflow-x:clip}.pt-diagram>img{display:block;width:100%;height:auto}.pt-mark{position:absolute;transform:translate(-50%,-50%);width:1.35em;height:1.35em;padding:0;border-radius:50%;border:1px solid #1f6feb;background:#fff;color:#1f6feb;font:bold 0.8em/1 sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.25)}.pt-layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}.pt-layer>*{pointer-events:auto}.pt-go{position:absolute;display:block;border-radius:3px;cursor:pointer}.pt-go:hover,.pt-go:focus-visible{outline:2px solid #1f6feb;outline-offset:1px;background:rgba(31,111,235,.07)}.pt-mark{z-index:1}.pt-mark:hover,.pt-mark[aria-expanded=true]{background:#1f6feb;color:#fff}.pt-mark:focus-visible{outline:2px solid #1f6feb;outline-offset:2px}.pt-panel{position:absolute;z-index:5;text-align:left;margin:0.9em 0 0 -0.6em;max-width:min(26em,90vw);min-width:14em;padding:0.6em 0.7em;background:#fff;color:#1b1f24;border:1px solid #8c959f;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:0.85em;line-height:1.35}.pt-close{position:absolute;top:0.2em;right:0.35em;border:0;background:none;font-size:1.2em;cursor:pointer;color:inherit}.pt-obj{border:1px solid #57606a;border-radius:3px;margin:0.15em 0}.pt-head{border-bottom:1px solid #57606a;padding:0.15em 0.45em;background:#f6f8fa;text-decoration:underline}.pt-head .pt-st{text-decoration:none;display:inline-block;margin-right:0.35em}.pt-attr{padding:0.1em 0.45em}.pt-st,.pt-via{color:#57606a;font-size:0.9em}.pt-edge{color:#57606a;font-size:0.85em;padding-left:1em}.pt-role .pt-head{background:#fff8c5}.pt-skill .pt-head{background:#ddf4ff}.pt-task .pt-head{background:#f6f8fa}.pt-none{color:#57606a;font-style:italic;margin-top:0.3em}.pt-diagram [data-pt-hl]>[class$="djs-visual"]>:first-child{stroke:#d97706!important;stroke-width:4px!important;fill:#fff3d6!important}.pt-diagram [data-pt-hl]>[class$="djs-visual"]>path:first-child{fill:none!important}.pt-has-hl [class*="djs-shape"]:not([data-pt-hl])>[class$="djs-visual"]>:first-child{opacity:.75}</style>
 
 <div class="pt-diagram" data-panel="atomic-mass-drift-check.tasks.json">
 <img src="../../../assets/img/workflows/atomic-mass-drift-check.svg" alt="BPMN diagram: Is AtomicMass.lean still in sync with its data table?" />
 <div class="pt-layer">
+<a class="pt-go" href="generated-file-drift.html" style="left:50.77%;top:72%;width:5.02%;height:9.6%" aria-label="Open subprocess: Check AtomicMass.lean is in sync" title="Open subprocess: Check AtomicMass.lean is in sync"></a>
 <button type="button" class="pt-mark" data-task="Call_Drift" style="left:65.93%;top:34%" aria-expanded="false" aria-label="About step: Check AtomicMass.lean is in sync" title="About: Check AtomicMass.lean is in sync">i</button>
 </div>
 <div class="pt-panel" role="dialog" aria-label="Task details" hidden=""></div>
@@ -465,7 +466,7 @@
 
 <ul>
   <li><strong>Called by:</strong> no call activity names this process</li>
-  <li><strong>Calls:</strong> <code class="language-plaintext highlighter-rouge">Process_GeneratedFileDrift</code> (not loadable here)</li>
+  <li><strong>Calls:</strong> <a href="generated-file-drift.html">Check a generated file still matches its source</a></li>
   <li><strong>Presented on:</strong> no docs page section shows this diagram</li>
   <li><strong>Running instances:</strong> none recorded</li>
 </ul>
@@ -518,7 +519,7 @@
     <tr>
       <td><a id="step-Call_Drift"></a><strong>Check AtomicMass.lean is in sync</strong><br /><code class="language-plaintext highlighter-rouge">Call_Drift</code></td>
       <td>Build pipeline</td>
-      <td>calls <code class="language-plaintext highlighter-rouge">Process_GeneratedFileDrift</code></td>
+      <td>calls <a href="generated-file-drift.html">Check a generated file still matches its source</a></td>
       <td>Run gen_atomic_mass.py –check: regenerate AtomicMass.lean from the data table and diff it against the committed file. Any divergence exits 1 with a unified diff and fails the PR — a Lean file that compiles must not carry numbers the table no longer produces.</td>
     </tr>
   </tbody>

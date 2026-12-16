@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>changeset-milestone (skill) | folio-assistant-sci</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="changeset-milestone (skill)" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<meta name="twitter:description" property="og:description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<link rel="canonical" href="https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/changeset-milestone.html" />
+<meta property="og:url" content="https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/changeset-milestone.html" />
+<meta property="og:site_name" content="folio-assistant-sci" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="changeset-milestone (skill)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material.","headline":"changeset-milestone (skill)","url":"https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/changeset-milestone.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "en-cat-harness-processes-skills-changeset-milestone",
+    "src": "../../../../assets/qa/en-cat-harness-processes-skills-changeset-milestone/page.translation.json",
+    "index": "../../../../assets/qa/en-cat-harness-processes-skills-changeset-milestone/qa-index.json",
+    "list": "../../../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "folio-assistant-sci publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../../../assets/translation-status/index.json",
+  "reviewSrc":"../../../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/","jsonld":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld","source":"https://github.com/litlfred/folio-assistant-sci"}</script><meta name="fa-site-index-src" content="../../../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../../../todos.jsonld"><meta name="fa-zoom-src" content="../../../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../../../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
+
+<meta name="fa-beans-src" content="../../../../assets/beans/index.json"><meta name="fa-processes-src" content="../../../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../../../build.json"><link rel="stylesheet" href="../../../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../../../assets/css/docs-ui.css?v=507a17028836"><link rel="stylesheet" href="../../../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../../../assets/css/avatars.css?v=feee8143bc4f"><script type="application/json" id="fa-declared-kinds">["attestations","block-kinds","cat-harness","code","content-adapters","docs","editor-checkers","glossary","lean","library","methodology","pipeline-plugins","processes","qa","qa-checkers","references","scenarios","schemas","skills","software-library","tools","translation-sources","typologies","validators"]</script><script src="../../../../assets/js/harness-data.js" defer></script><script src="../../../../assets/js/kg-render.js" defer></script><script src="../../../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../../../assets/js/docs-ui.js?v=d8480cf38aa7" defer></script><script src="../../../../assets/js/edit-links.js?v=92e5a27eafb6" defer></script><script src="../../../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../.."></head>
+
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/processes/skills/changeset-milestone.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#who-decides","label":"Who decides"},{"href":"#where-the-milestone-comes-from","label":"Where the milestone comes from"},{"href":"#what-the-watcher-does-with-it","label":"What the watcher does with it"},{"href":"#steps-for-an-agent","label":"Steps for an agent"},{"href":"#the-decision-log","label":"The decision log"},{"href":"#input-and-output-contracts","label":"Input and output contracts"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant-sci</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">folio-assistant-sci</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant-sci" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search folio-assistant-sci</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <blockquote class="note">
+  <p>The skill <code class="language-plaintext highlighter-rouge">changeset-milestone</code> as its source file <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/folio-assistant-core/skills/content/folio-document-adapter/changeset-milestone.md"><code class="language-plaintext highlighter-rouge">folio-assistant-core/skills/content/folio-document-adapter/changeset-milestone.md</code></a> writes it, rendered by <code class="language-plaintext highlighter-rouge">gen-processes-viz.ts</code> because it has no instruction page on this site — do not edit here. <a href="../index.html">All processes</a></p>
+</blockquote>
+
+<h1 id="changeset-milestone">
+  
+  
+    <a href="#changeset-milestone" class="anchor-heading" aria-labelledby="changeset-milestone"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> changeset-milestone
+  
+  
+</h1>
+    
+
+<p><strong>Skill <code class="language-plaintext highlighter-rouge">changeset-milestone</code>:</strong> Find which milestone a change-set sits under, or file it under one: an existing milestone or a new one. A change-set is an open question, and every open question sits under a milestone. Choosing it is the editor’s step (Task_FileUnderMilestone in Process_PublicComment); an agent lists the milestones in use and proposes one, and the change-set watcher files the change-set’s GitHub issue under the editor’s choice, creating the milestone when it is new. Use when a change-set is opened, split or re-scoped, when the check reports one under no milestone, or when a review round starts a new milestone.</p>
+
+<p><strong>Named by:</strong> <a href="../public-comment.html">Public comment on a review draft</a></p>
+
+<blockquote>
+  <p>Skill id: <code class="language-plaintext highlighter-rouge">changeset-milestone</code> · Package: <code class="language-plaintext highlighter-rouge">folio-document-adapter</code> ·
+Process: <code class="language-plaintext highlighter-rouge">Process_PublicComment</code> (<code class="language-plaintext highlighter-rouge">Task_FileUnderMilestone</code>, editor lane) ·
+Tool: <code class="language-plaintext highlighter-rouge">folio-assistant-core/scripts/public-comment-changesets.ts</code> ·
+Schema: <code class="language-plaintext highlighter-rouge">ChangeSet.milestone</code> in <code class="language-plaintext highlighter-rouge">folio-assistant-core/schemas/public-comment.ts</code>.</p>
+</blockquote>
+
+<p>A change-set is an open question: should the document change this way? An
+open question belongs to a milestone, the piece of work that closes when all
+its questions are answered (cat-harness skill <code class="language-plaintext highlighter-rouge">decision-log</code>, “Every open
+question sits under a milestone”). This skill says how a change-set gets one
+and who decides.</p>
+<h2 id="who-decides">
+  
+  
+    <a href="#who-decides" class="anchor-heading" aria-labelledby="who-decides"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Who decides
+  
+  
+</h2>
+    
+
+<p><strong>The editor.</strong> The milestone says which round of work answers the question,
+which is a scope call. A committee member or an agent may propose one; only
+an editor’s step records it. The watcher refuses <code class="language-plaintext highlighter-rouge">cs-milestone</code> from anyone
+else and says so in its log.</p>
+<h2 id="where-the-milestone-comes-from">
+  
+  
+    <a href="#where-the-milestone-comes-from" class="anchor-heading" aria-labelledby="where-the-milestone-comes-from"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Where the milestone comes from
+  
+  
+</h2>
+    
+
+<ol>
+  <li><strong>The store’s default.</strong> <code class="language-plaintext highlighter-rouge">config.json</code> <code class="language-plaintext highlighter-rouge">milestone</code> (for SMART-RA,
+“Public Comment Review”) is written onto every new change-set: proposed,
+split or opened with <code class="language-plaintext highlighter-rouge">cs-new</code>. This is the usual case and needs nobody.</li>
+  <li><strong>The editor’s choice.</strong> On the change-set’s issue, an editor writes
+<code class="language-plaintext highlighter-rouge">cs-milestone: &lt;title&gt;</code>. The title is an existing milestone or a new
+one. Outside GitHub: <code class="language-plaintext highlighter-rouge">public-comment-changesets milestone CS-012 --to
+"&lt;title&gt;" --by &lt;editor&gt;</code>.</li>
+  <li><strong>Nothing yet.</strong> With no default and no choice, the watcher comments on
+the issue it opens, asking the editor for <code class="language-plaintext highlighter-rouge">cs-milestone: &lt;title&gt;</code>. The
+issue section reads “None yet”, and <code class="language-plaintext highlighter-rouge">public-comment-changesets check</code>
+warns about every live change-set under no milestone when the store names
+a default.</li>
+</ol>
+<h2 id="what-the-watcher-does-with-it">
+  
+  
+    <a href="#what-the-watcher-does-with-it" class="anchor-heading" aria-labelledby="what-the-watcher-does-with-it"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What the watcher does with it
+  
+  
+</h2>
+    
+
+<ul>
+  <li>An issue it opens for a change-set is filed under the change-set’s GitHub
+milestone. A title the repository does not have is created first.</li>
+  <li>The nightly reconcile files existing issues the same way, so a change made
+in the record reaches GitHub.</li>
+  <li>The issue’s change-set section names the milestone, under “Milestone”.</li>
+  <li>The record’s <code class="language-plaintext highlighter-rouge">history</code> gets one entry per change: <code class="language-plaintext highlighter-rouge">milestone "A" → "B"</code>,
+with who and where.</li>
+</ul>
+<h2 id="steps-for-an-agent">
+  
+  
+    <a href="#steps-for-an-agent" class="anchor-heading" aria-labelledby="steps-for-an-agent"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Steps for an agent
+  
+  
+</h2>
+    
+
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">list</code>: run <code class="language-plaintext highlighter-rouge">public-comment-changesets milestones</code>. It shows each
+milestone open change-sets sit under, with counts, and <code class="language-plaintext highlighter-rouge">(none)</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">propose</code>: when a change-set looks like it belongs to another round (a
+new review cycle, a deferred topic), comment on its issue with the
+proposed title and why. Record nothing yourself.</li>
+  <li><code class="language-plaintext highlighter-rouge">check</code>: run <code class="language-plaintext highlighter-rouge">public-comment-changesets check</code> and report the change-sets
+under no milestone to the editor.</li>
+  <li>Never write <code class="language-plaintext highlighter-rouge">cs-milestone</code> yourself, and never pass an agent login to
+<code class="language-plaintext highlighter-rouge">milestone --by</code>. Both are refused.</li>
+</ol>
+<h2 id="the-decision-log">
+  
+  
+    <a href="#the-decision-log" class="anchor-heading" aria-labelledby="the-decision-log"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> The decision log
+  
+  
+</h2>
+    
+
+<p>Each change-set is also a decision record (kind <code class="language-plaintext highlighter-rouge">change-set</code>) in the
+folio’s decision log. Its <code class="language-plaintext highlighter-rouge">milestone</code> field is this one, so the log’s
+open-question view groups change-sets by milestone and closes a milestone
+when every change-set under it is closed.</p>
+<h2 id="input-and-output-contracts">
+  
+  
+    <a href="#input-and-output-contracts" class="anchor-heading" aria-labelledby="input-and-output-contracts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Input and output contracts
+  
+  
+</h2>
+    
+
+<p>What this skill takes and gives, as a class diagram drawn from its JSON Schema contracts by the schemas viewer’s own renderer. Each box links to its definition; each type to its specification.</p>
+<style>.cd { max-width: none; height: auto; display: block; } .cd-box { fill: var(--fa-uml-schema, #e9edf3); stroke: var(--fa-uml-edge, #1b2432); stroke-width: 1; } .cd-box.cd-skill { fill: var(--fa-uml-scenario, #e8f0ee); } .cd-box.cd-sel { stroke: #2f5d9e; stroke-width: 2.2; } .cd-box.cd-ext { fill: var(--fa-uml-other, #f4f4f1); stroke-dasharray: 2 3; } .cd-box.cd-und { fill: var(--fa-uml-other, #f4f4f1); stroke-dasharray: 5 4; } .cd-t { fill: var(--fa-uml-edge, #1b2432); font: 600 12px ui-monospace, Menlo, Consolas, monospace; } .cd-st { fill: #4a5568; font: 10px ui-monospace, Menlo, Consolas, monospace; } .cd-f { fill: var(--fa-uml-edge, #1b2432); font: 11px ui-monospace, Menlo, Consolas, monospace; } .cd-c { fill: #4a5568; } .cd-k { fill: #7a3e9d; font-style: italic; } .cd-n-note { fill: #8a4b00; font: italic 11px ui-sans-serif, system-ui, sans-serif; } .cd-e { stroke: var(--fa-uml-edge, #1b2432); fill: none; stroke-width: 1.2; } .cd-e.cd-id { stroke-dasharray: 5 4; } .cd-l { fill: var(--fa-uml-edge, #1b2432); font: 10.5px ui-monospace, Menlo, Consolas, monospace; } .cd-lb { fill: #fbfcfd; } .cd-genhead { fill: #fbfcfd; stroke: var(--fa-uml-edge, #1b2432); stroke-width: 1.2; } .cd-tiphead { fill: none; stroke: var(--fa-uml-edge, #1b2432); stroke-width: 1.3; } .cd-diahead { fill: var(--fa-uml-edge, #1b2432); } .cd-a { cursor: pointer; } .cd-a .cd-ty { fill: #2f5d9e; text-decoration: underline; } .cd-a:hover .cd-t, .cd-a:focus-visible .cd-t { fill: #2f5d9e; text-decoration: underline; } .cd-wrap { overflow-x: auto; background: #fbfcfd; border: 1px solid #d5dbe3; border-radius: 6px; padding: 8px; margin: 8px 0 16px; }</style>
+
+<div class="cd-wrap"><svg class="cd" viewBox="-2 0 842 461" width="842" height="461" role="img" aria-label="changeset-milestone: input, output"><defs><marker id="cd1037nya-gen" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M1 1 L13 7 L1 13 z" class="cd-genhead" /></marker><marker id="cd1037nya-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" class="cd-tiphead" /></marker><marker id="cd1037nya-dia" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="9" orient="auto"><path d="M1 5 L8 1 L15 5 L8 9 z" class="cd-diahead" /></marker></defs><path class="cd-e" d="M367.55 80 V117 H197.6 V154" marker-end="url(#cd1037nya-tip)" /><rect class="cd-lb" x="200.6" y="132" width="84.80000000000001" height="14" rx="2" /><text class="cd-l" x="203.6" y="142">input [1..1]</text><path class="cd-e" d="M463.55 80 V125 H630.15 V154" marker-end="url(#cd1037nya-tip)" /><rect class="cd-lb" x="633.15" y="132" width="91.2" height="14" rx="2" /><text class="cd-l" x="636.15" y="142">output [1..1]</text><path class="cd-e" d="M563.1666666666666 271 V308 H281.35 V345" marker-end="url(#cd1037nya-tip)" marker-start="url(#cd1037nya-dia)" /><rect class="cd-lb" x="284.35" y="323" width="116.80000000000001" height="14" rx="2" /><text class="cd-l" x="287.35" y="333">milestones [0..*]</text><path class="cd-e" d="M697.1333333333333 271 V316 H566.5 V345" marker-end="url(#cd1037nya-tip)" marker-start="url(#cd1037nya-dia)" /><rect class="cd-lb" x="569.5" y="323" width="84.80000000000001" height="14" rx="2" /><text class="cd-l" x="572.5" y="333">filed [0..1]</text><g class="cd-n" data-id="owner:changeset-milestone"><title>changeset-milestone</title><rect class="cd-box cd-skill cd-sel" x="271.55" y="8" width="288" height="72" rx="4" /><text class="cd-st" x="553.55" y="20" text-anchor="end">«skill»</text><text class="cd-t" x="415.55" y="35" text-anchor="middle">changeset-milestone</text><line class="cd-e" x1="271.55" y1="42" x2="559.55" y2="42" /><text class="cd-f" x="281.55" y="57">input : <tspan>ChangeSetMilestoneInput</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="281.55" y="72">output : <tspan>ChangeSetMilestoneOutput</tspan><tspan class="cd-c"> [1..1]</tspan></text></g><g class="cd-n" data-id="folio-assistant-core/schemas/skills/changeset-milestone/input.schema.json#ChangeSetMilestoneInput"><title>ChangeSetMilestoneInput</title><rect class="cd-box" x="0" y="154" width="395.2" height="117" rx="4" /><text class="cd-st" x="389.2" y="166" text-anchor="end">«json-schema»</text><text class="cd-t" x="197.6" y="181" text-anchor="middle">ChangeSetMilestoneInput</text><line class="cd-e" x1="0" y1="188" x2="395.2" y2="188" /><text class="cd-f" x="10" y="203">operation : <tspan>&quot;list&quot; | &quot;propose&quot; | &quot;file&quot; | &quot;check&quot;</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="10" y="218">changeSet : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="10" y="233">milestone : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="10" y="248">by : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="10" y="263">reason : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text></g><g class="cd-n" data-id="folio-assistant-core/schemas/skills/changeset-milestone/output.schema.json#ChangeSetMilestoneOutput"><title>ChangeSetMilestoneOutput</title><rect class="cd-box" x="429.2" y="154" width="401.90000000000003" height="117" rx="4" /><text class="cd-st" x="825.1" y="166" text-anchor="end">«json-schema»</text><text class="cd-t" x="630.15" y="181" text-anchor="middle">ChangeSetMilestoneOutput</text><line class="cd-e" x1="429.2" y1="188" x2="831.1" y2="188" /><text class="cd-f" x="439.2" y="203">milestones : <tspan>ChangeSetMilestoneOutput.milestones[]</tspan><tspan class="cd-c"> [0..*]</tspan></text><text class="cd-f" x="439.2" y="218">filed : <tspan>ChangeSetMilestoneOutput.filed</tspan><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="439.2" y="233">proposal : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="439.2" y="248">unfiled : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string[]</tspan></a><tspan class="cd-c"> [0..*]</tspan></text><text class="cd-f" x="439.2" y="263">refused : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string[]</tspan></a><tspan class="cd-c"> [0..*]</tspan></text></g><g class="cd-n" data-id="folio-assistant-core/schemas/skills/changeset-milestone/output.schema.json#ChangeSetMilestoneOutput.milestones"><title>ChangeSetMilestoneOutput.milestones</title><rect class="cd-box" x="147.40000000000003" y="345" width="267.9" height="87" rx="4" /><text class="cd-st" x="409.3" y="357" text-anchor="end">«json-schema»</text><text class="cd-t" x="281.35" y="372" text-anchor="middle">ChangeSetMilestoneOutput.milestones</text><line class="cd-e" x1="147.40000000000003" y1="379" x2="415.3" y2="379" /><text class="cd-f" x="157.40000000000003" y="394">title : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="157.40000000000003" y="409">open : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/numeric#integer"><tspan class="cd-ty">integer</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="157.40000000000003" y="424">default : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/boolean"><tspan class="cd-ty">boolean</tspan></a><tspan class="cd-c"> [0..1]</tspan></text></g><g class="cd-n" data-id="folio-assistant-core/schemas/skills/changeset-milestone/output.schema.json#ChangeSetMilestoneOutput.filed"><title>ChangeSetMilestoneOutput.filed</title><rect class="cd-box" x="449.3" y="345" width="234.4" height="102" rx="4" /><text class="cd-st" x="677.7" y="357" text-anchor="end">«json-schema»</text><text class="cd-t" x="566.5" y="372" text-anchor="middle">ChangeSetMilestoneOutput.filed</text><line class="cd-e" x1="449.3" y1="379" x2="683.7" y2="379" /><text class="cd-f" x="459.3" y="394">changeSet : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="459.3" y="409">milestone : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="459.3" y="424">from : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="459.3" y="439">by : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text></g></svg></div>
+
+<ul>
+  <li><strong>input</strong>: <code class="language-plaintext highlighter-rouge">folio-assistant-core/schemas/skills/changeset-milestone/input.schema.json</code></li>
+  <li><strong>output</strong>: <code class="language-plaintext highlighter-rouge">folio-assistant-core/schemas/skills/changeset-milestone/output.schema.json</code></li>
+</ul>
+
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">folio-assistant-sci — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

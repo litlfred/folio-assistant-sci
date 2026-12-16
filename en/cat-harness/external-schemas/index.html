@@ -253,7 +253,7 @@ depends on it</strong>, and <strong>which of its terms this repository branches 
 <div class="xs-grid">
 <div class="xs-stat"><b>33</b><span>specifications</span></div>
 <div class="xs-stat"><b>174</b><span>operative terms in graph (93 described, 81 pending)</span></div>
-<div class="xs-stat"><b>314</b><span>declared uses</span></div>
+<div class="xs-stat"><b>454</b><span>declared uses</span></div>
 <div class="xs-stat"><b>0</b><span>declarations naming no record</span></div>
 </div>
 
@@ -510,21 +510,18 @@ declares the spec (bean <code class="language-plaintext highlighter-rouge">u63y<
 </h2>
     
 
-<p>Read from diagram files (BPMN and DMN), metadata records, and JSON-LD contexts — <strong>39</strong> namespace IRI(s)
+<p>Read from diagram files (BPMN and DMN), metadata records, and JSON-LD contexts — <strong>42</strong> namespace IRI(s)
 are in use across the corpus. Derived rather than listed, so an artefact that adopts a new
 vocabulary shows up here instead of going unnoticed.</p>
 
 <p>Every namespace the corpus declares is covered by a record above.</p>
 
-<p><strong>5 declared and not in use.</strong> Not a defect on its own: a
+<p><strong>2 declared and not in use.</strong> Not a defect on its own: a
 record may cover a namespace only some artefacts carry. It is here because
 a registry nobody prunes is one that stops describing the repository.</p>
 
 <ul>
   <li><code class="language-plaintext highlighter-rouge">http://www.w3.org/ns/formats/N-Quads</code></li>
-  <li><code class="language-plaintext highlighter-rouge">http://www.w3.org/ns/json-ld#</code></li>
-  <li><code class="language-plaintext highlighter-rouge">https://openprovenance.org/ns/provext#</code></li>
-  <li><code class="language-plaintext highlighter-rouge">https://spdx.org/licenses/</code></li>
   <li><code class="language-plaintext highlighter-rouge">https://www.omg.org/spec/DMN/20191111/DMNDI/</code></li>
 </ul>
 <h2 id="each-specification">
@@ -626,6 +623,10 @@ graph. That is a determined zero, not an unfilled field.</p>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cat-harness/skills/kg/kg-core/vocabulary-authority.md</code></td>
+      <td><code class="language-plaintext highlighter-rouge">conformsTo:</code> front matter</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/library-extras/skills/library-extras/oxigraph-catalogue-search.md</code></td>
       <td><code class="language-plaintext highlighter-rouge">conformsTo:</code> front matter</td>
     </tr>
     <tr>
@@ -1118,6 +1119,10 @@ graph. That is a determined zero, not an unfilled field.</p>
       <td><code class="language-plaintext highlighter-rouge">@conformsTo</code> tag</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">cat-harness/kg-ops/processes/*.bpmn (2)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">cat-harness/library/processes/*.bpmn (14)</code></td>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
@@ -1142,11 +1147,35 @@ graph. That is a determined zero, not an unfilled field.</p>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">cat-harness/sdlc/processes/*.bpmn (40)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">cat-harness/skills/process/workflow/bpmn-authoring.md</code></td>
       <td><code class="language-plaintext highlighter-rouge">conformsTo:</code> front matter</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">collab/processes/content/*.bpmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/*.bpmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/conduct/*.bpmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/content/*.bpmn (14)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/library/*.bpmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/dsa/processes/*.bpmn (1)</code></td>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
     <tr>
@@ -1395,6 +1424,10 @@ a subset of the edition rather than a transcription of it.</p>
       <td><code class="language-plaintext highlighter-rouge">@conformsTo</code> tag</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">cat-harness/kg-ops/processes/*.bpmn (2)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">cat-harness/library/processes/*.bpmn (14)</code></td>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
@@ -1415,11 +1448,31 @@ a subset of the edition rather than a transcription of it.</p>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">cat-harness/sdlc/processes/*.bpmn (40)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">cat-harness/skills/process/workflow/bpmn-authoring.md</code></td>
       <td><code class="language-plaintext highlighter-rouge">conformsTo:</code> front matter</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">collab/processes/content/*.bpmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/conduct/*.bpmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/content/*.bpmn (14)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/library/*.bpmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/dsa/processes/*.bpmn (1)</code></td>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
     <tr>
@@ -1489,11 +1542,23 @@ graph. That is a determined zero, not an unfilled field.</p>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">cat-harness/sdlc/processes/decisions/*.dmn (6)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">cat-harness/skills/process/workflow/dmn-authoring.md</code></td>
       <td><code class="language-plaintext highlighter-rouge">conformsTo:</code> front matter</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">collab/processes/content/decisions/*.dmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/conduct/decisions/*.dmn (2)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/content/decisions/*.dmn (2)</code></td>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
     <tr>
@@ -2078,6 +2143,10 @@ a subset of the edition rather than a transcription of it.</p>
       <td><code class="language-plaintext highlighter-rouge">@conformsTo</code> tag</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">cat-harness/kg-ops/skills/kg-ops/named-query-execution.md</code></td>
+      <td><code class="language-plaintext highlighter-rouge">conformsTo:</code> front matter</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">cat-harness/skills/kg/graph-management/nquads-distribution.md</code></td>
       <td><code class="language-plaintext highlighter-rouge">conformsTo:</code> front matter</td>
     </tr>
@@ -2537,6 +2606,10 @@ graph. That is a determined zero, not an unfilled field.</p>
       <td><code class="language-plaintext highlighter-rouge">@conformsTo</code> tag</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/library-extras/skills/library-extras/oxigraph-catalogue-search.md</code></td>
+      <td><code class="language-plaintext highlighter-rouge">conformsTo:</code> front matter</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/schemas/dublin-core-render.ts</code></td>
       <td><code class="language-plaintext highlighter-rouge">@conformsTo</code> tag</td>
     </tr>
@@ -2955,7 +3028,15 @@ graph. That is a determined zero, not an unfilled field.</p>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">cat-harness/sdlc/processes/*.bpmn (7)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">collab/processes/content/*.bpmn (1)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">folio-assistant-core/collab/processes/content/*.bpmn (1)</code></td>
       <td><code class="language-plaintext highlighter-rouge">xmlns</code> binding</td>
     </tr>
     <tr>

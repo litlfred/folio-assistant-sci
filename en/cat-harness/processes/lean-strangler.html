@@ -234,7 +234,7 @@
 
 <p><code class="language-plaintext highlighter-rouge">Process_LeanStrangler</code> · strict · 14 step(s)</p>
 
-<p>The Lean specialisation of Process_CodeStrangulation. It draws the loop once and gives each strangler its own sub-process, so a shard names the strangler it advances and the technique skill that fixes a finding. The shard queue is ranked with the graph-detanglement skill over the Lean import graph, not by hand. A folio’s milestones are instances of this process, recorded in the folio’s registry; this diagram is generic and names no folio.</p>
+<p>The Lean specialisation of <a href="code-strangulation.html">Process_CodeStrangulation</a>. It draws the loop once and gives each strangler its own sub-process, so a shard names the strangler it advances and the technique skill that fixes a finding. The shard queue is ranked with the graph-detanglement skill over the Lean import graph, not by hand. A folio’s milestones are instances of this process, recorded in the folio’s registry; this diagram is generic and names no folio.</p>
 
 <p><em>No rendered diagram — run <code class="language-plaintext highlighter-rouge">bun run cat render:bpmn</code>.</em></p>
 <h2 id="how-it-connects">
@@ -248,7 +248,7 @@
 
 <ul>
   <li><strong>Called by:</strong> no call activity names this process</li>
-  <li><strong>Calls:</strong> <code class="language-plaintext highlighter-rouge">Process_MergeBase</code> (not loadable here)</li>
+  <li><strong>Calls:</strong> <a href="merge-base.html">Merge the base branch in</a></li>
   <li><strong>Presented on:</strong> no docs page section shows this diagram</li>
   <li><strong>Skill:</strong> <a href="../../../en/cat-harness/processes/skills/lean-strangler.html"><code class="language-plaintext highlighter-rouge">lean-strangler</code></a></li>
   <li><strong>Running instances:</strong> none recorded</li>
@@ -389,13 +389,13 @@
     <tr>
       <td><a id="step-T_Diff"></a><strong>Ratchet diff on the PR head (background)</strong><br /><code class="language-plaintext highlighter-rouge">T_Diff</code></td>
       <td>Authoring agent</td>
-      <td><code class="language-plaintext highlighter-rouge">code-strangulation</code></td>
+      <td><a href="../../../en/cat-harness/processes/skills/code-strangulation.html"><code class="language-plaintext highlighter-rouge">code-strangulation</code></a></td>
       <td>One shard per PR, from its own worktree. Run the diff-scoped ratchet runner against the merge base in the background. Exit 1 blocks; exit 3 is unknown.</td>
     </tr>
     <tr>
       <td><a id="step-C_Merge"></a><strong>Merge by the merge steward</strong><br /><code class="language-plaintext highlighter-rouge">C_Merge</code></td>
       <td>Merge steward</td>
-      <td>calls <code class="language-plaintext highlighter-rouge">Process_MergeBase</code></td>
+      <td>calls <a href="merge-base.html">Merge the base branch in</a></td>
       <td>—</td>
     </tr>
   </tbody>

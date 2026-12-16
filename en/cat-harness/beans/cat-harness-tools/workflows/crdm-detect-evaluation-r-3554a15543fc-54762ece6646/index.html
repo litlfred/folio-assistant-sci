@@ -261,7 +261,7 @@
   
   
 </h1>
-    <p class="sv-sub"><code>Process_TestPlanExecution</code> · completed · subject <code>crdm-detect-evaluation@1 vs crdm-detect-signals</code> · started 2026-10-11T06:52:54.461Z · last moved 2026-10-11T07:02:09.501Z · <a href="../../">cat-harness-tools's work plan</a> · <a href="../">every instance in it</a></p><p><strong>Where it is:</strong> no step holds a token</p>
+    <p class="sv-sub"><a href="../../../../processes/test-plan-execution.html" title="the process page"><code>Process_TestPlanExecution</code></a> · completed · subject <code>crdm-detect-evaluation@1 vs crdm-detect-signals</code> · started 2026-10-11T06:52:54.461Z · last moved 2026-10-11T07:02:09.501Z · <a href="../../">cat-harness-tools's work plan</a> · <a href="../">every instance in it</a></p><p><strong>Where it is:</strong> no step holds a token</p>
 <h2 class="sv-h2" id="stuck">
   
   
@@ -293,7 +293,7 @@
   
   
 </h2>
-    <p class="sv-sub"><strong>Diagram not found</strong>: `../cat-harness/processes/sdlc/test-plan-execution.bpmn` is not on disk, and no diagram in the checkout declares `Process_TestPlanExecution`. The position below is the instance's own record.</p><p class="sv-sub">Process <code>Process_TestPlanExecution</code> — token at <strong>no step</strong>; 9 other step(s) in its history (drawn with a solid red outline and dashed, respectively).</p><p class="sv-sub">No drawing of this process is published, so the position is given in words only.</p>
+    <p class="sv-sub">The instance records <code>../cat-harness/processes/sdlc/test-plan-execution.bpmn</code>, which is not on disk; drawn from <code>cat-harness/sdlc/processes/test-plan-execution.bpmn</code>, the file that declares <code>Process_TestPlanExecution</code> now.</p><p class="sv-sub">Process <a href="../../../../processes/test-plan-execution.html"><code>Process_TestPlanExecution</code></a> — token at <strong>no step</strong>; 9 other step(s) in its history (drawn with a solid red outline and dashed, respectively).</p><p class="sv-sub">No drawing of <code>/private/tmp/sci-publish-root/cat-harness/sdlc/processes/test-plan-execution.bpmn</code> is published, so the position is given in words only.</p>
 <h2 class="sv-h2" id="context">
   
   
@@ -309,7 +309,7 @@
   
   
 </h2>
-    <div class="table-wrapper"><table><thead><tr><th>bean</th><th>title</th><th>status</th><th>how</th></tr></thead><tbody><tr><td><code>folio-assistant-ff09</code></td><td>DOGFOOD test plan #1: certify the crdm-detect skill against a plan built from its existing 27-case run</td><td>completed</td><td>the instance's bean</td></tr></tbody></table></div><p class="sv-sub">The steps that act on the bean are unknown: the diagram was not found.</p>
+    <div class="table-wrapper"><table><thead><tr><th>bean</th><th>title</th><th>status</th><th>how</th></tr></thead><tbody><tr><td><code>folio-assistant-ff09</code></td><td>DOGFOOD test plan #1: certify the crdm-detect skill against a plan built from its existing 27-case run</td><td>completed</td><td>the instance's bean</td></tr></tbody></table></div><p class="sv-sub">Steps that act on it (<code>folio:bean op</code>):</p><ul><li><code>note</code> at <code>A_Request</code> Request certification of the system against plan P</li><li><code>note</code> at <code>A_ResolvePlan</code> Resolve the plan</li><li><code>note</code> at <code>A_BindData</code> Bind the test data</li><li><code>note</code> at <code>A_Execute</code> Execute every case, or skip it with a reason</li><li><code>note</code> at <code>A_WriteRun</code> Write the test run and the test report</li><li><code>note</code> at <code>A_ReExecuteSample</code> Re-execute a sample, blind to the tester's verdicts</li><li><code>note</code> at <code>A_RecordCertification</code> Record the certification decision</li><li><code>note</code> at <code>A_RecordRefusal</code> Record the refusal, with the failing cases</li><li><code>note</code> at <code>A_RecordUndetermined</code> Record why it could not be decided</li><li><code>note</code> at <code>Call_Sign</code> Sign the certification</li><li><code>note</code> at <code>A_FileCertification</code> File the signed certification</li><li><code>note</code> at <code>Call_Sign ▸ Task_RecordAttestation</code> Record which route signed it</li><li><code>claim</code> at <code>Call_BeanOpen ▸ Open_Claim</code> Claim it (status: in-progress)</li><li><code>note</code> at <code>Call_BeanOpen ▸ Open_PushBranch</code> Push the branch and note where it is</li><li><code>note</code> at <code>Call_BeanClose ▸ Close_OutcomePR</code> Open the PR that states the outcomes</li><li><code>resolve</code> at <code>Call_BeanClose ▸ Close_Complete</code> Complete (no unchecked todos left)</li><li><code>archive</code> at <code>Call_BeanClose ▸ Close_Archive</code> Archive the bean (completed or scrapped)</li><li><code>note</code> at <code>Call_BeanClose ▸ Close_RecordBlocker</code> Record the blocker and hand back</li></ul>
 <h2 class="sv-h2" id="todos">
   
   

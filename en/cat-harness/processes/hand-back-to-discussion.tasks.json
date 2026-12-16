@@ -124,7 +124,8 @@
     "title": "Sibling session",
     "skills": [
      {
-      "name": "bean-coordination"
+      "name": "bean-coordination",
+      "href": "../../../en/cat-harness/processes/skills/bean-coordination.html"
      }
     ]
    }
@@ -148,7 +149,8 @@
     "title": "Sibling session",
     "skills": [
      {
-      "name": "bean-coordination"
+      "name": "bean-coordination",
+      "href": "../../../en/cat-harness/processes/skills/bean-coordination.html"
      }
     ]
    }
@@ -172,7 +174,8 @@
     "title": "Sibling session",
     "skills": [
      {
-      "name": "bean-coordination"
+      "name": "bean-coordination",
+      "href": "../../../en/cat-harness/processes/skills/bean-coordination.html"
      }
     ]
    }
@@ -201,7 +204,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "agent-handoff"
+      "name": "agent-handoff",
+      "href": "../../../en/cat-harness/processes/skills/agent-handoff.html"
      },
      {
       "name": "agent-permissions",
@@ -215,14 +219,17 @@
      },
      {
       "name": "bean-coordination",
+      "href": "../../../en/cat-harness/processes/skills/bean-coordination.html",
       "via": "authoring-agent"
      },
      {
       "name": "before-after-preview",
+      "href": "../../../en/cat-harness/processes/skills/before-after-preview.html",
       "via": "authoring-agent"
      },
      {
       "name": "blocked-build-dependencies",
+      "href": "../../../en/cat-harness/processes/skills/blocked-build-dependencies.html",
       "via": "authoring-agent"
      },
      {
@@ -232,10 +239,12 @@
      },
      {
       "name": "branch-archaeology",
+      "href": "../../../en/cat-harness/processes/skills/branch-archaeology.html",
       "via": "authoring-agent"
      },
      {
-      "name": "branch-freshness"
+      "name": "branch-freshness",
+      "href": "../../../en/cat-harness/processes/skills/branch-freshness.html"
      },
      {
       "name": "ci-health",
@@ -262,7 +271,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "coordinate"
+      "name": "coordinate",
+      "href": "../../../en/cat-harness/processes/skills/coordinate.html"
      },
      {
       "name": "corpus-grep",
@@ -295,6 +305,7 @@
      },
      {
       "name": "delivery-summary",
+      "href": "../../../en/cat-harness/processes/skills/delivery-summary.html",
       "via": "authoring-agent"
      },
      {
@@ -303,7 +314,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "dispatch-agent"
+      "name": "dispatch-agent",
+      "href": "../../../en/cat-harness/processes/skills/dispatch-agent.html"
      },
      {
       "name": "evidence-gathering-and-provenance",
@@ -322,18 +334,22 @@
      },
      {
       "name": "gate-tree-mutation",
+      "href": "../../../en/cat-harness/processes/skills/gate-tree-mutation.html",
       "via": "authoring-agent"
      },
      {
       "name": "generalise-the-fix",
+      "href": "../../../en/cat-harness/processes/skills/generalise-the-fix.html",
       "via": "authoring-agent"
      },
      {
       "name": "github-state-inspection",
+      "href": "../../../en/cat-harness/processes/skills/github-state-inspection.html",
       "via": "authoring-agent"
      },
      {
-      "name": "goal-review"
+      "name": "goal-review",
+      "href": "../../../en/cat-harness/processes/skills/goal-review.html"
      },
      {
       "name": "graph-detanglement",
@@ -341,10 +357,12 @@
       "via": "authoring-agent"
      },
      {
-      "name": "handover-report"
+      "name": "handover-report",
+      "href": "../../../en/cat-harness/processes/skills/handover-report.html"
      },
      {
-      "name": "idle-backlog"
+      "name": "idle-backlog",
+      "href": "../../../en/cat-harness/processes/skills/idle-backlog.html"
      },
      {
       "name": "interaction-modality",
@@ -352,6 +370,7 @@
      },
      {
       "name": "issue-working",
+      "href": "../../../en/cat-harness/processes/skills/issue-working.html",
       "via": "authoring-agent"
      },
      {
@@ -376,6 +395,7 @@
      },
      {
       "name": "merge-to-main",
+      "href": "../../../en/cat-harness/processes/skills/merge-to-main.html",
       "via": "authoring-agent"
      },
      {
@@ -394,10 +414,12 @@
       "via": "authoring-agent"
      },
      {
-      "name": "pending-show"
+      "name": "pending-show",
+      "href": "../../../en/cat-harness/processes/skills/pending-show.html"
      },
      {
-      "name": "pickup"
+      "name": "pickup",
+      "href": "../../../en/cat-harness/processes/skills/pickup.html"
      },
      {
       "name": "placement",
@@ -411,17 +433,21 @@
      },
      {
       "name": "pr-description",
+      "href": "../../../en/cat-harness/processes/skills/pr-description.html",
       "via": "authoring-agent"
      },
      {
-      "name": "prepare-for-handover"
+      "name": "prepare-for-handover",
+      "href": "../../../en/cat-harness/processes/skills/prepare-for-handover.html"
      },
      {
       "name": "prepare-merge",
+      "href": "../../../en/cat-harness/processes/skills/prepare-merge.html",
       "via": "authoring-agent"
      },
      {
       "name": "prepare-merge-auto",
+      "href": "../../../en/cat-harness/processes/skills/prepare-merge-auto.html",
       "via": "authoring-agent"
      },
      {
@@ -430,10 +456,12 @@
      },
      {
       "name": "related-work-coordination",
+      "href": "../../../en/cat-harness/processes/skills/related-work-coordination.html",
       "via": "authoring-agent"
      },
      {
-      "name": "research-manager"
+      "name": "research-manager",
+      "href": "../../../en/cat-harness/processes/skills/research-manager.html"
      },
      {
       "name": "session-context",
@@ -441,7 +469,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "session-intent"
+      "name": "session-intent",
+      "href": "../../../en/cat-harness/processes/skills/session-intent.html"
      },
      {
       "name": "session-state-machine",
@@ -459,7 +488,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "swarm-monitor"
+      "name": "swarm-monitor",
+      "href": "../../../en/cat-harness/processes/skills/swarm-monitor.html"
      },
      {
       "name": "symbiotic-interaction",
@@ -472,10 +502,12 @@
      },
      {
       "name": "test-data-sets",
+      "href": "../../../en/cat-harness/processes/skills/test-data-sets.html",
       "via": "authoring-agent"
      },
      {
       "name": "todo-manager",
+      "href": "../../../en/cat-harness/processes/skills/todo-manager.html",
       "via": "authoring-agent"
      },
      {
@@ -484,7 +516,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "turn-reporting"
+      "name": "turn-reporting",
+      "href": "../../../en/cat-harness/processes/skills/turn-reporting.html"
      },
      {
       "name": "upstream-version-adoption",
@@ -493,10 +526,12 @@
      },
      {
       "name": "voice-authoring-guidance",
+      "href": "../../../en/cat-harness/processes/skills/voice-authoring-guidance.html",
       "via": "authoring-agent"
      },
      {
       "name": "watch",
+      "href": "../../../en/cat-harness/processes/skills/watch.html",
       "via": "authoring-agent"
      },
      {
@@ -505,7 +540,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "work-plan-restructure"
+      "name": "work-plan-restructure",
+      "href": "../../../en/cat-harness/processes/skills/work-plan-restructure.html"
      },
      {
       "name": "workflow-state",
@@ -548,7 +584,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "agent-handoff"
+      "name": "agent-handoff",
+      "href": "../../../en/cat-harness/processes/skills/agent-handoff.html"
      },
      {
       "name": "agent-permissions",
@@ -562,14 +599,17 @@
      },
      {
       "name": "bean-coordination",
+      "href": "../../../en/cat-harness/processes/skills/bean-coordination.html",
       "via": "authoring-agent"
      },
      {
       "name": "before-after-preview",
+      "href": "../../../en/cat-harness/processes/skills/before-after-preview.html",
       "via": "authoring-agent"
      },
      {
       "name": "blocked-build-dependencies",
+      "href": "../../../en/cat-harness/processes/skills/blocked-build-dependencies.html",
       "via": "authoring-agent"
      },
      {
@@ -579,10 +619,12 @@
      },
      {
       "name": "branch-archaeology",
+      "href": "../../../en/cat-harness/processes/skills/branch-archaeology.html",
       "via": "authoring-agent"
      },
      {
-      "name": "branch-freshness"
+      "name": "branch-freshness",
+      "href": "../../../en/cat-harness/processes/skills/branch-freshness.html"
      },
      {
       "name": "ci-health",
@@ -609,7 +651,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "coordinate"
+      "name": "coordinate",
+      "href": "../../../en/cat-harness/processes/skills/coordinate.html"
      },
      {
       "name": "corpus-grep",
@@ -642,6 +685,7 @@
      },
      {
       "name": "delivery-summary",
+      "href": "../../../en/cat-harness/processes/skills/delivery-summary.html",
       "via": "authoring-agent"
      },
      {
@@ -650,7 +694,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "dispatch-agent"
+      "name": "dispatch-agent",
+      "href": "../../../en/cat-harness/processes/skills/dispatch-agent.html"
      },
      {
       "name": "evidence-gathering-and-provenance",
@@ -669,18 +714,22 @@
      },
      {
       "name": "gate-tree-mutation",
+      "href": "../../../en/cat-harness/processes/skills/gate-tree-mutation.html",
       "via": "authoring-agent"
      },
      {
       "name": "generalise-the-fix",
+      "href": "../../../en/cat-harness/processes/skills/generalise-the-fix.html",
       "via": "authoring-agent"
      },
      {
       "name": "github-state-inspection",
+      "href": "../../../en/cat-harness/processes/skills/github-state-inspection.html",
       "via": "authoring-agent"
      },
      {
-      "name": "goal-review"
+      "name": "goal-review",
+      "href": "../../../en/cat-harness/processes/skills/goal-review.html"
      },
      {
       "name": "graph-detanglement",
@@ -688,10 +737,12 @@
       "via": "authoring-agent"
      },
      {
-      "name": "handover-report"
+      "name": "handover-report",
+      "href": "../../../en/cat-harness/processes/skills/handover-report.html"
      },
      {
-      "name": "idle-backlog"
+      "name": "idle-backlog",
+      "href": "../../../en/cat-harness/processes/skills/idle-backlog.html"
      },
      {
       "name": "interaction-modality",
@@ -699,6 +750,7 @@
      },
      {
       "name": "issue-working",
+      "href": "../../../en/cat-harness/processes/skills/issue-working.html",
       "via": "authoring-agent"
      },
      {
@@ -723,6 +775,7 @@
      },
      {
       "name": "merge-to-main",
+      "href": "../../../en/cat-harness/processes/skills/merge-to-main.html",
       "via": "authoring-agent"
      },
      {
@@ -741,10 +794,12 @@
       "via": "authoring-agent"
      },
      {
-      "name": "pending-show"
+      "name": "pending-show",
+      "href": "../../../en/cat-harness/processes/skills/pending-show.html"
      },
      {
-      "name": "pickup"
+      "name": "pickup",
+      "href": "../../../en/cat-harness/processes/skills/pickup.html"
      },
      {
       "name": "placement",
@@ -758,17 +813,21 @@
      },
      {
       "name": "pr-description",
+      "href": "../../../en/cat-harness/processes/skills/pr-description.html",
       "via": "authoring-agent"
      },
      {
-      "name": "prepare-for-handover"
+      "name": "prepare-for-handover",
+      "href": "../../../en/cat-harness/processes/skills/prepare-for-handover.html"
      },
      {
       "name": "prepare-merge",
+      "href": "../../../en/cat-harness/processes/skills/prepare-merge.html",
       "via": "authoring-agent"
      },
      {
       "name": "prepare-merge-auto",
+      "href": "../../../en/cat-harness/processes/skills/prepare-merge-auto.html",
       "via": "authoring-agent"
      },
      {
@@ -777,10 +836,12 @@
      },
      {
       "name": "related-work-coordination",
+      "href": "../../../en/cat-harness/processes/skills/related-work-coordination.html",
       "via": "authoring-agent"
      },
      {
-      "name": "research-manager"
+      "name": "research-manager",
+      "href": "../../../en/cat-harness/processes/skills/research-manager.html"
      },
      {
       "name": "session-context",
@@ -788,7 +849,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "session-intent"
+      "name": "session-intent",
+      "href": "../../../en/cat-harness/processes/skills/session-intent.html"
      },
      {
       "name": "session-state-machine",
@@ -806,7 +868,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "swarm-monitor"
+      "name": "swarm-monitor",
+      "href": "../../../en/cat-harness/processes/skills/swarm-monitor.html"
      },
      {
       "name": "symbiotic-interaction",
@@ -819,10 +882,12 @@
      },
      {
       "name": "test-data-sets",
+      "href": "../../../en/cat-harness/processes/skills/test-data-sets.html",
       "via": "authoring-agent"
      },
      {
       "name": "todo-manager",
+      "href": "../../../en/cat-harness/processes/skills/todo-manager.html",
       "via": "authoring-agent"
      },
      {
@@ -831,7 +896,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "turn-reporting"
+      "name": "turn-reporting",
+      "href": "../../../en/cat-harness/processes/skills/turn-reporting.html"
      },
      {
       "name": "upstream-version-adoption",
@@ -840,10 +906,12 @@
      },
      {
       "name": "voice-authoring-guidance",
+      "href": "../../../en/cat-harness/processes/skills/voice-authoring-guidance.html",
       "via": "authoring-agent"
      },
      {
       "name": "watch",
+      "href": "../../../en/cat-harness/processes/skills/watch.html",
       "via": "authoring-agent"
      },
      {
@@ -852,7 +920,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "work-plan-restructure"
+      "name": "work-plan-restructure",
+      "href": "../../../en/cat-harness/processes/skills/work-plan-restructure.html"
      },
      {
       "name": "workflow-state",
@@ -886,7 +955,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "agent-handoff"
+      "name": "agent-handoff",
+      "href": "../../../en/cat-harness/processes/skills/agent-handoff.html"
      },
      {
       "name": "agent-permissions",
@@ -900,14 +970,17 @@
      },
      {
       "name": "bean-coordination",
+      "href": "../../../en/cat-harness/processes/skills/bean-coordination.html",
       "via": "authoring-agent"
      },
      {
       "name": "before-after-preview",
+      "href": "../../../en/cat-harness/processes/skills/before-after-preview.html",
       "via": "authoring-agent"
      },
      {
       "name": "blocked-build-dependencies",
+      "href": "../../../en/cat-harness/processes/skills/blocked-build-dependencies.html",
       "via": "authoring-agent"
      },
      {
@@ -917,10 +990,12 @@
      },
      {
       "name": "branch-archaeology",
+      "href": "../../../en/cat-harness/processes/skills/branch-archaeology.html",
       "via": "authoring-agent"
      },
      {
-      "name": "branch-freshness"
+      "name": "branch-freshness",
+      "href": "../../../en/cat-harness/processes/skills/branch-freshness.html"
      },
      {
       "name": "ci-health",
@@ -947,7 +1022,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "coordinate"
+      "name": "coordinate",
+      "href": "../../../en/cat-harness/processes/skills/coordinate.html"
      },
      {
       "name": "corpus-grep",
@@ -980,6 +1056,7 @@
      },
      {
       "name": "delivery-summary",
+      "href": "../../../en/cat-harness/processes/skills/delivery-summary.html",
       "via": "authoring-agent"
      },
      {
@@ -988,7 +1065,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "dispatch-agent"
+      "name": "dispatch-agent",
+      "href": "../../../en/cat-harness/processes/skills/dispatch-agent.html"
      },
      {
       "name": "evidence-gathering-and-provenance",
@@ -1007,18 +1085,22 @@
      },
      {
       "name": "gate-tree-mutation",
+      "href": "../../../en/cat-harness/processes/skills/gate-tree-mutation.html",
       "via": "authoring-agent"
      },
      {
       "name": "generalise-the-fix",
+      "href": "../../../en/cat-harness/processes/skills/generalise-the-fix.html",
       "via": "authoring-agent"
      },
      {
       "name": "github-state-inspection",
+      "href": "../../../en/cat-harness/processes/skills/github-state-inspection.html",
       "via": "authoring-agent"
      },
      {
-      "name": "goal-review"
+      "name": "goal-review",
+      "href": "../../../en/cat-harness/processes/skills/goal-review.html"
      },
      {
       "name": "graph-detanglement",
@@ -1026,10 +1108,12 @@
       "via": "authoring-agent"
      },
      {
-      "name": "handover-report"
+      "name": "handover-report",
+      "href": "../../../en/cat-harness/processes/skills/handover-report.html"
      },
      {
-      "name": "idle-backlog"
+      "name": "idle-backlog",
+      "href": "../../../en/cat-harness/processes/skills/idle-backlog.html"
      },
      {
       "name": "interaction-modality",
@@ -1037,6 +1121,7 @@
      },
      {
       "name": "issue-working",
+      "href": "../../../en/cat-harness/processes/skills/issue-working.html",
       "via": "authoring-agent"
      },
      {
@@ -1061,6 +1146,7 @@
      },
      {
       "name": "merge-to-main",
+      "href": "../../../en/cat-harness/processes/skills/merge-to-main.html",
       "via": "authoring-agent"
      },
      {
@@ -1079,10 +1165,12 @@
       "via": "authoring-agent"
      },
      {
-      "name": "pending-show"
+      "name": "pending-show",
+      "href": "../../../en/cat-harness/processes/skills/pending-show.html"
      },
      {
-      "name": "pickup"
+      "name": "pickup",
+      "href": "../../../en/cat-harness/processes/skills/pickup.html"
      },
      {
       "name": "placement",
@@ -1096,17 +1184,21 @@
      },
      {
       "name": "pr-description",
+      "href": "../../../en/cat-harness/processes/skills/pr-description.html",
       "via": "authoring-agent"
      },
      {
-      "name": "prepare-for-handover"
+      "name": "prepare-for-handover",
+      "href": "../../../en/cat-harness/processes/skills/prepare-for-handover.html"
      },
      {
       "name": "prepare-merge",
+      "href": "../../../en/cat-harness/processes/skills/prepare-merge.html",
       "via": "authoring-agent"
      },
      {
       "name": "prepare-merge-auto",
+      "href": "../../../en/cat-harness/processes/skills/prepare-merge-auto.html",
       "via": "authoring-agent"
      },
      {
@@ -1115,10 +1207,12 @@
      },
      {
       "name": "related-work-coordination",
+      "href": "../../../en/cat-harness/processes/skills/related-work-coordination.html",
       "via": "authoring-agent"
      },
      {
-      "name": "research-manager"
+      "name": "research-manager",
+      "href": "../../../en/cat-harness/processes/skills/research-manager.html"
      },
      {
       "name": "session-context",
@@ -1126,7 +1220,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "session-intent"
+      "name": "session-intent",
+      "href": "../../../en/cat-harness/processes/skills/session-intent.html"
      },
      {
       "name": "session-state-machine",
@@ -1144,7 +1239,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "swarm-monitor"
+      "name": "swarm-monitor",
+      "href": "../../../en/cat-harness/processes/skills/swarm-monitor.html"
      },
      {
       "name": "symbiotic-interaction",
@@ -1157,10 +1253,12 @@
      },
      {
       "name": "test-data-sets",
+      "href": "../../../en/cat-harness/processes/skills/test-data-sets.html",
       "via": "authoring-agent"
      },
      {
       "name": "todo-manager",
+      "href": "../../../en/cat-harness/processes/skills/todo-manager.html",
       "via": "authoring-agent"
      },
      {
@@ -1169,7 +1267,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "turn-reporting"
+      "name": "turn-reporting",
+      "href": "../../../en/cat-harness/processes/skills/turn-reporting.html"
      },
      {
       "name": "upstream-version-adoption",
@@ -1178,10 +1277,12 @@
      },
      {
       "name": "voice-authoring-guidance",
+      "href": "../../../en/cat-harness/processes/skills/voice-authoring-guidance.html",
       "via": "authoring-agent"
      },
      {
       "name": "watch",
+      "href": "../../../en/cat-harness/processes/skills/watch.html",
       "via": "authoring-agent"
      },
      {
@@ -1190,7 +1291,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "work-plan-restructure"
+      "name": "work-plan-restructure",
+      "href": "../../../en/cat-harness/processes/skills/work-plan-restructure.html"
      },
      {
       "name": "workflow-state",
@@ -1224,7 +1326,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "agent-handoff"
+      "name": "agent-handoff",
+      "href": "../../../en/cat-harness/processes/skills/agent-handoff.html"
      },
      {
       "name": "agent-permissions",
@@ -1238,14 +1341,17 @@
      },
      {
       "name": "bean-coordination",
+      "href": "../../../en/cat-harness/processes/skills/bean-coordination.html",
       "via": "authoring-agent"
      },
      {
       "name": "before-after-preview",
+      "href": "../../../en/cat-harness/processes/skills/before-after-preview.html",
       "via": "authoring-agent"
      },
      {
       "name": "blocked-build-dependencies",
+      "href": "../../../en/cat-harness/processes/skills/blocked-build-dependencies.html",
       "via": "authoring-agent"
      },
      {
@@ -1255,10 +1361,12 @@
      },
      {
       "name": "branch-archaeology",
+      "href": "../../../en/cat-harness/processes/skills/branch-archaeology.html",
       "via": "authoring-agent"
      },
      {
-      "name": "branch-freshness"
+      "name": "branch-freshness",
+      "href": "../../../en/cat-harness/processes/skills/branch-freshness.html"
      },
      {
       "name": "ci-health",
@@ -1285,7 +1393,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "coordinate"
+      "name": "coordinate",
+      "href": "../../../en/cat-harness/processes/skills/coordinate.html"
      },
      {
       "name": "corpus-grep",
@@ -1318,6 +1427,7 @@
      },
      {
       "name": "delivery-summary",
+      "href": "../../../en/cat-harness/processes/skills/delivery-summary.html",
       "via": "authoring-agent"
      },
      {
@@ -1326,7 +1436,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "dispatch-agent"
+      "name": "dispatch-agent",
+      "href": "../../../en/cat-harness/processes/skills/dispatch-agent.html"
      },
      {
       "name": "evidence-gathering-and-provenance",
@@ -1345,18 +1456,22 @@
      },
      {
       "name": "gate-tree-mutation",
+      "href": "../../../en/cat-harness/processes/skills/gate-tree-mutation.html",
       "via": "authoring-agent"
      },
      {
       "name": "generalise-the-fix",
+      "href": "../../../en/cat-harness/processes/skills/generalise-the-fix.html",
       "via": "authoring-agent"
      },
      {
       "name": "github-state-inspection",
+      "href": "../../../en/cat-harness/processes/skills/github-state-inspection.html",
       "via": "authoring-agent"
      },
      {
-      "name": "goal-review"
+      "name": "goal-review",
+      "href": "../../../en/cat-harness/processes/skills/goal-review.html"
      },
      {
       "name": "graph-detanglement",
@@ -1364,10 +1479,12 @@
       "via": "authoring-agent"
      },
      {
-      "name": "handover-report"
+      "name": "handover-report",
+      "href": "../../../en/cat-harness/processes/skills/handover-report.html"
      },
      {
-      "name": "idle-backlog"
+      "name": "idle-backlog",
+      "href": "../../../en/cat-harness/processes/skills/idle-backlog.html"
      },
      {
       "name": "interaction-modality",
@@ -1375,6 +1492,7 @@
      },
      {
       "name": "issue-working",
+      "href": "../../../en/cat-harness/processes/skills/issue-working.html",
       "via": "authoring-agent"
      },
      {
@@ -1399,6 +1517,7 @@
      },
      {
       "name": "merge-to-main",
+      "href": "../../../en/cat-harness/processes/skills/merge-to-main.html",
       "via": "authoring-agent"
      },
      {
@@ -1417,10 +1536,12 @@
       "via": "authoring-agent"
      },
      {
-      "name": "pending-show"
+      "name": "pending-show",
+      "href": "../../../en/cat-harness/processes/skills/pending-show.html"
      },
      {
-      "name": "pickup"
+      "name": "pickup",
+      "href": "../../../en/cat-harness/processes/skills/pickup.html"
      },
      {
       "name": "placement",
@@ -1434,17 +1555,21 @@
      },
      {
       "name": "pr-description",
+      "href": "../../../en/cat-harness/processes/skills/pr-description.html",
       "via": "authoring-agent"
      },
      {
-      "name": "prepare-for-handover"
+      "name": "prepare-for-handover",
+      "href": "../../../en/cat-harness/processes/skills/prepare-for-handover.html"
      },
      {
       "name": "prepare-merge",
+      "href": "../../../en/cat-harness/processes/skills/prepare-merge.html",
       "via": "authoring-agent"
      },
      {
       "name": "prepare-merge-auto",
+      "href": "../../../en/cat-harness/processes/skills/prepare-merge-auto.html",
       "via": "authoring-agent"
      },
      {
@@ -1453,10 +1578,12 @@
      },
      {
       "name": "related-work-coordination",
+      "href": "../../../en/cat-harness/processes/skills/related-work-coordination.html",
       "via": "authoring-agent"
      },
      {
-      "name": "research-manager"
+      "name": "research-manager",
+      "href": "../../../en/cat-harness/processes/skills/research-manager.html"
      },
      {
       "name": "session-context",
@@ -1464,7 +1591,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "session-intent"
+      "name": "session-intent",
+      "href": "../../../en/cat-harness/processes/skills/session-intent.html"
      },
      {
       "name": "session-state-machine",
@@ -1482,7 +1610,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "swarm-monitor"
+      "name": "swarm-monitor",
+      "href": "../../../en/cat-harness/processes/skills/swarm-monitor.html"
      },
      {
       "name": "symbiotic-interaction",
@@ -1495,10 +1624,12 @@
      },
      {
       "name": "test-data-sets",
+      "href": "../../../en/cat-harness/processes/skills/test-data-sets.html",
       "via": "authoring-agent"
      },
      {
       "name": "todo-manager",
+      "href": "../../../en/cat-harness/processes/skills/todo-manager.html",
       "via": "authoring-agent"
      },
      {
@@ -1507,7 +1638,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "turn-reporting"
+      "name": "turn-reporting",
+      "href": "../../../en/cat-harness/processes/skills/turn-reporting.html"
      },
      {
       "name": "upstream-version-adoption",
@@ -1516,10 +1648,12 @@
      },
      {
       "name": "voice-authoring-guidance",
+      "href": "../../../en/cat-harness/processes/skills/voice-authoring-guidance.html",
       "via": "authoring-agent"
      },
      {
       "name": "watch",
+      "href": "../../../en/cat-harness/processes/skills/watch.html",
       "via": "authoring-agent"
      },
      {
@@ -1528,7 +1662,8 @@
       "via": "authoring-agent"
      },
      {
-      "name": "work-plan-restructure"
+      "name": "work-plan-restructure",
+      "href": "../../../en/cat-harness/processes/skills/work-plan-restructure.html"
      },
      {
       "name": "workflow-state",
@@ -1561,7 +1696,8 @@
     "title": "Sibling session",
     "skills": [
      {
-      "name": "bean-coordination"
+      "name": "bean-coordination",
+      "href": "../../../en/cat-harness/processes/skills/bean-coordination.html"
      }
     ]
    }

@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/tools/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-218","label":"Operations (218)"},{"href":"#mcp-tools-31","label":"MCP tools (31)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant-sci</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/tools/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-273","label":"Operations (273)"},{"href":"#mcp-tools-38","label":"MCP tools (38)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant-sci</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -226,10 +226,10 @@
   <li><a href="../openapi.json"><code class="language-plaintext highlighter-rouge">openapi.json</code></a> — OpenAPI 3.1.0, one operation per Tool. Open it in Swagger UI or Redoc, or generate a client from it. The paths are the Tools’ call contracts, not HTTP endpoints: each operation’s <code class="language-plaintext highlighter-rouge">x-invoke</code> says how the Tool is really reached.</li>
   <li><a href="../mcp-tools.json"><code class="language-plaintext highlighter-rouge">mcp-tools.json</code></a> — the answer an MCP server gives to <code class="language-plaintext highlighter-rouge">tools/list</code>: each tool’s name, description and input schema, read from the registrar that serves it.</li>
 </ul>
-<h2 id="operations-218">
+<h2 id="operations-273">
   
   
-    <a href="#operations-218" class="anchor-heading" aria-labelledby="operations-218"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (218)
+    <a href="#operations-273" class="anchor-heading" aria-labelledby="operations-273"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (273)
   
   
 </h2>
@@ -331,6 +331,34 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="bean-claim-check"></a><a href="../cat-harness/bean-claim-check/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/bean-claim-check</code></a></td>
+      <td>Check a bean is free, then claim it on every copy</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code>: BeanId, <code class="language-plaintext highlighter-rouge">copy</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">minePr</code>?: Url, <code class="language-plaintext highlighter-rouge">as</code>?: Slug, <code class="language-plaintext highlighter-rouge">session</code>?: Url, <code class="language-plaintext highlighter-rouge">agents</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">window</code>?: TimeWindow, <code class="language-plaintext highlighter-rouge">dryRun</code>?: Flag, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">check</code>?: Markdown, <code class="language-plaintext highlighter-rouge">result</code>?: BeanClaimCheck</td>
+      <td>inProcess, shell</td>
+    </tr>
+    <tr>
+      <td><a id="bean-query"></a><a href="../cat-harness/bean-query/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/bean-query</code></a></td>
+      <td>Query the beans knowledge graph</td>
+      <td><code class="language-plaintext highlighter-rouge">named</code>?: Text, <code class="language-plaintext highlighter-rouge">sparql</code>?: Text, <code class="language-plaintext highlighter-rouge">format</code>?: Text</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Markdown, <code class="language-plaintext highlighter-rouge">result</code>?: BeanQueryRows</td>
+      <td>inProcess, mcp</td>
+    </tr>
+    <tr>
+      <td><a id="beans-cli"></a><a href="../cat-harness/beans-cli/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/beans-cli</code></a></td>
+      <td>beans CLI</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code>?: BeanId, <code class="language-plaintext highlighter-rouge">status</code>?: BeanStatus, <code class="language-plaintext highlighter-rouge">body</code>?: Markdown</td>
+      <td><code class="language-plaintext highlighter-rouge">bean</code>?: BeanId</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="beans-manual"></a><a href="../cat-harness/beans-manual/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/beans-manual</code></a></td>
+      <td>beans, by hand</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code>?: BeanId, <code class="language-plaintext highlighter-rouge">status</code>?: BeanStatus, <code class="language-plaintext highlighter-rouge">body</code>?: Markdown</td>
+      <td><code class="language-plaintext highlighter-rouge">bean</code>?: BeanId</td>
+      <td>manual, shell</td>
+    </tr>
+    <tr>
       <td><a id="bib-review"></a><a href="../folio-assistant-core/bib-review/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/bib-review</code></a></td>
       <td>Record a reference review</td>
       <td><code class="language-plaintext highlighter-rouge">command</code>: Slug, <code class="language-plaintext highlighter-rouge">root</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">event</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">summary</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">doc</code>?: DocId</td>
@@ -429,8 +457,22 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="ci-agent-review"></a><a href="../cat-harness/ci-agent-review/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-agent-review</code></a></td>
+      <td>Run the agent review</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="ci-bootstrap-pages"></a><a href="../cat-harness/ci-bootstrap-pages/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-bootstrap-pages</code></a></td>
       <td>Publish bootstrap-tools’ site</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="ci-code-quality-gates"></a><a href="../cat-harness/ci-code-quality-gates/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-code-quality-gates</code></a></td>
+      <td>Run the platform index’s code-quality gates</td>
       <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
       <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
       <td>shell</td>
@@ -443,6 +485,13 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="ci-feature-staging"></a><a href="../cat-harness/ci-feature-staging/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-feature-staging</code></a></td>
+      <td>Build and publish a branch preview</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="ci-health"></a><a href="../cat-harness/ci-health/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-health</code></a></td>
       <td>Is CI passing on the default branch?</td>
       <td><code class="language-plaintext highlighter-rouge">markdown</code>?: Flag, <code class="language-plaintext highlighter-rouge">warn</code>?: Flag, <code class="language-plaintext highlighter-rouge">out</code>?: RepoPath</td>
@@ -450,8 +499,36 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="ci-merge-main"></a><a href="../cat-harness/ci-merge-main/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-merge-main</code></a></td>
+      <td>Merge main into opted-in PRs</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="ci-merge-train"></a><a href="../cat-harness/ci-merge-train/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-merge-train</code></a></td>
+      <td>Run the merge train</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="ci-post-merge-regen"></a><a href="../cat-harness/ci-post-merge-regen/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-post-merge-regen</code></a></td>
       <td>Regenerate derived files after a merge</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="ci-pr-checks"></a><a href="../cat-harness/ci-pr-checks/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-pr-checks</code></a></td>
+      <td>Run a layer’s PR checks</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="ci-pr-tests"></a><a href="../cat-harness/ci-pr-tests/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-pr-tests</code></a></td>
+      <td>Run the tools layer’s own test suite</td>
       <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
       <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
       <td>shell</td>
@@ -466,6 +543,34 @@
     <tr>
       <td><a id="ci-publish-subgraph-index"></a><a href="../cat-harness/ci-publish-subgraph-index/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-publish-subgraph-index</code></a></td>
       <td>Publish a layer’s sub-graph index package</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="ci-repin-train"></a><a href="../cat-harness/ci-repin-train/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-repin-train</code></a></td>
+      <td>Run the re-pin train</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="ci-staging-publish"></a><a href="../cat-harness/ci-staging-publish/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-staging-publish</code></a></td>
+      <td>Publish staged previews</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="ci-standing-repin"></a><a href="../cat-harness/ci-standing-repin/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-standing-repin</code></a></td>
+      <td>Run a layer’s standing re-pin</td>
+      <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="ci-sweeps"></a><a href="../cat-harness/ci-sweeps/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/ci-sweeps</code></a></td>
+      <td>Run the 15-minute sweeps</td>
       <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">ref</code>?: Branch</td>
       <td><code class="language-plaintext highlighter-rouge">run</code>?: Text</td>
       <td>shell</td>
@@ -562,6 +667,13 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="drain-queue"></a><a href="../cat-harness/drain-queue/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/drain-queue</code></a></td>
+      <td>Build a bean drain queue</td>
+      <td><code class="language-plaintext highlighter-rouge">copy</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">holdings</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">agents</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">window</code>?: TimeWindow, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">queue</code>?: Markdown, <code class="language-plaintext highlighter-rouge">result</code>?: DrainQueue</td>
+      <td>inProcess, shell</td>
+    </tr>
+    <tr>
       <td><a id="dublin-core-render"></a><a href="../folio-assistant-core/dublin-core-render/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/dublin-core-render</code></a></td>
       <td>Dublin Core renderings</td>
       <td><code class="language-plaintext highlighter-rouge">instance</code>: RepoPath, <code class="language-plaintext highlighter-rouge">check</code>?: Flag</td>
@@ -601,6 +713,13 @@
       <td>Folio block QA summary</td>
       <td><code class="language-plaintext highlighter-rouge">folio</code>: RepoPath, <code class="language-plaintext highlighter-rouge">out</code>: RepoPath, <code class="language-plaintext highlighter-rouge">repo</code>?: RepoPath</td>
       <td><code class="language-plaintext highlighter-rouge">block-qa</code>?: RepoPath</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="folio-block-screenshots"></a><a href="../folio-assistant-core/folio-block-screenshots/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/folio-block-screenshots</code></a></td>
+      <td>Folio block screenshots</td>
+      <td><code class="language-plaintext highlighter-rouge">changeset</code>: RepoPath, <code class="language-plaintext highlighter-rouge">base</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">head</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">out</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">count</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">visual-diff</code>?: RepoPath</td>
       <td>shell</td>
     </tr>
     <tr>
@@ -653,6 +772,13 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="gates-merged"></a><a href="../cat-harness/gates-merged/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/gates-merged</code></a></td>
+      <td>Gates on the merged tree</td>
+      <td><code class="language-plaintext highlighter-rouge">base</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="get-graph-stats"></a><a href="../cat-harness/get-graph-stats/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/get-graph-stats</code></a></td>
       <td>Content graph counts</td>
       <td><code class="language-plaintext highlighter-rouge">refresh</code>?: Flag</td>
@@ -679,6 +805,111 @@
       <td><code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName</td>
       <td><code class="language-plaintext highlighter-rouge">url</code>?: Url</td>
       <td>manual, shell</td>
+    </tr>
+    <tr>
+      <td><a id="github-branches"></a><a href="../cat-harness/github-branches/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/github-branches</code></a></td>
+      <td>List branches (GitHub)</td>
+      <td>—</td>
+      <td><code class="language-plaintext highlighter-rouge">branches</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-checks"></a><a href="../cat-harness/github-pr-checks/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/github-pr-checks</code></a></td>
+      <td>Read a pull request’s checks (GitHub)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber</td>
+      <td><code class="language-plaintext highlighter-rouge">checks</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-comment"></a><a href="../cat-harness/github-pr-comment/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/github-pr-comment</code></a></td>
+      <td>Comment on a pull request (GitHub)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber, <code class="language-plaintext highlighter-rouge">body</code>: Markdown</td>
+      <td><code class="language-plaintext highlighter-rouge">url</code>?: Url</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-files"></a><a href="../cat-harness/github-pr-files/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/github-pr-files</code></a></td>
+      <td>List a pull request’s changed files (GitHub)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber</td>
+      <td><code class="language-plaintext highlighter-rouge">files</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-list"></a><a href="../cat-harness/github-pr-list/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/github-pr-list</code></a></td>
+      <td>List pull requests (GitHub)</td>
+      <td><code class="language-plaintext highlighter-rouge">branch</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">proposals</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-request-review"></a><a href="../cat-harness/github-pr-request-review/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/github-pr-request-review</code></a></td>
+      <td>Request review on a pull request (GitHub)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber, <code class="language-plaintext highlighter-rouge">reviewers</code>: Login</td>
+      <td><code class="language-plaintext highlighter-rouge">url</code>?: Url</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-resolve-thread"></a><a href="../cat-harness/github-pr-resolve-thread/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/github-pr-resolve-thread</code></a></td>
+      <td>Resolve a review thread on a pull request (GitHub)</td>
+      <td><code class="language-plaintext highlighter-rouge">thread</code>: ReviewThreadId</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-view"></a><a href="../cat-harness/github-pr-view/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/github-pr-view</code></a></td>
+      <td>Read a pull request (GitHub)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber</td>
+      <td><code class="language-plaintext highlighter-rouge">proposal</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-branches"></a><a href="../cat-harness/gitlab-branches/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/gitlab-branches</code></a></td>
+      <td>List branches (GitLab)</td>
+      <td>—</td>
+      <td><code class="language-plaintext highlighter-rouge">branches</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-comment"></a><a href="../cat-harness/gitlab-mr-comment/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/gitlab-mr-comment</code></a></td>
+      <td>Comment on a merge request (GitLab)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber, <code class="language-plaintext highlighter-rouge">body</code>: Markdown</td>
+      <td><code class="language-plaintext highlighter-rouge">url</code>?: Url</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-files"></a><a href="../cat-harness/gitlab-mr-files/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/gitlab-mr-files</code></a></td>
+      <td>List a merge request’s changed files (GitLab)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber</td>
+      <td><code class="language-plaintext highlighter-rouge">files</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-list"></a><a href="../cat-harness/gitlab-mr-list/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/gitlab-mr-list</code></a></td>
+      <td>List merge requests (GitLab)</td>
+      <td><code class="language-plaintext highlighter-rouge">branch</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">proposals</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-request-review"></a><a href="../cat-harness/gitlab-mr-request-review/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/gitlab-mr-request-review</code></a></td>
+      <td>Request review on a merge request (GitLab)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber, <code class="language-plaintext highlighter-rouge">reviewers</code>: GitLabUsername</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-resolve-thread"></a><a href="../cat-harness/gitlab-mr-resolve-thread/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/gitlab-mr-resolve-thread</code></a></td>
+      <td>Resolve a review thread on a merge request (GitLab)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber, <code class="language-plaintext highlighter-rouge">thread</code>: ReviewThreadId</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-view"></a><a href="../cat-harness/gitlab-mr-view/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/gitlab-mr-view</code></a></td>
+      <td>Read a merge request (GitLab)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code>?: ChangeProposalNumber</td>
+      <td><code class="language-plaintext highlighter-rouge">proposal</code>?: Markdown</td>
+      <td>shell</td>
     </tr>
     <tr>
       <td><a id="glossary-build"></a><a href="../folio-assistant-core/glossary-build/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/glossary-build</code></a></td>
@@ -776,6 +1007,13 @@
       <td>Journeys viewer</td>
       <td><code class="language-plaintext highlighter-rouge">instance</code>: RepoPath, <code class="language-plaintext highlighter-rouge">site</code>?: RepoPath</td>
       <td><code class="language-plaintext highlighter-rouge">pages</code>?: RepoPath</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="judge-tree"></a><a href="../cat-harness/judge-tree/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/judge-tree</code></a></td>
+      <td>Judge a tree and record the verdict by digest</td>
+      <td><code class="language-plaintext highlighter-rouge">lock</code>: RepoPath, <code class="language-plaintext highlighter-rouge">caller</code>: RepoFullName, <code class="language-plaintext highlighter-rouge">caller-dir</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">sha</code>?: CommitSha, <code class="language-plaintext highlighter-rouge">root</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">instance</code>?: InstanceId, <code class="language-plaintext highlighter-rouge">base-verdict</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">base-root</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">test-path</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">publish</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">record</code>?: RepoPath</td>
       <td>shell</td>
     </tr>
     <tr>
@@ -940,6 +1178,13 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="lint-report"></a><a href="../cat-harness/lint-report/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lint-report</code></a></td>
+      <td>How many lint findings does each layer have, per language?</td>
+      <td><code class="language-plaintext highlighter-rouge">instance</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">baseline</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">write-baseline</code>?: RepoPath</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: RepoPath</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="log-message"></a><a href="../cat-harness/log-message/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/log-message</code></a></td>
       <td>Log a message to the discussion</td>
       <td><code class="language-plaintext highlighter-rouge">timestamp</code>: Timestamp, <code class="language-plaintext highlighter-rouge">actor</code>: Text, <code class="language-plaintext highlighter-rouge">process</code>: ProcessId, <code class="language-plaintext highlighter-rouge">task</code>: NodeId, <code class="language-plaintext highlighter-rouge">message</code>: Text, <code class="language-plaintext highlighter-rouge">body</code>?: Markdown</td>
@@ -968,6 +1213,20 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="mcp-capture"></a><a href="../cat-harness/mcp-capture/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/mcp-capture</code></a></td>
+      <td>What this layer’s MCP server serves</td>
+      <td><code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">surface</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="mcp-server-image"></a><a href="../cat-harness/mcp-server-image/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/mcp-server-image</code></a></td>
+      <td>folio MCP server, as a container</td>
+      <td>—</td>
+      <td>—</td>
+      <td>manual</td>
+    </tr>
+    <tr>
       <td><a id="memory-checkpoint"></a><a href="../cat-harness/memory-checkpoint/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/memory-checkpoint</code></a></td>
       <td>Keep where the work stands</td>
       <td><code class="language-plaintext highlighter-rouge">note</code>: Markdown, <code class="language-plaintext highlighter-rouge">shared</code>?: Flag</td>
@@ -993,6 +1252,27 @@
       <td>Judge whether a pull request may land</td>
       <td><code class="language-plaintext highlighter-rouge">pr</code>: Count, <code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">merge</code>?: Flag, <code class="language-plaintext highlighter-rouge">status</code>?: Flag, <code class="language-plaintext highlighter-rouge">full_tier</code>?: Flag</td>
       <td><code class="language-plaintext highlighter-rouge">verdict</code>?: Markdown</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="merge-leftover"></a><a href="../cat-harness/merge-leftover/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/merge-leftover</code></a></td>
+      <td>Merge leftover (has a PR’s intent landed?)</td>
+      <td><code class="language-plaintext highlighter-rouge">member</code>: Branch, <code class="language-plaintext highlighter-rouge">base</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="merge-overlap"></a><a href="../cat-harness/merge-overlap/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/merge-overlap</code></a></td>
+      <td>Merge overlap (conflict prediction)</td>
+      <td><code class="language-plaintext highlighter-rouge">base</code>?: Branch, <code class="language-plaintext highlighter-rouge">branches</code>?: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="merge-train"></a><a href="../cat-harness/merge-train/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/merge-train</code></a></td>
+      <td>Merge train</td>
+      <td><code class="language-plaintext highlighter-rouge">base</code>: CommitSha, <code class="language-plaintext highlighter-rouge">branch</code>?: Branch, <code class="language-plaintext highlighter-rouge">dry-run</code>?: Flag, <code class="language-plaintext highlighter-rouge">no-main</code>?: Flag, <code class="language-plaintext highlighter-rouge">members</code>: Branch</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
       <td>shell</td>
     </tr>
     <tr>
@@ -1057,6 +1337,13 @@
       <td><code class="language-plaintext highlighter-rouge">layer</code>?: NamespaceLayer, <code class="language-plaintext highlighter-rouge">out</code>?: RepoPath</td>
       <td><code class="language-plaintext highlighter-rouge">vocabulary</code>?: RepoPath</td>
       <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="open-work-lookup"></a><a href="../cat-harness/open-work-lookup/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/open-work-lookup</code></a></td>
+      <td>Does a path or bean exist on main or any open PR</td>
+      <td><code class="language-plaintext highlighter-rouge">path</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">prefix</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">bean</code>?: BeanId, <code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">lookup</code>?: Markdown, <code class="language-plaintext highlighter-rouge">result</code>?: OpenWorkLookup</td>
+      <td>inProcess, shell</td>
     </tr>
     <tr>
       <td><a id="openapi-ingest-rendered"></a><a href="../cat-harness/openapi-ingest-rendered/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/openapi-ingest-rendered</code></a></td>
@@ -1157,6 +1444,20 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="pdf-viewer-embed"></a><a href="../cat-harness/pdf-viewer-embed/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/pdf-viewer-embed</code></a></td>
+      <td>Embed a PDF inline in a page</td>
+      <td><code class="language-plaintext highlighter-rouge">spec</code>: Text</td>
+      <td><code class="language-plaintext highlighter-rouge">fragment</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="pdf-viewer-install"></a><a href="../cat-harness/pdf-viewer-install/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/pdf-viewer-install</code></a></td>
+      <td>Install the inline PDF viewer into a built site</td>
+      <td><code class="language-plaintext highlighter-rouge">site</code>: RepoPath, <code class="language-plaintext highlighter-rouge">allow</code>: Url, <code class="language-plaintext highlighter-rouge">zip</code>?: RepoPath</td>
+      <td><code class="language-plaintext highlighter-rouge">summary</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="pin-actions"></a><a href="../cat-harness/pin-actions/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/pin-actions</code></a></td>
       <td>Pin third-party GitHub Actions to full commit SHAs</td>
       <td><code class="language-plaintext highlighter-rouge">dry-run</code>?: Flag</td>
@@ -1168,6 +1469,13 @@
       <td>Snapshot the SPDX License List at its pinned version</td>
       <td><code class="language-plaintext highlighter-rouge">licenseListCheckout</code>: FilesystemPath</td>
       <td><code class="language-plaintext highlighter-rouge">snapshot</code>?: RepoPath</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="precheck"></a><a href="../cat-harness/precheck/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/precheck</code></a></td>
+      <td>Precheck a push</td>
+      <td><code class="language-plaintext highlighter-rouge">dry-run</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
       <td>shell</td>
     </tr>
     <tr>
@@ -1259,6 +1567,13 @@
       <td>Reference list from reference nodes</td>
       <td><code class="language-plaintext highlighter-rouge">instance</code>: RepoPath, <code class="language-plaintext highlighter-rouge">check</code>?: Flag</td>
       <td><code class="language-plaintext highlighter-rouge">blocks</code>?: RepoPath</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="release-please"></a><a href="../cat-harness/release-please/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/release-please</code></a></td>
+      <td>release-please (declared, not configured here)</td>
+      <td><code class="language-plaintext highlighter-rouge">package</code>: PackageName, <code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName</td>
+      <td><code class="language-plaintext highlighter-rouge">tag</code>?: Text</td>
       <td>shell</td>
     </tr>
     <tr>
@@ -1365,6 +1680,13 @@
       <td><code class="language-plaintext highlighter-rouge">site</code>: RepoPath, <code class="language-plaintext highlighter-rouge">out</code>: RepoPath</td>
       <td><code class="language-plaintext highlighter-rouge">staged</code>?: Text</td>
       <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="sibling-sessions"></a><a href="../cat-harness/sibling-sessions/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/sibling-sessions</code></a></td>
+      <td>Sibling sessions in a window</td>
+      <td><code class="language-plaintext highlighter-rouge">since</code>?: TimeWindow, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Markdown, <code class="language-plaintext highlighter-rouge">result</code>?: SessionSweep</td>
+      <td>inProcess, shell</td>
     </tr>
     <tr>
       <td><a id="site-build-local"></a><a href="../cat-harness/site-build-local/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/site-build-local</code></a></td>
@@ -1511,6 +1833,13 @@
       <td>Resolve a declared subgraph’s content source</td>
       <td><code class="language-plaintext highlighter-rouge">id</code>?: Slug, <code class="language-plaintext highlighter-rouge">all</code>?: Flag, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
       <td><code class="language-plaintext highlighter-rouge">source</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="swarm-epic-sync"></a><a href="../cat-harness/swarm-epic-sync/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/swarm-epic-sync</code></a></td>
+      <td>Sync a swarm work item’s cold-start handover runbook</td>
+      <td><code class="language-plaintext highlighter-rouge">epic-id</code>?: BeanId, <code class="language-plaintext highlighter-rouge">swarm-slug</code>?: Slug, <code class="language-plaintext highlighter-rouge">repo</code>?: RepoFullName, <code class="language-plaintext highlighter-rouge">base</code>?: Branch, <code class="language-plaintext highlighter-rouge">state-branch</code>?: Branch, <code class="language-plaintext highlighter-rouge">push</code>?: Flag, <code class="language-plaintext highlighter-rouge">dry-run</code>?: Flag, <code class="language-plaintext highlighter-rouge">notes</code>?: Markdown</td>
+      <td><code class="language-plaintext highlighter-rouge">epic</code>?: BeanId, <code class="language-plaintext highlighter-rouge">snapshot</code>?: Markdown</td>
       <td>shell</td>
     </tr>
     <tr>
@@ -1717,6 +2046,13 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="upload-step-docs"></a><a href="../cat-harness/upload-step-docs/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/upload-step-docs</code></a></td>
+      <td>The upload step, from its Tools</td>
+      <td><code class="language-plaintext highlighter-rouge">check</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">page</code>?: RepoPath</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="upload-url"></a><a href="../cat-harness/upload-url/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/upload-url</code></a></td>
       <td>Where to drop a file — the queue’s upload URL</td>
       <td><code class="language-plaintext highlighter-rouge">branch</code>?: Branch</td>
@@ -1772,12 +2108,61 @@
       <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
       <td>shell</td>
     </tr>
+    <tr>
+      <td><a id="witness-parity"></a><a href="../cat-harness/witness-parity/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/witness-parity</code></a></td>
+      <td>Witness reproduction check</td>
+      <td><code class="language-plaintext highlighter-rouge">witness</code>: RepoPath, <code class="language-plaintext highlighter-rouge">timeout</code>?: Count, <code class="language-plaintext highlighter-rouge">force</code>?: Flag, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">verdicts</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="work-plan-prime"></a><a href="../cat-harness/work-plan-prime/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/work-plan-prime</code></a></td>
+      <td>Prime the work plan</td>
+      <td>—</td>
+      <td><code class="language-plaintext highlighter-rouge">priming</code>?: Markdown</td>
+      <td>inProcess, mcp, shell</td>
+    </tr>
+    <tr>
+      <td><a id="workflow-complete"></a><a href="../cat-harness/workflow-complete/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/workflow-complete</code></a></td>
+      <td>Complete a step</td>
+      <td><code class="language-plaintext highlighter-rouge">instance</code>: InstanceId, <code class="language-plaintext highlighter-rouge">node</code>: NodeId, <code class="language-plaintext highlighter-rouge">outcome</code>?: NodeId, <code class="language-plaintext highlighter-rouge">facts</code>?: DecisionFacts, <code class="language-plaintext highlighter-rouge">actor</code>?: Text, <code class="language-plaintext highlighter-rouge">target</code>?: Text, <code class="language-plaintext highlighter-rouge">note</code>?: Markdown, <code class="language-plaintext highlighter-rouge">activities</code>?: ProvActivity</td>
+      <td><code class="language-plaintext highlighter-rouge">position</code>?: Markdown</td>
+      <td>inProcess, mcp</td>
+    </tr>
+    <tr>
+      <td><a id="workflow-gate"></a><a href="../cat-harness/workflow-gate/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/workflow-gate</code></a></td>
+      <td>May this step be performed?</td>
+      <td><code class="language-plaintext highlighter-rouge">instance</code>: InstanceId, <code class="language-plaintext highlighter-rouge">activity</code>: NodeId, <code class="language-plaintext highlighter-rouge">actor</code>?: Text, <code class="language-plaintext highlighter-rouge">target</code>?: Text</td>
+      <td><code class="language-plaintext highlighter-rouge">verdict</code>?: Markdown</td>
+      <td>inProcess, mcp</td>
+    </tr>
+    <tr>
+      <td><a id="workflow-list"></a><a href="../cat-harness/workflow-list/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/workflow-list</code></a></td>
+      <td>List processes</td>
+      <td>—</td>
+      <td><code class="language-plaintext highlighter-rouge">processes</code>?: Markdown</td>
+      <td>inProcess, mcp</td>
+    </tr>
+    <tr>
+      <td><a id="workflow-next"></a><a href="../cat-harness/workflow-next/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/workflow-next</code></a></td>
+      <td>What is enabled now</td>
+      <td><code class="language-plaintext highlighter-rouge">instance</code>: InstanceId</td>
+      <td><code class="language-plaintext highlighter-rouge">enabled</code>?: Markdown</td>
+      <td>inProcess, mcp</td>
+    </tr>
+    <tr>
+      <td><a id="workflow-start"></a><a href="../cat-harness/workflow-start/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/workflow-start</code></a></td>
+      <td>Start a process instance</td>
+      <td><code class="language-plaintext highlighter-rouge">process</code>: ProcessId, <code class="language-plaintext highlighter-rouge">subject</code>: Text, <code class="language-plaintext highlighter-rouge">bean</code>?: BeanId, <code class="language-plaintext highlighter-rouge">plan</code>?: BeanId</td>
+      <td><code class="language-plaintext highlighter-rouge">instance</code>?: InstanceId</td>
+      <td>inProcess, mcp</td>
+    </tr>
   </tbody>
 </table></div>
-<h2 id="mcp-tools-31">
+<h2 id="mcp-tools-38">
   
   
-    <a href="#mcp-tools-31" class="anchor-heading" aria-labelledby="mcp-tools-31"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> MCP tools (31)
+    <a href="#mcp-tools-38" class="anchor-heading" aria-labelledby="mcp-tools-38"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> MCP tools (38)
   
   
 </h2>
@@ -1799,6 +2184,13 @@
       <td>Who is asking, and what may they do? Asks GitHub for the caller’s login and repository role, maps the role to a gateway actor, and answers from the ODRL policies: unscoped grants, an action (optional…</td>
       <td><code class="language-plaintext highlighter-rouge">actor</code>?: string, <code class="language-plaintext highlighter-rouge">action</code>?: string, <code class="language-plaintext highlighter-rouge">process</code>?: string, <code class="language-plaintext highlighter-rouge">task</code>?: string, <code class="language-plaintext highlighter-rouge">role</code>?: string, <code class="language-plaintext highlighter-rouge">target</code>?: string</td>
       <td><a href="../cat-harness/user-auth/"><code class="language-plaintext highlighter-rouge">user-auth</code></a></td>
+      <td>registrar</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">bean_query</code></td>
+      <td>Query the beans knowledge graph using named graph analytics or arbitrary SPARQL 1.1. Available named queries: safe_drain_candidates, actionable_leaves, critical_path_blockers, epic_burndown, rollup_i…</td>
+      <td><code class="language-plaintext highlighter-rouge">named</code>?: string, <code class="language-plaintext highlighter-rouge">sparql</code>?: string, <code class="language-plaintext highlighter-rouge">format</code>?: string</td>
+      <td><a href="../cat-harness/bean-query/"><code class="language-plaintext highlighter-rouge">bean-query</code></a></td>
       <td>registrar</td>
     </tr>
     <tr>
@@ -1977,10 +2369,31 @@
       <td>registrar</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">work_plan_prime</code></td>
+      <td>Prime yourself with the current beans work-plan (session + cross-session/cross-agent todos). Runs <code class="language-plaintext highlighter-rouge">beans prime</code> + <code class="language-plaintext highlighter-rouge">beans list</code>; if the beans CLI is not installed, falls back to reading the committed …</td>
+      <td>—</td>
+      <td><a href="../cat-harness/work-plan-prime/"><code class="language-plaintext highlighter-rouge">work-plan-prime</code></a></td>
+      <td>registrar</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">workflow_complete</code></td>
+      <td>Record that an enabled step is done, or answer a decision, and advance the process. Refuses a step that is not currently enabled — that refusal is the point: it is what keeps work from being claimed …</td>
+      <td><code class="language-plaintext highlighter-rouge">instance</code>: string, <code class="language-plaintext highlighter-rouge">node</code>: string, <code class="language-plaintext highlighter-rouge">outcome</code>?: string, <code class="language-plaintext highlighter-rouge">facts</code>?: object, <code class="language-plaintext highlighter-rouge">actor</code>?: string, <code class="language-plaintext highlighter-rouge">target</code>?: string, <code class="language-plaintext highlighter-rouge">note</code>?: string, <code class="language-plaintext highlighter-rouge">activities</code>?: array</td>
+      <td><a href="../cat-harness/workflow-complete/"><code class="language-plaintext highlighter-rouge">workflow-complete</code></a></td>
+      <td>registrar</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">workflow_complete</code></td>
       <td>Record that an enabled step is done, or answer a decision, and advance the process. Refuses a step that is not currently enabled — that refusal is the point: it is what keeps work from being claimed …</td>
       <td><code class="language-plaintext highlighter-rouge">instance</code>: string, <code class="language-plaintext highlighter-rouge">node</code>: string, <code class="language-plaintext highlighter-rouge">outcome</code>?: string, <code class="language-plaintext highlighter-rouge">facts</code>?: object, <code class="language-plaintext highlighter-rouge">actor</code>?: string, <code class="language-plaintext highlighter-rouge">target</code>?: string, <code class="language-plaintext highlighter-rouge">note</code>?: string, <code class="language-plaintext highlighter-rouge">activities</code>?: array</td>
       <td><a href="../cat-harness-tools/bpmn-engine/"><code class="language-plaintext highlighter-rouge">bpmn-engine</code></a></td>
+      <td>registrar</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">workflow_gate</code></td>
+      <td>May a step be performed right now? Ask before doing work a strict process governs. The content-agnostic processes (editing, publication, lifecycle) enforce: a step that is not enabled is refused unle…</td>
+      <td><code class="language-plaintext highlighter-rouge">instance</code>: string, <code class="language-plaintext highlighter-rouge">activity</code>: string, <code class="language-plaintext highlighter-rouge">actor</code>?: string, <code class="language-plaintext highlighter-rouge">target</code>?: string</td>
+      <td><a href="../cat-harness/workflow-gate/"><code class="language-plaintext highlighter-rouge">workflow-gate</code></a></td>
       <td>registrar</td>
     </tr>
     <tr>
@@ -1994,6 +2407,13 @@
       <td><code class="language-plaintext highlighter-rouge">workflow_list</code></td>
       <td>List the BPMN processes this folio defines, across every directory it declares as holding its knowledge graph, and any instances currently open. Use before workflow_start to see what exists.</td>
       <td>—</td>
+      <td><a href="../cat-harness/workflow-list/"><code class="language-plaintext highlighter-rouge">workflow-list</code></a></td>
+      <td>registrar</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">workflow_list</code></td>
+      <td>List the BPMN processes this folio defines, across every directory it declares as holding its knowledge graph, and any instances currently open. Use before workflow_start to see what exists.</td>
+      <td>—</td>
       <td><a href="../cat-harness-tools/bpmn-engine/"><code class="language-plaintext highlighter-rouge">bpmn-engine</code></a></td>
       <td>registrar</td>
     </tr>
@@ -2001,7 +2421,21 @@
       <td><code class="language-plaintext highlighter-rouge">workflow_next</code></td>
       <td>What is enabled RIGHT NOW in an instance — the activities that may be worked, with the lane (role) that performs each and the skill that implements it, plus any decision waiting on an outcome. Derive…</td>
       <td><code class="language-plaintext highlighter-rouge">instance</code>: string</td>
+      <td><a href="../cat-harness/workflow-next/"><code class="language-plaintext highlighter-rouge">workflow-next</code></a></td>
+      <td>registrar</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">workflow_next</code></td>
+      <td>What is enabled RIGHT NOW in an instance — the activities that may be worked, with the lane (role) that performs each and the skill that implements it, plus any decision waiting on an outcome. Derive…</td>
+      <td><code class="language-plaintext highlighter-rouge">instance</code>: string</td>
       <td><a href="../cat-harness-tools/bpmn-engine/"><code class="language-plaintext highlighter-rouge">bpmn-engine</code></a></td>
+      <td>registrar</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">workflow_start</code></td>
+      <td>Begin a process instance for a subject (a block label, a release, a bean id). Idempotent: an instance already open for the same process and subject is returned rather than duplicated. Returns what is…</td>
+      <td><code class="language-plaintext highlighter-rouge">process</code>: string, <code class="language-plaintext highlighter-rouge">subject</code>: string, <code class="language-plaintext highlighter-rouge">bean</code>?: string, <code class="language-plaintext highlighter-rouge">plan</code>?: string</td>
+      <td><a href="../cat-harness/workflow-start/"><code class="language-plaintext highlighter-rouge">workflow-start</code></a></td>
       <td>registrar</td>
     </tr>
     <tr>

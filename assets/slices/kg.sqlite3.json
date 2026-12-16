@@ -1,11 +1,11 @@
 {
   "$schema": "folio-slice-sqlite/v1",
   "slice": "kg",
-  "file": "kg.f8e0d64d847720ed292c708a4d4d42eae4634ce82d2617165a9f4061a05b2b7c.sqlite3",
+  "file": "kg.ffd9611cf69a81a30f96de3699028b2b5a5846379fba93cfa43e5dee0a20c4f2.sqlite3",
   "schemaVersion": 2,
-  "sha256": "f8e0d64d847720ed292c708a4d4d42eae4634ce82d2617165a9f4061a05b2b7c",
-  "bytes": 4198400,
-  "contentDigest": "9b03e09a82e9ace5297093465c9a29aa8ae97af3943f2580a799a3be687e940c",
+  "sha256": "ffd9611cf69a81a30f96de3699028b2b5a5846379fba93cfa43e5dee0a20c4f2",
+  "bytes": 6504448,
+  "contentDigest": "5b30af9454a1255cc2a8b78cafc84ea3ad96bfdba906c5f6b1012b3a36451831",
   "sqliteVersion": "3.51.0",
   "pageSize": 4096,
   "fts5": {
@@ -23,17 +23,17 @@
   "payloadPath": "payload/sha256/",
   "payloads": {
     "mode": "published",
-    "count": 333,
-    "bytes": 3322838
+    "count": 442,
+    "bytes": 4500982
   },
   "rows": {
-    "nodes": 4370,
-    "edges": 13651,
-    "dangling": 161
+    "nodes": 6605,
+    "edges": 22314,
+    "dangling": 41
   },
   "duplicateIds": [],
   "findings": [],
-  "overBudget": false,
+  "overBudget": true,
   "search": {
     "noun": "node",
     "title": "The whole knowledge graph",

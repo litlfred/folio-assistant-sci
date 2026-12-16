@@ -18,6 +18,22 @@
       "dcterms:source": "Skills of cat-harness"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/activity-log",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "activity-log",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "activity-log",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/activity-log.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/adjudication",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -59,6 +75,50 @@
       ],
       "skos:notation": "adopt-methodology-from-source",
       "dcterms:source": "cat-harness/library/skills/library-core/adopt-methodology-from-source.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/adversarial-code-review",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "adversarial-code-review",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Review a pull request an agent touched by building the strongest case that it is wrong, unsafe, or not what it claims, and record the verdict where the merge gate reads it: one `merge-review/v1` file per head, on the `merge-reviews` state branch, never in the pull request itself. Covers who may review, what the whole-diff scope is, the RED FLAG categories and their evidence rule, the one rebuttal round, overrides, and how a per-head verdict composes with a merge train.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "adversarial-code-review",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/adversarial-code-review.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/agent-handoff",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "agent-handoff",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Governs handing ONE task to an agent in another environment — a local agent with network the cloud session lacks, a sibling on a different machine, anything that cannot read the coordinator's context and that a person may relay to. States who writes which work item, where the receiver reports, what the person pastes (one sentence: work item, branch, repository) and the brief the work item opens with (second person, to the executor), what the receiver checks before acting, who closes, who may grant an exception, and how to recognise and answer the five ways an executor fails. Use when writing a work item for another agent to execute, and as the receiver before acting on one. §0 is the HANDOFF ENVELOPE that opens EVERY agent-to-agent handoff — a spawned subagent, a child session, a message to a sibling, swarm or merge-manager session — and is the one place that rule lives; dispatch-agent, swarm-management, swarm-monitor and merge-manager-watcher point here. Triggers on: hand off, handoff, local agent, agy, mac agent, needs network, envelope, brief a subagent, launch a sibling, message a sibling, child session, executor failed, agent went silent, re-hand, \"give me a branch and bean for them\", relay, the other agent, stall takeover, returning turn, pick up where they left off.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "agent-handoff",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/agent-handoff.md",
       "skos:note": "candidate"
     },
     {
@@ -260,6 +320,160 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/bean-blocking",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "bean-blocking",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Default to non-blocking when updating a work item's status. Mark blocked only when the work genuinely cannot proceed, and then always with what it waits on, when the wait expires, and what the next agent should do.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "bean-blocking",
+      "dcterms:source": "cat-harness/work-plan/skills/work-plan/bean-blocking.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/bean-coordination",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "bean-coordination",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Pointer to the bean-based session work-plan system (the `beans` CLI flat-file issue tracker, data under `beans/`). Operational usage lives in todo-manager.md / session-intent.md; this file is the canonical copy of the coordinator logic that downstream repositories sync from.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "bean-coordination",
+      "dcterms:source": "cat-harness/work-plan/skills/work-plan/bean-coordination.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/bean-drain",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "bean-drain",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Drain open work items (stories, bugs, features) with several agents at once, as part of the SDLC: build the queue, group it by owner, check and claim each work item on every work item copy before any work, open the PR at the first commit, ask the owner through ask-the-person, close, and refill. Use when a thread or agent is asked to drain work items, when a coordinator spawns drain threads, or when an idle agent pulls from a shared queue next to other agents.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "bean-drain",
+      "dcterms:source": "cat-harness/work-plan/skills/work-plan/bean-drain.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/before-after-preview",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "before-after-preview",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Make a reviewer-facing BEFORE/AFTER preview of a change to anything that is rendered — a docs site, a paper's PDF, a FHIR IG, a slide deck, a website — and put it where the review and feedback processes expect it. Covers one build with one variable, stable capture, pairing every picture with a measured count and its method, the viewports and colour schemes to shoot, an honest status line, publishing with alt text, a section per content type naming this repository's own build and render tools, and how reviewer feedback on the preview becomes work items. Use before asking anyone to review a rendered change, at the HCI validation gate, and whenever a reviewer asks \"what did it look like before\".",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "before-after-preview",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/before-after-preview.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/benchmarking-mode",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "benchmarking-mode",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Benchmarking output is a synthesized report across models and configurations, deliberately excluded from declared knowledge-graph typologies. Contrast with QA review mode, where reports land (build/benchmarks/ or reports/), and path guards preventing benchmark data from polluting the knowledge graph.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "benchmarking-mode",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/benchmarking-mode.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/block-density",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "block-density",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Audits individual content blocks for single-topic coherence, length, and embedded tables. Blocks that cover multiple topics or exceed ~2/3 of a page should be split; large tables (>5 rows) must be their own `table` block. Child blocks from a split may belong in different chapters than the parent.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "block-density",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/block-density.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/blocked-build-dependencies",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "blocked-build-dependencies",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A build or a model download fails from an agent container. Read which of three different refusals it is before doing anything — a policy denial (403 on CONNECT), an upstream rate limit (429), or a host that is simply down — because each has a different remedy. Covers the Maven Central mirror that gets a Gradle or Maven build through a 429, which hosts were measured open and shut, and when the work belongs to an agent with different network access instead.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "blocked-build-dependencies",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/blocked-build-dependencies.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/board-diagram-interchange",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -364,6 +578,94 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/branch-archaeology",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "branch-archaeology",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Classify every remote branch against the default branch (merged, landed by squash or cherry-pick, partially landed, unlanded, undetermined) by commit ancestry, patch-id and merge-tree, not by subject line. Report only, never delete. A branch touching content or mathematics is a salvage-review item and never a delete candidate. Covers the treeless fetch that makes thousands of branches cheap, caching by tip sha, and the report's shape. Read before answering \"which branches can go?\" or \"what work never landed?\".",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "branch-archaeology",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/branch-archaeology.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/branch-freshness",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "branch-freshness",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Read what changed on main often, and re-analyse the session workplan. Put main INTO the branch rarely: freely before a PR exists, and on a branch with a PR only when it conflicts, when the work needs something that just landed, or once just before it merges, because each such push re-runs the PR's whole CI. Prevents stale assumptions, merge conflicts, and duplicated work without spending CI on churn.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "branch-freshness",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/branch-freshness.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/bun-use",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "bun-use",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "How Bun is used as the JavaScript/TypeScript execution runtime, test runner, package manager, and tarball packager across separated repositories: standalone subgraph configuration (bunfig.toml, package.json, tsconfig.json), test preloads, dependency resolution without rootDir pitfalls, packaging with bun pm pack, and coordinator vs standalone execution models.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "bun-use",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/bun-use.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/cache-first-ci",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "cache-first-ci",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Every CI step is a pure function of its inputs: derive the inputs, hash them into a key, restore on a hit, run and save on a miss. Read before adding a cache to a workflow, before writing a cache key, before trusting a restored output or a skipped verdict, and before pushing a change that moves a cached step's key. Covers the one primitive (`cached-step` + `cache:key`), the trust classes, what a committer publishes, the 10 GB budget, and the hit-rate report.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "cache-first-ci",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/cache-first-ci.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/canonical-watcher",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -383,6 +685,50 @@
       ],
       "skos:notation": "canonical-watcher",
       "dcterms:source": "cat-harness/skills/authoring/authoring-core/canonical-watcher.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/change-size",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "change-size",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The change-size rule: keeps review increments adjudicable by establishing a line-count threshold (~400 effective lines), recording its empirical basis, weighting prose/KG lower than code, and distinguishing size from complexity.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "change-size",
+      "dcterms:source": "cat-harness/sdlc/skills/spec-kit/change-size.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/chapter-complexity-review",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "chapter-complexity-review",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Analyse a chapter's internal dependency graph to find backward edges (blocks that reference something defined later), compute graph energy, and suggest section/block reorderings that minimise complexity. Uses Graphviz for visualisation and brute-force permutation search for optimal section ordering.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "chapter-complexity-review",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/chapter-complexity-review.md",
       "skos:note": "candidate"
     },
     {
@@ -471,6 +817,50 @@
       ],
       "skos:notation": "code-node-review",
       "dcterms:source": "cat-harness/skills/kg/kg-core/code-node-review.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/code-review-process",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "code-review-process",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Where code review sits in the release lifecycle. Review types, who reviews what, how feedback maps to work items, and the path from review to approval to release. Works with prepare-merge-auto for mechanics and release-lifecycle for the broader flow.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "code-review-process",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/code-review-process.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/code-strangulation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "code-strangulation",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Move a backlog across a line that only drains, strangler-style: write the ratchet first, rank the shards with graph-detanglement, move them in small PRs, block only NEW crossings in the merge queue, and keep the guard on after the count reaches zero. The general process; a domain (Lean, compute, content) adds its own strangler sub-processes, and a repository's milestones are instances of it.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "code-strangulation",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/code-strangulation.md",
       "skos:note": "candidate"
     },
     {
@@ -736,6 +1126,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/coordinate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "coordinate",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Coordinate work across multiple in-flight Claude PRs working toward a shared goal. Post intent + asks on related PRs, identify cherry-pickable work, respond to code-review comments on your own PR, periodically triage sibling PR activity (new comments, CI status, new commits), watch main + newly created branches/PRs, escalate inconsistent findings to the author, and keep a coordination ledger up to date.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "coordinate",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/coordinate.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/copy-out-materialized",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -950,6 +1362,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/create-sticky-note",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "create-sticky-note",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Draft a sticky note from the conversation, choose its theme and its place, preview it, and only then attach it to a node.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "create-sticky-note",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/create-sticky-note.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/data-modelling",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1082,6 +1516,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/delivery-summary",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "delivery-summary",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Post-delivery summary with server restart command and viewer links",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "delivery-summary",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/delivery-summary.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/deployment-auth",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1095,6 +1551,28 @@
       ],
       "skos:notation": "deployment-auth",
       "dcterms:source": "cat-harness/skills/tools/folio-core/deployment-auth.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/deployment-awareness",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "deployment-awareness",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The agent must know its UI surface — gh-pages, local server, with/without MCP, or chat discussion only — because deployment surfaces are declared architectural facts that decide which tools apply, forbid request-time assumptions, and require graceful degradation to chat.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "deployment-awareness",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/deployment-awareness.md",
       "skos:note": "candidate"
     },
     {
@@ -1120,6 +1598,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/devils-advocate-watcher",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "devils-advocate-watcher",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Logical devil's-advocate integration watcher — for every content block (.ts/.md) and formal sibling, constructs the strongest adversarial case that it is WRONG: the objection a hostile-but- competent referee would raise (false claim, vacuity, circularity, overclaim, hidden degree-of-freedom, logical non-sequitur, formal↔narrative divergence, citation misuse, definitional ambiguity, empirical fragility, domain implausibility, irreproducible compute). Fans out multiple adversarial-lens agents per block, then an adjudicator scores whether each objection survives rebuttal. Persists per-block <block>.qa.json entries under the `da-*` criteria family (reviewer.kind = \"agent\"). Operationalizes the standing Critical-distance red-team license (AGENTS.md). Inherits all shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake) from `integration-watcher`.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "devils-advocate-watcher",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/devils-advocate-watcher.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/directory-conventions",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1133,6 +1633,28 @@
       ],
       "skos:notation": "directory-conventions",
       "dcterms:source": "cat-harness/skills/kg/kg-core/directory-conventions.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/dispatch-agent",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "dispatch-agent",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Dispatches one or more background subagents against disjoint workstreams with a standardized live progress contract, reactive wakeup plus fallback timer heartbeat, and human-consumable status synthesis through swarm-monitor. Every dispatched worker emits machine-greppable DID/DOING/NEXT/BLOCKERS blocks with live command evidence; the coordinator extracts the latest block on event wakeup or a 2-to-4-minute fallback timer and translates multi-worker state into anti-shorthand queue scoreboards and milestone rollups. Use when asked to dispatch agents, fan out parallel work with monitoring, or launch two or more background workers.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "dispatch-agent",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/dispatch-agent.md",
       "skos:note": "candidate"
     },
     {
@@ -1171,6 +1693,50 @@
       ],
       "skos:notation": "docs-generation",
       "dcterms:source": "cat-harness/skills/ui/ui-core/docs-generation.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/domain-fencing",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "domain-fencing",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "How a domain-specific rule is kept out of the platform without being lost — the opt-in axis mechanism, why a profile is not a fence, and the test for whether a rule generalizes at all.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "domain-fencing",
+      "dcterms:source": "cat-harness/kg-ops/skills/kg-ops/domain-fencing.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/edge-kinds-and-blast-radius",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "edge-kinds-and-blast-radius",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A graph has more than one kind of edge, and conflating them corrupts both the ordering and the impact answer. Interface edges versus implementation edges, the union rule for blast radius, and the split/merge signals — generalized out of the formal-math skills that first stated them.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "edge-kinds-and-blast-radius",
+      "dcterms:source": "cat-harness/kg-ops/skills/kg-ops/edge-kinds-and-blast-radius.md",
       "skos:note": "candidate"
     },
     {
@@ -1250,6 +1816,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/exposition-swarm-drain",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "exposition-swarm-drain",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Drain the paper's narrative blocks through an exposition-quality swarm: a small fleet of grouped-batch agents each audit their batch against the Milnor exposition gate (expo-milnor-clarity, H1–H8) plus the deterministic narrative defect checks (proof-sketch-vs-kind, proof-no-lean-mention-in-prose, proof-cross-block-duplication), then RESOLVE the flagged blocks with conservative, math-preserving edits. Each swarm agent owns its own branch (commits, pushes, opens a PR); the foreground session runs auto prepare-merge on each swarm branch and repeats batch-by-batch until the paper is completely drained. Sister to `/integration-backlog` (that drains watcher findings; this drains exposition quality).",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "exposition-swarm-drain",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/exposition-swarm-drain.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/external-registry-contract",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1316,6 +1904,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/finding-software",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "finding-software",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A script needs a program or module the container does not have (tesseract, pdftoppm, PyMuPDF, a CLI from a GitHub release). Get it: `bun run cat software:ensure`, which tries apt, pip, then a pinned and checksummed GitHub release, from the declared table `scripts/software.json`. Do not route around a missing tool with a cache, a weaker backend or a skipped step, and do not report \"not installed\" as if it were a finding about the work.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "finding-software",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/finding-software.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/flushable-containers",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1360,6 +1970,50 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/gate-tree-mutation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "gate-tree-mutation",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Reading `bun run cat gates`' \"NOT clean\" verdict. Why every gate can pass and the run still exit 1, the two causes and how to tell them apart in one command, and the question that settles whether a churning field is a defect in the writer: does it describe the SUBJECT or the RUN?",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "gate-tree-mutation",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/gate-tree-mutation.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/generalise-the-fix",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "generalise-the-fix",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "You have a fix. Before it ships, ask what CLASS of defect it belongs to and whether the fix sits at the right layer — then attack your own answer: name what the fix now catches that the bug did not. Two axes go wrong, SCOPE and STATE, and widening either past the problem is how a fix becomes the next defect. Applies to a bug fix, a schema change, a detector, or a claim in a paper. Use after the fix works and before the pull request.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "generalise-the-fix",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/generalise-the-fix.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/getting-started",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1401,6 +2055,50 @@
       ],
       "skos:notation": "git-friendly-churn",
       "dcterms:source": "cat-harness/skills/process/process-core/git-friendly-churn.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/github-state-inspection",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "github-state-inspection",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Answer questions about GitHub-hosted state — is a page published, where does it live, did CI pass, does a branch exist — by reading the ref or the API, never by composing a URL or fetching one. The first check for any deployment or 404 question is `git ls-tree` of the publish ref.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "github-state-inspection",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/github-state-inspection.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/goal-review",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "goal-review",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Cold start, then review a time window of activity — sibling sessions, the work plan, issues, change proposals, branches, CI — and prioritise what it finds against goals stated in the owner's words. Inputs are the window, the goals, the scope and the axes; the output is a synopsis (closed, open, needs doing, with effort), a priority queue per goal with selectable next actions, and the instruction gaps met on the way, each recorded as a work item. Use when asked \"what happened\", \"what is stalled\", \"what should we do next for X\", or at the start of a session that inherits parallel work.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "goal-review",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/goal-review.md",
       "skos:note": "candidate"
     },
     {
@@ -1470,6 +2168,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/handover-report",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "handover-report",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write a handover report: a templated snapshot of an agent's current state, committed as a work item note, so that a session or subagent that stalls, runs out of context, or loses its container can be picked up by another agent without re-deriving anything. Use it when you are told a stall is likely, at the end of every long arc, before a risky or long-running step, and whenever a steward asks for one. Its reader is `stalled-agent-triage`.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "handover-report",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/handover-report.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/harness-projections",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1533,6 +2253,72 @@
       ],
       "skos:notation": "harness-tiles",
       "dcterms:source": "cat-harness/skills/ui/ui-core/harness-tiles.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/html-rendering-qc",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "html-rendering-qc",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Check that a folio's content blocks render correctly as HTML on its published site, and report each defect with its source file and line. The generic half: what the HTML path is, which patterns break it, and how to look at the result. A content type adds its own rows through a refinement skill.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "html-rendering-qc",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/html-rendering-qc.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/idle-backlog",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "idle-backlog",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "While idle or waiting on a long-running async task (a build, a long compute script, a CI run, a background agent), pull the applicable backlog in priority order and work non-conflicting items instead of stalling. Use whenever blocked on an async wait with no substantive output to produce.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "idle-backlog",
+      "dcterms:source": "cat-harness/work-plan/skills/work-plan/idle-backlog.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/incremental-render",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "incremental-render",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Rendering only what changed — seeding a build from a previous render, the two edges that decide what must re-run, why a step declares GRAPH TYPOLOGIES rather than paths, and the rule that could-not-determine always re-renders rather than serving a stale page.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "incremental-render",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/incremental-render.md",
       "skos:note": "candidate"
     },
     {
@@ -1624,6 +2410,94 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/integration-audit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "integration-audit",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Sidecar-invalidation utility for the integration-watcher pipeline. Adds mechanical QA fields (script-reviewer entries) to per-block `.qa.json` sidecars and marks the existing entries stale so the next `qa-sweep` re-evaluates them. Use when a checker bug is fixed in a QA checker module (downstream \"fresh\" entries are now incorrect) or when a registry update adds a criterion the block hasn't been audited under.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "integration-audit",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/integration-audit.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/integration-backlog",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "integration-backlog",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Dispatcher for the `/integration-backlog <axes>` slash command. Works the backlog identified by the integration watchers (proof, canonical, compute, detangler, one-voice, …) by clustering the open findings into review-sized batches (≤ 49 files per PR — the reviewer-bot limit), proposing each batch to the author via structured AskUserQuestion calls, running `/prepare-merge` on each, resolving review comments (auto if mechanical, structured AskUserQuestion if architectural), then merging — and repeating until the axis is exhausted or the author signals stop. Sister command to `/integration-watch`: the watcher MONITORS for new events; this skill WORKS the backlog the watcher already catalogued.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "integration-backlog",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/integration-backlog.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/integration-watch",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "integration-watch",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Dispatcher for the `/integration-watch` slash command. Routes to one or more of the concrete integration watchers / audits (canonical, one-voice, consolidation, bibliography, devils-advocate, and those a content type's layer adds, …). With no argument, lists the available watchers and asks the user which to invoke. With arguments, dispatches the named watchers in parallel (each gets its own Monitor, queue, ledger, and PR-subscription set).",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "integration-watch",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/integration-watch.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/integration-watcher",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "integration-watcher",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Abstract parent skill for domain-specific **integration watchers**. Encodes the shared mechanics — Monitor on `origin/main`, PR subscriptions, per-event QA dispatch, queue + ledger, idle backlog sweep, idle author-ask dispatcher, watch-PRs-you-prepare protocol, voice-pass on PR diff, witness-drift CI recovery, billing-quick-fail flake handling — that every concrete watcher inherits. Children fill nine domain-specific slots; everything else is shared here.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "integration-watcher",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/integration-watcher.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/interaction-modality",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -1643,6 +2517,28 @@
       ],
       "skos:notation": "interaction-modality",
       "dcterms:source": "cat-harness/skills/conduct/conduct-core/interaction-modality.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/issue-working",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "issue-working",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Working a tracked issue — announce the branch when you create it rather than when you finish, and re-check the issue for new AND edited comments while you work. Both rules are about the gap between your view of an issue and everyone else's.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "issue-working",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/issue-working.md",
       "skos:note": "candidate"
     },
     {
@@ -1863,6 +2759,50 @@
       ],
       "skos:notation": "kg-viewer",
       "dcterms:source": "cat-harness/skills/ui/ui-core/kg-viewer.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/language-expectations",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "language-expectations",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What code in each language this harness uses must pass before it merges, which linter and formatter judge it, and which of their rules block today and which are reported and ratcheted. Covers TypeScript, Python, Rust, Lean, shell and GitHub workflows, with the data and build formats left to their existing gates. Read it before writing or reviewing code in a language you have not touched here, and when adding a lint rule or gate.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "language-expectations",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/language-expectations.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/lean-cache-manager",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "lean-cache-manager",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The merge manager's Lean sub-lane: own the Lake cache branch and its addon overlays, run direct Lean verification (`lean` against the restored cache, plus `#print axioms`) for threads that have no Lean toolchain, watch the toolchain and Mathlib pins for drift, and keep the cache warm after every merge that touches Lean. Use for \"is the cache current\", \"run lean-direct on this\", \"the restore missed\", \"bump Lean / Mathlib\", \"contribute the oleans\", and whenever a merge request names a `.lean` file.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "lean-cache-manager",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/lean-cache-manager.md",
       "skos:note": "candidate"
     },
     {
@@ -2096,6 +3036,94 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/merge-conflict-patterns",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "merge-conflict-patterns",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Merge the base branch in and resolve, without a person, only the conflicts a DECLARED pattern covers — generated files, generated README regions, QA sidecars — then prove the result with the gate set. Refuses the whole merge when any conflict is authored or undeclared. Use for \"merge main\", \"resolve the conflicts\", \"the PR is conflicted again\", \"auto-resolve\", and when adding a pattern for a new kind of churn. Also governs what a merge steward does with a merge-train member it had to refuse: one deduplicated work item under the PR's own epic, a hand-back to the owning session with a fail condition, one dispatched agent when nobody owns it, one PR comment, and the close.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "merge-conflict-patterns",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/merge-conflict-patterns.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/merge-manager-watcher",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "merge-manager-watcher",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The merge manager agent's watch loop: what wakes it, how often it looks, how it tells whether it is the active merge manager, what it reads each time, which process each reading sends it to (merge train, saturation meta-merge, stalled-agent takeover), and how it keeps the swarm in step with hold and done broadcasts. Use for \"be the merge manager\", \"watch the queue\", \"who merges\", \"the queue is stuck\", and when starting or handing over the merge-steward lane.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "merge-manager-watcher",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/merge-queue",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "merge-queue",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Order the ready PRs and land them as a train: read each PR's live facts, let the reprioritisation table place it, merge the members together, run the gate set on the combination, and on red attribute and eject the culprit rather than reject the train. Every merge goes through `merge:guard`. Use for \"merge the ready PRs\", \"land this PR\", \"what lands next\", \"run a merge train\", \"why was my PR ejected\", \"move this PR up\", and when tuning the train's order or size.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "merge-queue",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/merge-queue.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/merge-to-main",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "merge-to-main",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Merging to `main` is its own step with its own gate: the `merge-to-main` sub-process, which every process that lands work CALLS rather than inlines. Covers the evidence read live on the head (CI per owed job, mergeability, review state, Claude Approvals where the repository runs it), why a repository with no CI is never green, who may authorise a merge and what does NOT count as authorisation (\"fix all issues until green\" does not), how the authorisation is recorded, and the post-merge steps: base green, site republished, downstream re-pins, work item and issue. Use for \"merge it\", \"land this PR\", \"merge the green PRs\", and before any write to a default branch in any repository.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "merge-to-main",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/merge-to-main.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/methodology-adoption",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2115,6 +3143,72 @@
       ],
       "skos:notation": "methodology-adoption",
       "dcterms:source": "cat-harness/skills/process/process-core/methodology-adoption.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/minimal-change",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "minimal-change",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Three rules for any edit to a repository: make the smallest change that does the job and keep the diff minimal; read the repository's code-style files before writing code; and write Markdown without HTML tags. Use before writing a change and again when reviewing its diff.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "minimal-change",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/minimal-change.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/named-query-execution",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "named-query-execution",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "How to execute audited SPARQL 1.1 named queries over partitioned W3C N-Quads dataset distributions across CLI, MCP tools, and WebAssembly browser clients. Enforces graph availability guards to prevent silent partial results, and typed parameter bindings to eliminate SPARQL injection.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "named-query-execution",
+      "dcterms:source": "cat-harness/kg-ops/skills/kg-ops/named-query-execution.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/narrative-asserts-code",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "narrative-asserts-code",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Judge whether the prose side of a declared prose ↔ code pair still says what the code does, when the machine could not settle it. Reads the two mechanical signals first — staleness and resolvable claims — and settles what is left in one of three ways, sending a disagreement with a checker to adjudication. General: the Lean case is a specialisation with its own skill.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "narrative-asserts-code",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/narrative-asserts-code.md",
       "skos:note": "candidate"
     },
     {
@@ -2184,6 +3278,44 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/one-voice-audit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "one-voice-audit",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "one-voice-audit",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/one-voice-audit.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/one-voice-integration-watcher",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "one-voice-integration-watcher",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "One-voice integration watcher — watches origin/main + open active PRs + newly-opened PRs for content-block changes (`.md`, `.ts`, proof files), runs the per-block QA suite covering scholarly voice, AI-slop detection, section/chapter fit, canonical-vs-deprecated notation usage, and domain-boundary placement. Persists every finding to a sibling `<block>.qa.json` audit report (multi-reviewer, per-field SHA staleness). The watcher NEVER stops — when no events arrive it falls back to idle-sweep of the staleness backlog, rebuilding the audit knowledge base that feeds future content reviews. Inherits shared mechanics (Monitor, subscriptions, queue, ledger, idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery, billing-quick-fail flake, sibling-PR comment protocol) from `integration-watcher`.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "one-voice-integration-watcher",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/one-voice-integration-watcher.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/one-voice-style-guide",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2250,6 +3382,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/package-release",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "package-release",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Cut a release of a repository's packages: decide the next version, write the release notes, tag, and create the release — for any repository, the platform or a folio. Publishing the built artefact to a registry is a separate, later step that a person starts.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "package-release",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/package-release.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/path-containment",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2269,6 +3423,72 @@
       ],
       "skos:notation": "path-containment",
       "dcterms:source": "cat-harness/skills/conduct/security/path-containment.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/pdf-inline-viewer",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "pdf-inline-viewer",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Show a published PDF inside a generated page — search, scroll, jump to page, print and download — with the pinned pdf.js viewer the site build installs. Which two Tools do it, the publication-gate rule that decides whether a page may embed a document at all, why the viewer opens only allowlisted hosts, and the three pdf.js behaviours that were measured rather than assumed. Read before putting a PDF on a page, before bumping the pdf.js pin, and when an embedded viewer shows an empty frame.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "pdf-inline-viewer",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/pdf-inline-viewer.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/pending-show",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "pending-show",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Show the current session's pending work — work items list + ledger intent. Read-only.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "pending-show",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/pending-show.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/pickup",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "pickup",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Pick up / continue work on one or more existing open PRs efficiently. Resolves each PR's REAL branch + title + checklist + reviews + CI in one batched pass, classifies CI as billing-vs-real, then dispatches one worktree sub-agent per PR with a filled-in brief, and applies the safe class of review-nit fixes (eval→ast.literal_eval, dead-code/unused-var removal, etc.). Use when the user says \"pick up PR N\", \"continue 1543/1576/1571\", \"work these PRs\", \"address the review on PR N\", or \"take over PR N\".",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "pickup",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/pickup.md",
       "skos:note": "candidate"
     },
     {
@@ -2316,6 +3536,94 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/pr-description",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "pr-description",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Write or update a pull request's description so that someone who has never seen the work can follow it: the problem, why it matters, how it was approached, what constrained it, the solution, how to use it, and what is not done. Read before opening a PR, before rewriting its body, and whenever the PR's scope changes.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "pr-description",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/pr-description.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/prepare-for-handover",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "prepare-for-handover",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Prepare for a handover: commit and push everything you hold, then write a handover report that cites the commits. Use it when told a stall, timeout or container loss is coming (\"you may stall in N minutes\"), before a long or risky step, or whenever a steward or the owner says \"prepare for handover\". It is the producing half; `handover-report` is the format and `stalled-agent-triage` is the reader.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "prepare-for-handover",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/prepare-for-handover.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/prepare-merge",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "prepare-merge",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Take a feature branch to a clean, conflict-free, green, pushed state so it can be merged with no surprises: base merged in, generated files regenerated, the folio's content-type gates run, then pushed. It does NOT merge and does NOT push to the default branch. Use for \"prepare-merge\", \"make it mergeable\", \"ship it\".",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "prepare-merge",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/prepare-merge.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/prepare-merge-auto",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "prepare-merge-auto",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Full prepare-merge → resolve → merge pipeline. Coordinates with sibling PRs, resolves review comments, asks structured questions only when blocked, then hands the merge to the merge-to-main sub-process, which merges only on the owner's authorisation.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "prepare-merge-auto",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/prepare-merge-auto.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/process-state",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2335,6 +3643,28 @@
       ],
       "skos:notation": "process-state",
       "dcterms:source": "cat-harness/skills/process/workflow/process-state.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/production-vs-exploratory-discipline",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "production-vs-exploratory-discipline",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Distinguish PRODUCTION (derived-only, no fits) from EXPLORATORY (empirical-fit probes OK as shape-hints) from NUMEROLOGY (post-hoc fits to known constants). The bright-line guide for which output goes where, the derivation-menu check, and the escalation path for off-menu coefficients, so empirical fits are not promoted into production scripts, \"closed\" status, dashboards or named constants.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "production-vs-exploratory-discipline",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/production-vs-exploratory-discipline.md",
       "skos:note": "candidate"
     },
     {
@@ -2360,6 +3690,88 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/publish-verification",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "publish-verification",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Verify what a publish produced, and alert the publication manager whenever any step after the publish button fails — the verifier set, how to add a verifier, what is in scope, and how the publication manager triages the one alert.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "publish-verification",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/publish-verification.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/qa-report-signing",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "qa-report-signing",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "qa-report-signing",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/qa-report-signing.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/qa-reports",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "qa-reports",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Where a QA result lives now. Derived verdicts go to the orphan `qa-reports` branch, keyed by commit, written by the CI job `qa-publish`. Judgements stay on main in the `attestations` graph. Gates compute and judge against a stored baseline, and a missing one is unknown. Read before you regenerate, commit, resolve, cite or delete anything under `test/results/` or `test/attestations/`.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "qa-reports",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/qa-reports.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/qa-witness",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "qa-witness",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The QA projections written to `test/results/witnesses/` and stored on the `qa-reports` branch — what a `qa-witness/v1` document says, which three families produce one, how to read a verdict and the witness behind it, and why \"could not determine\" is a third state everywhere in them.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "qa-witness",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/qa-witness.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/raci",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2382,6 +3794,22 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/readability-editing",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "readability-editing",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "readability-editing",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/readability-editing.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/readme-sections",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2401,6 +3829,94 @@
       ],
       "skos:notation": "readme-sections",
       "dcterms:source": "cat-harness/skills/ui/ui-core/readme-sections.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/ref-stewardship",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "ref-stewardship",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Steward a WATCHED REF — a long-lived branch many processes write and one consumer serialises. Covers what makes a ref need a steward at all, why a coalescing window is a different object from a hold, the four durable fields a window needs so a handover cannot double-push, and the rule that a steward stores decisions and reads facts live. Use for \"gh-pages is cancelling its own deployments\", \"two sessions pushed the same store branch\", \"who owns writes to this branch\", \"coalesce these pushes\", and before giving any ref a concurrency policy.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "ref-stewardship",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/ref-stewardship.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/related-work-coordination",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "related-work-coordination",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Before new work takes shape, find the work it touches. Search work items, issues and open PRs for relevance; categorize and summarize every hit; then ask the user whether and how to coordinate. Judgement decides the categories and the recommendation, and the user decides the coordination. Called by CRDM when a requirement is initiated or updated in chat, and by methodology adoption. Process: processes/process/related-work.bpmn.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "related-work-coordination",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/related-work-coordination.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/release-epic-planning",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "release-epic-planning",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Plan and track releases using work item epics. Covers epic creation, story/task decomposition, release readiness tracking, and the relationship between epics and GitHub milestones. Applies to code releases, paper publications, and project milestones.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "release-epic-planning",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/release-epic-planning.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/release-lifecycle",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "release-lifecycle",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Governs the release lifecycle: semver policy, draft/named releases, changelogs, release gating, and the relationship between feature branches, PRs, work items, and releases. Applies to code releases, paper publications, and project milestones. Complements package-release (which handles the mechanics of cutting a release) with the process and policy layer.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "release-lifecycle",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/release-lifecycle.md",
       "skos:note": "candidate"
     },
     {
@@ -2486,6 +4002,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/rendered-impact",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "rendered-impact",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The list of rendered files a Change Set alters, and how a reviewer approves against it. Each renderer maps the input files a change touched to the rendered files of its site through its dependency cone, before any build; a build diff then confirms the prediction. Use when opening or reviewing a Change Set PR, when asked \"which pages does this change\", when a prediction and a build disagree, or when adding a renderer.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "rendered-impact",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/rendered-impact.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/rendered-verification",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2505,6 +4043,28 @@
       ],
       "skos:notation": "rendered-verification",
       "dcterms:source": "cat-harness/skills/ui/ui-core/rendered-verification.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/repo-cache-manager",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "repo-cache-manager",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The merge manager's sub-lane for every repository cache other than Lean: LaTeX/PDF build caches, FHIR AST branches, generated-artefact and render caches, CI step caches. Says what it owns, how it finds each cache, when it refreshes one after a merge, how it reads drift in a cache's inputs, and what it watches for the merge manager. Use for \"the PDF cache is stale\", \"the build restored nothing\", \"who refreshes this cache\", and when adding a new cache to a folio.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "repo-cache-manager",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/repo-cache-manager.md",
       "skos:note": "candidate"
     },
     {
@@ -2549,6 +4109,28 @@
       ],
       "skos:notation": "report-substance",
       "dcterms:source": "cat-harness/skills/conduct/conduct-core/report-substance.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/research-manager",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "research-manager",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Run research as a managed portfolio of alternatives: when a goal has more than one way forward, put every alternative on a research-path card with its cost, risk and commitment and one recommended, prioritise which to pursue, dispatch a sibling research thread (or agent) per chosen path with a work item of its own, record the rejected paths, prod stalled children, and report usage-limit pauses instead of prodding them. Use for \"pursue the alternatives\", \"which route should we try\", \"dispatch research agents\", \"research manager\", and whenever a thread ends with more than one possible next direction.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "research-manager",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/research-manager.md",
       "skos:note": "candidate"
     },
     {
@@ -2640,6 +4222,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/saturation-meta-merge",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "saturation-meta-merge",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "When the CI runners have been full for a long time, drain a repository's ready PRs in one step: hold the swarm, cancel the queued PR runs, stack every admitted PR onto one meta-merge branch with merge commits, and land that branch on `main` without waiting for CI, on the owner's card that names each PR. Then re-run main's checks and report. Use for \"runners are full\", \"cancel everything and merge what's ready\", \"meta-merge\", \"consolidate the queue\", and when the queue has not moved for an hour or more.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "saturation-meta-merge",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/saturation-meta-merge.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/schema-management",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2675,6 +4279,28 @@
       ],
       "skos:notation": "scientific-accuracy",
       "dcterms:source": "cat-harness/skills/authoring/authoring-core/scientific-accuracy.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/secrets",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "secrets",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Adding, rotating and revoking the credentials the harness's automation needs, one mechanism at a time, with the exact GitHub UI path for each step. Every step that touches a value is a person's; an agent drafts the steps, checks names and expiry dates, and records what was done. Leads with the GitHub App on a personal account, the recommended mechanism.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "secrets",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/secrets.md",
       "skos:note": "candidate"
     },
     {
@@ -2738,6 +4364,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/session-intent",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "session-intent",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Session-start intent declaration + session-end results recording, against the work plan's goals (milestone work items) and their open work items. Enforces the durable-handoff discipline so any agent can pick up another's thread.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "session-intent",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/session-intent.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/session-state-machine",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2757,6 +4405,28 @@
       ],
       "skos:notation": "session-state-machine",
       "dcterms:source": "cat-harness/skills/process/workflow/session-state-machine.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/signing",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "signing",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What any signature in the harness must answer, whatever it covers: who signs, what bytes are signed, which signature suites are accepted and who decides that, where the key is kept, which route signs (API or person, by reach), and what a verifier must check and record. Suites are named by the identifiers the standards already define. Signing is done by the parties' own systems; the harness verifies. Read before you add a signature slot, a trust anchor, a verifier, or a process that signs anything.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "signing",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/signing.md",
       "skos:note": "candidate"
     },
     {
@@ -2848,6 +4518,50 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/spec-kit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "spec-kit",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Spec-driven development, adopted whole: define what and why before deciding how, and do not develop before a spec exists. Carries what this platform adopts and — separately, with reasons — what it refuses.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "spec-kit",
+      "dcterms:source": "cat-harness/sdlc/skills/spec-kit/spec-kit.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/spec-template",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "spec-template",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The single declared template artefact for platform feature specifications, adopted from github/spec-kit. Mandatory sections and required fields are machine-readable here for automated validation.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "spec-template",
+      "dcterms:source": "cat-harness/sdlc/skills/spec-kit/spec-template.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/specification-compiled-agents",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2870,6 +4584,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/specification-management",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "specification-management",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Governs the lifecycle, syntax, and traceability of specifications and requirements across the harness. Connects spec-kit and CRDM tracks to the 6-part bootstrap Requirement definition, enforces EARS and ISO 29148 statement quality, and defines how requirements project to open standards (ReqIF, OSLC-RM) while keeping bootstrap strictly decoupled.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "specification-management",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/specification-management.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/staging-review",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -2889,6 +4625,28 @@
       ],
       "skos:notation": "staging-review",
       "dcterms:source": "cat-harness/skills/ui/ui-core/staging-review.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/stalled-agent-triage",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "stalled-agent-triage",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Triage incoming work from stalled agents AND govern returning-agent re-entry after another session advanced the repository. Enforces Bidirectional Relay Continuity: write-ahead epic checkpointing at dispatch time paired with the five-step non-destructive takeover and re-entry reconciliation (remote commit and work items delta, epic Live Relay Snapshot, four-way open/draft PR classification, non-destructive worktree/overlay/donor-cache inspection with `claude/salvage-*` rescue instead of `git reset --hard`, and lease-table plus Merge Steward queue resumption). Use when a session or swarm has stalled, timed out, hit a quota cap, or lost its container, when the owner says \"pick up what X was doing\", or whenever an agent returns on its next turn after another agent advanced `main`, PRs, or `beans`.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "stalled-agent-triage",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/stalled-agent-triage.md",
       "skos:note": "candidate"
     },
     {
@@ -2933,6 +4691,50 @@
       ],
       "skos:notation": "surprise-to-corpus",
       "dcterms:source": "cat-harness/skills/kg/kg-core/surprise-to-corpus.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/swarm-management",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "swarm-management",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Decide whether to run parallel agents at all, and if so how many, at which model level, against which decomposition. Read BEFORE dispatching more than one background agent — a swarm spends the author's tokens and the decision is theirs.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "swarm-management",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/swarm-management.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/swarm-monitor",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "swarm-monitor",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Supervises any active multi-agent swarm bound to a parent Swarm Work Item (`epic` or `milestone` in `beans`) on event-driven wakeups and a 2-to-4-minute fallback timer: maintains measurable exit criteria (`EC-1..EC-k`), structured child queues (`completed`, `active`, `queued`, `idle-backlog`), and a live Cold-Start Handover Runbook pushed to `cat/cat-harness/beans` on every routine check-in; checks CPU, disk, and compressed/swap memory headroom; keeps compute-bound workers productive on non-heavy `idle-backlog` work; hands verified pull requests to the merge steward; and publishes standardized two-table human status reports (`on-demand` or `periodic`) free of internal session shorthands.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "swarm-monitor",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/swarm-monitor.md",
       "skos:note": "candidate"
     },
     {
@@ -3062,6 +4864,66 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/test-data-sets",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "test-data-sets",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Curating fixed (committed, cited, SME-reviewed) and generated (template + params + seed recipe, never stored materialised) test data sets in separately declared graph directories, with per-content-type specialisation as a called subprocess and attributable SME review of decision support and indicator definitions.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "test-data-sets",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/test-data-sets.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/test-engineer",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "test-engineer",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "test-engineer",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/test-engineer.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/test-plan-execution",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "test-plan-execution",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Run a `test-plan/v1` against a system under test and take it to a certification decision — the five lanes of `test-plan-execution.bpmn` (requester, tester, untainted checker, certifier, attestation service), how the test data is bound, what the run and the report must record, the facts the certification table reads, and the kg-audit criteria that judge a run afterwards. Read before executing a plan, re-executing a sample, or certifying a result.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "test-plan-execution",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/test-plan-execution.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/theme-art-intake",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -3081,6 +4943,94 @@
       ],
       "skos:notation": "theme-art-intake",
       "dcterms:source": "cat-harness/skills/ui/theming/theme-art-intake.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/theme-artefacts",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "theme-artefacts",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The per-surface SPECIALISATION layer — sticky, landing board, docs background, navbar avatar. Only what DIFFERS lives here; the general rule lives in its stage. Read this last, after the stage that owns your question.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "theme-artefacts",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/theme-artefacts.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/theme-contrast",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "theme-contrast",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Why every scrim is measured over PURE BLACK rather than over the art actually in use, what the AAA floor is, and why the high-contrast pair declares no backdrop at all. The CONSUMER stage that says what the ink must survive.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "theme-contrast",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/theme-contrast.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/theme-declaration",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "theme-declaration",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What a theme IS as data — the palette, the three required layouts, and the per-image regions (`textRegion`, `avatarRegion`). The PRODUCER stage: this is where a number is written down, and the rule is that geometry over art is declared rather than derived, because no amount of arithmetic on an aspect ratio can see where a picture is quiet.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "theme-declaration",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/theme-declaration.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/theme-generation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "theme-generation",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Turning a declared theme into CSS — `bun run cat themes:css` — and the single consumer-side failure this stage exists to stop: a theme with no CSS rule falls back to an opaque surface and paints over its own art.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "theme-generation",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/theme-generation.md",
       "skos:note": "candidate"
     },
     {
@@ -3125,6 +5075,28 @@
       ],
       "skos:notation": "theming",
       "dcterms:source": "cat-harness/skills/ui/theming/theming.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/todo-manager",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "todo-manager",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Maintain and display work-in-progress task lists using the `beans` CLI issue tracker. Track implementation progress, open tasks, missing artifacts, and blocked items across a session.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "todo-manager",
+      "dcterms:source": "cat-harness/work-plan/skills/work-plan/todo-manager.md",
       "skos:note": "candidate"
     },
     {
@@ -3257,6 +5229,50 @@
       ],
       "skos:notation": "translation-refresh",
       "dcterms:source": "cat-harness/library/skills/library-core/translation-refresh.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/turn-reporting",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "turn-reporting",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Say which work item you are on, every turn — the opening and closing report formats, the rules that make a report worth reading (two sentences and a link per work item, every mention), and the STRICT rule that the \"next\" line is a question and must carry its own context.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "turn-reporting",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/turn-reporting.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/two-phase-move",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "two-phase-move",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Move a path that other layers link to without making the order of their re-pins matter: the moving layer declares the move and keeps answering at the old path for a window, the dependent layers switch in any order, and the old path goes once nothing links to it. Use before moving or renaming a directory another layer links into.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "two-phase-move",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/two-phase-move.md",
       "skos:note": "candidate"
     },
     {
@@ -3480,6 +5496,50 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/visual-diff",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "visual-diff",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Pictures of a changed figure, diagram or table, before and after, and how much of it changed. Says when to use it, what the percentage means and must NOT be read as, what a missing picture means, and how the staging job and the review process call it. Use when a reviewer asks \"what does this figure look like now\", when a table's markup diff is unreadable, or when a staging preview's pictures are missing.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "visual-diff",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/visual-diff.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/visualizer-loading",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "visualizer-loading",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The general strategy for a complex visualizer: the generated page carries identity, layout and a pointer, and its bulky or repeated content is fetched from the Knowledge Graph in the browser rather than baked into every page. What must stay server-side, how to fetch, how to stay equivalent to the render being replaced, and how to verify a page whose content is not in its HTML. Read before generating any page that shows a KG node's data at length: an IG artefact view, a graph viewer, a schema or sidecar view.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "visualizer-loading",
+      "dcterms:source": "cat-harness/platform-ui/skills/platform-ui/visualizer-loading.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/vocabulary-authority",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -3499,6 +5559,28 @@
       ],
       "skos:notation": "vocabulary-authority",
       "dcterms:source": "cat-harness/skills/kg/kg-core/vocabulary-authority.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/voice-authoring-guidance",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "voice-authoring-guidance",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Load the active voices' rules BEFORE writing, so a block is drafted in the register it will be reviewed against. The authoring half of the voice overlay; `voice-overlay-review` is the half that runs after.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "voice-authoring-guidance",
+      "dcterms:source": "cat-harness/editorial/skills/editorial-audits/voice-authoring-guidance.md",
       "skos:note": "candidate"
     },
     {
@@ -3546,6 +5628,28 @@
       "skos:note": "candidate"
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/watch",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "watch",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Background-watch a branch (default origin/main) or a GitHub PR for new activity while you work, and on every event report whether to integrate / whether it conflicts with the current branch / whether it lets you simplify exposition / proofs / computations",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "watch",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/watch.md",
+      "skos:note": "candidate"
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/web-apps",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -3565,6 +5669,22 @@
       ],
       "skos:notation": "web-apps",
       "dcterms:source": "cat-harness/skills/ui/ui-core/web-apps.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/where-a-proposal-goes",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "where-a-proposal-goes",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "where-a-proposal-goes",
+      "dcterms:source": "cat-harness/sdlc/skills/sdlc-core/where-a-proposal-goes.md",
       "skos:note": "candidate"
     },
     {
@@ -3653,6 +5773,72 @@
       ],
       "skos:notation": "work-context",
       "dcterms:source": "cat-harness/skills/conduct/conduct-core/work-context.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/work-plan-restructure",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "work-plan-restructure",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Reorganise a work plan that has outgrown one-bean-at-a-time repair — session logs typed as epics, duplicate families, generated template work items, stale claims, unparented work — through a reviewed PLAN rather than in bulk. The taxonomy is stated as data, a dry-run plan lists one row per work item (action, new parent, new status, evidence, note) with its before-state so the plan is its own inverse, the owner approves it by class or by row, and the apply is batched and reversible. Scrap, never delete. Read before changing the parent, type or status of more than a handful of work items at once.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "work-plan-restructure",
+      "dcterms:source": "cat-harness/work-plan/skills/work-plan/work-plan-restructure.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/work-plan-store",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "work-plan-store",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The contract the work plan (work items) keeps as a data store, as operations any Tool must provide: get, list, create, update with ifMatch, note, history, and where a work item is in its processes. Give back a work item exactly as written, keep ids unique and links whole, keep status and type to their closed lists, lose nothing to concurrent writers, and answer a work item's history. A mechanical Actor plays this Role through whichever Tool the deployment names.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "work-plan-store",
+      "dcterms:source": "cat-harness/work-plan/skills/work-plan/work-plan-store.md",
+      "skos:note": "candidate"
+    },
+    {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills/work-plan-store-git-branch",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://litlfred.github.io/cat-harness/v0/ns/glossary/kg-skills"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "work-plan-store-git-branch",
+          "@language": "en"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "How the git state branch Tool performs the work-plan store's operations: the branch per graph, the mount at beans/, which command does get, list, create, update, note, history and positions, and how it keeps the race guarantee by fetching, rebuilding on the tip and pushing, never forcing. Read this only when the deployment's work-plan Tool is the git branch.",
+          "@language": "en"
+        }
+      ],
+      "skos:notation": "work-plan-store-git-branch",
+      "dcterms:source": "cat-harness/work-plan/skills/work-plan/work-plan-store-git-branch.md",
       "skos:note": "candidate"
     },
     {

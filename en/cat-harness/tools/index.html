@@ -285,10 +285,10 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>218</b><span>Tool nodes</span></a>
-<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>101</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>189</b><span>invoked as a shell command</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>27</b><span>reachable over MCP</span></a>
+<a class="tg-stat" href="#every-tool"><b>273</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>128</b><span>skills satisfied</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>237</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>34</b><span>reachable over MCP</span></a>
 </div>
 
 <h2 id="by-instance">
@@ -316,7 +316,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
     </tr>
     <tr>
       <td><a href="cat-harness/">cat-harness</a></td>
-      <td>155</td>
+      <td>209</td>
     </tr>
     <tr>
       <td><a href="cat-harness-tools/">cat-harness-tools</a></td>
@@ -324,7 +324,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
     </tr>
     <tr>
       <td><a href="folio-assistant-core/">folio-assistant-core</a></td>
-      <td>32</td>
+      <td>33</td>
     </tr>
   </tbody>
 </table></div>
@@ -349,19 +349,19 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>189</td>
+      <td>237</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span></td>
-      <td>28</td>
+      <td>39</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
-      <td>27</td>
+      <td>34</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-manual" data-surface="manual">manual</span></td>
-      <td>8</td>
+      <td>10</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="container">container</span></td>
@@ -380,11 +380,11 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>204</td>
+      <td>230</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cli</code></td>
-      <td>12</td>
+      <td>40</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">service</code></td>
@@ -392,7 +392,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">container</code></td>
-      <td>1</td>
+      <td>2</td>
     </tr>
   </tbody>
 </table></div>
@@ -405,7 +405,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>101</strong> skills named across <strong>218</strong> tools resolve to a
+<p>Yes — all <strong>128</strong> skills named across <strong>273</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -417,7 +417,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (9)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (189)</button><span><span id="tg-shown">218</span> of 218 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (10)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (39)</button><button type="button" aria-pressed="false" data-surface="manual">manual (10)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (34)</button><button type="button" aria-pressed="false" data-surface="shell">cli (237)</button><span><span id="tg-shown">273</span> of 273 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -525,6 +525,38 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">site-presentation-assets</code></td>
       <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="bean-claim-check"></a><a href="cat-harness/bean-claim-check/"><code class="language-plaintext highlighter-rouge">bean-claim-check</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/bean-claim-check.jsonld">JSON-LD</a><br />Check a bean is free, then claim it on every copy</td>
+      <td>For one bean: fetch every bean copy, read the last three commits on its file, skip it if another agent committed within the window or its last note is a claim, look for an open PR naming it in every listed repository, and only then set it in-progress with a dated claim note as a plain commit on every copy. A rejected push is fetched, rebased and re-checked, never forced.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code></td>
+      <td>10 in / 2 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="bean-query"></a><a href="cat-harness/bean-query/"><code class="language-plaintext highlighter-rouge">bean-query</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/bean-query.jsonld">JSON-LD</a><br />Query the beans knowledge graph</td>
+      <td>Query the beans knowledge graph using named graph analytics or arbitrary SPARQL 1.1.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code><br /><code class="language-plaintext highlighter-rouge">todo-manager</code></td>
+      <td>3 in / 2 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="beans-cli"></a><a href="cat-harness/beans-cli/"><code class="language-plaintext highlighter-rouge">beans-cli</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/beans-cli.jsonld">JSON-LD</a><br />beans CLI</td>
+      <td>Read and write the work plan with the <code class="language-plaintext highlighter-rouge">beans</code> binary. The normal mechanism when it is installed.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code><br /><code class="language-plaintext highlighter-rouge">continual-progress</code><br /><code class="language-plaintext highlighter-rouge">idle-backlog</code><br /><code class="language-plaintext highlighter-rouge">pending-show</code><br /><code class="language-plaintext highlighter-rouge">session-intent</code><br /><code class="language-plaintext highlighter-rouge">todo-manager</code></td>
+      <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="beans-manual"></a><a href="cat-harness/beans-manual/"><code class="language-plaintext highlighter-rouge">beans-manual</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/beans-manual.jsonld">JSON-LD</a><br />beans, by hand</td>
+      <td>Read and write the same work plan without the CLI — <code class="language-plaintext highlighter-rouge">scripts/beans-fallback.ts</code>, or editing a bean’s front matter directly. Equal standing to the CLI, not a degraded mode.</td>
+      <td><span class="tg-tag tg-manual" data-surface="manual">manual</span> <span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code><br /><code class="language-plaintext highlighter-rouge">continual-progress</code><br /><code class="language-plaintext highlighter-rouge">idle-backlog</code><br /><code class="language-plaintext highlighter-rouge">pending-show</code><br /><code class="language-plaintext highlighter-rouge">session-intent</code><br /><code class="language-plaintext highlighter-rouge">todo-manager</code></td>
+      <td>3 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
@@ -640,10 +672,26 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="ci-agent-review"></a><a href="cat-harness/ci-agent-review/"><code class="language-plaintext highlighter-rouge">ci-agent-review</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-agent-review.jsonld">JSON-LD</a><br />Run the agent review</td>
+      <td>Dispatch the index’s <code class="language-plaintext highlighter-rouge">agent-review.yml</code>: have every configured LLM review a commit on main and file one summary issue. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">adversarial-code-review</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="ci-bootstrap-pages"></a><a href="cat-harness/ci-bootstrap-pages/"><code class="language-plaintext highlighter-rouge">ci-bootstrap-pages</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-bootstrap-pages.jsonld">JSON-LD</a><br />Publish bootstrap-tools’ site</td>
       <td>Dispatch bootstrap-tools’ <code class="language-plaintext highlighter-rouge">pages.yml</code>: stage the README site and graph with <code class="language-plaintext highlighter-rouge">scripts/site.ts</code> and commit them onto <code class="language-plaintext highlighter-rouge">gh-pages</code>. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">kg-to-portal</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ci-code-quality-gates"></a><a href="cat-harness/ci-code-quality-gates/"><code class="language-plaintext highlighter-rouge">ci-code-quality-gates</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-code-quality-gates.jsonld">JSON-LD</a><br />Run the platform index’s code-quality gates</td>
+      <td>Dispatch the index’s <code class="language-plaintext highlighter-rouge">code-quality-gates.yml</code>: every gate over the whole mounted index, its cone, bundle cache and judge. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code><br /><code class="language-plaintext highlighter-rouge">qa-reports</code></td>
       <td>2 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
@@ -656,6 +704,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="ci-feature-staging"></a><a href="cat-harness/ci-feature-staging/"><code class="language-plaintext highlighter-rouge">ci-feature-staging</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-feature-staging.jsonld">JSON-LD</a><br />Build and publish a branch preview</td>
+      <td>Dispatch the index’s <code class="language-plaintext highlighter-rouge">feature-staging.yml</code>: build a branch’s site and publish it at <code class="language-plaintext highlighter-rouge">branches/&lt;branch&gt;/</code> on gh-pages. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">feature-staging</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="ci-health"></a><a href="cat-harness/ci-health/"><code class="language-plaintext highlighter-rouge">ci-health</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-health.jsonld">JSON-LD</a><br />Is CI passing on the default branch?</td>
       <td>Report each workflow’s state on the default branch, which a checkout cannot see: a red workflow looks exactly like a green one from in here. One API call over the recent run history, not one request per workflow, so it stays inside the unauthenticated 60/hr limit and stays usable at session start.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
@@ -664,10 +720,42 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="ci-merge-main"></a><a href="cat-harness/ci-merge-main/"><code class="language-plaintext highlighter-rouge">ci-merge-main</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-merge-main.jsonld">JSON-LD</a><br />Merge main into opted-in PRs</td>
+      <td>Dispatch the index’s <code class="language-plaintext highlighter-rouge">merge-main.yml</code>: merge <code class="language-plaintext highlighter-rouge">main</code> into each opted-in PR branch when it moves, and comment where it cannot. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">prepare-merge</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ci-merge-train"></a><a href="cat-harness/ci-merge-train/"><code class="language-plaintext highlighter-rouge">ci-merge-train</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-merge-train.jsonld">JSON-LD</a><br />Run the merge train</td>
+      <td>Dispatch the index’s <code class="language-plaintext highlighter-rouge">merge-train.yml</code>: take the queued PRs through the merge train. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">merge-queue</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="ci-post-merge-regen"></a><a href="cat-harness/ci-post-merge-regen/"><code class="language-plaintext highlighter-rouge">ci-post-merge-regen</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-post-merge-regen.jsonld">JSON-LD</a><br />Regenerate derived files after a merge</td>
       <td>Dispatch <code class="language-plaintext highlighter-rouge">post-merge-regen.yml</code> (a layer’s caller of <code class="language-plaintext highlighter-rouge">layer-post-merge-regen.yml</code>, or the index’s own): regenerate every derived file from its source on main and open the regeneration PR. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">docs-generation</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ci-pr-checks"></a><a href="cat-harness/ci-pr-checks/"><code class="language-plaintext highlighter-rouge">ci-pr-checks</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-pr-checks.jsonld">JSON-LD</a><br />Run a layer’s PR checks</td>
+      <td>Dispatch the layer’s <code class="language-plaintext highlighter-rouge">harness-pr-checks.yml</code>, which calls the tools layer’s reusable <code class="language-plaintext highlighter-rouge">layer-pr-checks.yml</code> (mount the pinned layers, run every gate of the layer’s dependency harness, compare head against base) and, on main, <code class="language-plaintext highlighter-rouge">layer-main-qa.yml</code>. On a PR without <code class="language-plaintext highlighter-rouge">release</code> / <code class="language-plaintext highlighter-rouge">ready-to-merge</code> it runs the fast tier, which is ADVISORY (owner, card 2026-11-18): no job concludes <code class="language-plaintext highlighter-rouge">failure</code>, and the verdict (<code class="language-plaintext highlighter-rouge">fast-verdict</code>, green or RED) is in the summary and warnings; the full tier fails hard, and merge-guard <code class="language-plaintext highlighter-rouge">--full-tier</code> still refuses a head whose full tier is not green. The workflow is the Tool: its helper scripts (run-gates, compare-gates, main-verdict, …) are its steps. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">cache-first-ci</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ci-pr-tests"></a><a href="cat-harness/ci-pr-tests/"><code class="language-plaintext highlighter-rouge">ci-pr-tests</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-pr-tests.jsonld">JSON-LD</a><br />Run the tools layer’s own test suite</td>
+      <td>Dispatch the tools layer’s <code class="language-plaintext highlighter-rouge">pr-tests.yml</code>: the unit and standalone tests, sharded, with the failures compared against main’s. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">test-engineer</code></td>
       <td>2 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
@@ -684,6 +772,38 @@ tool advertising a capability the graph cannot locate.</p>
       <td>Dispatch the layer’s <code class="language-plaintext highlighter-rouge">publish-subgraph-index.yml</code>, which calls <code class="language-plaintext highlighter-rouge">layer-publish-subgraph-index.yml</code> to package and publish the layer’s sub-graph index. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">npm-kg-distribution</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ci-repin-train"></a><a href="cat-harness/ci-repin-train/"><code class="language-plaintext highlighter-rouge">ci-repin-train</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-repin-train.jsonld">JSON-LD</a><br />Run the re-pin train</td>
+      <td>Dispatch the index’s <code class="language-plaintext highlighter-rouge">repin-train.yml</code>: write the standing-consent layer pins and the lock once, and open or refresh the re-pin train PR. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">upstream-version-adoption</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ci-staging-publish"></a><a href="cat-harness/ci-staging-publish/"><code class="language-plaintext highlighter-rouge">ci-staging-publish</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-staging-publish.jsonld">JSON-LD</a><br />Publish staged previews</td>
+      <td>Dispatch the index’s <code class="language-plaintext highlighter-rouge">staging-publish.yml</code>: push the previews staged by feature-staging runs to gh-pages. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">ref-stewardship</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ci-standing-repin"></a><a href="cat-harness/ci-standing-repin/"><code class="language-plaintext highlighter-rouge">ci-standing-repin</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-standing-repin.jsonld">JSON-LD</a><br />Run a layer’s standing re-pin</td>
+      <td>Dispatch a layer’s <code class="language-plaintext highlighter-rouge">standing-repin.yml</code>: move the pins that carry a standing consent to their newest <code class="language-plaintext highlighter-rouge">main</code>, open or update ONE repin PR and label it <code class="language-plaintext highlighter-rouge">needs-repin</code> for the merge manager, creating that label first in a repository that has none (owner, card 2026-11-18); it never merges. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">remote-mount</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ci-sweeps"></a><a href="cat-harness/ci-sweeps/"><code class="language-plaintext highlighter-rouge">ci-sweeps</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/ci-sweeps.jsonld">JSON-LD</a><br />Run the 15-minute sweeps</td>
+      <td>Dispatch the index’s <code class="language-plaintext highlighter-rouge">sweeps.yml</code>: ask each sweep (staging publish, preview verify, re-pin train verdict, cache report) whether there is work, and start the workflow concerned only when there is. Started with the standard GitHub CLI; the run is watched with <code class="language-plaintext highlighter-rouge">gh run watch</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">publish-verification</code></td>
       <td>2 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
@@ -792,6 +912,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="drain-queue"></a><a href="cat-harness/drain-queue/"><code class="language-plaintext highlighter-rouge">drain-queue</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/drain-queue.jsonld">JSON-LD</a><br />Build a bean drain queue</td>
+      <td>Read every bean copy, keep the drainable open beans (task, bug, feature in todo or in-progress, not blocked, not owner-held), group them by the owner already working in that area, mark the ones another agent touched within the window as skip, and list everything left out with its reason and every bean whose copies disagree. The newest updated_at wins where copies disagree.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code><br /><code class="language-plaintext highlighter-rouge">idle-backlog</code></td>
+      <td>5 in / 2 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="dublin-core-render"></a><a href="folio-assistant-core/dublin-core-render/"><code class="language-plaintext highlighter-rouge">dublin-core-render</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/dublin-core-render.jsonld">JSON-LD</a><br />Dublin Core renderings</td>
       <td>Render every <code class="language-plaintext highlighter-rouge">folio-dublin-core/v1</code> record a catalogue item names as Dublin Core XML (qualified DC, per DCMI’s XML guidelines) and as JSON-LD bound to DCMI Metadata Terms. Both are written into the instance’s published root (<code class="language-plaintext highlighter-rouge">&lt;instanceRoot&gt;/dublin-core/&lt;stem&gt;.dc.xml</code> and <code class="language-plaintext highlighter-rouge">.dc.jsonld</code>), so the site mount publishes them beside the item pages. Deterministic. <code class="language-plaintext highlighter-rouge">--check</code> fails on a missing, stale or orphaned rendering. Governed by the <code class="language-plaintext highlighter-rouge">dublin-core-renderings</code> skill.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
@@ -837,6 +965,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">review-heatmap</code></td>
       <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="folio-block-screenshots"></a><a href="folio-assistant-core/folio-block-screenshots/"><code class="language-plaintext highlighter-rouge">folio-block-screenshots</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/folio-block-screenshots.jsonld">JSON-LD</a><br />Folio block screenshots</td>
+      <td>Picture each changed figure, diagram, table, equation or simulator block on the published main site and on a staging build, and compare the two pictures pixel by pixel in Chromium’s canvas. Writes <code class="language-plaintext highlighter-rouge">visual-diff.json</code> (<code class="language-plaintext highlighter-rouge">folio-visual-diff/v1</code>: per block, the share of pixels changed beyond anti-aliasing, and the before, after and diff pictures) and <code class="language-plaintext highlighter-rouge">visual/*.png</code>, which the review page’s visual renderer shows. A side that cannot be pictured (page or anchor missing) is recorded as missing, never drawn blank. Drives Chromium through Playwright.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">visual-diff</code></td>
+      <td>5 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
@@ -896,6 +1032,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="gates-merged"></a><a href="cat-harness/gates-merged/"><code class="language-plaintext highlighter-rouge">gates-merged</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/gates-merged.jsonld">JSON-LD</a><br />Gates on the merged tree</td>
+      <td>Build this branch merged with the current base in a throwaway worktree and run the full <code class="language-plaintext highlighter-rouge">bun run cat gates</code> there — the state a merge will actually produce, which neither the branch’s CI nor the base’s CI evaluates. Exit 0 passes, 1 conflicts or fails, 2 could not determine (never read as clean). The working copy is never touched.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">prepare-merge</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="get-graph-stats"></a><a href="cat-harness/get-graph-stats/"><code class="language-plaintext highlighter-rouge">get-graph-stats</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/get-graph-stats.jsonld">JSON-LD</a><br />Content graph counts</td>
       <td>Node and edge counts for the content graph by provenance and kind, and whether each root exists. Tells ‘nothing matched’ from ‘that population has not been built’.</td>
       <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
@@ -924,6 +1068,126 @@ tool advertising a capability the graph cannot locate.</p>
       <td>GitHub as a Tool: the forge that carries an adjudication as an issue, runs the workflow that records it on Actions, and holds the record as a pull request for a maintainer to merge. One forge among possible others; the process names the skill, never GitHub.</td>
       <td><span class="tg-tag tg-manual" data-surface="manual">manual</span> <span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">translation-adjudication</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="github-branches"></a><a href="cat-harness/github-branches/"><code class="language-plaintext highlighter-rouge">github-branches</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/github-branches.jsonld">JSON-LD</a><br />List branches (GitHub)</td>
+      <td>List the branch names of the current checkout’s GitHub project, as the forge reports them.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code></td>
+      <td>0 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-checks"></a><a href="cat-harness/github-pr-checks/"><code class="language-plaintext highlighter-rouge">github-pr-checks</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/github-pr-checks.jsonld">JSON-LD</a><br />Read a pull request’s checks (GitHub)</td>
+      <td>Read the check runs of one pull request and their state.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code><br /><code class="language-plaintext highlighter-rouge">watch</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-comment"></a><a href="cat-harness/github-pr-comment/"><code class="language-plaintext highlighter-rouge">github-pr-comment</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/github-pr-comment.jsonld">JSON-LD</a><br />Comment on a pull request (GitHub)</td>
+      <td>Add a comment to one pull request. The comment is read from stdin, never from the command line.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-files"></a><a href="cat-harness/github-pr-files/"><code class="language-plaintext highlighter-rouge">github-pr-files</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/github-pr-files.jsonld">JSON-LD</a><br />List a pull request’s changed files (GitHub)</td>
+      <td>List the paths one pull request changes.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-list"></a><a href="cat-harness/github-pr-list/"><code class="language-plaintext highlighter-rouge">github-pr-list</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/github-pr-list.jsonld">JSON-LD</a><br />List pull requests (GitHub)</td>
+      <td>List the open pull requests of the current checkout’s GitHub project, optionally only those from one branch.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code><br /><code class="language-plaintext highlighter-rouge">pickup</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-request-review"></a><a href="cat-harness/github-pr-request-review/"><code class="language-plaintext highlighter-rouge">github-pr-request-review</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/github-pr-request-review.jsonld">JSON-LD</a><br />Request review on a pull request (GitHub)</td>
+      <td>Ask one or more accounts to review a pull request. Adds to the reviewers already requested.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">pickup</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-resolve-thread"></a><a href="cat-harness/github-pr-resolve-thread/"><code class="language-plaintext highlighter-rouge">github-pr-resolve-thread</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/github-pr-resolve-thread.jsonld">JSON-LD</a><br />Resolve a review thread on a pull request (GitHub)</td>
+      <td>Mark one review thread on a pull request as resolved. A GitHub thread id names its pull request, so no number is needed.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code></td>
+      <td>1 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="github-pr-view"></a><a href="cat-harness/github-pr-view/"><code class="language-plaintext highlighter-rouge">github-pr-view</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/github-pr-view.jsonld">JSON-LD</a><br />Read a pull request (GitHub)</td>
+      <td>Read one pull request: title, state, body, and its comments and reviews.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code><br /><code class="language-plaintext highlighter-rouge">pickup</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code><br /><code class="language-plaintext highlighter-rouge">watch</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-branches"></a><a href="cat-harness/gitlab-branches/"><code class="language-plaintext highlighter-rouge">gitlab-branches</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/gitlab-branches.jsonld">JSON-LD</a><br />List branches (GitLab)</td>
+      <td>List the branch names of the current checkout’s GitLab project, as the forge reports them.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code></td>
+      <td>0 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-comment"></a><a href="cat-harness/gitlab-mr-comment/"><code class="language-plaintext highlighter-rouge">gitlab-mr-comment</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/gitlab-mr-comment.jsonld">JSON-LD</a><br />Comment on a merge request (GitLab)</td>
+      <td>Add a comment to one merge request. The comment is read from stdin, never from the command line.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-files"></a><a href="cat-harness/gitlab-mr-files/"><code class="language-plaintext highlighter-rouge">gitlab-mr-files</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/gitlab-mr-files.jsonld">JSON-LD</a><br />List a merge request’s changed files (GitLab)</td>
+      <td>List the paths one merge request changes.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-list"></a><a href="cat-harness/gitlab-mr-list/"><code class="language-plaintext highlighter-rouge">gitlab-mr-list</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/gitlab-mr-list.jsonld">JSON-LD</a><br />List merge requests (GitLab)</td>
+      <td>List the open merge requests of the current checkout’s GitLab project, optionally only those from one branch.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code><br /><code class="language-plaintext highlighter-rouge">pickup</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-request-review"></a><a href="cat-harness/gitlab-mr-request-review/"><code class="language-plaintext highlighter-rouge">gitlab-mr-request-review</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/gitlab-mr-request-review.jsonld">JSON-LD</a><br />Request review on a merge request (GitLab)</td>
+      <td>Ask one or more users to review a merge request. Adds to the reviewers already requested.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">pickup</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code></td>
+      <td>2 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-resolve-thread"></a><a href="cat-harness/gitlab-mr-resolve-thread/"><code class="language-plaintext highlighter-rouge">gitlab-mr-resolve-thread</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/gitlab-mr-resolve-thread.jsonld">JSON-LD</a><br />Resolve a review thread on a merge request (GitLab)</td>
+      <td>Mark one discussion on a merge request as resolved.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code></td>
+      <td>2 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="gitlab-mr-view"></a><a href="cat-harness/gitlab-mr-view/"><code class="language-plaintext highlighter-rouge">gitlab-mr-view</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/gitlab-mr-view.jsonld">JSON-LD</a><br />Read a merge request (GitLab)</td>
+      <td>Read one merge request: title, state, body, and its comments and reviews.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code><br /><code class="language-plaintext highlighter-rouge">pickup</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge-auto</code><br /><code class="language-plaintext highlighter-rouge">watch</code></td>
       <td>1 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
@@ -1037,6 +1301,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">journey-maps</code></td>
       <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="judge-tree"></a><a href="cat-harness/judge-tree/"><code class="language-plaintext highlighter-rouge">judge-tree</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/judge-tree.jsonld">JSON-LD</a><br />Judge a tree and record the verdict by digest</td>
+      <td>Run the layer PR-check gates and tests on a composed tree (head) and on its base, or reuse a stored verdict whose digest is the base tree’s, compare them with the layer-pr-checks compare scripts, and write a verdict record: {treeDigest, runner {kind agent|github-actions|local, id}, startedAt, finishedAt, gates [{name, exit, seconds, skipped?}], tests {total, failed, new}, verdict green|red|unknown}. With a token it publishes the verdict as the commit status <code class="language-plaintext highlighter-rouge">judge-tree</code>; <code class="language-plaintext highlighter-rouge">check</code> answers whether any runner judged a digest green; <code class="language-plaintext highlighter-rouge">sample</code> re-runs a seeded few gates of a record.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge</code></td>
+      <td>10 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
@@ -1224,6 +1496,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="lint-report"></a><a href="cat-harness/lint-report/"><code class="language-plaintext highlighter-rouge">lint-report</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/lint-report.jsonld">JSON-LD</a><br />How many lint findings does each layer have, per language?</td>
+      <td>Per layer of a checkout, the counts of ruff’s must-pass set (the shared <code class="language-plaintext highlighter-rouge">ruff.toml</code>: E9, F63, F7, F82, F401, F403) and its classic set (E4, E7, E9, F), of shellcheck at error and at default severity, and of actionlint (1.7.12 or later, its shellcheck at <code class="language-plaintext highlighter-rouge">-S error</code>), each finding counted against the layer that holds it. Prints a count table with each count’s change against the committed baseline. A tool that is not installed reads <code class="language-plaintext highlighter-rouge">not measured</code>, never 0. The report step of the rollout in <code class="language-plaintext highlighter-rouge">language-expectations</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">language-expectations</code></td>
+      <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="log-message"></a><a href="cat-harness/log-message/"><code class="language-plaintext highlighter-rouge">log-message</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/log-message.jsonld">JSON-LD</a><br />Log a message to the discussion</td>
       <td>Write a log line where the human actor will read it: the discussion you are already in. Takes the five required fields and the optional body, and renders them as one entry.</td>
       <td><span class="tg-tag tg-manual" data-surface="manual">manual</span></td>
@@ -1256,6 +1536,22 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="mcp-capture"></a><a href="cat-harness/mcp-capture/"><code class="language-plaintext highlighter-rouge">mcp-capture</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/mcp-capture.jsonld">JSON-LD</a><br />What this layer’s MCP server serves</td>
+      <td>Read the real tool surface from the registrars by mounting each against a capture object — the same objects the server asks, so the Zod shapes and their optionality are the served ones rather than a reading of the source.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">mcp-contract</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="mcp-server-image"></a><a href="cat-harness/mcp-server-image/"><code class="language-plaintext highlighter-rouge">mcp-server-image</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/mcp-server-image.jsonld">JSON-LD</a><br />folio MCP server, as a container</td>
+      <td>Build and run the folio MCP server as one image carrying Bun, TeX Live, Lean, lean-lsp-mcp and the generated Python set — the image <code class="language-plaintext highlighter-rouge">deploy/</code> serves behind the auth gateway. Run it with <code class="language-plaintext highlighter-rouge">docker run -i --rm paper-assistant --stdio</code>, or <code class="language-plaintext highlighter-rouge">--http</code> on port 8080.</td>
+      <td><span class="tg-tag tg-manual" data-surface="manual">manual</span></td>
+      <td><code class="language-plaintext highlighter-rouge">deployment-auth</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="memory-checkpoint"></a><a href="cat-harness/memory-checkpoint/"><code class="language-plaintext highlighter-rouge">memory-checkpoint</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/memory-checkpoint.jsonld">JSON-LD</a><br />Keep where the work stands</td>
       <td>Before you stop or hand over, keep where the work stands: what is done, what is next, and anything the next person must know to carry on.</td>
       <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
@@ -1284,6 +1580,30 @@ tool advertising a capability the graph cannot locate.</p>
       <td>The enforced merge guard: asks GitHub’s live facts about one pull request whether it is finished (its checks, its tier, the session that marked it ready) before it reaches its base, and lands it only when every check passes. With <code class="language-plaintext highlighter-rouge">--status</code> it posts the verdict as the <code class="language-plaintext highlighter-rouge">merge-guard</code> commit status on the head, which is what the layer’s merge-guard workflow does.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
       <td><code class="language-plaintext highlighter-rouge">ci-health</code></td>
+      <td>5 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="merge-leftover"></a><a href="cat-harness/merge-leftover/"><code class="language-plaintext highlighter-rouge">merge-leftover</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/merge-leftover.jsonld">JSON-LD</a><br />Merge leftover (has a PR’s intent landed?)</td>
+      <td>After a train merged, compare a PR’s head with the base path by path and say whether what it still changes is ONLY generated files, generated README regions, or changes the base already carries (its patch applies in reverse to the base): <code class="language-plaintext highlighter-rouge">landed</code>, <code class="language-plaintext highlighter-rouge">not-landed</code> with the authored paths still different, or <code class="language-plaintext highlighter-rouge">could-not-determine</code>, which is never shown as clean. Only reports; closing the PR stays a steward action.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">merge-conflict-patterns</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="merge-overlap"></a><a href="cat-harness/merge-overlap/"><code class="language-plaintext highlighter-rouge">merge-overlap</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/merge-overlap.jsonld">JSON-LD</a><br />Merge overlap (conflict prediction)</td>
+      <td>For the open PRs (via <code class="language-plaintext highlighter-rouge">gh</code>, or a list of branches), report which pairs would conflict: pairwise overlap on AUTHORED paths, with generated paths excluded using the merge-conflict-patterns declaration; which PRs touch a shared declaration (a layer’s <code class="language-plaintext highlighter-rouge">&lt;instance&gt;.json</code>, <code class="language-plaintext highlighter-rouge">roles.json</code>, <code class="language-plaintext highlighter-rouge">package.json</code>, <code class="language-plaintext highlighter-rouge">bun.lock</code>, schemas, BPMN/DMN); and which touch the harness layer’s directory or its tools layer’s. A PR that could not be measured makes no pair independent. JSON (<code class="language-plaintext highlighter-rouge">merge-overlap/v1</code>), the conflict-prediction input for composing trains.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">coordinate</code><br /><code class="language-plaintext highlighter-rouge">merge-conflict-patterns</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="merge-train"></a><a href="cat-harness/merge-train/"><code class="language-plaintext highlighter-rouge">merge-train</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/merge-train.jsonld">JSON-LD</a><br />Merge train</td>
+      <td>Build a train branch from a base SHA: merge each member (a PR number or branch) with <code class="language-plaintext highlighter-rouge">merge-base.ts --no-regen</code>, refusing — never hand-resolving — a member whose conflicts no declared pattern covers; then one <code class="language-plaintext highlighter-rouge">bun run cat regen</code>, <code class="language-plaintext highlighter-rouge">check:l1-complete --write</code>, every check a layer declares <code class="language-plaintext highlighter-rouge">afterMerge</code> (its declared writer run when red), and <code class="language-plaintext highlighter-rouge">kg:audit:all:check</code>; then merge <code class="language-plaintext highlighter-rouge">origin/main</code>, taking main’s side of generated conflicts and regenerating once more. Emits a <code class="language-plaintext highlighter-rouge">merge-train-report/v1</code> JSON report. Never pushes, opens or merges a PR.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">merge-conflict-patterns</code><br /><code class="language-plaintext highlighter-rouge">prepare-merge</code></td>
       <td>5 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
@@ -1357,6 +1677,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">kg-export</code></td>
       <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="open-work-lookup"></a><a href="cat-harness/open-work-lookup/"><code class="language-plaintext highlighter-rouge">open-work-lookup</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/open-work-lookup.jsonld">JSON-LD</a><br />Does a path or bean exist on main or any open PR</td>
+      <td>Answer whether a path, a path prefix or a bean id appears on a repository’s default branch or on the head of any of its open pull requests, and where: the PR number, head branch, first commit author and creation time. A path or prefix matches files at the default branch and files each open PR changes; a bean id matches PR titles, bodies and head branch names. Repositories or PRs that could not be read are listed, so an empty answer is never mistaken for absence.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code></td>
+      <td>5 in / 2 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
@@ -1472,6 +1800,22 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="pdf-viewer-embed"></a><a href="cat-harness/pdf-viewer-embed/"><code class="language-plaintext highlighter-rouge">pdf-viewer-embed</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/pdf-viewer-embed.jsonld">JSON-LD</a><br />Embed a PDF inline in a page</td>
+      <td>Print the HTML fragment that shows a PDF in the installed viewer: a lazily loaded frame whose address is derived from the page’s own location (so one page works at the site root, under a project base and under a staging preview), plus plain open and download links that work without it.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">pdf-inline-viewer</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="pdf-viewer-install"></a><a href="cat-harness/pdf-viewer-install/"><code class="language-plaintext highlighter-rouge">pdf-viewer-install</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/pdf-viewer-install.jsonld">JSON-LD</a><br />Install the inline PDF viewer into a built site</td>
+      <td>Download the pinned pdf.js release (legacy build), verify its SHA-256, copy the parts a site needs into <code class="language-plaintext highlighter-rouge">&lt;site&gt;/assets/vendor/pdfjs/</code>, and add the shim that opens <code class="language-plaintext highlighter-rouge">?src=</code> only for the allowlisted URL prefixes or the site’s own origin. Nothing is committed: the viewer exists only in the built site.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">pdf-inline-viewer</code></td>
+      <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="pin-actions"></a><a href="cat-harness/pin-actions/"><code class="language-plaintext highlighter-rouge">pin-actions</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/pin-actions.jsonld">JSON-LD</a><br />Pin third-party GitHub Actions to full commit SHAs</td>
       <td>Rewrite every third-party <code class="language-plaintext highlighter-rouge">uses: owner/repo@ref</code> outside the declared staging-only workflows to <code class="language-plaintext highlighter-rouge">@&lt;full commit SHA&gt; # &lt;ref&gt;</code>, so Dependabot keeps the pair current. A tag resolves to its PEELED commit (an annotated tag’s object is never pinned), else a branch head, by <code class="language-plaintext highlighter-rouge">git ls-remote</code> with argv. A ref that resolves to nothing, or to more than one commit, is refused and reported, never guessed. This repository’s own reusable workflows are first-party and left alone. Idempotent.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
@@ -1484,6 +1828,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td>Read <code class="language-plaintext highlighter-rouge">json/licenses.json</code> and <code class="language-plaintext highlighter-rouge">json/exceptions.json</code> from a copy of github.com/spdx/license-list-data at the pinned tag and write <code class="language-plaintext highlighter-rouge">cat-harness/external-schemas/spdx-license-list.terminology.json</code> (<code class="language-plaintext highlighter-rouge">folio-pinned-terminology/v1</code>): every licence and exception id with its name and deprecated flag — the offline, version-fixed list <code class="language-plaintext highlighter-rouge">check:source-licence</code> validates a <code class="language-plaintext highlighter-rouge">licence.json</code> id against.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">vocabulary-authority</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="precheck"></a><a href="cat-harness/precheck/"><code class="language-plaintext highlighter-rouge">precheck</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/precheck.jsonld">JSON-LD</a><br />Precheck a push</td>
+      <td>Run, before a push leaves the machine, only the fast checks whose inputs the push changed: <code class="language-plaintext highlighter-rouge">lock:coherence:check</code> (agreement and freshness) and <code class="language-plaintext highlighter-rouge">mount:remote:check</code> for a change to <code class="language-plaintext highlighter-rouge">index.lock.json</code> or <code class="language-plaintext highlighter-rouge">index.config.json</code>, <code class="language-plaintext highlighter-rouge">check:workflow-pins</code> for a change under <code class="language-plaintext highlighter-rouge">.github/workflows/</code>, and the typecheck for a <code class="language-plaintext highlighter-rouge">.ts</code> change. Nothing runs when the push changed none of them, and the full tier never runs. It is git’s <code class="language-plaintext highlighter-rouge">pre-push</code> hook (<code class="language-plaintext highlighter-rouge">scripts/git-hooks/pre-push</code>), installed by the session-start primer; the same command runs it by hand (as the hook it is <code class="language-plaintext highlighter-rouge">--git-hook &lt;remote&gt;</code>, with the pushed refs on stdin).</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code><br /><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
       <td>1 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
@@ -1588,6 +1940,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td>Rewrite each reference-list block of a document (a block whose <code class="language-plaintext highlighter-rouge">meta.referenceList</code> is set) from the folio-reference/v1 nodes its <code class="language-plaintext highlighter-rouge">cites</code> names, in that order: the node’s <code class="language-plaintext highlighter-rouge">printed</code> text verbatim when it has one, otherwise WHO style (or the short <code class="language-plaintext highlighter-rouge">Authors. Title. Year.</code> form), as a numbered or bulleted list. The block’s <code class="language-plaintext highlighter-rouge">.md</code> is generated whole. <code class="language-plaintext highlighter-rouge">--check</code> writes nothing and fails when a list is stale.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">graph-rendering</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="release-please"></a><a href="cat-harness/release-please/"><code class="language-plaintext highlighter-rouge">release-please</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/release-please.jsonld">JSON-LD</a><br />release-please (declared, not configured here)</td>
+      <td>Propose the next version of each package from conventional-commit messages, open a release PR with the CHANGELOG and version bump, and — when that PR is merged — create the tag and GitHub release. Does not publish to a registry. Declared here, not configured: no config file and no tag exist in this repository.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">npm-kg-distribution</code><br /><code class="language-plaintext highlighter-rouge">package-release</code></td>
       <td>2 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
@@ -1709,6 +2069,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">docs-generation</code></td>
       <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="sibling-sessions"></a><a href="cat-harness/sibling-sessions/"><code class="language-plaintext highlighter-rouge">sibling-sessions</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/sibling-sessions.jsonld">JSON-LD</a><br />Sibling sessions in a window</td>
+      <td>List the Claude Code sessions that have committed to this repository in a time window, from the <code class="language-plaintext highlighter-rouge">Claude-Session:</code> trailer on commits across ALL branches — with each one’s commit count, first and last commit, latest subject, and the branches containing its tip. The session API cannot see a sibling session, so the trailer is the only durable session identity here and a session’s state is INFERRED from its branch; whether a session is still running is not knowable from a checkout and is deliberately not reported.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code></td>
+      <td>2 in / 2 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
@@ -1877,6 +2245,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">directory-conventions</code></td>
       <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="swarm-epic-sync"></a><a href="cat-harness/swarm-epic-sync/"><code class="language-plaintext highlighter-rouge">swarm-epic-sync</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/swarm-epic-sync.jsonld">JSON-LD</a><br />Sync a swarm work item’s cold-start handover runbook</td>
+      <td>Idempotently create, claim, or refresh any parent Swarm Work Item (<code class="language-plaintext highlighter-rouge">epic</code> or <code class="language-plaintext highlighter-rouge">milestone</code>, parameterized by <code class="language-plaintext highlighter-rouge">--epic-id</code> or <code class="language-plaintext highlighter-rouge">--swarm-slug</code>, for example a repository <code class="language-plaintext highlighter-rouge">stability</code> merge swarm, a proof-closure swarm, a graph-detangling swarm, or a literature-audit swarm) with a live Cold-Start Handover Runbook synthesized from <code class="language-plaintext highlighter-rouge">git worktree list</code>, forge pull-request queues, host process/memory/swap headroom, and <code class="language-plaintext highlighter-rouge">beans</code> child queues, then push the updated handover note and state to the shared <code class="language-plaintext highlighter-rouge">beans</code> branch (<code class="language-plaintext highlighter-rouge">cat/cat-harness/beans</code>).</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">handover-report</code><br /><code class="language-plaintext highlighter-rouge">prepare-for-handover</code><br /><code class="language-plaintext highlighter-rouge">swarm-monitor</code></td>
+      <td>8 in / 2 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
@@ -2112,6 +2488,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="upload-step-docs"></a><a href="cat-harness/upload-step-docs/"><code class="language-plaintext highlighter-rouge">upload-step-docs</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/upload-step-docs.jsonld">JSON-LD</a><br />The upload step, from its Tools</td>
+      <td>Render document ingestion’s FIRST step as a reference page, generated from the Tool nodes that implement it: the step, its lane and role, its skill and every Tool whose <code class="language-plaintext highlighter-rouge">satisfies</code> names that skill, with each Tool’s description, installation, invocation, typed ports and selection triple. Everything but the process file’s own path is derived — the start event, the activity its single outgoing flow reaches, and that activity’s skill — so a step inserted, renamed or re-pointed moves the page rather than staling a literal. Refuses rather than emitting a partial page when the start event flows nowhere or to more than one place, when the first step is not an activity, when it names no skill or several, or when NO Tool satisfies that skill — the last because an empty page reads as a documented absence of mechanism, which is a finding rather than a document.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">docs-generation</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="upload-url"></a><a href="cat-harness/upload-url/"><code class="language-plaintext highlighter-rouge">upload-url</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/upload-url.jsonld">JSON-LD</a><br />Where to drop a file — the queue’s upload URL</td>
       <td>Compose the forge URL a person can drop a file at, from the layer’s own declaration: the <code class="language-plaintext highlighter-rouge">uploads</code> graph’s directory, resolved against the ROOT its scope names, expressed relative to the repository, and appended to the origin remote as GitHub’s <code class="language-plaintext highlighter-rouge">/upload/&lt;branch&gt;/&lt;path&gt;</code>. Every failure is NAMED and no URL is guessed — no declaration, no declared <code class="language-plaintext highlighter-rouge">uploads</code> graph, a declared queue absent from disk, no <code class="language-plaintext highlighter-rouge">origin</code> remote, and a non-github.com remote each return a reason and a remedy instead. The declared path is relative to the LAYER and a forge URL needs it relative to the REPOSITORY, so pasting the declared path can mint a 404.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
@@ -2173,6 +2557,62 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">directory-conventions</code></td>
       <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="witness-parity"></a><a href="cat-harness/witness-parity/"><code class="language-plaintext highlighter-rouge">witness-parity</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/witness-parity.jsonld">JSON-LD</a><br />Witness reproduction check</td>
+      <td>Re-run a computation witness’s producer and say whether it reproduces the committed witness. Reads the command from <code class="language-plaintext highlighter-rouge">invocation.reproduce</code> (else <code class="language-plaintext highlighter-rouge">python3 &lt;scriptFile&gt;</code>) and the recorded package versions from <code class="language-plaintext highlighter-rouge">environment</code>; on a version mismatch it stops at <code class="language-plaintext highlighter-rouge">unknown</code>, since a different environment is not a reproduction test. Otherwise it runs the COMMITTED producer in a scratch git worktree, so the folio’s own checkout is never written, and compares the result with the committed witness with run-specific fields (commit, timing, environment) masked at every depth. <code class="language-plaintext highlighter-rouge">pass</code>, <code class="language-plaintext highlighter-rouge">fail</code> (with the differing JSON paths), or <code class="language-plaintext highlighter-rouge">unknown</code> (mismatch, non-zero exit, timeout, no witness written).</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">directory-conventions</code></td>
+      <td>4 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="work-plan-prime"></a><a href="cat-harness/work-plan-prime/"><code class="language-plaintext highlighter-rouge">work-plan-prime</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/work-plan-prime.jsonld">JSON-LD</a><br />Prime the work plan</td>
+      <td>Load the current work plan for this session — the same committed beans store the CLI reads, so a fresh container starts from the plan rather than from nothing.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span> <span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code><br /><code class="language-plaintext highlighter-rouge">pending-show</code><br /><code class="language-plaintext highlighter-rouge">session-intent</code><br /><code class="language-plaintext highlighter-rouge">todo-manager</code></td>
+      <td>0 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="workflow-complete"></a><a href="cat-harness/workflow-complete/"><code class="language-plaintext highlighter-rouge">workflow-complete</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/workflow-complete.jsonld">JSON-LD</a><br />Complete a step</td>
+      <td>Record an enabled step as done — or supply the facts a decision gateway is computed from — and advance the layer. Refuses a step that is not enabled.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code><br /><code class="language-plaintext highlighter-rouge">process-state</code></td>
+      <td>8 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="workflow-gate"></a><a href="cat-harness/workflow-gate/"><code class="language-plaintext highlighter-rouge">workflow-gate</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/workflow-gate.jsonld">JSON-LD</a><br />May this step be performed?</td>
+      <td>Ask before doing work a strict process governs. The content-agnostic processes refuse a step that is not enabled; the per-content-type ones advise.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
+      <td><code class="language-plaintext highlighter-rouge">process-state</code></td>
+      <td>4 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="workflow-list"></a><a href="cat-harness/workflow-list/"><code class="language-plaintext highlighter-rouge">workflow-list</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/workflow-list.jsonld">JSON-LD</a><br />List processes</td>
+      <td>The BPMN processes this layer defines, and the layers currently open against them.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
+      <td><code class="language-plaintext highlighter-rouge">process-state</code></td>
+      <td>0 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="workflow-next"></a><a href="cat-harness/workflow-next/"><code class="language-plaintext highlighter-rouge">workflow-next</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/workflow-next.jsonld">JSON-LD</a><br />What is enabled now</td>
+      <td>The activities a layer may work right now, each with the lane that owns it and the skill that implements it.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
+      <td><code class="language-plaintext highlighter-rouge">process-state</code></td>
+      <td>1 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="workflow-start"></a><a href="cat-harness/workflow-start/"><code class="language-plaintext highlighter-rouge">workflow-start</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/workflow-start.jsonld">JSON-LD</a><br />Start a process instance</td>
+      <td>Open an instance of a process for a subject. Idempotent: an existing layer for the same subject is returned rather than duplicated.</td>
+      <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span> <span class="tg-tag tg-mcp" data-surface="mcp">mcp</span></td>
+      <td><code class="language-plaintext highlighter-rouge">bean-coordination</code><br /><code class="language-plaintext highlighter-rouge">process-state</code></td>
+      <td>4 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
   </tbody>

@@ -473,7 +473,7 @@
     
 
 <ul>
-  <li><strong>Called by:</strong> <a href="crdm-deliver.html">CRDM Phase 6 — implement, MVP, acceptance</a></li>
+  <li><strong>Called by:</strong> <a href="crdm-deliver.html">CRDM Phase 6 — implement, MVP, acceptance</a>, <a href="content-change-review-committee.html">Committee review of a content change</a></li>
   <li><strong>Calls:</strong> <a href="review-code.html">Code node review</a>, <a href="review-narrative.html">Narrative review</a></li>
   <li><strong>Presented on:</strong> no docs page section shows this diagram</li>
   <li><strong>Running instances:</strong> none recorded</li>
@@ -551,7 +551,7 @@
       <td><a id="step-Call_NarrativeCodeReview"></a><strong>Prose and the code it describes</strong><br /><code class="language-plaintext highlighter-rouge">Call_NarrativeCodeReview</code></td>
       <td>Reviewer / SME</td>
       <td>—</td>
-      <td>Descend into Process_NarrativeCodeReview: judge what the pair checks<br />could not settle (a stale pair, a false or undetermined claim), and send<br />a disagreement with a checker to adjudication.<br />Where <code class="language-plaintext highlighter-rouge">cat-harness.sdlc</code> is switched on, this step is the opt-in process <code class="language-plaintext highlighter-rouge">narrative-code-review</code> (<code class="language-plaintext highlighter-rouge">Process_NarrativeCodeReview</code>, sdlc/processes/narrative-code-review.bpmn); it is not called from here, because a layer without that sub-graph does not have it (owner card Q-OPTIN-CALLS A, 2026-11-12).</td>
+      <td>Descend into <a href="narrative-code-review.html">Process_NarrativeCodeReview</a>: judge what the pair checks<br />could not settle (a stale pair, a false or undetermined claim), and send<br />a disagreement with a checker to adjudication.<br />Where <code class="language-plaintext highlighter-rouge">cat-harness.sdlc</code> is switched on, this step is the opt-in process <code class="language-plaintext highlighter-rouge">narrative-code-review</code> (<a href="narrative-code-review.html"><code class="language-plaintext highlighter-rouge">Process_NarrativeCodeReview</code></a>, sdlc/processes/narrative-code-review.bpmn); it is not called from here, because a layer without that sub-graph does not have it (owner card Q-OPTIN-CALLS A, 2026-11-12).</td>
     </tr>
     <tr>
       <td><a id="step-Task_Consolidate"></a><strong>Consolidate findings</strong><br /><code class="language-plaintext highlighter-rouge">Task_Consolidate</code></td>

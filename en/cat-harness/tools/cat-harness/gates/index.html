@@ -300,6 +300,8 @@
 
 <p>Source: <code class="language-plaintext highlighter-rouge">cat-harness/skills/process/process-core/platform-gates.md</code>.</p>
 
+<p>Also satisfied by: <a href="../ci-code-quality-gates/"><code class="language-plaintext highlighter-rouge">ci-code-quality-gates</code></a>, <a href="../judge-tree/"><code class="language-plaintext highlighter-rouge">judge-tree</code></a>, <a href="../precheck/"><code class="language-plaintext highlighter-rouge">precheck</code></a>.</p>
+
 <div class="cd-wrap"><svg class="cd" viewBox="-2 0 550 401" width="550" height="401" role="img" aria-label="platform-gates: findings, target"><defs><marker id="cda6p96d-gen" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M1 1 L13 7 L1 13 z" class="cd-genhead" /></marker><marker id="cda6p96d-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" class="cd-tiphead" /></marker><marker id="cda6p96d-dia" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="9" orient="auto"><path d="M1 5 L8 1 L15 5 L8 9 z" class="cd-diahead" /></marker></defs><path class="cd-e" d="M230.19999999999996 80 V117 H157.4 V154" marker-end="url(#cda6p96d-tip)" /><rect class="cd-lb" x="160.4" y="132" width="104" height="14" rx="2" /><text class="cd-l" x="163.4" y="142">findings [1..1]</text><path class="cd-e" d="M306.09999999999997 80 V125 H442.55 V154" marker-end="url(#cda6p96d-tip)" /><rect class="cd-lb" x="445.55" y="132" width="91.2" height="14" rx="2" /><text class="cd-l" x="448.55" y="142">target [1..1]</text><path class="cd-e" d="M157.4 226 V263 H268.15 V300" marker-end="url(#cda6p96d-tip)" marker-start="url(#cda6p96d-dia)" /><rect class="cd-lb" x="271.15" y="278" width="104" height="14" rx="2" /><text class="cd-l" x="274.15" y="288">findings [0..*]</text><g class="cd-n" data-id="owner:platform-gates"><title>platform-gates</title><rect class="cd-box cd-skill cd-sel" x="154.29999999999995" y="8" width="227.70000000000002" height="72" rx="4" /><text class="cd-st" x="376" y="20" text-anchor="end">«skill»</text><text class="cd-t" x="268.15" y="35" text-anchor="middle">platform-gates</text><line class="cd-e" x1="154.29999999999995" y1="42" x2="382" y2="42" /><text class="cd-f" x="164.29999999999995" y="57">findings : <tspan>Findings</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="164.29999999999995" y="72">target : <tspan>TargetedMessage</tspan><tspan class="cd-c"> [1..1]</tspan></text></g><g class="cd-n" data-id="cat-harness/schemas/skills/shared/findings.schema.json#Findings"><title>Findings</title><rect class="cd-box" x="0" y="154" width="314.8" height="72" rx="4" /><text class="cd-st" x="308.8" y="166" text-anchor="end">«json-schema»</text><text class="cd-t" x="157.4" y="181" text-anchor="middle">Findings</text><line class="cd-e" x1="0" y1="188" x2="314.8" y2="188" /><text class="cd-f" x="10" y="203">verdict : <tspan>&quot;pass&quot; | &quot;fail&quot; | &quot;unknown&quot;</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="10" y="218">findings : <tspan>Findings.findings[]</tspan><tspan class="cd-c"> [0..*]</tspan></text></g><g class="cd-n" data-id="cat-harness/schemas/skills/shared/findings.schema.json#Findings.findings"><title>Findings.findings</title><rect class="cd-box" x="97.34999999999997" y="300" width="341.6" height="87" rx="4" /><text class="cd-st" x="432.95" y="312" text-anchor="end">«json-schema»</text><text class="cd-t" x="268.15" y="327" text-anchor="middle">Findings.findings</text><line class="cd-e" x1="97.34999999999997" y1="334" x2="438.95" y2="334" /><text class="cd-f" x="107.34999999999997" y="349">where : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="107.34999999999997" y="364">detail : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="107.34999999999997" y="379">severity : <tspan>&quot;critical&quot; | &quot;major&quot; | &quot;minor&quot;</tspan><tspan class="cd-c"> [0..1]</tspan></text></g><g class="cd-n" data-id="cat-harness/schemas/skills/shared/target.schema.json#TargetedMessage"><title>TargetedMessage</title><rect class="cd-box" x="348.8" y="154" width="187.5" height="57" rx="4" /><text class="cd-st" x="530.3" y="166" text-anchor="end">«json-schema»</text><text class="cd-t" x="442.55" y="181" text-anchor="middle">TargetedMessage</text><line class="cd-e" x1="348.8" y1="188" x2="536.3" y2="188" /><text class="cd-f" x="358.8" y="203">targets : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string[]</tspan></a><tspan class="cd-c"> [1..*]</tspan></text></g></svg></div>
 
 <p><strong>findings</strong> — <code class="language-plaintext highlighter-rouge">cat-harness/schemas/skills/shared/findings.schema.json</code>, <code class="language-plaintext highlighter-rouge">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</code></p>
@@ -361,6 +363,8 @@
 <p>Make in-flight work trackable by others in real time — open a PR from the first commit, push small coherent increments continuously (never hoard uncommitted work), keep a live status checklist in the PR body, and post brief intent on the PR + any overlapping sibling PRs. Use on any multi-step or long-running task, especially when siblings/agents or the author may need to follow, cherry-pick, or take over mid-flight.</p>
 
 <p>Source: <code class="language-plaintext highlighter-rouge">cat-harness/skills/conduct/conduct-core/continual-progress.md</code>.</p>
+
+<p>Also satisfied by: <a href="../precheck/"><code class="language-plaintext highlighter-rouge">precheck</code></a>, <a href="../beans-cli/"><code class="language-plaintext highlighter-rouge">beans-cli</code></a>, <a href="../beans-manual/"><code class="language-plaintext highlighter-rouge">beans-manual</code></a>.</p>
 
 <p><strong>The skill declares no I/O contract</strong> — a defect (<code class="language-plaintext highlighter-rouge">skill-contract-declared</code>): its front matter must name <code class="language-plaintext highlighter-rouge">input:</code> and <code class="language-plaintext highlighter-rouge">output:</code>, at least the shared markdown message contract.</p>
 <h2 id="inputs-and-outputs">
@@ -462,6 +466,108 @@
       <td><a href="../../../processes/propose-and-cull.html#step-G_RunCulls">Run the declared culls</a></td>
       <td>Gates</td>
       <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>Drain the beans</td>
+      <td><a href="../../../processes/bean-drain.html#step-Drain_Work">Work the bean (PR at the first commit)</a></td>
+      <td>Drainer</td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code></td>
+    </tr>
+    <tr>
+      <td>Code change and review</td>
+      <td><a href="../../../processes/code-change-review.html#step-Task_Implement">Make the change</a></td>
+      <td>Authoring agent</td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code></td>
+    </tr>
+    <tr>
+      <td>Code change and review</td>
+      <td><a href="../../../processes/code-change-review.html#step-Task_RunGates">Run the platform’s own gates</a></td>
+      <td>Authoring agent</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>Code change and review</td>
+      <td><a href="../../../processes/code-change-review.html#step-Task_CommitAndOpenPR">Commit, push, open the PR</a></td>
+      <td>Authoring agent</td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code></td>
+    </tr>
+    <tr>
+      <td>The gates a change must pass before it can merge</td>
+      <td><a href="../../../processes/code-quality-gates.html#step-Task_VerdictReuse">Verdict reuse: tree already green? (NOT A GATE)</a></td>
+      <td>CI/CD Pipeline</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>The gates a change must pass before it can merge</td>
+      <td><a href="../../../processes/code-quality-gates.html#step-Task_Hygiene">Import hygiene (HARD) and advisories (WARN-ONLY)</a></td>
+      <td>CI/CD Pipeline</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>The gates a change must pass before it can merge</td>
+      <td><a href="../../../processes/code-quality-gates.html#step-Task_TypeScript">TypeScript: lint, types and tests (HARD)</a></td>
+      <td>CI/CD Pipeline</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>The gates a change must pass before it can merge</td>
+      <td><a href="../../../processes/code-quality-gates.html#step-Task_E2E">End-to-end + accessibility (HARD)</a></td>
+      <td>CI/CD Pipeline</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>The gates a change must pass before it can merge</td>
+      <td><a href="../../../processes/code-quality-gates.html#step-Task_RepositoryGates">Repository gates (HARD)</a></td>
+      <td>CI/CD Pipeline</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>The gates a change must pass before it can merge</td>
+      <td><a href="../../../processes/code-quality-gates.html#step-Task_UnrunGates">Registered gates that never run (HARD)</a></td>
+      <td>CI/CD Pipeline</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>The gates a change must pass before it can merge</td>
+      <td><a href="../../../processes/code-quality-gates.html#step-Task_SkillChain">Skill-registration chain (UNMASKED)</a></td>
+      <td>CI/CD Pipeline</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>Merge the base branch in</td>
+      <td><a href="../../../processes/merge-base.html#step-Task_Commit">Commit the merge</a></td>
+      <td>merge:main command</td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code></td>
+    </tr>
+    <tr>
+      <td>Merge request: find or elect the merge manager</td>
+      <td><a href="../../../processes/merge-request.html#step-Sib_Stack">Stack on it and keep working</a></td>
+      <td>Sibling session</td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code></td>
+    </tr>
+    <tr>
+      <td>Merge request: find or elect the merge manager</td>
+      <td><a href="../../../processes/merge-request.html#step-Sib_Retarget">When the base lands, retarget</a></td>
+      <td>Sibling session</td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code></td>
+    </tr>
+    <tr>
+      <td>Merge request: find or elect the merge manager</td>
+      <td><a href="../../../processes/merge-request.html#step-Sib_Ready">Make the PR ready</a></td>
+      <td>Sibling session</td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code></td>
+    </tr>
+    <tr>
+      <td>A merge train</td>
+      <td><a href="../../../processes/merge-train.html#step-Call_Gates">Run the gate set on the train</a></td>
+      <td>Build pipeline</td>
+      <td><code class="language-plaintext highlighter-rouge">platform-gates</code></td>
+    </tr>
+    <tr>
+      <td>Swarm dispatch and monitor</td>
+      <td><a href="../../../processes/swarm-dispatch-and-monitor.html#step-Work_Execute">Execute slice or idle backlog</a></td>
+      <td>Worker agents</td>
+      <td><code class="language-plaintext highlighter-rouge">continual-progress</code></td>
     </tr>
   </tbody>
 </table></div>

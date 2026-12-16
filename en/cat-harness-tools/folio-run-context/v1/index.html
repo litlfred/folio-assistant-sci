@@ -32,7 +32,7 @@
   label { margin-right:1rem; }
   @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-29cysb2d535.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+<link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-usw4liz7pz.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
 /* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
  *
  * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
@@ -111,15 +111,31 @@
 
 </style>
 </head>
-<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../.." data-fa-to-root="../../../..">{"data":"rail-29cysb2d535","here":"/en/cat-harness-tools/folio-run-context/v1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant</a></nav>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../.." data-fa-to-root="../../../..">{"data":"rail-usw4liz7pz","here":"/en/cat-harness-tools/folio-run-context/v1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant</a></nav>
 <main>
 <h1 id="nk-title">folio-run-context/v1</h1>
-<p class="m">Node kind <code>folio-run-context/v1</code>, declared by <b>cat-harness-tools</b>. 0 node(s).</p>
+<p class="m">Node kind <code>folio-run-context/v1</code>, declared by <b>cat-harness-tools</b>. 1 node(s).</p>
+
+<h2 id="by-harness">By harness</h2><ul class="tiles"><li><b>1</b><a href="cat-harness/">cat-harness</a></li></ul>
 
 
-
-
-<p>No node of this kind on this site yet.</p>
+<h2 id="nodes">Nodes</h2>
+<p><span class="m"><span id="shown">1</span> of 1 shown</span></p>
+<div class="clip"><table>
+<thead><tr><th>Node</th><th>Harness</th></tr></thead>
+<tbody>
+<tr data-kind="folio-run-context/v1" data-harness="cat-harness"><td class="p"><a href="cat-harness/library/corpus/kg/frantzi-ananiadou-1996-c-value/ocr/run-context/">library/corpus/kg/frantzi-ananiadou-1996-c-value/ocr/run-context</a></td><td class="s">cat-harness</td></tr>
+</tbody></table></div>
 </main>
+<script>
+(function(){
+  var sels=document.querySelectorAll('select[data-filter]'), rows=document.querySelectorAll('tbody tr[data-kind]');
+  var out=document.getElementById('shown');
+  function apply(){ var n=0; rows.forEach(function(r){ var ok=true;
+    sels.forEach(function(s){ if(s.value && r.getAttribute('data-'+s.getAttribute('data-filter'))!==s.value) ok=false; });
+    r.hidden=!ok; if(ok) n++; }); if(out) out.textContent=String(n); }
+  sels.forEach(function(s){ s.addEventListener('change',apply); });
+})();
+</script>
 </body>
 </html>

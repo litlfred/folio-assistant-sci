@@ -4,18 +4,6 @@
  "shortfall": [],
  "droppedByRuling": [],
  "current": {
-  "pages": 1,
-  "counts": {
-   "siteNav": 0,
-   "search": 0,
-   "navbarRow": 0,
-   "rail": 0,
-   "translationMeta": 0
-  },
-  "dirs": [],
-  "index": []
- },
- "candidate": {
   "pages": 4299,
   "counts": {
    "siteNav": 1,
@@ -48,15 +36,49 @@
    "translationMeta"
   ]
  },
+ "candidate": {
+  "pages": 5282,
+  "counts": {
+   "siteNav": 1,
+   "search": 2255,
+   "navbarRow": 2255,
+   "rail": 3010,
+   "translationMeta": 2245
+  },
+  "dirs": [
+   "ar",
+   "assets",
+   "cat-harness",
+   "cat-harness-tools",
+   "code",
+   "en",
+   "es",
+   "folio-assistant-core",
+   "folio-assistant-sci",
+   "fr",
+   "guides",
+   "id-lookup",
+   "payload",
+   "ru",
+   "slices",
+   "zh"
+  ],
+  "index": [
+   "search",
+   "navbarRow",
+   "rail",
+   "translationMeta"
+  ]
+ },
  "baseline": {
   "features": {
-   "pages": 4299,
+   "pages": 5282,
    "counts": {
     "siteNav": 1,
-    "search": 1809,
-    "navbarRow": 1809,
-    "rail": 2562,
-    "translationMeta": 1799
+    "search": 2255,
+    "navbarRow": 2255,
+    "rail": 3010,
+    "translationMeta": 2245
    },
    "dirs": [
     "ar",
@@ -69,6 +91,7 @@
     "folio-assistant-core",
     "folio-assistant-sci",
     "fr",
+    "guides",
     "id-lookup",
     "payload",
     "ru",
@@ -82,6 +105,6 @@
     "translationMeta"
    ]
   },
-  "from": "2bf0b797f8c3"
+  "from": "c135a59b1528"
  }
 }

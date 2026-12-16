@@ -477,7 +477,140 @@
 </h2>
     
 
-<p>No process step names a skill this Tool satisfies.</p>
+<p>Steps this Tool can carry out, because each names a skill it satisfies:</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>process</th>
+      <th>step</th>
+      <th>lane</th>
+      <th>via skill</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Draft, review and publish</td>
+      <td><a href="../../../processes/draft-to-publication.html#step-CallActivity_PublicComment">Release for public comment</a></td>
+      <td>Public review (commenters, review committee, editor)</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Make a decided public comment change</td>
+      <td><a href="../../../processes/public-comment-change.html#step-Task_AuthorEdits">Edit the document as decided, on a feature branch</a></td>
+      <td>Author (human or agentic)</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Make a decided public comment change</td>
+      <td><a href="../../../processes/public-comment-change.html#step-Task_QaGate">QA gate: check dispositions against the people and the pull request</a></td>
+      <td>QA reviewer (independent)</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Make a decided public comment change</td>
+      <td><a href="../../../processes/public-comment-change.html#step-Task_Incorporate">Mark incorporated when the change set merges</a></td>
+      <td>Change set — feature branch and staging</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Release a draft for public comment</td>
+      <td><a href="../../../processes/public-comment-release.html#step-Task_AgreeReleaseDate">Agree the release date and comment period</a></td>
+      <td>Review committee and editor</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Release a draft for public comment</td>
+      <td><a href="../../../processes/public-comment-release.html#step-Task_SetUpChannels">Set up the comment channels, with instructions and links</a></td>
+      <td>Editor</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Release a draft for public comment</td>
+      <td><a href="../../../processes/public-comment-release.html#step-Task_WriteAnnouncement">Write the announcement, with links</a></td>
+      <td>Editor</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Release a draft for public comment</td>
+      <td><a href="../../../processes/public-comment-release.html#step-Task_Distribute">Distribute to the public</a></td>
+      <td>Review committee and editor</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Release a draft for public comment</td>
+      <td><a href="../../../processes/public-comment-release.html#step-CallActivity_PublicComment">Public comment on the release</a></td>
+      <td>Editor</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_Ingest">Ingest and place each comment</a></td>
+      <td>Intake agent</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_Triage">Triage: confirm the anchor, type and priority</a></td>
+      <td>Review coordinator</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_ProposeChangeSets">Propose change-sets, as records with no issue yet</a></td>
+      <td>Intake agent</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_GroupChangeSets">Agree each change-set’s requirements on its issue</a></td>
+      <td>Review committee</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_RerouteChangeSet">Re-route to another committee</a></td>
+      <td>Review committee</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_Assign">Assign to committee members</a></td>
+      <td>Review coordinator</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_CommitteeRecommends">Recommend a decision, with a rationale</a></td>
+      <td>Review committee</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_EditorDecides">Decide, weighing the recommendations</a></td>
+      <td>Editor</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-CallActivity_MakeChange">Make the change, check it and merge it</a></td>
+      <td>Editor</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Public comment on a review draft</td>
+      <td><a href="../../../processes/public-comment.html#step-Task_Withdraw">Record the withdrawal</a></td>
+      <td>Public commenter</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+    <tr>
+      <td>Data sharing agreement document life cycle</td>
+      <td><a href="../../../processes/dsa-document-lifecycle.html#step-Call_PublicComment">Public comment on the template</a></td>
+      <td>Public review (commenters, review committee, editor)</td>
+      <td><code class="language-plaintext highlighter-rouge">public-comment</code></td>
+    </tr>
+  </tbody>
+</table></div>
 <h2 id="how-it-is-deployed-and-reached">
   
   
