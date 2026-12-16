@@ -16,5 +16,5 @@ branch:
 > and click **Save** (GitHub often auto-selects `gh-pages` as soon as it is
 > pushed).
 
-![GitHub repository Settings showing Actions Workflow permissions set to Read and write permissions and GitHub Pages configured to Deploy from a branch on gh-pages / (root)]({{ '/folio-assistant-sci/assets/img/tutorial/06-gh-pages-settings.png' | relative_url }})
+![GitHub repository Settings for example-math-student/even-integers-note showing Actions Workflow permissions set to Read and write permissions and GitHub Pages configured to Deploy from a branch on gh-pages / (root)]({{ '/folio-assistant-sci/assets/img/tutorial/06-gh-pages-settings.png' | relative_url }})
 *Figure 1 — The two one-time GitHub repository settings: **Actions → General → Read and write permissions** and **Pages → Deploy from a branch (`gh-pages`, `/ (root)`)**.*

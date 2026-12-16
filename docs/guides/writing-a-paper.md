@@ -128,7 +128,9 @@ Antigravity** (Antigravity 2.0 desktop app or Antigravity IDE).
 
 1. Open [`https://github.com/new`](https://github.com/new) and create a new
    repository named `even-integers-note` (Public makes GitHub Pages available on
-   every free GitHub account).
+   every free GitHub account — the concrete examples and screenshots below show
+   `example-math-student/even-integers-note`, *(using the fictional GitHub handle
+   `example-math-student`)*).
 2. Check **Add a README file** so GitHub initializes the `main` branch, then
    click **Create repository**.
 3. Open **Settings → Actions → General**, scroll to **Workflow permissions**,
@@ -140,7 +142,7 @@ Antigravity** (Antigravity 2.0 desktop app or Antigravity IDE).
    the companion guide [Publishing your paper to GitHub Pages]({{ '/folio-assistant-sci/guides/publishing-to-github-pages.html' | relative_url }})
    for the complete walkthrough and URL map.)*
 
-![Creating even-integers-note on GitHub and enabling Actions Read and write permissions plus GitHub Pages on gh-pages]({{ '/folio-assistant-sci/assets/img/tutorial/01-github-repo-setup.png' | relative_url }})
+![Creating example-math-student/even-integers-note on GitHub and enabling Actions Read and write permissions plus GitHub Pages on gh-pages]({{ '/folio-assistant-sci/assets/img/tutorial/01-github-repo-setup.png' | relative_url }})
 *Figure 1 — Creating `even-integers-note` on GitHub and enabling Actions workflow write permissions + GitHub Pages (`gh-pages`).*
 
 ---
@@ -153,15 +155,15 @@ software installation**:
 1. Open [`https://claude.ai/code`](https://claude.ai/code) in your browser and
    sign in.
 2. Click **Connect GitHub** and install/authorize the **Claude GitHub App** on
-   `your-username/even-integers-note`.
-3. Choose `your-username/even-integers-note` (branch `main`) in the repository
+   `<your-github-username>/even-integers-note` (for example, `example-math-student/even-integers-note`).
+3. Choose `<your-github-username>/even-integers-note` (branch `main`) in the repository
    picker and start a new coding session.
 4. Claude Web automatically provisions an isolated cloud container, clones your
    repository, installs `bun` and Lean 4 (`elan`), runs `folio-assistant-sci`
    checks, pushes a feature branch to GitHub, and surfaces a one-click
    **Create PR** button right in your browser.
 
-![Claude Web at claude.ai/code connected to student/even-integers-note, scaffolding A First Note on Even Integers, verifying sum_of_evens with 0 sorries, and offering Create PR]({{ '/folio-assistant-sci/assets/img/tutorial/02-claude-web-setup.png' | relative_url }})
+![Claude Web at claude.ai/code connected to example-math-student/even-integers-note, scaffolding A First Note on Even Integers, verifying sum_of_evens with 0 sorries, and offering Create PR]({{ '/folio-assistant-sci/assets/img/tutorial/02-claude-web-setup.png' | relative_url }})
 *Figure 2 — Claude Web (`claude.ai/code`) connected directly to `even-integers-note` on GitHub: cloud VM Lean 4 verification (`0 sorry`) and one-click **Create PR**.*
 
 ---
@@ -172,7 +174,7 @@ If you prefer a rich local desktop agent workspace or an AI-first editor:
 
 1. Install **Antigravity 2.0** or **Antigravity IDE** following
    [`https://antigravity.google/docs/getting-started`](https://antigravity.google/docs/getting-started),
-   clone your repository (`gh repo clone your-username/even-integers-note`), and
+   clone your repository (`gh repo clone <your-github-username>/even-integers-note`, e.g. `gh repo clone example-math-student/even-integers-note`), and
    authenticate GitHub (`gh auth login`).
 2. **In Antigravity 2.0 (desktop agent application):**
    - Click **Projects** in the **left-hand sidebar**, add your cloned
@@ -615,10 +617,10 @@ It re-runs `lean` (`0 sorry`, axioms `[propext, Quot.sound]`), re-validates all
 publishes an isolated branch preview at:
 
 ```text
-https://<your-username>.github.io/even-integers-note/branches/<branch-name>/
+https://<your-github-username>.github.io/even-integers-note/branches/<branch-name>/
 ```
 
-without touching `main` until you approve and merge!
+(for example, `https://example-math-student.github.io/even-integers-note/branches/add-double-sum-corollary/`) without touching `main` until you approve and merge!
 
 ## Step 8 — Publish via GitHub Pages
 {: #step-8-publish data-fa-label="sec:guides-writing-a-paper-step-8-publish" }
@@ -632,9 +634,9 @@ Merging into `main` automatically triggers `.github/workflows/site-publish.yml`,
 which builds your site with `--links refuse` (refusing broken internal links),
 updates your QA reports, and deploys your paper to **GitHub Pages**:
 
-- **Live paper website:** `https://<your-username>.github.io/even-integers-note/`
-- **English reader route:** `https://<your-username>.github.io/even-integers-note/en/even-integers/`
-- **Typeset PDF:** `https://<your-username>.github.io/even-integers-note/papers/even-integers.pdf`
+- **Live paper website:** `https://<your-github-username>.github.io/even-integers-note/` (for example, `https://example-math-student.github.io/even-integers-note/`)
+- **English reader route:** `https://<your-github-username>.github.io/even-integers-note/en/even-integers/` (for example, `https://example-math-student.github.io/even-integers-note/en/even-integers/`)
+- **Typeset PDF:** `https://<your-github-username>.github.io/even-integers-note/papers/even-integers.pdf` (for example, `https://example-math-student.github.io/even-integers-note/papers/even-integers.pdf`)
 
 Finally, mark the work-plan bean resolved:
 

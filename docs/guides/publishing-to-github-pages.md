@@ -50,7 +50,7 @@ static website to your repository's `gh-pages` branch and refreshes derived QA
 verdicts on the `qa-reports` store branch, you must enable workflow write
 permissions once:
 
-1. Open your repository on GitHub (`https://github.com/<your-username>/<repo-name>`).
+1. Open your repository on GitHub (`https://github.com/<your-github-username>/<repo-name>` — for example, `https://github.com/example-math-student/even-integers-note`, *(using the fictional GitHub handle `example-math-student`)*).
 2. Click **Settings** in the top repository tab bar.
 3. In the left sidebar under **Code and automation**, click **Actions → General**.
 4. Scroll down to **Workflow permissions**, select **Read and write permissions**,
@@ -79,7 +79,7 @@ branch:
 > and click **Save** (GitHub often auto-selects `gh-pages` as soon as it is
 > pushed).
 
-![GitHub repository Settings showing Actions Workflow permissions set to Read and write permissions and GitHub Pages configured to Deploy from a branch on gh-pages / (root)]({{ '/folio-assistant-sci/assets/img/tutorial/06-gh-pages-settings.png' | relative_url }})
+![GitHub repository Settings for example-math-student/even-integers-note showing Actions Workflow permissions set to Read and write permissions and GitHub Pages configured to Deploy from a branch on gh-pages / (root)]({{ '/folio-assistant-sci/assets/img/tutorial/06-gh-pages-settings.png' | relative_url }})
 *Figure 1 — The two one-time GitHub repository settings: **Actions → General → Read and write permissions** and **Pages → Deploy from a branch (`gh-pages`, `/ (root)`)**.*
 
 ## Step 3 — Add `site-publish.yml` and `site.build` in `index.config.json`
@@ -163,22 +163,23 @@ Once `Site publish` finishes and GitHub's built-in `pages build and deployment`
 job turns green (typically 30–60 seconds), your paper is live!
 
 For a GitHub user or organization `<user>` and repository `<repo-name>` (for
-example, `alice/even-integers-note` with paper slug `even-integers`), GitHub
-Pages serves your publication under the base URL
+example, `example-math-student/even-integers-note` with paper slug `even-integers`,
+*(using the fictional GitHub handle `example-math-student`)*), GitHub Pages serves
+your publication under the base URL
 `https://<user>.github.io/<repo-name>/`:
 
-| Published surface | URL pattern | Concrete example (`alice/even-integers-note`) |
+| Published surface | URL pattern | Concrete example (`example-math-student/even-integers-note`) |
 |---|---|---|
-| **Main site landing page (`main`)** | `https://<user>.github.io/<repo-name>/` | `https://alice.github.io/even-integers-note/` |
-| **User/org root repo (`<user>.github.io`)** | `https://<user>.github.io/` | `https://alice.github.io/` *(only if the repo itself is named `alice.github.io`)* |
+| **Main site landing page (`main`)** | `https://<user>.github.io/<repo-name>/` | `https://example-math-student.github.io/even-integers-note/` |
+| **User/org root repo (`<user>.github.io`)** | `https://<user>.github.io/` | `https://example-math-student.github.io/` *(only if the repo itself is named `example-math-student.github.io`)* |
 | **Custom domain (`CNAME` configured)** | `https://<custom-domain>/` | `https://papers.example.edu/` *(when configured under **Settings → Pages → Custom domain**)* |
-| **English paper reader edition** | `https://<user>.github.io/<repo-name>/en/<paper-slug>/` | `https://alice.github.io/even-integers-note/en/even-integers/` |
+| **English paper reader edition** | `https://<user>.github.io/<repo-name>/en/<paper-slug>/` | `https://example-math-student.github.io/even-integers-note/en/even-integers/` |
 | **Translated paper editions (when present)** | `https://<user>.github.io/<repo-name>/<locale>/<paper-slug>/` | `.../fr/even-integers/` (`/ar/`, `/es/`, `/fr/`, `/ru/`, `/zh/`) |
-| **Typeset LaTeX PDF** | `https://<user>.github.io/<repo-name>/papers/<paper-slug>.pdf` | `https://alice.github.io/even-integers-note/papers/even-integers.pdf` |
-| **Integrated QA dashboard** | `https://<user>.github.io/<repo-name>/en/cat-harness/qa/` *(alias `/qa/`)* | `https://alice.github.io/even-integers-note/qa/` |
-| **Lean 4 formalization render (doc-gen4)** | `https://<user>.github.io/<repo-name>/lean/` | `https://alice.github.io/even-integers-note/lean/` *(when `lean-html-docs` is enabled)* |
-| **JSON-LD `@context` & release IRIs** | `https://<user>.github.io/<repo-name>/ns/context/v1.jsonld` | `https://alice.github.io/even-integers-note/ns/context/v1.jsonld` and `.../v0/...` |
-| **Pull-request / branch preview (pre-merge!)** | `https://<user>.github.io/<repo-name>/branches/<branch-leaf>/` | `https://alice.github.io/even-integers-note/branches/add-double-sum-corollary/` |
+| **Typeset LaTeX PDF** | `https://<user>.github.io/<repo-name>/papers/<paper-slug>.pdf` | `https://example-math-student.github.io/even-integers-note/papers/even-integers.pdf` |
+| **Integrated QA dashboard** | `https://<user>.github.io/<repo-name>/en/cat-harness/qa/` *(alias `/qa/`)* | `https://example-math-student.github.io/even-integers-note/qa/` |
+| **Lean 4 formalization render (doc-gen4)** | `https://<user>.github.io/<repo-name>/lean/` | `https://example-math-student.github.io/even-integers-note/lean/` *(when `lean-html-docs` is enabled)* |
+| **JSON-LD `@context` & release IRIs** | `https://<user>.github.io/<repo-name>/ns/context/v1.jsonld` | `https://example-math-student.github.io/even-integers-note/ns/context/v1.jsonld` and `.../v0/...` |
+| **Pull-request / branch preview (pre-merge!)** | `https://<user>.github.io/<repo-name>/branches/<branch-leaf>/` | `https://example-math-student.github.io/even-integers-note/branches/add-double-sum-corollary/` |
 
 ### How Pull-Request / branch previews work without touching your live site
 

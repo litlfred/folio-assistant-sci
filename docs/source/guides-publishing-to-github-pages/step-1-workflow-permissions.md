@@ -5,7 +5,7 @@ static website to your repository's `gh-pages` branch and refreshes derived QA
 verdicts on the `qa-reports` store branch, you must enable workflow write
 permissions once:
 
-1. Open your repository on GitHub (`https://github.com/<your-username>/<repo-name>`).
+1. Open your repository on GitHub (`https://github.com/<your-github-username>/<repo-name>` — for example, `https://github.com/example-math-student/even-integers-note`, *(using the fictional GitHub handle `example-math-student`)*).
 2. Click **Settings** in the top repository tab bar.
 3. In the left sidebar under **Code and automation**, click **Actions → General**.
 4. Scroll down to **Workflow permissions**, select **Read and write permissions**,

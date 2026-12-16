@@ -5,9 +5,9 @@ Merging into `main` automatically triggers `.github/workflows/site-publish.yml`,
 which builds your site with `--links refuse` (refusing broken internal links),
 updates your QA reports, and deploys your paper to **GitHub Pages**:
 
-- **Live paper website:** `https://<your-username>.github.io/even-integers-note/`
-- **English reader route:** `https://<your-username>.github.io/even-integers-note/en/even-integers/`
-- **Typeset PDF:** `https://<your-username>.github.io/even-integers-note/papers/even-integers.pdf`
+- **Live paper website:** `https://<your-github-username>.github.io/even-integers-note/` (for example, `https://example-math-student.github.io/even-integers-note/`)
+- **English reader route:** `https://<your-github-username>.github.io/even-integers-note/en/even-integers/` (for example, `https://example-math-student.github.io/even-integers-note/en/even-integers/`)
+- **Typeset PDF:** `https://<your-github-username>.github.io/even-integers-note/papers/even-integers.pdf` (for example, `https://example-math-student.github.io/even-integers-note/papers/even-integers.pdf`)
 
 Finally, mark the work-plan bean resolved:
 

@@ -29,7 +29,7 @@ It re-runs `lean` (`0 sorry`, axioms `[propext, Quot.sound]`), re-validates all
 publishes an isolated branch preview at:
 
 ```text
-https://<your-username>.github.io/even-integers-note/branches/<branch-name>/
+https://<your-github-username>.github.io/even-integers-note/branches/<branch-name>/
 ```
 
-without touching `main` until you approve and merge!
+(for example, `https://example-math-student.github.io/even-integers-note/branches/add-double-sum-corollary/`) without touching `main` until you approve and merge!
