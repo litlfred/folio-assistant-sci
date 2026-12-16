@@ -11,6 +11,13 @@
       "site": {
         "build": {
           "home": "docs/index.md",
+          "sourceSteps": [
+            "sci:site:own-docs"
+          ],
+          "siteSteps": [
+            "sci:site:guide-forwards"
+          ],
+          "links": "refuse",
           "keep": [
             "v0",
             "ns",
