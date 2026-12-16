@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>merge-manager-watcher (skill) | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="merge-manager-watcher (skill)" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -235,7 +235,7 @@
 
 <p><strong>Skill <code class="language-plaintext highlighter-rouge">merge-manager-watcher</code>:</strong> The merge manager agent’s watch loop: what wakes it, how often it looks, how it tells whether it is the active merge manager, what it reads each time, which process each reading sends it to (merge train, saturation meta-merge, stalled-agent takeover), and how it keeps the swarm in step with hold and done broadcasts. Use for “be the merge manager”, “watch the queue”, “who merges”, “the queue is stuck”, and when starting or handing over the merge-steward lane.</p>
 
-<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-request.html">Merge request: find or elect the merge manager</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../stalled-agent-triage.html">Stalled-agent triage &amp; bidirectional relay re-entry</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../guideline-updates.html">Guideline Updates</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
+<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-request.html">Merge request: find or elect the merge manager</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../stalled-agent-triage.html">Stalled-agent triage &amp; bidirectional relay re-entry</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
 
 <p>The merge manager is the agent that holds the
 <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/cat-harness/scenarios/roles.json"><code class="language-plaintext highlighter-rouge">merge-steward</code></a> role on one or more
@@ -1078,6 +1078,31 @@ with the re-pin, where neither passes alone, may share the PR when its
 body says why (as a content layer’s re-pin did on 2026-11-07). The
 merge manager checks the reason; a change that only needs the new pins
 still stacks.</li>
+  <li><strong>Owner-promoted Ready PR discovery, <code class="language-plaintext highlighter-rouge">429</code>/<code class="language-plaintext highlighter-rouge">404</code> subagent revival, shallow-worktree hygiene, and <code class="language-plaintext highlighter-rouge">beans</code> pushes.</strong>
+    <ul>
+      <li><strong>Discover UI-promoted Ready PRs without GraphQL <code class="language-plaintext highlighter-rouge">502</code>s:</strong> on each sweep,
+scan open non-draft PRs via paginated (<code class="language-plaintext highlighter-rouge">first: 40</code>, omitting
+<code class="language-plaintext highlighter-rouge">statusCheckRollup</code> so GitHub GraphQL does not return <code class="language-plaintext highlighter-rouge">HTTP 502</code> on
+100-node queries) <code class="language-plaintext highlighter-rouge">timelineItems(itemTypes: [READY_FOR_REVIEW_EVENT])</code>
+(<a href="github-state-inspection.html"><code class="language-plaintext highlighter-rouge">github-state-inspection</code></a>), so draft PRs
+where the owner clicked <strong>Ready for review</strong> in GitHub without adding
+<code class="language-plaintext highlighter-rouge">ready-to-merge</code> are always picked up.</li>
+      <li><strong>Revive <code class="language-plaintext highlighter-rouge">429</code> / <code class="language-plaintext highlighter-rouge">404</code> subagents in watch loops:</strong> when a sibling or
+helper worker drops on <code class="language-plaintext highlighter-rouge">HTTP 429</code> (<code class="language-plaintext highlighter-rouge">RESOURCE_EXHAUSTED</code>) or a <code class="language-plaintext highlighter-rouge">404</code>
+expired subagent handle, record the pause, wait for quota availability
+on <code class="language-plaintext highlighter-rouge">429</code>, and revive or re-dispatch the worker against its preserved
+worktree and branch rather than abandoning in-flight work.</li>
+      <li><strong>Shallow refspecs, worktrees, <code class="language-plaintext highlighter-rouge">EXIT</code> traps, and <code class="language-plaintext highlighter-rouge">beans</code> pushes:</strong>
+enforce <code class="language-plaintext highlighter-rouge">req:agent-workflow#shallow-refspec-and-scratch-hygiene</code>
+(<code class="language-plaintext highlighter-rouge">git fetch -q --no-tags</code> with braced <code class="language-plaintext highlighter-rouge">"${branch}:refs/..."</code> in <code class="language-plaintext highlighter-rouge">zsh</code>,
+<code class="language-plaintext highlighter-rouge">git worktree add</code> instead of <code class="language-plaintext highlighter-rouge">git clone --shared</code> which drops
+<code class="language-plaintext highlighter-rouge">.git/shallow</code>, and <code class="language-plaintext highlighter-rouge">EXIT</code>-trapped <code class="language-plaintext highlighter-rouge">/tmp</code> scratch cleanup +
+<code class="language-plaintext highlighter-rouge">git worktree prune</code>) and push <code class="language-plaintext highlighter-rouge">beans</code> state-branch worktree updates
+with <code class="language-plaintext highlighter-rouge">-c core.quotePath=false</code>, <code class="language-plaintext highlighter-rouge">git -C "$WT" add -u</code>, and
+<code class="language-plaintext highlighter-rouge">git push origin HEAD:refs/heads/cat/cat-harness/beans</code>
+(<a href="repo-cache-manager.html"><code class="language-plaintext highlighter-rouge">repo-cache-manager</code></a>).</li>
+    </ul>
+  </li>
 </ol>
 <h2 id="runner-relief">
   

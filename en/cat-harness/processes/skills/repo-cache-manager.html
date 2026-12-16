@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>repo-cache-manager (skill) | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="repo-cache-manager (skill)" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/processes/skills/repo-cache-manager.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#find-the-caches-never-assume-them","label":"Find the caches; never assume them"},{"href":"#on-each-merge-manager-sweep","label":"On each merge-manager sweep"},{"href":"#pre-merge-versus-post-merge","label":"Pre-merge versus post-merge"},{"href":"#safety-strict","label":"Safety (STRICT)"},{"href":"#adding-a-new-cache","label":"Adding a new cache"},{"href":"#input-and-output-contracts","label":"Input and output contracts"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant-sci</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/processes/skills/repo-cache-manager.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#find-the-caches-never-assume-them","label":"Find the caches; never assume them"},{"href":"#on-each-merge-manager-sweep","label":"On each merge-manager sweep"},{"href":"#pre-merge-versus-post-merge","label":"Pre-merge versus post-merge"},{"href":"#safety-strict","label":"Safety (STRICT)"},{"href":"#adding-a-new-cache","label":"Adding a new cache"},{"href":"#shallow-worktrees-refspec-fetches-scratch-traps-and-state-branch-pushes-strict","label":"Shallow worktrees, refspec fetches, scratch traps, and state-branch pushes (STRICT)"},{"href":"#input-and-output-contracts","label":"Input and output contracts"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant-sci</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -235,7 +235,7 @@
 
 <p><strong>Skill <code class="language-plaintext highlighter-rouge">repo-cache-manager</code>:</strong> The merge manager’s sub-lane for every repository cache other than Lean: LaTeX/PDF build caches, FHIR AST branches, generated-artefact and render caches, CI step caches. Says what it owns, how it finds each cache, when it refreshes one after a merge, how it reads drift in a cache’s inputs, and what it watches for the merge manager. Use for “the PDF cache is stale”, “the build restored nothing”, “who refreshes this cache”, and when adding a new cache to a folio.</p>
 
-<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../guideline-updates.html">Guideline Updates</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
+<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
 
 <p>The repository cache manager is the merge manager acting on each cache a
 folio declares, the way <a href="lean-cache-manager.html"><code class="language-plaintext highlighter-rouge">lean-cache-manager</code></a> acts on
@@ -360,6 +360,42 @@ move the resolver in a PR.</li>
 <p>A new cache is a PR that declares it (storage, resolver, keyed inputs, the
 contribute guards) and adds a row to the table above. Until it is declared,
 nobody restores from it.</p>
+<h2 id="shallow-worktrees-refspec-fetches-scratch-traps-and-state-branch-pushes-strict">
+  
+  
+    <a href="#shallow-worktrees-refspec-fetches-scratch-traps-and-state-branch-pushes-strict" class="anchor-heading" aria-labelledby="shallow-worktrees-refspec-fetches-scratch-traps-and-state-branch-pushes-strict"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Shallow worktrees, refspec fetches, scratch traps, and state-branch pushes (STRICT)
+  
+  
+</h2>
+    
+
+<p>In shallow or multi-worktree checkouts, three git and filesystem mistakes
+exhaust root disk (<code class="language-plaintext highlighter-rouge">ENOSPC</code>) or corrupt branch pushes
+(<code class="language-plaintext highlighter-rouge">req:agent-workflow#shallow-refspec-and-scratch-hygiene</code>):</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">git worktree add</code> (never bare <code class="language-plaintext highlighter-rouge">git clone --shared</code>) for local builds and
+site publishes:</strong> <code class="language-plaintext highlighter-rouge">git clone --shared</code> omits <code class="language-plaintext highlighter-rouge">.git/shallow</code>, causing any
+subsequent fetch or push in the shared clone to unshallow full repository
+history into multi-gigabyte packfiles. Create temporary build, publish, or
+ratchet checkouts with <code class="language-plaintext highlighter-rouge">git -C "$REPO" worktree add</code> (or copy <code class="language-plaintext highlighter-rouge">.git/shallow</code>
+before fetching).</li>
+  <li><strong>Explicit <code class="language-plaintext highlighter-rouge">--no-tags</code> refspecs with braced <code class="language-plaintext highlighter-rouge">zsh</code> variables:</strong> fetch only the
+needed branch via
+<code class="language-plaintext highlighter-rouge">git fetch -q --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"</code>.
+Always brace <code class="language-plaintext highlighter-rouge">"${branch}:refs/..."</code> — unbraced <code class="language-plaintext highlighter-rouge">"$branch:refs/..."</code> in <code class="language-plaintext highlighter-rouge">zsh</code>
+interprets <code class="language-plaintext highlighter-rouge">:r</code> as a history/path root modifier and mangles the refspec.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">EXIT</code>-trapped <code class="language-plaintext highlighter-rouge">/tmp</code> and <code class="language-plaintext highlighter-rouge">$TMPDIR</code> scratch directories:</strong> wrap every
+temporary build, site-publish, overlay, or ratchet directory in
+<code class="language-plaintext highlighter-rouge">trap 'rm -rf "$SCRATCH"; git -C "$REPO" worktree prune' EXIT</code> so interrupted
+runs never leak multi-gigabyte directories on <code class="language-plaintext highlighter-rouge">/</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">beans</code> state-branch worktree pushes:</strong> when staging and pushing updates on
+a <code class="language-plaintext highlighter-rouge">cat/cat-harness/beans</code> worktree containing UTF-8 punctuation (such as
+em-dashes in filenames), pass <code class="language-plaintext highlighter-rouge">-c core.quotePath=false</code>, stage modifications
+and deletions with <code class="language-plaintext highlighter-rouge">git -C "$WT" add -u</code> (plus explicit new paths), rebase
+cleanly onto <code class="language-plaintext highlighter-rouge">origin/cat/cat-harness/beans</code>, and push explicitly via
+<code class="language-plaintext highlighter-rouge">git -C "$WT" push origin HEAD:refs/heads/cat/cat-harness/beans</code>.</li>
+</ul>
 <h2 id="input-and-output-contracts">
   
   

@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Doc-Researcher — parse for multiple granularities, then research iteratively against a sufficiency threshold | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="Doc-Researcher — parse for multiple granularities, then research iteratively against a sufficiency threshold" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="A question must be answered from documents this folio has ingested, and one retrieval pass will not do it. Use it when the answer is spread across several documents, or across text and figures…" />
@@ -264,16 +264,16 @@
 
 <p><a href="../../">← All methodologies</a></p>
 
-<p><code class="language-plaintext highlighter-rouge">doc-researcher</code> — declared by <code class="language-plaintext highlighter-rouge">folio-assistant-core</code> — <span class="mv-tag mv-ingested">source held</span></p>
+<p><code class="language-plaintext highlighter-rouge">doc-researcher</code> — declared by <code class="language-plaintext highlighter-rouge">folio-assistant-core</code> — <span class="mv-tag mv-dangling">citation does not resolve</span></p>
 
 <p><strong>Applies when.</strong> <strong>A question must be answered from documents this folio has ingested, and one retrieval pass will not do it.</strong> Use it when the answer is spread across several documents, or across text and figures within one, or when the asker will follow up. It answers <em>how to search a corpus you already hold</em>, never <em>what to hold</em> — <code class="language-plaintext highlighter-rouge">library-ingestion</code> and the L1 completeness gate answer that, and this method assumes their output. Do NOT reach for it for a single lookup in a known document. The loop below costs iterations, and a method whose cheapest path is more expensive than reading the page is the wrong method.</p>
 
-<p><strong>Origin.</strong> Kuicai Dong, Shurui Huang, Fangda Ye, Wei Han, Zhi Zhang, Dexun Li, Wenjun Li, Qu Yang, Gang Wang, Yichao Wang, Chen Zhang and Yong Liu, “Doc-Researcher: A Unified System for Multimodal Document Parsing and Deep Research” (arXiv:2510.21603v1, Huawei Technologies, 24 October 2025). Open access. THE PRIMARY IS HELD AND PROMOTED, at <a href="../../../library/folio-assistant-core/#folio-assistant-core%2Farxiv-2510.21603v1"><code class="language-plaintext highlighter-rouge">library/arxiv-2510.21603v1</code></a>, which is what <code class="language-plaintext highlighter-rouge">evidence:</code> below points at. It was staged and unpromotable for a day: the extractor reported <strong>383</strong> images, 335 of them on page 3, and its <code class="language-plaintext highlighter-rouge">image-descriptions</code> requirement could not be met. It holds <strong>fifty</strong>. See §”What this checkout holds” — the first reading of those 383 was wrong, and the correction is kept there rather than tidied away. It is a SYSTEM paper reporting one implementation against a benchmark its own authors built, so what is adopted below is the METHOD, and §”Where this rendering stops” says which parts were left behind.</p>
+<p><strong>Origin.</strong> Kuicai Dong, Shurui Huang, Fangda Ye, Wei Han, Zhi Zhang, Dexun Li, Wenjun Li, Qu Yang, Gang Wang, Yichao Wang, Chen Zhang and Yong Liu, “Doc-Researcher: A Unified System for Multimodal Document Parsing and Deep Research” (arXiv:2510.21603v1, Huawei Technologies, 24 October 2025). Open access. THE PRIMARY IS HELD AND PROMOTED, at <code class="language-plaintext highlighter-rouge">library/arxiv-2510.21603v1</code>, which is what <code class="language-plaintext highlighter-rouge">evidence:</code> below points at. It was staged and unpromotable for a day: the extractor reported <strong>383</strong> images, 335 of them on page 3, and its <code class="language-plaintext highlighter-rouge">image-descriptions</code> requirement could not be met. It holds <strong>fifty</strong>. See §”What this checkout holds” — the first reading of those 383 was wrong, and the correction is kept there rather than tidied away. It is a SYSTEM paper reporting one implementation against a benchmark its own authors built, so what is adopted below is the METHOD, and §”Where this rendering stops” says which parts were left behind.</p>
 
-<p><strong>Ingested sources:</strong></p>
+<p><strong>Cited sources — at least one does not resolve:</strong></p>
 
 <ul>
-  <li><a href="../../../library/folio-assistant-core/#folio-assistant-core%2Farxiv-2510.21603v1"><code class="language-plaintext highlighter-rouge">library/arxiv-2510.21603v1</code></a> · <a href="../../../library/folio-assistant-core/arxiv-2510.21603v1/">view</a> · <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/folio-assistant-core/library/corpus/arxiv-2510.21603v1/README.md">item page</a> · <a href="https://arxiv.org/abs/2510.21603v1">source</a></li>
+  <li><code class="language-plaintext highlighter-rouge">library/arxiv-2510.21603v1</code></li>
 </ul>
 
 <p><strong>Node file:</strong> <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/folio-assistant-core/methodologies/doc-researcher.md">doc-researcher.md</a></p>

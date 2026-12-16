@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>lean-cache-manager (skill) | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="lean-cache-manager (skill)" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -235,7 +235,7 @@
 
 <p><strong>Skill <code class="language-plaintext highlighter-rouge">lean-cache-manager</code>:</strong> The merge manager’s Lean sub-lane: own the Lake cache branch and its addon overlays, run direct Lean verification (<code class="language-plaintext highlighter-rouge">lean</code> against the restored cache, plus <code class="language-plaintext highlighter-rouge">#print axioms</code>) for threads that have no Lean toolchain, watch the toolchain and Mathlib pins for drift, and keep the cache warm after every merge that touches Lean. Use for “is the cache current”, “run lean-direct on this”, “the restore missed”, “bump Lean / Mathlib”, “contribute the oleans”, and whenever a merge request names a <code class="language-plaintext highlighter-rouge">.lean</code> file.</p>
 
-<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../guideline-updates.html">Guideline Updates</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
+<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
 
 <p>The Lean cache manager is the session that holds the merge-steward lane
 (<a href="merge-manager-watcher.html"><code class="language-plaintext highlighter-rouge">merge-manager-watcher</code></a>) acting on one more

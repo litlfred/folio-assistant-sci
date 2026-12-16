@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Authoring a paper | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="Authoring a paper" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -584,25 +584,25 @@ work plan in beans/.</p>
     <tr>
       <td><a id="step-Task_AuthorBlocks"></a><strong>Author blocks</strong><br /><code class="language-plaintext highlighter-rouge">Task_AuthorBlocks</code></td>
       <td>Authoring agent (system)</td>
-      <td><a href="../../../en/cat-harness/processes/skills/content-author.html"><code class="language-plaintext highlighter-rouge">content-author</code></a></td>
+      <td><a href="../../../en/cat-harness/processes/skills/content-author.html"><code class="language-plaintext highlighter-rouge">content-author</code></a><br /><a href="../../../en/cat-harness/processes/skills/math-md-authoring.html"><code class="language-plaintext highlighter-rouge">math-md-authoring</code></a><br /><a href="../../../en/cat-harness/processes/skills/milnor-exposition-standard.html"><code class="language-plaintext highlighter-rouge">milnor-exposition-standard</code></a></td>
       <td>Every block edit runs the HCI validation gate — see editing-hci-validation.bpmn.</td>
     </tr>
     <tr>
       <td><a id="step-Call_VisualDevelopment"></a><strong>Develop the visual</strong><br /><code class="language-plaintext highlighter-rouge">Call_VisualDevelopment</code></td>
       <td>Authoring agent (system)</td>
-      <td>calls <a href="visual-development.html">Visual development</a><br /><a href="../../../en/cat-harness/processes/skills/visual-development.html"><code class="language-plaintext highlighter-rouge">visual-development</code></a></td>
+      <td>calls <a href="visual-development.html">Visual development</a><br /><a href="../../../en/cat-harness/processes/skills/visual-development.html"><code class="language-plaintext highlighter-rouge">visual-development</code></a><br /><a href="../../../en/cat-harness/processes/skills/mathematical-illustration.html"><code class="language-plaintext highlighter-rouge">mathematical-illustration</code></a></td>
       <td><a href="visual-development.html">Process_VisualDevelopment</a> (folio-assistant-core): need, spec, two or more candidates, checks, a blind review panel, caption and the author’s choice, for a math figure, a sketch or a business diagram alike. The figure block it records goes through the same checks, validation and review as any other block.</td>
     </tr>
     <tr>
       <td><a id="step-Task_Formalize"></a><strong>Formalise in Lean</strong><br /><code class="language-plaintext highlighter-rouge">Task_Formalize</code></td>
       <td>Lean toolchain (lean-mcp)</td>
-      <td><a href="../../../en/cat-harness/processes/skills/lean-formalization.html"><code class="language-plaintext highlighter-rouge">lean-formalization</code></a><br /><a href="../../../en/cat-harness/processes/skills/proof-verification.html"><code class="language-plaintext highlighter-rouge">proof-verification</code></a></td>
+      <td><a href="../../../en/cat-harness/processes/skills/lean-formalization.html"><code class="language-plaintext highlighter-rouge">lean-formalization</code></a><br /><a href="../../../en/cat-harness/processes/skills/lean-discipline.html"><code class="language-plaintext highlighter-rouge">lean-discipline</code></a><br /><a href="../../../en/cat-harness/processes/skills/formalizer.html"><code class="language-plaintext highlighter-rouge">formalizer</code></a><br /><a href="../../../en/cat-harness/processes/skills/proof-verification.html"><code class="language-plaintext highlighter-rouge">proof-verification</code></a></td>
       <td>Give each formal block (definition, theorem, lemma, proposition, corollary, conjecture, proof) a .lean sibling that Lean 4 accepts, in the order lean-formalization sets out. A compiling declaration is not a formalised claim: check vacuity and narrative drift before calling it done, and record the status with proof-verification.</td>
     </tr>
     <tr>
       <td><a id="step-Task_Validate"></a><strong>Validate</strong><br /><code class="language-plaintext highlighter-rouge">Task_Validate</code></td>
       <td>Build pipeline</td>
-      <td><a href="../../../en/cat-harness/processes/skills/content-validate.html"><code class="language-plaintext highlighter-rouge">content-validate</code></a></td>
+      <td><a href="../../../en/cat-harness/processes/skills/content-validate.html"><code class="language-plaintext highlighter-rouge">content-validate</code></a><br /><a href="../../../en/cat-harness/processes/skills/lean-proof-vacuity-audit.html"><code class="language-plaintext highlighter-rouge">lean-proof-vacuity-audit</code></a><br /><a href="../../../en/cat-harness/processes/skills/proof-narrative-lean-equivalence.html"><code class="language-plaintext highlighter-rouge">proof-narrative-lean-equivalence</code></a></td>
       <td>Run content validation over the folio: schemas, the content profile (formal kinds only in a paper), cross-block consistency and that the Lean builds. Loop back rather than rendering over a failure.</td>
     </tr>
     <tr>
@@ -614,7 +614,7 @@ work plan in beans/.</p>
     <tr>
       <td><a id="step-Task_Render"></a><strong>Render PDF and HTML</strong><br /><code class="language-plaintext highlighter-rouge">Task_Render</code></td>
       <td>Build pipeline</td>
-      <td><a href="../../../en/cat-harness/processes/skills/latex-authoring.html"><code class="language-plaintext highlighter-rouge">latex-authoring</code></a></td>
+      <td><a href="../../../en/cat-harness/processes/skills/latex-authoring.html"><code class="language-plaintext highlighter-rouge">latex-authoring</code></a><br /><a href="../../../en/cat-harness/processes/skills/build-pdf.html"><code class="language-plaintext highlighter-rouge">build-pdf</code></a></td>
       <td>Typeset the paper through LaTeX to PDF and HTML. Run <code class="language-plaintext highlighter-rouge">latex-preflight</code> first to catch compile-breaking source patterns before a full compile. The preamble, class and macros belong to the folio, never to the platform.</td>
     </tr>
     <tr>

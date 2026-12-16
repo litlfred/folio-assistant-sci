@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>merge-conflict-patterns (skill) | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="merge-conflict-patterns (skill)" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -235,7 +235,7 @@
 
 <p><strong>Skill <code class="language-plaintext highlighter-rouge">merge-conflict-patterns</code>:</strong> Merge the base branch in and resolve, without a person, only the conflicts a DECLARED pattern covers — generated files, generated README regions, QA sidecars — then prove the result with the gate set. Refuses the whole merge when any conflict is authored or undeclared. Use for “merge main”, “resolve the conflicts”, “the PR is conflicted again”, “auto-resolve”, and when adding a pattern for a new kind of churn. Also governs what a merge steward does with a merge-train member it had to refuse: one deduplicated work item under the PR’s own epic, a hand-back to the owning session with a fail condition, one dispatched agent when nobody owns it, one PR comment, and the close.</p>
 
-<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-base.html">Merge the base branch in</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-refusal.html">A refused merge-train member</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../guideline-updates.html">Guideline Updates</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
+<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-base.html">Merge the base branch in</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-refusal.html">A refused merge-train member</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
 
 <p><code class="language-plaintext highlighter-rouge">bun run cat merge:main</code> is the command; <code class="language-plaintext highlighter-rouge">sdlc/processes/merge-base.bpmn</code> is the
 process it executes, called from <code class="language-plaintext highlighter-rouge">Task_PrepareMerge</code> in

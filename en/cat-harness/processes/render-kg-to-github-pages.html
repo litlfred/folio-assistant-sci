@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Render a Knowledge Graph to GitHub Pages | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="Render a Knowledge Graph to GitHub Pages" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -235,15 +235,15 @@
 
 <p><code class="language-plaintext highlighter-rouge">Process_RenderKgToGitHubPages</code> · strict (defaulted) · 7 step(s)</p>
 
-<p>Render a Knowledge Graph — the whole of it, or a list of its Subgraphs — to GitHub Pages at a publication root URL, and report the push: a STATUS (pushed, not pushed, could not determine) and one MESSAGE carrying the deployed commit and the QA result. Owner, 2026-09-30: “render content of a KG (or list of subgraphs within) for publication to a CDN at a given publication root URL … independent of staging vs publication … just rendering … output is status of push to CDN + message”, and “the rendering bpmn is ok in bootstrap-tools … so ‘render KG to githubpages’ works and self described”.</p>
+<p>Render a Knowledge Graph — the whole of it, or a list of its Subgraphs — to GitHub Pages at a publication root URL, and report the push: a STATUS (pushed, not pushed, could not determine) and one MESSAGE carrying the deployed commit and the QA result.</p>
 
-<p>STAGING AND RELEASE ARE THE SAME PROCESS. A preview is this with a root under the release root; a release is this with the release root. What differs between them — who may start it, what must be reviewed first, what else lives on the same host — belongs to whatever calls this, never in here.</p>
+<p>branches/ AND RELEASE ARE THE SAME PROCESS. A preview is this with a root under the release root; a release is this with the release root. What differs between them — who may start it, what must be reviewed first, what else lives on the same host — belongs to whatever calls this, never in here.</p>
 
-<p>EVERY STEP IS ONE OF THESE TOOLS: site.ts stages, site.ts –check and readme-book.ts –check check the staging, the instance’s Pages workflow deploys, pages-status.ts checks what is served and writes the message. The skill render-kg-to-github-pages has each command.</p>
+<p>EVERY STEP IS ONE OF THESE TOOLS: site.ts stages, site.ts –check and readme-book.ts –check check the staging, publish-site.ts deploys, pages-status.ts checks what is served and writes the message. The skill render-kg-to-github-pages has each command.</p>
 
 <p>THREE STATES, NOT TWO. A check that could not look (a 403 from a proxy, no network) is could-not-determine, and never reported as pushed.</p>
 
-<p>NO work-plan element on any activity, and isExecutable is false: this is bootstrap-tools’ own diagram, in bootstrap’s diagram vocabulary, and bootstrap’s diagrams carry no work plan.</p>
+<p>isExecutable is false and no activity carries a work-plan element: this diagram is in bootstrap’s diagram vocabulary, which has none.</p>
 <style>.pt-diagram{position:relative;width:100%;overflow-x:clip}.pt-diagram>img{display:block;width:100%;height:auto}.pt-mark{position:absolute;transform:translate(-50%,-50%);width:1.35em;height:1.35em;padding:0;border-radius:50%;border:1px solid #1f6feb;background:#fff;color:#1f6feb;font:bold 0.8em/1 sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.25)}.pt-layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}.pt-layer>*{pointer-events:auto}.pt-go{position:absolute;display:block;border-radius:3px;cursor:pointer}.pt-go:hover,.pt-go:focus-visible{outline:2px solid #1f6feb;outline-offset:1px;background:rgba(31,111,235,.07)}.pt-mark{z-index:1}.pt-mark:hover,.pt-mark[aria-expanded=true]{background:#1f6feb;color:#fff}.pt-mark:focus-visible{outline:2px solid #1f6feb;outline-offset:2px}.pt-panel{position:absolute;z-index:5;text-align:left;margin:0.9em 0 0 -0.6em;max-width:min(26em,90vw);min-width:14em;padding:0.6em 0.7em;background:#fff;color:#1b1f24;border:1px solid #8c959f;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:0.85em;line-height:1.35}.pt-close{position:absolute;top:0.2em;right:0.35em;border:0;background:none;font-size:1.2em;cursor:pointer;color:inherit}.pt-obj{border:1px solid #57606a;border-radius:3px;margin:0.15em 0}.pt-head{border-bottom:1px solid #57606a;padding:0.15em 0.45em;background:#f6f8fa;text-decoration:underline}.pt-head .pt-st{text-decoration:none;display:inline-block;margin-right:0.35em}.pt-attr{padding:0.1em 0.45em}.pt-st,.pt-via{color:#57606a;font-size:0.9em}.pt-edge{color:#57606a;font-size:0.85em;padding-left:1em}.pt-role .pt-head{background:#fff8c5}.pt-skill .pt-head{background:#ddf4ff}.pt-task .pt-head{background:#f6f8fa}.pt-none{color:#57606a;font-style:italic;margin-top:0.3em}.pt-diagram [data-pt-hl]>[class$="djs-visual"]>:first-child{stroke:#d97706!important;stroke-width:4px!important;fill:#fff3d6!important}.pt-diagram [data-pt-hl]>[class$="djs-visual"]>path:first-child{fill:none!important}.pt-has-hl [class*="djs-shape"]:not([data-pt-hl])>[class$="djs-visual"]>:first-child{opacity:.75}</style>
 
 <div class="pt-diagram" data-panel="render-kg-to-github-pages.tasks.json">
@@ -543,7 +543,7 @@
       <td><a id="step-A_Provision"></a><strong>Make sure gh-pages exists and Pages serves it</strong><br /><code class="language-plaintext highlighter-rouge">A_Provision</code></td>
       <td>GitHub Pages</td>
       <td><a href="../../../en/cat-harness/processes/skills/render-kg-to-github-pages.html"><code class="language-plaintext highlighter-rouge">render-kg-to-github-pages</code></a></td>
-      <td>Provisioning the target, owned by this Tool’s subprocess rather than by the general step (owner, 2026-10-01: “need to create gh-pages branch before can turn on”). In order: (1) an orphan gh-pages branch exists — git ls-remote –heads origin gh-pages; if absent, push a placeholder (index.html + .nojekyll); (2) Pages is on, Source = the gh-pages branch at / — gh api -X POST repos/&lt;o&gt;/&lt;r&gt;/pages -f source[branch]=gh-pages -f source[path]=/ when gh is signed in, otherwise the exact manual step (Settings → Pages → Deploy from a branch → gh-pages, / (root)). Each half is done, not done, or could not be determined; never assumed.</td>
+      <td>Provisioning the target, owned by this process rather than by the publication step that calls it. Pages cannot serve a branch that does not exist, so in order: (1) an orphan gh-pages branch exists — git ls-remote –heads origin gh-pages; if absent, push a placeholder (index.html + .nojekyll); (2) Pages is on, Source = the gh-pages branch at / — gh api -X POST repos/&lt;o&gt;/&lt;r&gt;/pages -f source[branch]=gh-pages -f source[path]=/ when gh is signed in, otherwise the exact manual step (Settings → Pages → Deploy from a branch → gh-pages, / (root)). Each half is done, not done, or could not be determined; never assumed.</td>
     </tr>
     <tr>
       <td><a id="step-A_Stage"></a><strong>Stage the rendering</strong><br /><code class="language-plaintext highlighter-rouge">A_Stage</code></td>
@@ -561,7 +561,7 @@
       <td><a id="step-A_Deploy"></a><strong>Deploy the rendering</strong><br /><code class="language-plaintext highlighter-rouge">A_Deploy</code></td>
       <td>GitHub Pages</td>
       <td><a href="../../../en/cat-harness/processes/skills/render-kg-to-github-pages.html"><code class="language-plaintext highlighter-rouge">render-kg-to-github-pages</code></a></td>
-      <td>Commit the staged tree onto gh-pages as a full replace (the instance’s Pages workflow on a push to main, or by hand); GitHub Pages then builds it from the branch. Rebuild and retry on a rejected push; never rebase the branch. The gh-pages commit SHA is the message the report names.</td>
+      <td>publish-site.ts commits the staged tree onto gh-pages as a full replace (run by the instance’s Pages workflow on a push to main, or by an agent with its own git credentials); GitHub Pages then builds it from the branch. Rebuild and retry on a rejected push; never rebase the branch. The report names the gh-pages commit SHA.</td>
     </tr>
     <tr>
       <td><a id="step-A_CheckServed"></a><strong>Check what is served</strong><br /><code class="language-plaintext highlighter-rouge">A_CheckServed</code></td>

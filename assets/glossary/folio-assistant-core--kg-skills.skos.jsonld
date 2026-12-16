@@ -62,28 +62,6 @@
       "skos:note": "candidate"
     },
     {
-      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/audio-transcription",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
-      },
-      "skos:prefLabel": [
-        {
-          "@value": "audio-transcription",
-          "@language": "en"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "Turn recorded speech (a meeting recording, a video with audio, an interview) into a transcript the library can cite, and choose WHICH open-source recogniser to run for the job: whisper.cpp by default, faster-whisper, WhisperX with pyannote, Vosk, NVIDIA Parakeet/Canary, or Distil-Whisper. Covers audio extraction, why two exports of one recogniser are one opinion, how to compare transcripts (WER, CER, DER), translation, and what blocks a run. Use when an upload contains audio or video, when someone asks which transcription tool to use, or before declaring a new transcription Tool.",
-          "@language": "en"
-        }
-      ],
-      "skos:notation": "audio-transcription",
-      "dcterms:source": "folio-assistant-core/library-extras/skills/library-extras/audio-transcription.md",
-      "skos:note": "candidate"
-    },
-    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/bib-human-review",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -103,28 +81,6 @@
       ],
       "skos:notation": "bib-human-review",
       "dcterms:source": "folio-assistant-core/skills/library/cataloguing/bib-human-review.md",
-      "skos:note": "candidate"
-    },
-    {
-      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/bib-photo-ingestion-watcher",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
-      },
-      "skos:prefLabel": [
-        {
-          "@value": "bib-photo-ingestion-watcher",
-          "@language": "en"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "Integration-watcher for bib physical-review issues. When a page photo is uploaded to a `bib-physical-review` issue (or an in-repo source passage is agent-identified), OCR/read it, formalise the cited result (if the project has a formal-proof pipeline), confirm the project's usage matches the source, run machine + agent bib validation, then set the reference status to `validated` and refresh references.review.json. Use when processing a bib-physical-review issue that has an attached photo, or when ingesting an uploaded paper.",
-          "@language": "en"
-        }
-      ],
-      "skos:notation": "bib-photo-ingestion-watcher",
-      "dcterms:source": "folio-assistant-core/library-extras/skills/library-extras/bib-photo-ingestion-watcher.md",
       "skos:note": "candidate"
     },
     {
@@ -570,28 +526,6 @@
       "skos:note": "candidate"
     },
     {
-      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/dsa-catalogue-status",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
-      },
-      "skos:prefLabel": [
-        {
-          "@value": "dsa-catalogue-status",
-          "@language": "en"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "Set the life-cycle status (`adms:status`, W3C DCAT 3 §6.4.30) on a Data Sharing Agreement's DCAT 3 catalogue record when the agreement is amended, renewed, terminated, or expires, while keeping all published versions readable at their immutable URLs (DSA building block B3, process step P14.5 `Task_SetStatus`).",
-          "@language": "en"
-        }
-      ],
-      "skos:notation": "dsa-catalogue-status",
-      "dcterms:source": "folio-assistant-core/dsa/skills/dsa/dsa-catalogue-status.md",
-      "skos:note": "candidate"
-    },
-    {
       "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/dsa-checksum",
       "@type": "skos:Concept",
       "skos:inScheme": {
@@ -611,50 +545,6 @@
       ],
       "skos:notation": "dsa-checksum",
       "dcterms:source": "folio-assistant-core/skills/content/folio-document-adapter/dsa-checksum.md",
-      "skos:note": "candidate"
-    },
-    {
-      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/dsa-dcat-record",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
-      },
-      "skos:prefLabel": [
-        {
-          "@value": "dsa-dcat-record",
-          "@language": "en"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "Write the W3C DCAT 3 `dcat:Resource` and `dcat:Distribution` catalogue record for a Data Sharing Agreement (`dcat:downloadURL`, `spdx:checksum`, `odrl:hasPolicy`) and link versions with `dcat:version` and `dcat:previousVersion` (DSA building block B3, process step P2.4–5 `Task_Catalogue`).",
-          "@language": "en"
-        }
-      ],
-      "skos:notation": "dsa-dcat-record",
-      "dcterms:source": "folio-assistant-core/dsa/skills/dsa/dsa-dcat-record.md",
-      "skos:note": "candidate"
-    },
-    {
-      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/dsa-odrl-source",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
-      },
-      "skos:prefLabel": [
-        {
-          "@value": "dsa-odrl-source",
-          "@language": "en"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "Bind a computable Data Sharing Agreement's W3C ODRL 2.2 `Agreement` to its signed legal text distribution using DCMI Metadata Terms `dcterms:source`, naming the exact `dcat:Distribution` whose `spdx:checksum` is checked (DSA building block B3, process step P2.3 `Task_OdrlCitesText`).",
-          "@language": "en"
-        }
-      ],
-      "skos:notation": "dsa-odrl-source",
-      "dcterms:source": "folio-assistant-core/dsa/skills/dsa/dsa-odrl-source.md",
       "skos:note": "candidate"
     },
     {
@@ -743,50 +633,6 @@
       ],
       "skos:notation": "filing-dublin-core",
       "dcterms:source": "folio-assistant-core/skills/library/cataloguing/filing-dublin-core.md",
-      "skos:note": "candidate"
-    },
-    {
-      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/folio-board-diagram-interchange",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
-      },
-      "skos:prefLabel": [
-        {
-          "@value": "folio-board-diagram-interchange",
-          "@language": "en"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "The content-folio half of the harness's board-diagram-interchange skill: binds processes/ui/board-place-note.bpmn and board-relocate.bpmn, folio board filters over pages and block kinds, and note-to-board arrow direction.",
-          "@language": "en"
-        }
-      ],
-      "skos:notation": "folio-board-diagram-interchange",
-      "dcterms:source": "folio-assistant-core/board/skills/board/folio-board-diagram-interchange.md",
-      "skos:note": "candidate"
-    },
-    {
-      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/folio-board-windows",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
-      },
-      "skos:prefLabel": [
-        {
-          "@value": "folio-board-windows",
-          "@language": "en"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "The content-folio half of the harness's board-windows skill: binds processes/ui/board-open-close.bpmn, folio-glass pinning (todo/<id> and landing/<slot>), and content-type card chrome ([x], [linksrc], [edit]).",
-          "@language": "en"
-        }
-      ],
-      "skos:notation": "folio-board-windows",
-      "dcterms:source": "folio-assistant-core/board/skills/board/folio-board-windows.md",
       "skos:note": "candidate"
     },
     {
@@ -1039,28 +885,6 @@
       ],
       "skos:notation": "ontologist",
       "dcterms:source": "folio-assistant-core/skills/library/cataloguing/ontologist.md",
-      "skos:note": "candidate"
-    },
-    {
-      "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills/oxigraph-catalogue-search",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://litlfred.github.io/folio-assistant-core/v0/ns/glossary/kg-skills"
-      },
-      "skos:prefLabel": [
-        {
-          "@value": "oxigraph-catalogue-search",
-          "@language": "en"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "How to compile, partition, distribute via CDN, and query digital library catalogue and Qualified Dublin Core metadata using Oxigraph in-memory WebAssembly on the static edge. Establishes the 2-tier on-demand loading hierarchy, upstream skolemization for zero blank nodes, append-only streaming partition writes, and SPARQL 1.1 cross-graph query recipes.",
-          "@language": "en"
-        }
-      ],
-      "skos:notation": "oxigraph-catalogue-search",
-      "dcterms:source": "folio-assistant-core/library-extras/skills/library-extras/oxigraph-catalogue-search.md",
       "skos:note": "candidate"
     },
     {

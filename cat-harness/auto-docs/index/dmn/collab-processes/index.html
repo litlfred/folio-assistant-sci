@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Decisions — collab-processes · auto-docs | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="Decisions — collab-processes · auto-docs" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -293,7 +293,7 @@
   
 </h1>
     
-<p class="lede">Derived: every DMN decision table a declared `processes` graph holds, with the decision's own name. Sub-graph <code>folio-assistant-core/collab/processes</code>.</p>
+<p class="lede">Derived: every DMN decision table a declared `processes` graph holds, with the decision's own name. Sub-graph <code>collab/processes</code>.</p>
 
 <div class="note">
   <strong>This is an index, not the documentation.</strong> It says what exists and what each
@@ -303,9 +303,8 @@
 </div>
 
 <ul class="subs">
-<li><strong>collab-processes</strong> <span class="p">folio-assistant-core/collab/processes</span> <span class="n" data-da-count="index/dmn/collab-processes" data-da-count-state="pending">…</span></li>
+<li><strong>collab-processes</strong> <span class="p">collab/processes</span> <span class="n" data-da-count="index/dmn/collab-processes" data-da-count-state="pending">…</span></li>
 <li><a href="../core-processes/">core-processes</a> <span class="p">folio-assistant-core/processes</span> <span class="n" data-da-count="index/dmn/core-processes" data-da-count-state="pending">…</span></li>
-<li><a href="../folio-assistant-sci-collab-processes/">folio-assistant-sci-collab-processes</a> <span class="p">collab/processes</span> <span class="n" data-da-count="index/dmn/folio-assistant-sci-collab-processes" data-da-count-state="pending">…</span></li>
 <li><a href="../library-processes/">library-processes</a> <span class="p">cat-harness/library/processes</span> <span class="n" data-da-count="index/dmn/library-processes" data-da-count-state="pending">…</span></li>
 <li><a href="../processes/">processes</a> <span class="p">cat-harness/processes</span> <span class="n" data-da-count="index/dmn/processes" data-da-count-state="pending">…</span></li>
 <li><a href="../sdlc-processes/">sdlc-processes</a> <span class="p">cat-harness/sdlc/processes</span> <span class="n" data-da-count="index/dmn/sdlc-processes" data-da-count-state="pending">…</span></li>
@@ -316,20 +315,8 @@
 <thead><tr><th>Artefact</th><th>What it declares about itself</th></tr></thead>
 <tbody>
 <tr>
-  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/collab/processes/conduct/decisions/folio-intent.dmn"><code>What is the user asking for?</code></a><br><span class="p">folio-assistant-core/collab/processes/conduct/decisions/folio-intent.dmn</span></td>
-  <td>The user said they want a fresh folio in a new repository.</td>
-</tr>
-<tr>
-  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/collab/processes/conduct/decisions/pages-live-gate.dmn"><code>Is the published site answering?</code></a><br><span class="p">folio-assistant-core/collab/processes/conduct/decisions/pages-live-gate.dmn</span></td>
-  <td>No gh-pages branch, and the route deploys from it. Provision it first (A_ProvisionGhPages); Pages cannot be switched on until it exists.</td>
-</tr>
-<tr>
-  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/collab/processes/content/decisions/draft-qa-gate.dmn"><code>Draft QA green?</code></a><br><span class="p">folio-assistant-core/collab/processes/content/decisions/draft-qa-gate.dmn</span></td>
-  <td>Any critical QA failure holds the draft.</td>
-</tr>
-<tr>
-  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/collab/processes/content/decisions/review-coverage-gate.dmn"><code>Every changed block and rendered page reviewed?</code></a><br><span class="p">folio-assistant-core/collab/processes/content/decisions/review-coverage-gate.dmn</span></td>
-  <td>A changed block nobody has given a verdict on, and nobody waived with a reason, means the review is not complete.</td>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/collab/processes/content/decisions/lean-build-gate.dmn"><code>Build green, no sorries?</code></a><br><span class="p">collab/processes/content/decisions/lean-build-gate.dmn</span></td>
+  <td>A red build is not a proof state to reason about.</td>
 </tr>
 </tbody>
 </table></div>

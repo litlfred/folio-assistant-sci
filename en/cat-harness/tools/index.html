@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Tools | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="Tools" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="The Tool nodes every instance in this checkout declares — how each is installed and invoked, and which skill it satisfies." />
@@ -285,9 +285,9 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>273</b><span>Tool nodes</span></a>
-<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>128</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>237</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#every-tool"><b>272</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>127</b><span>skills satisfied</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>236</b><span>invoked as a shell command</span></a>
 <a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>34</b><span>reachable over MCP</span></a>
 </div>
 
@@ -324,7 +324,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
     </tr>
     <tr>
       <td><a href="folio-assistant-core/">folio-assistant-core</a></td>
-      <td>33</td>
+      <td>32</td>
     </tr>
   </tbody>
 </table></div>
@@ -349,7 +349,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>237</td>
+      <td>236</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span></td>
@@ -380,7 +380,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>230</td>
+      <td>229</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cli</code></td>
@@ -405,7 +405,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>128</strong> skills named across <strong>273</strong> tools resolve to a
+<p>Yes — all <strong>127</strong> skills named across <strong>272</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -417,7 +417,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (10)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (39)</button><button type="button" aria-pressed="false" data-surface="manual">manual (10)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (34)</button><button type="button" aria-pressed="false" data-surface="shell">cli (237)</button><span><span id="tg-shown">273</span> of 273 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (10)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (39)</button><button type="button" aria-pressed="false" data-surface="manual">manual (10)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (34)</button><button type="button" aria-pressed="false" data-surface="shell">cli (236)</button><span><span id="tg-shown">272</span> of 272 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -965,14 +965,6 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">review-heatmap</code></td>
       <td>3 in / 1 out</td>
-      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
-    </tr>
-    <tr>
-      <td><a id="folio-block-screenshots"></a><a href="folio-assistant-core/folio-block-screenshots/"><code class="language-plaintext highlighter-rouge">folio-block-screenshots</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/folio-block-screenshots.jsonld">JSON-LD</a><br />Folio block screenshots</td>
-      <td>Picture each changed figure, diagram, table, equation or simulator block on the published main site and on a staging build, and compare the two pictures pixel by pixel in Chromium’s canvas. Writes <code class="language-plaintext highlighter-rouge">visual-diff.json</code> (<code class="language-plaintext highlighter-rouge">folio-visual-diff/v1</code>: per block, the share of pixels changed beyond anti-aliasing, and the before, after and diff pictures) and <code class="language-plaintext highlighter-rouge">visual/*.png</code>, which the review page’s visual renderer shows. A side that cannot be pictured (page or anchor missing) is recorded as missing, never drawn blank. Drives Chromium through Playwright.</td>
-      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td><code class="language-plaintext highlighter-rouge">visual-diff</code></td>
-      <td>5 in / 1 out</td>
       <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>

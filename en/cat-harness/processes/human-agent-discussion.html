@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Human–agent discussion | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="Human–agent discussion" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -237,13 +237,13 @@
 
 <p>A REUSABLE SUB-PROCESS, never an entry point. Every diagram in bootstrap that needs something only a person can supply — a choice, a judgement, a step only they have the rights to perform — reaches it through a call activity with calledElement=”<a href="human-agent-discussion.html">Process_HumanAgentDiscussion</a>”, rather than drawing its own asking. One way of asking, drawn once: a caller that draws its own has a second answer to “how do I ask”, free to drift from this one.</p>
 
-<p>BEFORE ANY QUESTION, THE ASKER DETERMINES WHERE IT IS (owner, 2026-10-01: “i wanted to see more about determining context / role / process as part of precondition.. and that needs to be clarified as part of discussion/interaction”). Three things, each drawn as a task and declared below as a precondition of the first question: (1) the CONTEXT — what is already known, which declaration governs it, and what has already been decided, so a settled question is not reopened; (2) the ROLES — which Role the asker is acting as, and which Role the person answering holds, because an Actor performs a task in a Process AS a Role and the same Actor is a different Role in another diagram; (3) the PROCESS and TASK the question belongs to — or that there is none, and the agent is idle, classifying a request. A question asked without these is asked on behalf of nobody in particular: its context step has nothing to say, and its answer cannot be recorded against a step.</p>
+<p>BEFORE ANY QUESTION, THE ASKER DETERMINES WHERE IT IS: the CONTEXT, the ROLES, and the PROCESS and TASK (or that it is idle). Each is a task, declared below as a precondition of the first question.</p>
 
-<p>WHAT CANNOT BE DETERMINED IS ASKED FIRST. When any of the three cannot be determined from what the agent can read, that becomes the first question of this same discussion, in the same order (context, options, recommendation, one question), and the caller’s own question waits, counted. Its answer is recorded and the three are determined again before the caller’s question is put. No default is allowed for it: an agent that assumes which process or role it is in is asserting an authority nobody gave it.</p>
+<p>WHAT CANNOT BE DETERMINED IS ASKED FIRST, with no default; the caller’s question waits, counted.</p>
 
-<p>THE ORDER IS THE PROCESS: context, then options, then a recommendation, then the question. Never the question first with the explanation available on request. The test a question must pass before it is put: can the reader answer it without opening anything? If answering needs them to open a file, an issue or the scrollback, the question is not ready.</p>
+<p>THE ORDER IS THE PROCESS: context, then options, then a recommendation and what happens with no answer, then one question. A question the reader cannot answer without opening anything is not ready.</p>
 
-<p>WHAT HAPPENS IF NOBODY ANSWERS is said before the question is put, not decided after. A default may be applied only when the CALLER allows one (the decision is reversible and the caller’s own instructions name the default), and it is then recorded as assumed, with the default named — never as the person’s answer. Where the caller allows none (which harness a repository becomes is the standing example: a wrong answer succeeds at being the wrong thing), silence ends as unsettled.</p>
+<p>A DEFAULT is applied only when the CALLER allows one, and is recorded as assumed, never as the person’s answer. Otherwise silence ends as unsettled.</p>
 
 <p>SYMMETRIC IN ITS PARTICIPANTS. The answering lane is a person or a sibling agent that already holds the answer; the record says which, because the two are evidence of different weight.</p>
 
@@ -253,19 +253,19 @@
 <div class="pt-diagram" data-panel="human-agent-discussion.tasks.json">
 <img src="../../../assets/img/workflows/human-agent-discussion.svg" alt="BPMN diagram: Human–agent discussion" />
 <div class="pt-layer">
-<button type="button" class="pt-mark" data-task="A_DetermineContext" style="left:12.64%;top:25.44%" aria-expanded="false" aria-label="About step: Determine the context: what is known, and already decided" title="About: Determine the context: what is known, and already decided">i</button>
-<button type="button" class="pt-mark" data-task="A_DetermineRoles" style="left:19.81%;top:25.44%" aria-expanded="false" aria-label="About step: Determine the roles: which you act as, and the person's" title="About: Determine the roles: which you act as, and the person's">i</button>
-<button type="button" class="pt-mark" data-task="A_DetermineProcess" style="left:26.98%;top:25.44%" aria-expanded="false" aria-label="About step: Determine the process and task, or that you are idle" title="About: Determine the process and task, or that you are idle">i</button>
-<button type="button" class="pt-mark" data-task="A_AskUndeterminedFirst" style="left:32.26%;top:44.74%" aria-expanded="false" aria-label="About step: Ask first about what could not be determined" title="About: Ask first about what could not be determined">i</button>
-<button type="button" class="pt-mark" data-task="A_GiveContext" style="left:39.43%;top:25.44%" aria-expanded="false" aria-label="About step: Say what is being decided, and why it matters now" title="About: Say what is being decided, and why it matters now">i</button>
-<button type="button" class="pt-mark" data-task="A_LayOutOptions" style="left:46.6%;top:25.44%" aria-expanded="false" aria-label="About step: Lay out the options, with what each costs" title="About: Lay out the options, with what each costs">i</button>
-<button type="button" class="pt-mark" data-task="A_Recommend" style="left:53.77%;top:25.44%" aria-expanded="false" aria-label="About step: Recommend one, and say what happens with no answer" title="About: Recommend one, and say what happens with no answer">i</button>
-<button type="button" class="pt-mark" data-task="A_PutQuestion" style="left:60.94%;top:25.44%" aria-expanded="false" aria-label="About step: Ask ONE question" title="About: Ask ONE question">i</button>
-<button type="button" class="pt-mark" data-task="A_Answer" style="left:68.11%;top:74.56%" aria-expanded="false" aria-label="About step: Answer, decline, or say nothing" title="About: Answer, decline, or say nothing">i</button>
-<button type="button" class="pt-mark" data-task="A_FollowUp" style="left:75.28%;top:44.74%" aria-expanded="false" aria-label="About step: Follow up, narrower" title="About: Follow up, narrower">i</button>
-<button type="button" class="pt-mark" data-task="A_RecordAnswer" style="left:89.62%;top:25.44%" aria-expanded="false" aria-label="About step: Record the answer, and who gave it" title="About: Record the answer, and who gave it">i</button>
-<button type="button" class="pt-mark" data-task="A_ApplyDefault" style="left:89.62%;top:6.14%" aria-expanded="false" aria-label="About step: Apply the stated default, and say so" title="About: Apply the stated default, and say so">i</button>
-<button type="button" class="pt-mark" data-task="A_RecordUnsettled" style="left:89.62%;top:44.74%" aria-expanded="false" aria-label="About step: Record what is still open" title="About: Record what is still open">i</button>
+<button type="button" class="pt-mark" data-task="A_DetermineContext" style="left:12.31%;top:28.73%" aria-expanded="false" aria-label="About step: Determine the context: what is known, and already decided" title="About: Determine the context: what is known, and already decided">i</button>
+<button type="button" class="pt-mark" data-task="A_DetermineRoles" style="left:17.91%;top:28.73%" aria-expanded="false" aria-label="About step: Determine the roles: which you act as, and the person's" title="About: Determine the roles: which you act as, and the person's">i</button>
+<button type="button" class="pt-mark" data-task="A_DetermineProcess" style="left:23.52%;top:28.73%" aria-expanded="false" aria-label="About step: Determine the process and task, or that you are idle" title="About: Determine the process and task, or that you are idle">i</button>
+<button type="button" class="pt-mark" data-task="A_AskUndeterminedFirst" style="left:30.69%;top:51.76%" aria-expanded="false" aria-label="About step: Ask first about what could not be determined" title="About: Ask first about what could not be determined">i</button>
+<button type="button" class="pt-mark" data-task="A_GiveContext" style="left:37.85%;top:28.73%" aria-expanded="false" aria-label="About step: Say what is being decided, and why it matters now" title="About: Say what is being decided, and why it matters now">i</button>
+<button type="button" class="pt-mark" data-task="A_LayOutOptions" style="left:43.46%;top:28.73%" aria-expanded="false" aria-label="About step: Lay out the options, with what each costs" title="About: Lay out the options, with what each costs">i</button>
+<button type="button" class="pt-mark" data-task="A_Recommend" style="left:49.07%;top:28.73%" aria-expanded="false" aria-label="About step: Recommend one, and say what happens with no answer" title="About: Recommend one, and say what happens with no answer">i</button>
+<button type="button" class="pt-mark" data-task="A_PutQuestion" style="left:54.67%;top:28.73%" aria-expanded="false" aria-label="About step: Ask ONE question" title="About: Ask ONE question">i</button>
+<button type="button" class="pt-mark" data-task="A_Answer" style="left:60.28%;top:78.05%" aria-expanded="false" aria-label="About step: Answer, decline, or say nothing" title="About: Answer, decline, or say nothing">i</button>
+<button type="button" class="pt-mark" data-task="A_FollowUp" style="left:67.45%;top:51.76%" aria-expanded="false" aria-label="About step: Follow up, narrower" title="About: Follow up, narrower">i</button>
+<button type="button" class="pt-mark" data-task="A_RecordAnswer" style="left:83.33%;top:28.73%" aria-expanded="false" aria-label="About step: Record the answer, and who gave it" title="About: Record the answer, and who gave it">i</button>
+<button type="button" class="pt-mark" data-task="A_ApplyDefault" style="left:83.33%;top:5.69%" aria-expanded="false" aria-label="About step: Apply the stated default, and say so" title="About: Apply the stated default, and say so">i</button>
+<button type="button" class="pt-mark" data-task="A_RecordUnsettled" style="left:83.33%;top:51.76%" aria-expanded="false" aria-label="About step: Record what is still open" title="About: Record what is still open">i</button>
 </div>
 <div class="pt-panel" role="dialog" aria-label="Task details" hidden=""></div>
 </div>
@@ -548,7 +548,7 @@
       <td><a id="step-A_DetermineContext"></a><strong>Determine the context: what is known, and already decided</strong><br /><code class="language-plaintext highlighter-rouge">A_DetermineContext</code></td>
       <td>Agent</td>
       <td><a href="../../../en/cat-harness/processes/skills/human-agent-discussion.html"><code class="language-plaintext highlighter-rouge">human-agent-discussion</code></a></td>
-      <td>Before composing anything: what is already known, each fact with where it came from; which declaration governs the matter (the instance’s <code class="language-plaintext highlighter-rouge">&lt;name&gt;.json</code>, the diagram the caller is in, the Skill its task names); what state is recorded; and whether the question has ALREADY been decided — by the person earlier in the conversation, or in a declaration that quotes their ruling. A settled question is not asked again: asking it reopens a decision and spends the person’s attention twice. Read it, do not remember it: cite what you read. What the caller handed in is checked here, not re-derived.</td>
+      <td>Before composing anything: what is already known, each fact with where it came from; which declaration governs the matter (the layer’s <code class="language-plaintext highlighter-rouge">&lt;name&gt;.json</code>, the diagram the caller is in, the Skill its task names); what state is recorded; and whether the question has ALREADY been decided — by the person earlier in the conversation, or in a declaration that quotes their ruling. A settled question is not asked again: asking it reopens a decision and spends the person’s attention twice. Read it, do not remember it: cite what you read. What the caller handed in is checked here, not re-derived.</td>
     </tr>
     <tr>
       <td><a id="step-A_DetermineRoles"></a><strong>Determine the roles: which you act as, and the person’s</strong><br /><code class="language-plaintext highlighter-rouge">A_DetermineRoles</code></td>
@@ -560,7 +560,7 @@
       <td><a id="step-A_DetermineProcess"></a><strong>Determine the process and task, or that you are idle</strong><br /><code class="language-plaintext highlighter-rouge">A_DetermineProcess</code></td>
       <td>Agent</td>
       <td><a href="../../../en/cat-harness/processes/skills/human-agent-discussion.html"><code class="language-plaintext highlighter-rouge">human-agent-discussion</code></a></td>
-      <td>Name the Process, the lane and the task the question belongs to, and say so in the message: “Process: Initialize a harness, at Determine the harness and repositories, as the Bootstrapping Agent”. A reader who does not know which process you are in will assume the last one’s rules still hold. If you are in no Process, that is an answer too: you are IDLE, and what you are doing is classifying a request to find the Process it belongs to — say that, rather than presenting a question as though a step had asked for it. You are OUT of process, and it is undetermined, when you cannot name the instance, when two candidates fit, when the step you believed was next is not the one the diagram enables, or when the work in hand was not what you said you would do. Do not infer your way back in.</td>
+      <td>Name the Process, the lane and the task the question belongs to, and say so in the message: “Process: Initialize a harness, at Determine the harness and repositories, as the Bootstrapping Agent”. A reader who does not know which process you are in will assume the last one’s rules still hold. If you are in no Process, that is an answer too: you are IDLE, and what you are doing is classifying a request to find the Process it belongs to — say that, rather than presenting a question as though a step had asked for it. You are OUT of process, and it is undetermined, when you cannot name the Process, when two candidates fit, when the step you believed was next is not the one the diagram enables, or when the work in hand was not what you said you would do. Do not infer your way back in.</td>
     </tr>
     <tr>
       <td><a id="step-A_AskUndeterminedFirst"></a><strong>Ask first about what could not be determined</strong><br /><code class="language-plaintext highlighter-rouge">A_AskUndeterminedFirst</code></td>

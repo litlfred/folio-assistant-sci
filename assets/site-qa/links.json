@@ -1,9 +1,9 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 5596,
+ "pages": 5489,
  "unresolved": [],
  "selfAddress": [],
  "content": [],
- "diagrams": 167,
+ "diagrams": 150,
  "inDiagrams": []
 }

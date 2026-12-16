@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>merge-queue (skill) | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="merge-queue (skill)" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
@@ -235,7 +235,7 @@
 
 <p><strong>Skill <code class="language-plaintext highlighter-rouge">merge-queue</code>:</strong> Order the ready PRs and land them as a train: read each PR’s live facts, let the reprioritisation table place it, merge the members together, run the gate set on the combination, and on red attribute and eject the culprit rather than reject the train. Every merge goes through <code class="language-plaintext highlighter-rouge">merge:guard</code>. Use for “merge the ready PRs”, “land this PR”, “what lands next”, “run a merge train”, “why was my PR ejected”, “move this PR up”, and when tuning the train’s order or size.</p>
 
-<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../guideline-updates.html">Guideline Updates</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
+<p><strong>Named by:</strong> <a href="../code-strangulation.html">Code strangulation: move a backlog across a line that only drains</a>, <a href="../merge-manager-watch.html">Merge manager watch: wake, read the queue live, route</a>, <a href="../merge-to-main.html">Merge to main</a>, <a href="../merge-train.html">A merge train</a>, <a href="../saturation-meta-merge.html">Saturation meta-merge: land the ready PRs when the runners are full</a>, <a href="../swarm-dispatch-and-monitor.html">Swarm dispatch and monitor</a>, <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
 
 <p><code class="language-plaintext highlighter-rouge">sdlc/processes/merge-train.bpmn</code> is the process. The ORDER is computed by
 <code class="language-plaintext highlighter-rouge">sdlc/processes/decisions/merge-priority.dmn</code>; the facts it reads are derived

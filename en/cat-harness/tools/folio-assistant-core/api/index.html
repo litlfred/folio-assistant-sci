@@ -21,9 +21,9 @@
 
 
 
-  <!-- Begin Jekyll SEO tag v2.9.0 -->
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>API — folio-assistant-core | folio-assistant-sci</title>
-<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="generator" content="Jekyll v4.3.2" />
 <meta property="og:title" content="API — folio-assistant-core" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="The Tools of folio-assistant-core as an OpenAPI document and an MCP tool list." />
@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/tools/folio-assistant-core/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-33","label":"Operations (33)"},{"href":"#mcp-tools-0","label":"MCP tools (0)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">folio-assistant-sci</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/tools/folio-assistant-core/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-32","label":"Operations (32)"},{"href":"#mcp-tools-0","label":"MCP tools (0)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">folio-assistant-sci</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -226,10 +226,10 @@
   <li><a href="../openapi.json"><code class="language-plaintext highlighter-rouge">openapi.json</code></a> — OpenAPI 3.1.0, one operation per Tool. Open it in Swagger UI or Redoc, or generate a client from it. The paths are the Tools’ call contracts, not HTTP endpoints: each operation’s <code class="language-plaintext highlighter-rouge">x-invoke</code> says how the Tool is really reached.</li>
   <li><a href="../mcp-tools.json"><code class="language-plaintext highlighter-rouge">mcp-tools.json</code></a> — the answer an MCP server gives to <code class="language-plaintext highlighter-rouge">tools/list</code>: each tool’s name, description and input schema, read from the registrar that serves it.</li>
 </ul>
-<h2 id="operations-33">
+<h2 id="operations-32">
   
   
-    <a href="#operations-33" class="anchor-heading" aria-labelledby="operations-33"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (33)
+    <a href="#operations-32" class="anchor-heading" aria-labelledby="operations-32"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (32)
   
   
 </h2>
@@ -328,13 +328,6 @@
       <td>Folio block QA summary</td>
       <td><code class="language-plaintext highlighter-rouge">folio</code>: RepoPath, <code class="language-plaintext highlighter-rouge">out</code>: RepoPath, <code class="language-plaintext highlighter-rouge">repo</code>?: RepoPath</td>
       <td><code class="language-plaintext highlighter-rouge">block-qa</code>?: RepoPath</td>
-      <td>shell</td>
-    </tr>
-    <tr>
-      <td><a id="folio-block-screenshots"></a><a href="../folio-block-screenshots/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/folio-block-screenshots</code></a></td>
-      <td>Folio block screenshots</td>
-      <td><code class="language-plaintext highlighter-rouge">changeset</code>: RepoPath, <code class="language-plaintext highlighter-rouge">base</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">head</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">out</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">count</code>?: Flag</td>
-      <td><code class="language-plaintext highlighter-rouge">visual-diff</code>?: RepoPath</td>
       <td>shell</td>
     </tr>
     <tr>

@@ -38,13 +38,13 @@
   ]
  },
  "candidate": {
-  "pages": 5282,
+  "pages": 5175,
   "counts": {
    "siteNav": 1,
-   "search": 2255,
-   "navbarRow": 2255,
-   "rail": 3010,
-   "translationMeta": 2245
+   "search": 2199,
+   "navbarRow": 2199,
+   "rail": 2954,
+   "translationMeta": 2189
   },
   "dirs": [
    "ar",
@@ -73,13 +73,13 @@
  },
  "baseline": {
   "features": {
-   "pages": 5282,
+   "pages": 5175,
    "counts": {
     "siteNav": 1,
-    "search": 2255,
-    "navbarRow": 2255,
-    "rail": 3010,
-    "translationMeta": 2245
+    "search": 2199,
+    "navbarRow": 2199,
+    "rail": 2954,
+    "translationMeta": 2189
    },
    "dirs": [
     "ar",
@@ -106,6 +106,6 @@
     "translationMeta"
    ]
   },
-  "from": "c2ba8a1f9a9b"
+  "from": "6cdde994b3ae"
  }
 }
