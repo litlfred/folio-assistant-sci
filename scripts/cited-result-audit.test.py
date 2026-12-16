@@ -90,6 +90,15 @@ def main() -> int:
         res = CRA.audit(root, f"{root}/folio/references", f"{root}/library", [f"{root}/folio"])
         real = CRA.realisations(res, root, CRA.Library(f"{root}/library"), [f"{root}/folio"])
         attached = CRA.attach_sources(real, CRA.load_references(f"{root}/folio/references"))
+        # An entry no folio cites: its results still get an overview, from what ingestion recorded.
+        write(f"{root}/library/doc2/candidates.json", {"_schema": "ingest-candidates/v1", "candidates": [
+            {"kind": "remark", "number": "1.1", "statement": "Aside."},
+            {"kind": "theorem", "number": "1.2", "statement": "T.", "pages": "3", "lean_status": "proved-here",
+             "lean_decls": ["old/path/X.lean:foo_bar"]},
+            {"kind": "lemma", "number": "1.3", "statement": "L.", "lean_status": "doc-cited-in-lean-unlinked-claim"},
+            {"kind": "example", "number": "1.4", "statement": "E."},
+        ]})
+        n_ov = CRA.add_overviews(real, res, CRA.Library(f"{root}/library"), root)
     by = {r.get("claim_id") or r.get("doc") or r.get("key"): r for r in res["results"]}
     want = {
         "doc1#theorem:2.1": "defect",        # a sorry carries it
@@ -129,6 +138,24 @@ def main() -> int:
                 "url": "https://arxiv.org/abs/2401.01234"}
     if attached != 1 or real.get("doc1", {}).get("source") != want_src:
         failures.append(f"the entry names its source and links to it: {real.get('doc1', {}).get('source')}")
+    ov1 = real.get("doc1", {}).get("overview") or {}
+    if n_ov != 2 or ov1.get("tally") != {"proved": 2, "stated": 1, "defect": 1, "none": 1}:
+        failures.append(f"every entry with results gets an overview, statuses from the ladder: {n_ov} {ov1.get('tally')}")
+    if (ov1.get("citedBy") or {}).get("files") != 2:
+        failures.append(f"the overview counts the folio files citing the entry: {ov1.get('citedBy')}")
+    pent_row = next((r for r in ov1.get("results", []) if r["claim"] == "doc1#theorem:I"), {})
+    if pent_row.get("lean") != [{"name": "Pent.pentagon_I", "status": "proved", "href": "en/lean/pkg/#/m/x/Pent.pentagon_I"}]:
+        failures.append(f"a proved row links its declaration: {pent_row}")
+    ov2 = real.get("doc2", {}).get("overview") or {}
+    rows2 = {r["number"]: r for r in ov2.get("results", [])}
+    if real.get("doc2", {}).get("statements") != [] or ov2.get("notListed") != {"remark": 1} or set(rows2) != {"1.2", "1.3", "1.4"}:
+        failures.append(f"an uncited entry lists its results, remarks counted apart: {real.get('doc2')}")
+    if rows2.get("1.2", {}).get("status") != "ingest-linked" or rows2["1.2"].get("lean") != [{"name": "foo_bar", "status": "unconfirmed"}]:
+        failures.append(f"an ingest-time match is shown unconfirmed, never as proved: {rows2.get('1.2')}")
+    if rows2.get("1.3", {}).get("status") != "paper-cited" or rows2.get("1.4", {}).get("status") != "none":
+        failures.append(f"the other ingestion statuses: {rows2}")
+    if any("statement" in r or "excerpt" in r for r in ov2.get("results", [])):
+        failures.append("an overview row quotes no statement text")
     if failures:
         print("FAIL")
         for f in failures:

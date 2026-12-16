@@ -38,7 +38,7 @@ Usage:
   python3 cited-result-audit.py [--root .] [--references folio/references]
       [--library library] [--scan folio] [--json] [--queue FILE] [--limit N]
       [--realisations DIR [--block-page T] [--lean-page T]
-       [--snapshots [--pdf-dir D] [--fetch-open CACHE]]]
+       [--snapshots [--pdf-dir D] [--fetch-open CACHE]] [--overview]]
 
 `--realisations DIR` also writes, per library entry, the cited results that
 have a Lean form: the source's statement (an excerpt, L1), the doc comment
@@ -47,6 +47,10 @@ library viewer and the bibliography read these files (folio-assistant-core
 skill `realisation-layers`). With `--snapshots` each quoted statement also
 gets a PNG cropped from its source PDF (`statement_snapshot.py`): the
 statement as printed, since a formula seldom survives text extraction.
+With `--overview` every entry with extracted results also gets an
+`overview`: each result's number, kind, pages and Lean status (the ladder's
+proved / stated / defect, else what ingestion recorded), a tally, and where the
+folio cites the entry. It lists no statement text.
 """
 
 from __future__ import annotations
@@ -456,6 +460,95 @@ def realisations(res: dict[str, Any], root: str, lib: "Library", scan: list[str]
     return docs
 
 
+# ── Overview: every numbered result of an entry with how far its Lean has got,
+# not only the cited ones that have a Lean form (owner, 2026-12-04: a per-paper
+# "this paper's Lean" overview for every ingested paper). Only result numbers,
+# kinds and pages are listed: no statement text beyond what `statements` quotes.
+
+# The statuses an overview row can have, in the order a page lists them. The
+# first three are the ladder's (a `Cited result:` link names the claim); the
+# rest come from ingestion, which links nothing a reader can check.
+OVERVIEW_STATUSES = ("proved", "stated", "defect", "ingest-linked", "paper-cited", "none")
+NOT_RESULTS = frozenset({"remark"})  # kinds an overview counts but does not list
+
+
+def overview_status(rung: str | None, lean_status: str | None) -> str:
+    if rung in ("proved", "stated", "defect"):
+        return rung
+    if lean_status in ("proved-here", "proved-in-mathlib"):
+        # Ingestion matched a declaration by name; no `Cited result:` link confirms it.
+        return "ingest-linked"
+    if lean_status in ("doc-cited-in-lean-unlinked-claim", "sorry-in-lean"):
+        return "paper-cited"
+    return "none"
+
+
+def add_overviews(docs: dict[str, dict[str, Any]], res: dict[str, Any], lib: "Library",
+                  root: str, lean_page: str = LEAN_PAGE, source_base: str | None = None) -> int:
+    """Give every library entry with extracted results an `overview`: each result
+    (kind, number, pages, block) with its Lean status, a tally, and where the folio
+    cites the entry. Creates the entry's file when it has no realised statement.
+    Returns how many entries got one."""
+    by_claim = {r["claim_id"]: r for r in res["results"] if r.get("claim_id")}
+    sites: dict[str, set[str]] = collections.defaultdict(set)
+    for r in res["results"]:
+        d = r.get("doc") or ((r.get("claim_id") or "").split("#", 1)[0] or None)
+        if d:
+            sites[d].update(s.rsplit(":", 1)[0] for s in r.get("sites", []))
+    n = 0
+    try:
+        entries = sorted(e for e in os.listdir(lib.root) if os.path.isdir(os.path.join(lib.root, e)))
+    except OSError:
+        return 0
+    for doc in entries:
+        cands = lib.candidates(doc) or []
+        if not cands:
+            continue
+        rows, skipped = [], collections.Counter()
+        for c in cands:
+            kind = c.get("kind") or norm_kind(c.get("source_kind") or "") or "result"
+            if kind in NOT_RESULTS:
+                skipped[kind] += 1
+                continue
+            cid = c.get("claim_id") or claim_id(doc, c, kind, c.get("number") or "")
+            r = by_claim.get(cid)
+            row: dict[str, Any] = {"claim": cid, "kind": kind,
+                                   "status": overview_status(r and r.get("rung"), c.get("lean_status"))}
+            for k_src, k in (("number", "number"), ("pages", "pages"), ("block_id", "block")):
+                if c.get(k_src):
+                    row[k] = str(c[k_src])
+            if r and r.get("lean"):
+                lean = []
+                for l in r["lean"]:
+                    f: dict[str, Any] = {"name": l["name"], "status": l["status"]}
+                    pm = lean_package(root, l["file"])
+                    if pm:
+                        f["href"] = lean_page.format(package=pm[0], module=pm[1], name=l["name"])
+                    lean.append(f)
+                row["lean"] = lean
+            elif row["status"] == "ingest-linked" and c.get("lean_decls"):
+                # Names only: the path ingestion recorded may have moved since.
+                row["lean"] = [{"name": x.rsplit(":", 1)[-1], "status": "unconfirmed"} for x in c["lean_decls"]]
+            rows.append(row)
+        if not rows and not sites.get(doc):
+            continue
+        by_dir = collections.Counter(os.path.dirname(s) for s in sites.get(doc, ()))
+        ov: dict[str, Any] = {
+            "results": rows,
+            "tally": {s: k for s in OVERVIEW_STATUSES if (k := sum(1 for x in rows if x["status"] == s))},
+            "notListed": dict(sorted(skipped.items())),
+            "citedBy": {"files": len(sites.get(doc, ())),
+                        "places": [{"path": p, "files": k} | ({"href": source_base.rstrip("/") + "/" + p} if source_base else {})
+                                   for p, k in sorted(by_dir.items(), key=lambda x: (-x[1], x[0]))]},
+        }
+        d = docs.setdefault(doc, {"$schema": REALISATION_SCHEMA, "id": doc,
+                                  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+                                  "statements": []})
+        d["overview"] = ov
+        n += 1
+    return n
+
+
 def attach_sources(docs: dict[str, dict[str, Any]], refs: dict[str, dict[str, Any]]) -> int:
     """Give each realisation file its source's attribution: title, authors, venue, year
     and the URL to read it at, from the folio's reference record (owner, 2026-12-04:
@@ -596,6 +689,12 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--pdf-dir", default=None, help="PDFs to crop from, <DIR>/<doc-id>.pdf (default: those the library holds)")
     ap.add_argument("--fetch-open", default=None, metavar="CACHE",
                     help="fetch an entry's open arXiv copy into CACHE when no PDF is held (arxiv.org, then export.arxiv.org)")
+    ap.add_argument("--overview", action="store_true",
+                    help="with --realisations: give every entry with extracted results an `overview` (each result's "
+                         "Lean status, a tally, where the folio cites it), writing a file for entries with none realised")
+    ap.add_argument("--source-base", default=None, metavar="URL",
+                    help="with --overview: where the folio's files are browsed, e.g. https://github.com/<owner>/<repo>/tree/<sha>; "
+                         "each place citing an entry links to <URL>/<path>")
     ap.add_argument("--realisations-route", default=REALISATION_ROUTE,
                     help=f"site-root route of the --realisations directory (default {REALISATION_ROUTE})")
     a = ap.parse_args(argv)
@@ -611,6 +710,9 @@ def main(argv: list[str]) -> int:
             k = add_snapshots(docs, Library(a.library or os.path.join(root, "library")), a.realisations,
                               a.realisations_route, a.pdf_dir, a.fetch_open)
             print(f"snapshots: {k} statement(s) cropped from their source", file=sys.stderr)
+        if a.overview:
+            k = add_overviews(docs, res, Library(a.library or os.path.join(root, "library")), root, a.lean_page, a.source_base)
+            print(f"overview: {k} library entr(ies) with an overview", file=sys.stderr)
         attach_sources(docs, load_references(a.references or os.path.join(root, "folio", "references")))
         n = write_realisations(docs, a.realisations)
         print(f"realisations: {len(n)} library entr(ies) -> {a.realisations}", file=sys.stderr)
