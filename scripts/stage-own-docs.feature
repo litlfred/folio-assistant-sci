@@ -1,0 +1,31 @@
+Feature: stage-own-docs — stage reader-facing docs into site-source and guide forwards into _site
+
+  @test:scripts/stage-own-docs.test.ts::stageOwnDocsSource_stages_reader-facing_docs_into_site-source::copiesGuidesAndAssetsExcludesSourceAndMeta
+  Scenario: stageOwnDocsSource copies guides and assets under folio-assistant-sci/ and excludes source and metadata
+    Given an instance with docs/guides/*.md, docs/assets/img/tutorial/*.png, and docs/source, site, wireframes, _data, index.md, docs.json
+    When stageOwnDocsSource stages docs into site-source
+    Then docs/guides/*.md and docs/assets/** land under site-source/folio-assistant-sci/
+    And index.md, docs.json, README.md, source/, site/, wireframes/, and _data/ are excluded
+    And site-source/folio-assistant-sci/guides/index.md is generated with title "Authoring guides" and has_children true
+
+  @test:scripts/stage-own-docs.test.ts::stageOwnDocsSource_stages_reader-facing_docs_into_site-source::parsesGuideFrontMatterWithFallback
+  Scenario: readGuideFrontMatter extracts title and nav_order or falls back to the slug
+    When front matter carries title and nav_order
+    Then readGuideFrontMatter returns the parsed title and numeric navOrder
+    And markdown without front matter falls back to the slug and order 999
+
+  @test:scripts/stage-own-docs.test.ts::stageOwnDocsSite_writes_guide_forwarding_pages_and_release-IRI_library_files::writesForwardsWithoutOverwritingExistingPages
+  Scenario: stageOwnDocsSite writes forwarding HTML pages under guides/ without overwriting existing pages
+    Given a built site containing folio-assistant-sci/guides/*.html and an existing guides/existing.html
+    When stageOwnDocsSite runs on the built site
+    Then guides/writing-a-paper.html and guides/publishing-to-github-pages.html forward to ../folio-assistant-sci/guides/*.html
+    And nested guides compute their exact relative target path
+    And guides/existing.html is left untouched
+    And release-IRI v0/library/** artefacts are staged when absent
+
+  @test:scripts/stage-own-docs.test.ts::stageOwnDocsSite_writes_guide_forwarding_pages_and_release-IRI_library_files::cliValidatesArgumentsAndRunsBothModes
+  Scenario: CLI validates flags and runs --source and --site modes cleanly
+    When runCli is called with missing, conflicting, or unknown flags
+    Then it exits with code 2
+    When runCli is called with --source or --site and --root
+    Then it stages the files and exits with code 0
