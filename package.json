@@ -45,7 +45,7 @@
     "../bootstrap-tool[s]"
   ],
   "scripts": {
-    "security:gate": "bun run scripts/check-workflows-security.ts"
+    "check:workflows:security": "bun run scripts/check-workflows-security.ts"
   },
   "overrides": {
     "@fastify/busboy": "^3.2.4",
