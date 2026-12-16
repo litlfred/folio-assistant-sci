@@ -27,6 +27,14 @@
           "alt": "BPMN swimlane diagram: the author plans, the plan is seeded as beans, the authoring agent scaffolds the repo and drafts blocks, Lean formalisation loops until the build is green with no sorries, the build pipeline validates and renders, a reviewer either sends it back to authoring or approves it for publication.",
           "sourceLinks": [
             {
+              "text": "Interactive process in Knowledge Graph",
+              "href": "../en/cat-harness/processes/authoring-a-paper.html"
+            },
+            {
+              "text": "Per-result verification process",
+              "href": "../en/cat-harness/processes/formalized-publication-authoring.html"
+            },
+            {
               "text": "BPMN 2.0 source",
               "href": "https://github.com/litlfred/folio-assistant-sci/blob/main/collab/processes/content/authoring-a-paper.bpmn"
             },

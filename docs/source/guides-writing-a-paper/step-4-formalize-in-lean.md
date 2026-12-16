@@ -1,9 +1,13 @@
-Alongside the `.md` prose, the agent writes the Lean 4 formalization
-(`sum-of-evens.lean` / `lean/EvenIntegers/Parity.lean`) using core Lean 4
-(`Int` and `omega` — zero external library imports required!) and compiles it
-with `lean`:
+From the exact same three-step proof sketch you gave in Step 3, the agent writes
+the Lean 4 module `folio/even-integers/lean/EvenIntegers/Parity.lean` inside the
+paper's Lake package (`package "even-integers"`, referenced by
+`lean.ref: "even-integers:EvenIntegers.IsEven"` and
+`lean.ref: "even-integers:EvenIntegers.sum_of_evens"`) using core Lean 4 (`Int`
+and `omega` — zero external library imports required) and verifies it with the
+Lean 4 kernel:
 
 ```lean
+-- folio/even-integers/lean/EvenIntegers/Parity.lean
 namespace EvenIntegers
 
 /-- An integer `n` is even if `n = 2 * k` for some integer `k`. -/
@@ -21,26 +25,27 @@ theorem sum_of_evens {m n : Int} (hm : IsEven m) (hn : IsEven n) :
 end EvenIntegers
 ```
 
-### How each English sentence maps to Lean 4
+### How your proof sketch maps to both `sum-of-evens-proof.md` and Lean 4
 
-Even on Day 1, you can read every line of `sum_of_evens` directly alongside the
-English proof in `sum-of-evens.md`:
+Even on Day 1, you can trace each step of your sketch simultaneously into the
+narrative `proof` block (`sum-of-evens-proof.md`) and the Lean 4 tactic proof
+(`Parity.lean`):
 
-| Step in the English proof (`sum-of-evens.md`) | Exact Lean 4 tactic (`sum-of-evens.lean`) | What Lean's proof state holds afterwards |
+| Your proof sketch step | Narrative `proof` block (`sum-of-evens-proof.md`) | Lean 4 tactic (`Parity.lean`) & resulting kernel state |
 |---|---|---|
-| *"By Definition `def:even-integer`, there exists k ∈ ℤ with m = 2k…"* | `rcases hm with ⟨k, hk⟩` | Unpacks witness `k : Int` and equality `hk : m = 2 * k` |
-| *"…and ℓ ∈ ℤ with n = 2ℓ."* | `rcases hn with ⟨l, hl⟩` | Unpacks witness `l : Int` and equality `hl : n = 2 * l` |
-| *"We exhibit the integer witness k + ℓ ∈ ℤ for m + n…"* | `refine ⟨k + l, ?_⟩` | Supplies `k + l : Int` for `∃ c, m + n = 2 * c`, leaving goal `m + n = 2 * (k + l)` |
-| *"…since m + n = 2k + 2ℓ = 2(k + ℓ)."* | `omega` | Verified linear integer arithmetic closes `m + n = 2 * (k + l)` with **0 goals remaining** |
+| **1a.** Unfold `def:even-integer` on $m$ even to get $m = 2k$ ($k \in \mathbb{Z}$) | *"Unfolding [Definition 1](#def:even-integer) supplies integer witnesses $k \in \mathbb{Z}$ with $m = 2k$…"* | `rcases hm with ⟨k, hk⟩` — introduces `k : Int` and `hk : m = 2 * k` |
+| **1b.** Unfold `def:even-integer` on $n$ even to get $n = 2\ell$ ($\ell \in \mathbb{Z}$) | *"…and $\ell \in \mathbb{Z}$ with $n = 2\ell$."* | `rcases hn with ⟨l, hl⟩` — introduces `l : Int` and `hl : n = 2 * l` |
+| **3.** Supply $k + \ell \in \mathbb{Z}$ as the existential witness for $m + n$ | *"Since $\mathbb{Z}$ is closed under addition, $k + \ell \in \mathbb{Z}$ witnesses that $m + n$ is even…"* | `refine ⟨k + l, ?_⟩` — instantiates `∃ c : Int, m + n = 2 * c` with `c := k + l`, leaving `m + n = 2 * (k + l)` |
+| **2.** Verify $m + n = 2k + 2\ell = 2(k + \ell)$ | *"Adding the two equalities and factoring out $2$ gives $m + n = 2k + 2\ell = 2(k + \ell)$."* | `omega` — certified linear integer arithmetic closes `m + n = 2 * (k + l)` with **0 goals remaining** |
 
 ```mermaid
 sequenceDiagram
     participant You as Student (Browser / IDE)
     participant Agent as Claude Web / Antigravity
-    participant Lean as Lean 4 Kernel + QA
-    You->>Agent: Define IsEven and prove sum_of_evens (0 sorry)
-    Agent->>Agent: Write .ts + .md + .lean block triples
-    Agent->>Lean: lean EvenIntegers/Parity.lean + #print axioms
-    Lean-->>Agent: Exit 0, 0 sorry, axioms [propext, Quot.sound]
-    Agent-->>You: Line-by-line explanation + green QA summary
+    participant Lean as Lean 4 Kernel + KG & QA
+    You->>Agent: State prop:sum-of-evens + 3-step proof sketch (k + l witness)
+    Agent->>Agent: Author sum-of-evens.{ts,md} + sum-of-evens-proof.{ts,md} + Parity.lean
+    Agent->>Lean: Compile EvenIntegers/Parity.lean + #print axioms + gen-block-jsonld
+    Lean-->>Agent: Exit 0, 0 sorry, axioms [propext, Quot.sound], .jsonld KG nodes up to date
+    Agent-->>You: Sketch-to-Lean walkthrough + green QA summary
 ```

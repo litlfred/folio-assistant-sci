@@ -56,6 +56,7 @@ export interface StageSiteResult {
   forwardsWritten: string[];
   forwardsSkipped: string[];
   libraryFilesWritten: string[];
+  bpmnPanelsWired: string[];
 }
 
 /** Read the instance's declared name from `<instanceRoot>/folio-assistant-sci.json` (or fallback `"folio-assistant-sci"`). */
@@ -228,10 +229,56 @@ function renderLibraryEntryIriHtml(entryId: string, manifestJsonLd: string): str
 }
 
 /**
+ * Upgrade `<div class="bpmn-figure" id="figure-...">` blocks in a built guide HTML page
+ * with `<div class="pt-diagram" data-panel=".../<stem>.tasks.json">` + `task-panel.{css,js}`
+ * whenever `<builtSiteDir>/en/cat-harness/processes/<stem>.tasks.json` exists, so embedded
+ * BPMN diagrams on guide pages carry the live Knowledge-Graph `i` task/role/skill popups
+ * and `[+]` subprocess drilldown links.
+ */
+export function wireBpmnTaskPanelsInHtml(html: string, guideHtmlAbs: string, builtSiteDir: string): { html: string; wiredStems: string[] } {
+  const procDir = join(builtSiteDir, "en", "cat-harness", "processes");
+  const panelCssAbs = join(procDir, "task-panel.css");
+  const panelJsAbs = join(procDir, "task-panel.js");
+  if (!existsSync(panelCssAbs) || !existsSync(panelJsAbs) || html.includes('class="pt-diagram"')) {
+    return { html, wiredStems: [] };
+  }
+
+  const relProcDir = relative(dirname(guideHtmlAbs), procDir).split(sep).join("/");
+  const wiredStems: string[] = [];
+  const figRe = /<div class="bpmn-figure"[^>]*>[\s\S]*?<img\b[^>]*\bsrc="[^"]*\/assets\/img\/workflows\/([A-Za-z0-9_-]+)\.svg"[^>]*>[\s\S]*?<\/div>/g;
+
+  let next = html.replace(figRe, (block, stem: string) => {
+    const sidecarAbs = join(procDir, `${stem}.tasks.json`);
+    if (!existsSync(sidecarAbs)) return block;
+    wiredStems.push(stem);
+    const relSidecar = escHtml(`${relProcDir}/${stem}.tasks.json`);
+    return `<div class="pt-diagram" data-panel="${relSidecar}">\n${block}\n</div>`;
+  });
+
+  if (wiredStems.length > 0) {
+    const cssTag = `<link rel="stylesheet" href="${escHtml(`${relProcDir}/task-panel.css`)}">`;
+    const jsTag = `<script src="${escHtml(`${relProcDir}/task-panel.js`)}" defer></script>`;
+    if (next.includes("</head>")) {
+      next = next.replace("</head>", `${cssTag}\n</head>`);
+    } else {
+      next = `${cssTag}\n${next}`;
+    }
+    if (next.includes("</body>")) {
+      next = next.replace("</body>", `${jsTag}\n</body>`);
+    } else {
+      next = `${next}\n${jsTag}\n`;
+    }
+  }
+  return { html: next, wiredStems };
+}
+
+/**
  * Mode 2 (`--site <builtSiteDir>`):
  * 1. Write forwarding HTML pages at `<builtSiteDir>/guides/<rel>.html` ->
  *    `../<instance>/guides/<rel>.html` when absent.
- * 2. Stage release-IRI `v0/library/<entry>/**` and
+ * 2. Wire interactive Knowledge-Graph BPMN task/skill/subprocess panels (`pt-diagram`)
+ *    onto `<div class="bpmn-figure">` blocks in `<builtSiteDir>/<instance>/guides/*.html`.
+ * 3. Stage release-IRI `v0/library/<entry>/**` and
  *    `v0/<instance>/library/<entry>/sections/**` artefacts referenced by
  *    `v0/references/**` when absent, so `--links refuse` resolves every
  *    self-address link cleanly.
@@ -244,15 +291,23 @@ export function stageOwnDocsSite(builtSiteDir: string, instanceRoot: string): St
   const canonicalGuidesDir = join(builtSiteDir, instance, "guides");
   const forwardsWritten: string[] = [];
   const forwardsSkipped: string[] = [];
+  const bpmnPanelsWired: string[] = [];
 
   for (const relHtml of walkByExt(canonicalGuidesDir, ".html")) {
+    const canonicalAbs = join(canonicalGuidesDir, ...relHtml.split("/"));
+    const origHtml = readFileSync(canonicalAbs, "utf-8");
+    const enhanced = wireBpmnTaskPanelsInHtml(origHtml, canonicalAbs, builtSiteDir);
+    if (enhanced.wiredStems.length > 0) {
+      writeFileSync(canonicalAbs, enhanced.html);
+      bpmnPanelsWired.push(`${instance}/guides/${relHtml}`);
+    }
+
     const forwardRel = `guides/${relHtml}`;
     const forwardAbs = join(builtSiteDir, ...forwardRel.split("/"));
     if (existsSync(forwardAbs)) {
       forwardsSkipped.push(forwardRel);
       continue;
     }
-    const canonicalAbs = join(canonicalGuidesDir, ...relHtml.split("/"));
     const relTarget = relative(dirname(forwardAbs), canonicalAbs).split(sep).join("/");
     mkdirSync(dirname(forwardAbs), { recursive: true });
     writeFileSync(forwardAbs, renderGuideForwardHtml(relTarget));
@@ -298,7 +353,7 @@ export function stageOwnDocsSite(builtSiteDir: string, instanceRoot: string): St
     }
   }
 
-  return { instance, forwardsWritten, forwardsSkipped, libraryFilesWritten };
+  return { instance, forwardsWritten, forwardsSkipped, libraryFilesWritten, bpmnPanelsWired };
 }
 
 export function runCli(argv: readonly string[], defaultRoot = resolve(import.meta.dir, "..")): number {
