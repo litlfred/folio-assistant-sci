@@ -122,4 +122,5 @@ prompt** into **Claude Web** or **Google Antigravity**:
 > `contentType: "paper"`) titled 'A First Note on Even Integers' (slug
 > `even-integers`), add `.github/workflows/site-publish.yml` for GitHub Pages
 > publishing on `gh-pages`, apply the required `.gitignore` baseline, and set up
-> a Lean 4 package `EvenIntegers` under `lean/`."*
+> a Lean 4 Lake package `even-integers` (`EvenIntegers`) under
+> `folio/even-integers/lean/`."*

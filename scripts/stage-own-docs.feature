@@ -36,3 +36,23 @@ Feature: stage-own-docs — stage reader-facing docs into site-source and guide 
     When the standalone site configuration and tutorial prose sources are inspected
     Then the folio-assistant-sci site build keeps links set to "refuse"
     And zero occurrences of alice.github.io, bob.github.io, student.github.io, or github.com/alice|bob|student/ appear
+
+  @test:scripts/stage-own-docs.test.ts::tutorial_handle_and_broken-link_refusal_guards::wiresInteractiveBpmnTaskPanelsIntoBuiltGuideHtml
+  Scenario: stageOwnDocsSite wires interactive Knowledge-Graph BPMN task panels onto guide diagrams
+    Given a built site containing en/cat-harness/processes/task-panel.css, task-panel.js, authoring-a-paper.tasks.json, and a guide page with a bpmn-figure drawing
+    When stageOwnDocsSite runs on the built site
+    Then the bpmn-figure is wrapped in a pt-diagram pointing data-panel at authoring-a-paper.tasks.json
+    And task-panel.css and task-panel.js are linked once without duplicating on re-runs
+
+  @test:scripts/stage-own-docs.test.ts::tutorial_sketched_paper_manifests,_proof_blocks,_BPMN_links,_and_bold_LaTeX_block_titles::validatesTutorialSketchedTsManifestsProofBlocksAndConstraints
+  Scenario: every sketched .ts manifest, separate proof block, .md cross-ref, and Lean declaration in the tutorial passes strict Zod and constraint rules
+    Given the fenced .ts, .md, and .lean snippets in docs/source/guides-writing-a-paper/
+    When each manifest is evaluated through the real paper, chapter, section, prose, example, and mathpaper builders and strict Zod schemas
+    Then zero unknown fields are stripped and every provable links bidirectionally to a dedicated proof block
+    And all core and mathpaper constraint rules pass with zero errors and zero warnings
+
+  @test:scripts/stage-own-docs.test.ts::tutorial_sketched_paper_manifests,_proof_blocks,_BPMN_links,_and_bold_LaTeX_block_titles::enforcesBoldTheoremHeadTitlesAndCompleteBpmnProcessSkillLinks
+  Scenario: paper-preamble.tex keeps block titles bold and the-end-to-end-workflow.md links every BPMN process and skill
+    Given adapters/paper/latex/paper-preamble.tex, collab/processes/content/authoring-a-paper.bpmn, and the-end-to-end-workflow.md
+    Then both condensed and condenseddef theorem styles specify bold thmnote headers without normalfont overrides
+    And every skill and subprocess in authoring-a-paper.bpmn plus formalized-publication-authoring is linked in the-end-to-end-workflow.md

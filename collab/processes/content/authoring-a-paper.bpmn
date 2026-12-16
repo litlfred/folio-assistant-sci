@@ -115,6 +115,8 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:documentation>Every block edit runs the HCI validation gate — see editing-hci-validation.bpmn.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="content-author"/>
+        <bootstrap.processes:skill ref="math-md-authoring"/>
+        <bootstrap.processes:skill ref="milnor-exposition-standard"/>
       </bpmn:extensionElements>
       <bpmn:incoming>A07</bpmn:incoming>
       <bpmn:incoming>A17</bpmn:incoming>
@@ -130,6 +132,7 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:documentation>Process_VisualDevelopment (folio-assistant-core): need, spec, two or more candidates, checks, a blind review panel, caption and the author's choice, for a math figure, a sketch or a business diagram alike. The figure block it records goes through the same checks, validation and review as any other block.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="visual-development"/>
+        <bootstrap.processes:skill ref="mathematical-illustration"/>
       </bpmn:extensionElements>
       <bpmn:incoming>A08a</bpmn:incoming>
       <bpmn:outgoing>A08d</bpmn:outgoing>
@@ -138,6 +141,8 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:documentation>Give each formal block (definition, theorem, lemma, proposition, corollary, conjecture, proof) a .lean sibling that Lean 4 accepts, in the order lean-formalization sets out. A compiling declaration is not a formalised claim: check vacuity and narrative drift before calling it done, and record the status with proof-verification.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="lean-formalization"/>
+        <bootstrap.processes:skill ref="lean-discipline"/>
+        <bootstrap.processes:skill ref="formalizer"/>
         <bootstrap.processes:skill ref="proof-verification"/>
       </bpmn:extensionElements>
       <bpmn:incoming>A08b</bpmn:incoming>
@@ -158,6 +163,8 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:documentation>Run content validation over the folio: schemas, the content profile (formal kinds only in a paper), cross-block consistency and that the Lean builds. Loop back rather than rendering over a failure.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="content-validate"/>
+        <bootstrap.processes:skill ref="lean-proof-vacuity-audit"/>
+        <bootstrap.processes:skill ref="proof-narrative-lean-equivalence"/>
       </bpmn:extensionElements>
       <bpmn:incoming>A11</bpmn:incoming>
       <bpmn:outgoing>A12</bpmn:outgoing>
@@ -174,6 +181,7 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:documentation>Typeset the paper through LaTeX to PDF and HTML. Run `latex-preflight` first to catch compile-breaking source patterns before a full compile. The preamble, class and macros belong to the folio, never to the platform.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="latex-authoring"/>
+        <bootstrap.processes:skill ref="build-pdf"/>
       </bpmn:extensionElements>
       <bpmn:incoming>A12b</bpmn:incoming>
       <bpmn:outgoing>A13</bpmn:outgoing>
