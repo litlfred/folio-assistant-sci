@@ -292,7 +292,7 @@ verdicts on the <code class="language-plaintext highlighter-rouge">qa-reports</c
 permissions once:</p>
 
 <ol>
-  <li>Open your repository on GitHub (<code class="language-plaintext highlighter-rouge">https://github.com/&lt;your-username&gt;/&lt;repo-name&gt;</code>).</li>
+  <li>Open your repository on GitHub (<code class="language-plaintext highlighter-rouge">https://github.com/&lt;your-github-username&gt;/&lt;repo-name&gt;</code> — for example, <code class="language-plaintext highlighter-rouge">https://github.com/example-math-student/even-integers-note</code>, <em>(using the fictional GitHub handle <code class="language-plaintext highlighter-rouge">example-math-student</code>)</em>).</li>
   <li>Click <strong>Settings</strong> in the top repository tab bar.</li>
   <li>In the left sidebar under <strong>Code and automation</strong>, click <strong>Actions → General</strong>.</li>
   <li>Scroll down to <strong>Workflow permissions</strong>, select <strong>Read and write permissions</strong>,
@@ -331,7 +331,7 @@ and click <strong>Save</strong> (GitHub often auto-selects <code class="language
 pushed).</p>
 </blockquote>
 
-<p><img src="../../folio-assistant-sci/assets/img/tutorial/06-gh-pages-settings.png" alt="GitHub repository Settings showing Actions Workflow permissions set to Read and write permissions and GitHub Pages configured to Deploy from a branch on gh-pages / (root)" />
+<p><img src="../../folio-assistant-sci/assets/img/tutorial/06-gh-pages-settings.png" alt="GitHub repository Settings for example-math-student/even-integers-note showing Actions Workflow permissions set to Read and write permissions and GitHub Pages configured to Deploy from a branch on gh-pages / (root)" />
 <em>Figure 1 — The two one-time GitHub repository settings: <strong>Actions → General → Read and write permissions</strong> and <strong>Pages → Deploy from a branch (<code class="language-plaintext highlighter-rouge">gh-pages</code>, <code class="language-plaintext highlighter-rouge">/ (root)</code>)</strong>.</em></p>
 <h2 id="step-3-workflow-and-config" data-fa-label="sec:guides-publishing-to-github-pages-step-3-workflow-and-config">
   
@@ -435,8 +435,9 @@ immediately rather than published as a 404.</p>
 job turns green (typically 30–60 seconds), your paper is live!</p>
 
 <p>For a GitHub user or organization <code class="language-plaintext highlighter-rouge">&lt;user&gt;</code> and repository <code class="language-plaintext highlighter-rouge">&lt;repo-name&gt;</code> (for
-example, <code class="language-plaintext highlighter-rouge">alice/even-integers-note</code> with paper slug <code class="language-plaintext highlighter-rouge">even-integers</code>), GitHub
-Pages serves your publication under the base URL
+example, <code class="language-plaintext highlighter-rouge">example-math-student/even-integers-note</code> with paper slug <code class="language-plaintext highlighter-rouge">even-integers</code>,
+<em>(using the fictional GitHub handle <code class="language-plaintext highlighter-rouge">example-math-student</code>)</em>), GitHub Pages serves
+your publication under the base URL
 <code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/</code>:</p>
 
 <div class="table-wrapper"><table>
@@ -444,19 +445,19 @@ Pages serves your publication under the base URL
     <tr>
       <th>Published surface</th>
       <th>URL pattern</th>
-      <th>Concrete example (<code class="language-plaintext highlighter-rouge">alice/even-integers-note</code>)</th>
+      <th>Concrete example (<code class="language-plaintext highlighter-rouge">example-math-student/even-integers-note</code>)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Main site landing page (<code class="language-plaintext highlighter-rouge">main</code>)</strong></td>
       <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/</code></td>
-      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/</code></td>
     </tr>
     <tr>
       <td><strong>User/org root repo (<code class="language-plaintext highlighter-rouge">&lt;user&gt;.github.io</code>)</strong></td>
       <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/</code></td>
-      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/</code> <em>(only if the repo itself is named <code class="language-plaintext highlighter-rouge">alice.github.io</code>)</em></td>
+      <td><code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/</code> <em>(only if the repo itself is named <code class="language-plaintext highlighter-rouge">example-math-student.github.io</code>)</em></td>
     </tr>
     <tr>
       <td><strong>Custom domain (<code class="language-plaintext highlighter-rouge">CNAME</code> configured)</strong></td>
@@ -466,7 +467,7 @@ Pages serves your publication under the base URL
     <tr>
       <td><strong>English paper reader edition</strong></td>
       <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/en/&lt;paper-slug&gt;/</code></td>
-      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/en/even-integers/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/en/even-integers/</code></td>
     </tr>
     <tr>
       <td><strong>Translated paper editions (when present)</strong></td>
@@ -476,27 +477,27 @@ Pages serves your publication under the base URL
     <tr>
       <td><strong>Typeset LaTeX PDF</strong></td>
       <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/papers/&lt;paper-slug&gt;.pdf</code></td>
-      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/papers/even-integers.pdf</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/papers/even-integers.pdf</code></td>
     </tr>
     <tr>
       <td><strong>Integrated QA dashboard</strong></td>
       <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/en/cat-harness/qa/</code> <em>(alias <code class="language-plaintext highlighter-rouge">/qa/</code>)</em></td>
-      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/qa/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/qa/</code></td>
     </tr>
     <tr>
       <td><strong>Lean 4 formalization render (doc-gen4)</strong></td>
       <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/lean/</code></td>
-      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/lean/</code> <em>(when <code class="language-plaintext highlighter-rouge">lean-html-docs</code> is enabled)</em></td>
+      <td><code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/lean/</code> <em>(when <code class="language-plaintext highlighter-rouge">lean-html-docs</code> is enabled)</em></td>
     </tr>
     <tr>
       <td><strong>JSON-LD <code class="language-plaintext highlighter-rouge">@context</code> &amp; release IRIs</strong></td>
       <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/ns/context/v1.jsonld</code></td>
-      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/ns/context/v1.jsonld</code> and <code class="language-plaintext highlighter-rouge">.../v0/...</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/ns/context/v1.jsonld</code> and <code class="language-plaintext highlighter-rouge">.../v0/...</code></td>
     </tr>
     <tr>
       <td><strong>Pull-request / branch preview (pre-merge!)</strong></td>
       <td><code class="language-plaintext highlighter-rouge">https://&lt;user&gt;.github.io/&lt;repo-name&gt;/branches/&lt;branch-leaf&gt;/</code></td>
-      <td><code class="language-plaintext highlighter-rouge">https://alice.github.io/even-integers-note/branches/add-double-sum-corollary/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/branches/add-double-sum-corollary/</code></td>
     </tr>
   </tbody>
 </table></div>

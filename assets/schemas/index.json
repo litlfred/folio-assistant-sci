@@ -87,14 +87,6 @@
       "isTest": false
     },
     {
-      "module": "bootstrap-tools/schemas/message.ts",
-      "instance": "bootstrap-tools",
-      "name": "message",
-      "graphNode": "schema",
-      "summary": "The markdown message: the root I/O contract of any skill a person or an",
-      "isTest": false
-    },
-    {
       "module": "bootstrap-tools/schemas/model-registry.ts",
       "instance": "bootstrap-tools",
       "name": "model-registry",
@@ -107,7 +99,7 @@
       "instance": "bootstrap-tools",
       "name": "release-iri.test",
       "graphNode": "undeclared",
-      "summary": "A layer's release addresses, and the sync that keeps literal copies of",
+      "summary": "An instance's release addresses, and the sync that keeps literal copies of",
       "isTest": true
     },
     {
@@ -115,7 +107,7 @@
       "instance": "bootstrap-tools",
       "name": "release-iri",
       "graphNode": "schema",
-      "summary": "A layer's release addresses: where its identifiers live for the major",
+      "summary": "An instance's release addresses: where its identifiers live for the major",
       "isTest": false
     },
     {
@@ -5045,79 +5037,6 @@
       "exported": true
     },
     {
-      "id": "bootstrap-tools/schemas/message.ts#MessageLinkSchema",
-      "name": "MessageLinkSchema",
-      "module": "bootstrap-tools/schemas/message.ts",
-      "kind": "zod-object",
-      "fields": [
-        {
-          "name": "href",
-          "type": "z.string().describe(\"A URL or a path in the repository.\")",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "utype": "string",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          }
-        },
-        {
-          "name": "label",
-          "type": "z.string().optional()",
-          "optional": true,
-          "array": false,
-          "card": "0..1",
-          "utype": "string",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          }
-        }
-      ],
-      "extendsNames": [],
-      "values": [],
-      "refs": [],
-      "unresolved": [],
-      "external": [
-        "z"
-      ],
-      "source": "zod",
-      "exported": true
-    },
-    {
-      "id": "bootstrap-tools/schemas/message.ts#MessageSchema",
-      "name": "MessageSchema",
-      "module": "bootstrap-tools/schemas/message.ts",
-      "kind": "zod-object",
-      "fields": [
-        {
-          "name": "markdown",
-          "type": "z .string() .describe(\"The message itself, in markdown: the request, the answer, the report, the question.\")",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "utype": "z .string()"
-        },
-        {
-          "name": "links",
-          "type": "z .array(MessageLinkSchema) .optional() .describe(\"Things the message points at, kept apart from the prose so a reader …",
-          "optional": true,
-          "array": true,
-          "card": "0..*"
-        }
-      ],
-      "extendsNames": [],
-      "values": [],
-      "refs": [
-        "bootstrap-tools/schemas/message.ts#MessageLinkSchema"
-      ],
-      "unresolved": [],
-      "external": [
-        "z"
-      ],
-      "source": "zod",
-      "exported": true
-    },
-    {
       "id": "bootstrap-tools/schemas/model-registry.ts#ModelEntry",
       "name": "ModelEntry",
       "module": "bootstrap-tools/schemas/model-registry.ts",
@@ -5329,7 +5248,7 @@
       "name": "ReleaseIris",
       "module": "bootstrap-tools/schemas/release-iri.ts",
       "kind": "interface",
-      "doc": "A layer's release, as both audiences address it.",
+      "doc": "An instance's release, as both audiences address it.",
       "fields": [
         {
           "name": "iriBase",
@@ -6737,7 +6656,7 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           },
-          "doc": "The repository's or harness's name at the two top levels; the layer-relative path below them."
+          "doc": "The repository's or harness's name at the two top levels; the instance-relative path below them."
         },
         {
           "name": "path",
@@ -6749,7 +6668,7 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           },
-          "doc": "Layer-relative, ending in `/`; `./` at the two top levels."
+          "doc": "Instance-relative, ending in `/`; `./` at the two top levels."
         },
         {
           "name": "title",
@@ -143852,14 +143771,6 @@
       "via": "graphTypologies",
       "kind": "field",
       "optional": false,
-      "array": true
-    },
-    {
-      "from": "bootstrap-tools/schemas/message.ts#MessageSchema",
-      "to": "bootstrap-tools/schemas/message.ts#MessageLinkSchema",
-      "via": "links",
-      "kind": "field",
-      "optional": true,
       "array": true
     },
     {

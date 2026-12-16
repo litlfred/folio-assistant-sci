@@ -415,7 +415,9 @@ Antigravity</strong> (Antigravity 2.0 desktop app or Antigravity IDE).</p>
 <ol>
   <li>Open <a href="https://github.com/new"><code class="language-plaintext highlighter-rouge">https://github.com/new</code></a> and create a new
 repository named <code class="language-plaintext highlighter-rouge">even-integers-note</code> (Public makes GitHub Pages available on
-every free GitHub account).</li>
+every free GitHub account — the concrete examples and screenshots below show
+<code class="language-plaintext highlighter-rouge">example-math-student/even-integers-note</code>, <em>(using the fictional GitHub handle
+<code class="language-plaintext highlighter-rouge">example-math-student</code>)</em>).</li>
   <li>Check <strong>Add a README file</strong> so GitHub initializes the <code class="language-plaintext highlighter-rouge">main</code> branch, then
 click <strong>Create repository</strong>.</li>
   <li>Open <strong>Settings → Actions → General</strong>, scroll to <strong>Workflow permissions</strong>,
@@ -428,7 +430,7 @@ the companion guide <a href="../../folio-assistant-sci/guides/publishing-to-gith
 for the complete walkthrough and URL map.)</em></li>
 </ol>
 
-<p><img src="../../folio-assistant-sci/assets/img/tutorial/01-github-repo-setup.png" alt="Creating even-integers-note on GitHub and enabling Actions Read and write permissions plus GitHub Pages on gh-pages" />
+<p><img src="../../folio-assistant-sci/assets/img/tutorial/01-github-repo-setup.png" alt="Creating example-math-student/even-integers-note on GitHub and enabling Actions Read and write permissions plus GitHub Pages on gh-pages" />
 <em>Figure 1 — Creating <code class="language-plaintext highlighter-rouge">even-integers-note</code> on GitHub and enabling Actions workflow write permissions + GitHub Pages (<code class="language-plaintext highlighter-rouge">gh-pages</code>).</em></p><hr />
 <h3 id="2a-option-a--connect-via-claude-web-claudeaicode-zero-local-install">
   
@@ -446,8 +448,8 @@ software installation</strong>:</p>
   <li>Open <a href="https://claude.ai/code"><code class="language-plaintext highlighter-rouge">https://claude.ai/code</code></a> in your browser and
 sign in.</li>
   <li>Click <strong>Connect GitHub</strong> and install/authorize the <strong>Claude GitHub App</strong> on
-<code class="language-plaintext highlighter-rouge">your-username/even-integers-note</code>.</li>
-  <li>Choose <code class="language-plaintext highlighter-rouge">your-username/even-integers-note</code> (branch <code class="language-plaintext highlighter-rouge">main</code>) in the repository
+<code class="language-plaintext highlighter-rouge">&lt;your-github-username&gt;/even-integers-note</code> (for example, <code class="language-plaintext highlighter-rouge">example-math-student/even-integers-note</code>).</li>
+  <li>Choose <code class="language-plaintext highlighter-rouge">&lt;your-github-username&gt;/even-integers-note</code> (branch <code class="language-plaintext highlighter-rouge">main</code>) in the repository
 picker and start a new coding session.</li>
   <li>Claude Web automatically provisions an isolated cloud container, clones your
 repository, installs <code class="language-plaintext highlighter-rouge">bun</code> and Lean 4 (<code class="language-plaintext highlighter-rouge">elan</code>), runs <code class="language-plaintext highlighter-rouge">folio-assistant-sci</code>
@@ -455,7 +457,7 @@ checks, pushes a feature branch to GitHub, and surfaces a one-click
 <strong>Create PR</strong> button right in your browser.</li>
 </ol>
 
-<p><img src="../../folio-assistant-sci/assets/img/tutorial/02-claude-web-setup.png" alt="Claude Web at claude.ai/code connected to student/even-integers-note, scaffolding A First Note on Even Integers, verifying sum_of_evens with 0 sorries, and offering Create PR" />
+<p><img src="../../folio-assistant-sci/assets/img/tutorial/02-claude-web-setup.png" alt="Claude Web at claude.ai/code connected to example-math-student/even-integers-note, scaffolding A First Note on Even Integers, verifying sum_of_evens with 0 sorries, and offering Create PR" />
 <em>Figure 2 — Claude Web (<code class="language-plaintext highlighter-rouge">claude.ai/code</code>) connected directly to <code class="language-plaintext highlighter-rouge">even-integers-note</code> on GitHub: cloud VM Lean 4 verification (<code class="language-plaintext highlighter-rouge">0 sorry</code>) and one-click <strong>Create PR</strong>.</em></p><hr />
 <h3 id="2b-option-b--connect-via-google-antigravity-antigravity-20-or-antigravity-ide">
   
@@ -471,7 +473,7 @@ checks, pushes a feature branch to GitHub, and surfaces a one-click
 <ol>
   <li>Install <strong>Antigravity 2.0</strong> or <strong>Antigravity IDE</strong> following
 <a href="https://antigravity.google/docs/getting-started"><code class="language-plaintext highlighter-rouge">https://antigravity.google/docs/getting-started</code></a>,
-clone your repository (<code class="language-plaintext highlighter-rouge">gh repo clone your-username/even-integers-note</code>), and
+clone your repository (<code class="language-plaintext highlighter-rouge">gh repo clone &lt;your-github-username&gt;/even-integers-note</code>, e.g. <code class="language-plaintext highlighter-rouge">gh repo clone example-math-student/even-integers-note</code>), and
 authenticate GitHub (<code class="language-plaintext highlighter-rouge">gh auth login</code>).</li>
   <li><strong>In Antigravity 2.0 (desktop agent application):</strong>
     <ul>
@@ -1006,10 +1008,10 @@ in Lean 4, and push to the PR.</p>
 <code class="language-plaintext highlighter-rouge">preview</code> label (or you run <code class="language-plaintext highlighter-rouge">stage-local.ts</code> on the branch), GitHub Pages also
 publishes an isolated branch preview at:</p>
 
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://&lt;your-username&gt;.github.io/even-integers-note/branches/&lt;branch-name&gt;/
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://&lt;your-github-username&gt;.github.io/even-integers-note/branches/&lt;branch-name&gt;/
 </code></pre></div></div>
 
-<p>without touching <code class="language-plaintext highlighter-rouge">main</code> until you approve and merge!</p>
+<p>(for example, <code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/branches/add-double-sum-corollary/</code>) without touching <code class="language-plaintext highlighter-rouge">main</code> until you approve and merge!</p>
 <h2 id="step-8-publish" data-fa-label="sec:guides-writing-a-paper-step-8-publish">
   
   
@@ -1029,9 +1031,9 @@ which builds your site with <code class="language-plaintext highlighter-rouge">-
 updates your QA reports, and deploys your paper to <strong>GitHub Pages</strong>:</p>
 
 <ul>
-  <li><strong>Live paper website:</strong> <code class="language-plaintext highlighter-rouge">https://&lt;your-username&gt;.github.io/even-integers-note/</code></li>
-  <li><strong>English reader route:</strong> <code class="language-plaintext highlighter-rouge">https://&lt;your-username&gt;.github.io/even-integers-note/en/even-integers/</code></li>
-  <li><strong>Typeset PDF:</strong> <code class="language-plaintext highlighter-rouge">https://&lt;your-username&gt;.github.io/even-integers-note/papers/even-integers.pdf</code></li>
+  <li><strong>Live paper website:</strong> <code class="language-plaintext highlighter-rouge">https://&lt;your-github-username&gt;.github.io/even-integers-note/</code> (for example, <code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/</code>)</li>
+  <li><strong>English reader route:</strong> <code class="language-plaintext highlighter-rouge">https://&lt;your-github-username&gt;.github.io/even-integers-note/en/even-integers/</code> (for example, <code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/en/even-integers/</code>)</li>
+  <li><strong>Typeset PDF:</strong> <code class="language-plaintext highlighter-rouge">https://&lt;your-github-username&gt;.github.io/even-integers-note/papers/even-integers.pdf</code> (for example, <code class="language-plaintext highlighter-rouge">https://example-math-student.github.io/even-integers-note/papers/even-integers.pdf</code>)</li>
 </ul>
 
 <p>Finally, mark the work-plan bean resolved:</p>

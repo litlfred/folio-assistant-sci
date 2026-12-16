@@ -4,13 +4,13 @@
  "shortfall": [],
  "droppedByRuling": [],
  "current": {
-  "pages": 4299,
+  "pages": 5282,
   "counts": {
    "siteNav": 1,
-   "search": 1809,
-   "navbarRow": 1809,
-   "rail": 2562,
-   "translationMeta": 1799
+   "search": 2255,
+   "navbarRow": 2255,
+   "rail": 3010,
+   "translationMeta": 2245
   },
   "dirs": [
    "ar",
@@ -23,6 +23,7 @@
    "folio-assistant-core",
    "folio-assistant-sci",
    "fr",
+   "guides",
    "id-lookup",
    "payload",
    "ru",
@@ -105,6 +106,6 @@
     "translationMeta"
    ]
   },
-  "from": "c135a59b1528"
+  "from": "c2ba8a1f9a9b"
  }
 }

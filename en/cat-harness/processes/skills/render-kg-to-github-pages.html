@@ -249,7 +249,7 @@
   <tbody>
     <tr>
       <td>the Knowledge Graph</td>
-      <td>a layer root, the directory holding its <code class="language-plaintext highlighter-rouge">&lt;name&gt;.json</code></td>
+      <td>an instance root, the directory holding its <code class="language-plaintext highlighter-rouge">&lt;name&gt;.json</code></td>
       <td>none; required</td>
     </tr>
     <tr>
@@ -291,12 +291,12 @@
 </table></div>
 
 <p>The message is one line a caller posts as it stands:
-<code class="language-plaintext highlighter-rouge">pushed 1a2b3c4 to &lt;root&gt; — QA: staged ok (N files, M documents); root 200; README.html 200; documents M/M answer</code>.
+<code class="language-plaintext highlighter-rouge">pushed 1a2b3c4 to &lt;root&gt; — QA: staged ok (N files, M documents); root 200; documents M/M answer</code>.
 The commit is <strong>which bytes are live</strong>: the commit on the <code class="language-plaintext highlighter-rouge">gh-pages</code> branch
 the site is served from.</p>
 
 <p><strong>Staging and release are not two processes.</strong> A preview is this process
-with a root under the release root (<code class="language-plaintext highlighter-rouge">…/branches/&lt;slug&gt;/</code>, say) and a release is
+with a root under the release root (<code class="language-plaintext highlighter-rouge">…/STAGING/&lt;slug&gt;/</code>, say) and a release is
 it with the release root. Anything that differs between them (who may
 start it, what must be reviewed first) belongs to the process that
 <em>calls</em> this one, never in here.</p>
@@ -310,14 +310,15 @@ start it, what must be reviewed first) belongs to the process that
     
 
 <p>Drawn in <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/bootstrap-tools/processes/render-kg-to-github-pages.bpmn"><code class="language-plaintext highlighter-rouge">processes/render-kg-to-github-pages.bpmn</code></a>.
-Every command below is run from bootstrap-tools, with the layer as <code class="language-plaintext highlighter-rouge">--root</code>.</p>
+Every command below is run from bootstrap-tools, with the instance as <code class="language-plaintext highlighter-rouge">--root</code>.</p>
 
 <ol>
   <li><strong>Resolve the inputs.</strong> Read the declaration; check every Subgraph id is
 one it declares; settle the root URL. An unknown id is refused, never
 rendered as a smaller site.</li>
-  <li><strong>Make sure <code class="language-plaintext highlighter-rouge">gh-pages</code> exists and Pages serves it.</strong> Pages cannot be
-switched on to serve a branch that does not exist, so in order:
+  <li><strong>Make sure <code class="language-plaintext highlighter-rouge">gh-pages</code> exists and Pages serves it.</strong> Owner, 2026-10-01:
+<em>“need to create gh-pages branch before can turn on”</em> — Pages cannot be
+switched on to serve a branch that does not exist. In order:
     <ul>
       <li><code class="language-plaintext highlighter-rouge">git ls-remote --heads origin gh-pages</code>; if absent, push an orphan
 placeholder (<code class="language-plaintext highlighter-rouge">index.html</code> + <code class="language-plaintext highlighter-rouge">.nojekyll</code>);</li>
@@ -326,31 +327,34 @@ placeholder (<code class="language-plaintext highlighter-rouge">index.html</code
 when <code class="language-plaintext highlighter-rouge">gh</code> is signed in, otherwise the manual step (Settings → Pages →
 Deploy from a branch → <code class="language-plaintext highlighter-rouge">gh-pages</code>, <code class="language-plaintext highlighter-rouge">/ (root)</code>).
 <code class="language-plaintext highlighter-rouge">bun run scripts/init.ts --root &lt;instance&gt;</code> runs both as <code class="language-plaintext highlighter-rouge">site:branch</code> and
-<code class="language-plaintext highlighter-rouge">site:enabled</code>. This provisioning belongs to this process, not to the
-publication step that calls it.</li>
+<code class="language-plaintext highlighter-rouge">site:enabled</code>. This provisioning belongs to this Tool’s subprocess, not to
+the general publication step that calls it.</li>
     </ul>
   </li>
   <li><strong>Stage the rendering.</strong>
 <code class="language-plaintext highlighter-rouge">bun run scripts/site.ts --root &lt;instance&gt; --out &lt;dir&gt; [--subgraph &lt;id&gt;]…</code>:
 every JSON Schema and JSON-LD document at the IRI it names, the files as
 they sit, the README page as <code class="language-plaintext highlighter-rouge">README.md</code> — served at <code class="language-plaintext highlighter-rouge">&lt;root&gt;/README.html</code>
-— and <code class="language-plaintext highlighter-rouge">index.html</code>, a redirect to it. The redirect is only the default:
-a layer that carries its own <code class="language-plaintext highlighter-rouge">index.html</code> or <code class="language-plaintext highlighter-rouge">index.md</code> at its root
-gets that as its landing page instead. Every generated page opens with a
-notice naming bootstrap-tools and the script that wrote it, and its footer
-links the generator and its source rather than GitHub’s editor, which
-would edit the <code class="language-plaintext highlighter-rouge">gh-pages</code> copy the next publish overwrites.</li>
+— and <code class="language-plaintext highlighter-rouge">index.html</code>, a redirect to it (owner, 2026-10-01: <em>“the harness
+landing page at …/index.html is a redirect to the README.html. Will make
+it easier for harnesses to change landing page behaviour”</em>). The redirect
+is only the default: an instance that carries its own <code class="language-plaintext highlighter-rouge">index.html</code> or
+<code class="language-plaintext highlighter-rouge">index.md</code> at its root gets that as its landing page instead. Every
+generated page opens with a notice naming bootstrap-tools and the script
+that wrote it, and its footer links the generator and its source rather
+than GitHub’s editor — the theme’s own footer would send a reader to edit
+the <code class="language-plaintext highlighter-rouge">gh-pages</code> copy, which the next publish overwrites
+(bootstrap’s <code class="language-plaintext highlighter-rouge">publish-documents</code> and <code class="language-plaintext highlighter-rouge">publish-site</code> say why).</li>
   <li><strong>Check what was staged.</strong> <code class="language-plaintext highlighter-rouge">site.ts --check</code> and
 <code class="language-plaintext highlighter-rouge">bun run scripts/readme-book.ts --root &lt;instance&gt; --check</code>. Any problem
 stops here: the report says <code class="language-plaintext highlighter-rouge">not-pushed</code> and names the problem, and nothing
 is deployed. A push of a tree known to be broken is not a push to report.</li>
-  <li><strong>Deploy.</strong> Commit the staged tree onto <code class="language-plaintext highlighter-rouge">gh-pages</code> as a full replace with
-<code class="language-plaintext highlighter-rouge">bun run scripts/publish-site.ts --site &lt;dir&gt; --remote &lt;git url&gt;</code>: the
-layer’s Pages workflow runs it on a push to <code class="language-plaintext highlighter-rouge">main</code>, and an agent runs it
-with its own git credentials for a layer that carries no workflow
-(bootstrap). GitHub Pages builds the branch (Jekyll, unless <code class="language-plaintext highlighter-rouge">.nojekyll</code>).
-A rejected push is rebuilt and retried, never rebased. The <code class="language-plaintext highlighter-rouge">gh-pages</code>
-commit is the one the message names.</li>
+  <li><strong>Deploy.</strong> Commit the staged tree onto <code class="language-plaintext highlighter-rouge">gh-pages</code> as a full replace — the
+instance’s Pages workflow does it on a push to <code class="language-plaintext highlighter-rouge">main</code>, or by hand; an
+instance that carries no workflow of its own (bootstrap) is published by
+one in the toolset, on a schedule or by hand. GitHub
+Pages builds the branch (Jekyll, unless <code class="language-plaintext highlighter-rouge">.nojekyll</code>). A rejected push is
+rebuilt and retried, never rebased. The <code class="language-plaintext highlighter-rouge">gh-pages</code> commit is the message.</li>
   <li><strong>Check what is served, and report.</strong>
 <code class="language-plaintext highlighter-rouge">bun run scripts/pages-status.ts --root &lt;instance&gt; [--url &lt;root&gt;] [--sha &lt;commit&gt;] [--subgraph &lt;id&gt;]…</code>
 asks the root URL and every document address, and prints the message;
