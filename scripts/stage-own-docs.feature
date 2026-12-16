@@ -29,3 +29,10 @@ Feature: stage-own-docs — stage reader-facing docs into site-source and guide 
     Then it exits with code 2
     When runCli is called with --source or --site and --root
     Then it stages the files and exits with code 0
+
+  @test:scripts/stage-own-docs.test.ts::tutorial_handle_and_broken-link_refusal_guards::enforcesLinksRefuseAndFictionalTutorialHandles
+  Scenario: index.config.json refuses broken links and docs/source carries zero real-world short tutorial handles
+    Given index.config.json and every .md, .ts, and .html source under docs/source/
+    When the standalone site configuration and tutorial prose sources are inspected
+    Then the folio-assistant-sci site build keeps links set to "refuse"
+    And zero occurrences of alice.github.io, bob.github.io, student.github.io, or github.com/alice|bob|student/ appear
