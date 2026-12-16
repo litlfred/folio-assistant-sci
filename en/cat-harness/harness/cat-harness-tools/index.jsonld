@@ -1,0 +1,42 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/folio-assistant-sci/en/cat-harness/harness/cat-harness-tools/",
+  "url": "https://litlfred.github.io/folio-assistant-sci/en/cat-harness/harness/cat-harness-tools/",
+  "@type": "WebPage",
+  "name": "C@T Harness Tools on folio-assistant-sci",
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "identifier": "cat-harness-tools",
+    "name": "C@T Harness Tools",
+    "description": "What implements the harness's Tool definitions: the MCP servers, their tool registrars and routes. Definitions stay in cat-harness; this layer runs them.",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/cat-harness-tools",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/cat-harness/"
+      },
+      {
+        "identifier": "bootstrap-tools"
+      }
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/cat-harness-tools.jsonld",
+      "@type": "Dataset",
+      "name": "C@T Harness Tools knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/folio-assistant-sci/",
+    "name": "folio-assistant-sci"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/folio-assistant/cat-harness-tools/cat-harness-tools.jsonld",
+    "https://litlfred.github.io/folio-assistant/cat-harness-tools/",
+    "https://github.com/litlfred/cat-harness-tools",
+    "https://github.com/litlfred/cat-harness-tools/blob/HEAD/README.md",
+    "https://github.com/litlfred/cat-harness-tools/blob/HEAD/AGENTS.md"
+  ]
+}

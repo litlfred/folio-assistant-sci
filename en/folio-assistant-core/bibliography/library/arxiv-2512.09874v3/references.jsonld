@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/references/arxiv-2512.09874v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Benchmarking Document Parsers on Mathematical Formula Extraction from PDFs",
+      "dcterms:creator": [
+        "Horn1[0009−0004−1911−1138], Pius",
+        "Janis Keuper1, 2[0000−0002−1327−1243]"
+      ],
+      "dcterms:issued": "D:20260825",
+      "dcterms:identifier": "https://arxiv.org/abs/2512.09874",
+      "dcterms:abstract": "Correctly parsing mathematical formulas from PDFs is crit- ical for training large language models and building scientiﬁc knowledge bases from academic literature, yet existing benchmarks either exclude formulas entirely or lack semantically-aware evaluation metrics. We in- troduce a benchmarking framework centered on synthetically generated PDFs with precise LaTeX ground truth, enabling systematic control over layout, formulas, and content characteristics. For evaluation, we apply LLM-as-a-judge to assess semantic equivalence of parsed formulas, cap- turing mathematical meaning beyond surface-level notation diﬀerences. We validate this approach through a human study (250 formula pairs, 750 ratings from 30 evaluators), showing a Pearson correlation of r=0.78 with human judgment, compared to r=0.34 for character-level match- ing (CDM) and r≈0 for text similarity. Our robust two-stage matching pipeline combining LLM-based extraction with fuzzy validation reliably aligns parsed formulas with ground truth despite format inconsisten- cies across parsers. Evaluating 20+ contemporary PDF parsers across 100 synthetic documents with 2,000+ formulas reveals signiﬁcant per- formance disparities, providing actionable guidance for practitioners se- lecting parsers for downstream applications.",
+      "dcterms:source": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2512.09874v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2512.09874v3"
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>lean-strangler-matrix-to-end (skill) | folio-assistant-sci</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="lean-strangler-matrix-to-end (skill)" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<meta name="twitter:description" property="og:description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<link rel="canonical" href="https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/lean-strangler-matrix-to-end.html" />
+<meta property="og:url" content="https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/lean-strangler-matrix-to-end.html" />
+<meta property="og:site_name" content="folio-assistant-sci" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="lean-strangler-matrix-to-end (skill)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material.","headline":"lean-strangler-matrix-to-end (skill)","url":"https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/lean-strangler-matrix-to-end.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "en-cat-harness-processes-skills-lean-strangler-matrix-to-end",
+    "src": "../../../../assets/qa/en-cat-harness-processes-skills-lean-strangler-matrix-to-end/page.translation.json",
+    "index": "../../../../assets/qa/en-cat-harness-processes-skills-lean-strangler-matrix-to-end/qa-index.json",
+    "list": "../../../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "folio-assistant-sci publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../../../assets/translation-status/index.json",
+  "reviewSrc":"../../../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/","jsonld":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld","source":"https://github.com/litlfred/folio-assistant-sci"}</script><meta name="fa-site-index-src" content="../../../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../../../todos.jsonld"><meta name="fa-zoom-src" content="../../../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../../../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
+
+<meta name="fa-beans-src" content="../../../../assets/beans/index.json"><meta name="fa-processes-src" content="../../../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../../../build.json"><link rel="stylesheet" href="../../../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../../../assets/css/docs-ui.css?v=507a17028836"><link rel="stylesheet" href="../../../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../../../assets/css/avatars.css?v=feee8143bc4f"><script type="application/json" id="fa-declared-kinds">["attestations","block-kinds","cat-harness","code","content-adapters","docs","editor-checkers","glossary","lean","library","methodology","pipeline-plugins","processes","qa","qa-checkers","references","scenarios","schemas","skills","software-library","tools","translation-sources","typologies","validators"]</script><script src="../../../../assets/js/harness-data.js" defer></script><script src="../../../../assets/js/kg-render.js" defer></script><script src="../../../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../../../assets/js/docs-ui.js?v=d8480cf38aa7" defer></script><script src="../../../../assets/js/edit-links.js?v=92e5a27eafb6" defer></script><script src="../../../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../.."></head>
+
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/processes/skills/lean-strangler-matrix-to-end.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#input-and-output","label":"Input and output"},{"href":"#when-it-applies","label":"When it applies"},{"href":"#the-aim-is-generality-not-shorter-proofs-owner-2026-12-12","label":"The aim is generality, not shorter proofs (owner, 2026-12-12)"},{"href":"#mathlib-api-names-to-confirm-with-check-on-the-pinned-mathlib","label":"Mathlib API (names to confirm with #check on the pinned Mathlib)"},{"href":"#procedure-per-shard","label":"Procedure per shard"},{"href":"#what-stays-concrete","label":"What stays concrete"},{"href":"#how-progress-is-counted","label":"How progress is counted"},{"href":"#worked-example","label":"Worked example"},{"href":"#choosing-the-shard-input-step","label":"Choosing the shard (input step)"},{"href":"#related","label":"Related"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant-sci</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">folio-assistant-sci</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant-sci" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search folio-assistant-sci</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <blockquote class="note">
+  <p>The skill <code class="language-plaintext highlighter-rouge">lean-strangler-matrix-to-end</code> as its source file <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/lean/lean-strangler-matrix-to-end.md"><code class="language-plaintext highlighter-rouge">skills/lean/lean-strangler-matrix-to-end.md</code></a> writes it, rendered by <code class="language-plaintext highlighter-rouge">gen-processes-viz.ts</code> because it has no instruction page on this site — do not edit here. <a href="../index.html">All processes</a></p>
+</blockquote>
+<h1 id="matrix-to-end">
+  
+  
+    <a href="#matrix-to-end" class="anchor-heading" aria-labelledby="matrix-to-end"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Matrix to End
+  
+  
+</h1>
+    
+
+<p><strong>Skill <code class="language-plaintext highlighter-rouge">lean-strangler-matrix-to-end</code>:</strong> Matrix to End: Structural statements about matrices are restated about endomorphisms, <code class="language-plaintext highlighter-rouge">Module.End R M</code>, so that they hold over any commutative ring and any module, with freeness assumed only where a trace or determinant needs it.</p>
+
+<p><strong>Named by:</strong> <a href="../lean-strangler.html">Lean strangler: move a Lean backlog across lines that only drain</a></p>
+
+<blockquote>
+  <p>Skill id: <code class="language-plaintext highlighter-rouge">lean-strangler-matrix-to-end</code> · Sub-process <code class="language-plaintext highlighter-rouge">SubProcess_MatrixToEnd</code> of
+<code class="language-plaintext highlighter-rouge">Process_LeanStrangler</code>, which is a specialisation of
+<code class="language-plaintext highlighter-rouge">Process_CodeStrangulation</code> (skill <code class="language-plaintext highlighter-rouge">code-strangulation</code>).</p>
+</blockquote>
+
+<p><strong>The line.</strong> Structural statements about matrices are restated about endomorphisms, <code class="language-plaintext highlighter-rouge">Module.End R M</code>, so that they hold over any commutative ring and any module, with freeness assumed only where a trace or determinant needs it.</p>
+<h2 id="input-and-output">
+  
+  
+    <a href="#input-and-output" class="anchor-heading" aria-labelledby="input-and-output"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Input and output
+  
+  
+</h2>
+    
+
+<p>Input: the target module or shard (a path and the ranking that chose it, from
+<code class="language-plaintext highlighter-rouge">graph-detanglement</code>). Output: a change set (one PR) that lowers this
+strangler’s count and raises no other ratchet, with the ratchet diff result and
+the before and after counts in the PR body.</p>
+<h2 id="when-it-applies">
+  
+  
+    <a href="#when-it-applies" class="anchor-heading" aria-labelledby="when-it-applies"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> When it applies
+  
+  
+</h2>
+    
+
+<p>A statement is <strong>structural</strong>: it uses only the ring structure of matrices
+(products, powers, trace cyclicity, determinant multiplicativity, conjugation,
+intertwiners, commutants, idempotents, block decompositions). Those have an
+<code class="language-plaintext highlighter-rouge">End</code> form that holds with no choice of basis.</p>
+<h2 id="the-aim-is-generality-not-shorter-proofs-owner-2026-12-12">
+  
+  
+    <a href="#the-aim-is-generality-not-shorter-proofs-owner-2026-12-12" class="anchor-heading" aria-labelledby="the-aim-is-generality-not-shorter-proofs-owner-2026-12-12"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> The aim is generality, not shorter proofs (owner, 2026-12-12)
+  
+  
+</h2>
+    
+
+<p>An explicit-entry proof is often short and still the wrong statement, because
+the entries silently assume things about the base ring and about freeness: that
+the module is <code class="language-plaintext highlighter-rouge">Fin n → R</code>, that <code class="language-plaintext highlighter-rouge">R</code> is ℝ or ℂ or a field, that a basis exists.
+The goal is a statement over a <strong>commutative ring <code class="language-plaintext highlighter-rouge">R</code></strong> (and, categorically, over
+the vacuum ring <code class="language-plaintext highlighter-rouge">End(𝟙)</code>) and a module <code class="language-plaintext highlighter-rouge">M</code>, with <code class="language-plaintext highlighter-rouge">Module.Free R M</code> and
+<code class="language-plaintext highlighter-rouge">Module.Finite R M</code> assumed <strong>only where the construction needs them</strong>. A
+rewrite is worthwhile even when the entry proof was one line. Do not measure it
+by proof length.</p>
+<h2 id="mathlib-api-names-to-confirm-with-check-on-the-pinned-mathlib">
+  
+  
+    <a href="#mathlib-api-names-to-confirm-with-check-on-the-pinned-mathlib" class="anchor-heading" aria-labelledby="mathlib-api-names-to-confirm-with-check-on-the-pinned-mathlib"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Mathlib API (names to confirm with <code class="language-plaintext highlighter-rouge">#check</code> on the pinned Mathlib)
+  
+  
+</h2>
+    
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Module.End R M</code>: a ring, so cyclicity, powers and idempotents are ring facts.</li>
+  <li><code class="language-plaintext highlighter-rouge">LinearMap.trace R M</code>: needs <code class="language-plaintext highlighter-rouge">[Module.Free R M] [Module.Finite R M]</code>; cyclic
+over a commutative ring. <code class="language-plaintext highlighter-rouge">LinearMap.det</code>: needs no freeness hypothesis
+(it is <code class="language-plaintext highlighter-rouge">1</code> off the free finite case), so state determinant lemmas without it.</li>
+  <li>Bridges to the concrete statement: <code class="language-plaintext highlighter-rouge">Matrix.toLin'</code>, <code class="language-plaintext highlighter-rouge">Matrix.toLinAlgEquiv'</code>
+(a ring equivalence <code class="language-plaintext highlighter-rouge">Matrix n n R ≃ₐ[R] Module.End R (n → R)</code>),
+<code class="language-plaintext highlighter-rouge">LinearMap.toMatrix</code> with <code class="language-plaintext highlighter-rouge">LinearMap.trace_eq_matrix_trace</code> and
+<code class="language-plaintext highlighter-rouge">LinearMap.det_toMatrix</code>.</li>
+  <li>Field-bound modules need <code class="language-plaintext highlighter-rouge">Module.Free</code> and <code class="language-plaintext highlighter-rouge">Module.Finite</code> in place of <code class="language-plaintext highlighter-rouge">Field</code>.</li>
+</ul>
+<h2 id="procedure-per-shard">
+  
+  
+    <a href="#procedure-per-shard" class="anchor-heading" aria-labelledby="procedure-per-shard"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Procedure per shard
+  
+  
+</h2>
+    
+
+<ol>
+  <li>Classify the module’s statements: structural (End form exists) or coordinate
+(entry identities, <code class="language-plaintext highlighter-rouge">Fin.sum_univ_three</code>, <code class="language-plaintext highlighter-rouge">det_fin_three</code>).</li>
+  <li>Split: a basis-free <code class="language-plaintext highlighter-rouge">…End</code> module (stage T3, <code class="language-plaintext highlighter-rouge">[CommRing R] [Module R M]</code>
+plus freeness only where needed) and a thin concrete module that keeps the
+entry literals and proves its statements by applying the End lemma through
+the bridge. Keep declaration names (<code class="language-plaintext highlighter-rouge">export</code>) so importers do not move.</li>
+  <li>The stage ratchet counts any <code class="language-plaintext highlighter-rouge">Matrix</code> token, so a split lowers the stage of
+the structural lemmas only if the End half lands in a new or already tracked
+T3 module; the concrete half stays T4.</li>
+  <li>Run the ratchet diff in the background; open one PR per shard; no baseline
+raise.</li>
+</ol>
+<h2 id="what-stays-concrete">
+  
+  
+    <a href="#what-stays-concrete" class="anchor-heading" aria-labelledby="what-stays-concrete"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What stays concrete
+  
+  
+</h2>
+    
+
+<p>Coordinate-entry identities and printed matrices (a cited transcription), and
+anything about positivity or hermiticity that needs an inner product. These
+stay <code class="language-plaintext highlighter-rouge">Matrix</code> at T4 and are named, not forced.</p>
+<h2 id="how-progress-is-counted">
+  
+  
+    <a href="#how-progress-is-counted" class="anchor-heading" aria-labelledby="how-progress-is-counted"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> How progress is counted
+  
+  
+</h2>
+    
+
+<p>Two numbers, each with its command and commit: the stage ratchet count (T4
+modules), and the <strong>Matrix inventory by module group</strong> (modules using a
+<code class="language-plaintext highlighter-rouge">Matrix</code> token or <code class="language-plaintext highlighter-rouge">![</code> literal, and occurrences, from the stage audit’s own
+comment-stripped scan). Entry-literal rows inflate occurrences, so quote modules
+first. The repository records the inventory beside its strangler registry.</p>
+<h2 id="worked-example">
+  
+  
+    <a href="#worked-example" class="anchor-heading" aria-labelledby="worked-example"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Worked example
+  
+  
+</h2>
+    
+
+<p>To be supplied by the shard thread that does the first split (a three-module
+family of concrete 3×3 weight-space traces is the first candidate); this skill
+records the example once it exists with the PR link. Until then no worked
+example is claimed.</p>
+<h2 id="choosing-the-shard-input-step">
+  
+  
+    <a href="#choosing-the-shard-input-step" class="anchor-heading" aria-labelledby="choosing-the-shard-input-step"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Choosing the shard (input step)
+  
+  
+</h2>
+    
+
+<p>Rank the candidate modules with the <code class="language-plaintext highlighter-rouge">graph-detanglement</code> skill before moving
+any: downstream count (transitive importers), cut points, and import cycles;
+break a cycle by pruning an edge, merging the modules or factoring the shared
+part, never by reordering. For Lean the import graph comes from the build’s
+import data or <code class="language-plaintext highlighter-rouge">lean-formal-graph</code> / <code class="language-plaintext highlighter-rouge">lean-formal-edges</code>; the formal graph
+(what a proof invokes) differs from the editorial <code class="language-plaintext highlighter-rouge">uses</code> graph.</p>
+<h2 id="related">
+  
+  
+    <a href="#related" class="anchor-heading" aria-labelledby="related"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Related
+  
+  
+</h2>
+    
+
+<p><code class="language-plaintext highlighter-rouge">lean-strangler</code>, <code class="language-plaintext highlighter-rouge">code-strangulation</code>, <code class="language-plaintext highlighter-rouge">graph-detanglement</code>, <code class="language-plaintext highlighter-rouge">strangler-guard</code> (the folio’s own preflight).</p>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">folio-assistant-sci — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

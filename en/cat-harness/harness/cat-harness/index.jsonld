@@ -1,0 +1,43 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/folio-assistant-sci/en/cat-harness/harness/cat-harness/",
+  "url": "https://litlfred.github.io/folio-assistant-sci/en/cat-harness/harness/cat-harness/",
+  "@type": "WebPage",
+  "name": "C@T Harness on folio-assistant-sci",
+  "about": {
+    "@id": "https://litlfred.github.io/cat-harness/",
+    "@type": "SoftwareSourceCode",
+    "identifier": "cat-harness",
+    "name": "C@T Harness",
+    "description": "computable adjudication and agentic test harness\n\ncaaat-harness\n\nca&at-harness\n\n.c&at-harness\n\n c@t-harness",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/cat-harness",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/bootstrap/"
+      }
+    ],
+    "keywords": [
+      "docs"
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+      "@type": "Dataset",
+      "name": "C@T Harness knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/folio-assistant-sci/",
+    "name": "folio-assistant-sci"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+    "https://litlfred.github.io/folio-assistant/#harness-cat-harness",
+    "https://github.com/litlfred/cat-harness",
+    "https://github.com/litlfred/cat-harness/blob/HEAD/README.md",
+    "https://github.com/litlfred/cat-harness/blob/HEAD/AGENTS.md"
+  ]
+}

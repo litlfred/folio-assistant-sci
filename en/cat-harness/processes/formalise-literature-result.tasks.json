@@ -1,0 +1,3864 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_FormaliseLiteratureResult",
+ "markers": [
+  {
+   "id": "Task_Merge",
+   "name": "Merge PR",
+   "left": 86.77,
+   "top": 2.2,
+   "box": {
+    "left": 81.46,
+    "top": 12.64,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Call_Extract",
+   "name": "Extract structure",
+   "left": 25.26,
+   "top": 18.68,
+   "box": {
+    "left": 19.95,
+    "top": 29.12,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Call_Derive",
+   "name": "Derive content",
+   "left": 35.51,
+   "top": 18.68,
+   "box": {
+    "left": 30.2,
+    "top": 29.12,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Call_BuildKg",
+   "name": "Build L1 KG",
+   "left": 45.76,
+   "top": 18.68,
+   "box": {
+    "left": 40.45,
+    "top": 29.12,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_ExtractResults",
+   "name": "Extract results to KG nodes",
+   "left": 56.01,
+   "top": 18.68,
+   "box": {
+    "left": 50.71,
+    "top": 29.12,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Call_Publish",
+   "name": "Publish statements",
+   "left": 66.27,
+   "top": 18.68,
+   "box": {
+    "left": 60.96,
+    "top": 29.12,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Call_PriorWork",
+   "name": "Search folio and library",
+   "left": 76.52,
+   "top": 18.68,
+   "box": {
+    "left": 71.21,
+    "top": 29.12,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_CiteStatus",
+   "name": "Look up formalisation",
+   "left": 86.77,
+   "top": 18.68,
+   "box": {
+    "left": 81.46,
+    "top": 29.12,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_RecordReason",
+   "name": "Record why",
+   "left": 25.26,
+   "top": 51.65,
+   "box": {
+    "left": 19.95,
+    "top": 62.09,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_FormalisePaper",
+   "name": "State the paper's theorem",
+   "left": 45.76,
+   "top": 51.65,
+   "box": {
+    "left": 40.45,
+    "top": 62.09,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_TryProof",
+   "name": "Prove it after the paper",
+   "left": 56.01,
+   "top": 51.65,
+   "box": {
+    "left": 50.71,
+    "top": 62.09,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_Carrier",
+   "name": "Stage as named hypothesis",
+   "left": 76.52,
+   "top": 51.65,
+   "box": {
+    "left": 71.21,
+    "top": 62.09,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_AddBlock",
+   "name": "Add the content block",
+   "left": 86.77,
+   "top": 51.65,
+   "box": {
+    "left": 81.46,
+    "top": 62.09,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_ImportExternal",
+   "name": "Reuse the declaration",
+   "left": 35.51,
+   "top": 68.13,
+   "box": {
+    "left": 30.2,
+    "top": 78.57,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_LogAttempt",
+   "name": "Log the attempt",
+   "left": 56.01,
+   "top": 68.13,
+   "box": {
+    "left": 50.71,
+    "top": 78.57,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Call_Generalise",
+   "name": "Generalise if wanted",
+   "left": 97.02,
+   "top": 68.13,
+   "box": {
+    "left": 91.71,
+    "top": 78.57,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_StmtRoundTrip",
+   "name": "Round-trip the statement",
+   "left": 66.27,
+   "top": 84.62,
+   "box": {
+    "left": 60.96,
+    "top": 95.05,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_ResultRoundTrip",
+   "name": "Round-trip the result",
+   "left": 76.52,
+   "top": 84.62,
+   "box": {
+    "left": 71.21,
+    "top": 95.05,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_RecordVerdict",
+   "name": "Record the verdict node",
+   "left": 86.77,
+   "top": 84.62,
+   "box": {
+    "left": 81.46,
+    "top": 95.05,
+    "width": 1.76,
+    "height": 2.64
+   }
+  },
+  {
+   "id": "Task_Gates",
+   "name": "Run the gates",
+   "left": 86.77,
+   "top": 35.16,
+   "box": {
+    "left": 81.46,
+    "top": 45.6,
+    "width": 1.76,
+    "height": 2.64
+   }
+  }
+ ],
+ "processHref": "formalise-literature-result.html",
+ "tasks": {
+  "Task_Merge": {
+   "id": "Task_Merge",
+   "name": "Merge PR",
+   "type": "bpmn:UserTask",
+   "stepHref": "formalise-literature-result.html#step-Task_Merge",
+   "lane": "Author",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Author",
+   "skills": [
+    {
+     "name": "content-review",
+     "href": "../../../en/cat-harness/processes/skills/content-review.html"
+    }
+   ],
+   "role": {
+    "name": "author",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-author",
+    "title": "Author",
+    "skills": [
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html"
+     },
+     {
+      "name": "dmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/dmn-authoring.html"
+     },
+     {
+      "name": "evidence-appraisal",
+      "href": "../../../en/cat-harness/processes/skills/evidence-appraisal.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html"
+     },
+     {
+      "name": "negative-voice-and-audience-review",
+      "href": "../../../en/cat-harness/processes/skills/negative-voice-and-audience-review.html"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html"
+     },
+     {
+      "name": "todo-manager"
+     },
+     {
+      "name": "voice-authoring-guidance"
+     }
+    ]
+   }
+  },
+  "Call_Extract": {
+   "id": "Call_Extract",
+   "name": "Extract structure",
+   "type": "bpmn:CallActivity",
+   "stepHref": "formalise-literature-result.html#step-Call_Extract",
+   "lane": "Ingestion agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Ingest",
+   "skills": [],
+   "calls": {
+    "name": "Ingestion subprocess — extract structure",
+    "href": "ingest-extract-structure.html",
+    "diagram": "ingest-extract-structure.html"
+   },
+   "role": {
+    "name": "ingestion-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../en/cat-harness/processes/skills/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../en/cat-harness/processes/skills/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../en/cat-harness/processes/skills/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../en/cat-harness/processes/skills/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../en/cat-harness/processes/skills/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Call_Derive": {
+   "id": "Call_Derive",
+   "name": "Derive content",
+   "type": "bpmn:CallActivity",
+   "stepHref": "formalise-literature-result.html#step-Call_Derive",
+   "lane": "Ingestion agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Ingest",
+   "skills": [],
+   "calls": {
+    "name": "Ingestion subprocess — derive content from the assets",
+    "href": "ingest-derive-content.html",
+    "diagram": "ingest-derive-content.html"
+   },
+   "role": {
+    "name": "ingestion-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../en/cat-harness/processes/skills/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../en/cat-harness/processes/skills/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../en/cat-harness/processes/skills/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../en/cat-harness/processes/skills/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../en/cat-harness/processes/skills/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Call_BuildKg": {
+   "id": "Call_BuildKg",
+   "name": "Build L1 KG",
+   "type": "bpmn:CallActivity",
+   "stepHref": "formalise-literature-result.html#step-Call_BuildKg",
+   "lane": "Ingestion agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Ingest",
+   "skills": [],
+   "calls": {
+    "name": "Ingestion subprocess — build the L1 knowledge graph",
+    "href": "ingest-build-l1-kg.html",
+    "diagram": "ingest-build-l1-kg.html"
+   },
+   "role": {
+    "name": "ingestion-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../en/cat-harness/processes/skills/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../en/cat-harness/processes/skills/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../en/cat-harness/processes/skills/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../en/cat-harness/processes/skills/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../en/cat-harness/processes/skills/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Task_ExtractResults": {
+   "id": "Task_ExtractResults",
+   "name": "Extract results to KG nodes",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_ExtractResults",
+   "lane": "Ingestion agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Ingest",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../en/cat-harness/processes/skills/paper-importer.html"
+    }
+   ],
+   "role": {
+    "name": "ingestion-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../en/cat-harness/processes/skills/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../en/cat-harness/processes/skills/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../en/cat-harness/processes/skills/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../en/cat-harness/processes/skills/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../en/cat-harness/processes/skills/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Call_Publish": {
+   "id": "Call_Publish",
+   "name": "Publish statements",
+   "type": "bpmn:CallActivity",
+   "stepHref": "formalise-literature-result.html#step-Call_Publish",
+   "lane": "Ingestion agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Ingest",
+   "skills": [],
+   "calls": {
+    "name": "Publish extracted statements with source links",
+    "href": "publish-extracted-statements.html",
+    "diagram": "publish-extracted-statements.html"
+   },
+   "role": {
+    "name": "ingestion-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../en/cat-harness/processes/skills/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../en/cat-harness/processes/skills/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../en/cat-harness/processes/skills/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../en/cat-harness/processes/skills/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../en/cat-harness/processes/skills/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Call_PriorWork": {
+   "id": "Call_PriorWork",
+   "name": "Search folio and library",
+   "type": "bpmn:CallActivity",
+   "stepHref": "formalise-literature-result.html#step-Call_PriorWork",
+   "lane": "Ingestion agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Ingest",
+   "skills": [],
+   "calls": {
+    "name": "Deep document research",
+    "href": "deep-document-research.html",
+    "diagram": "deep-document-research.html"
+   },
+   "role": {
+    "name": "ingestion-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../en/cat-harness/processes/skills/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../en/cat-harness/processes/skills/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../en/cat-harness/processes/skills/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../en/cat-harness/processes/skills/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../en/cat-harness/processes/skills/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Task_CiteStatus": {
+   "id": "Task_CiteStatus",
+   "name": "Look up formalisation",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_CiteStatus",
+   "lane": "Ingestion agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Ingest",
+   "skills": [
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    },
+    {
+     "name": "cited-result-escalation",
+     "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+    }
+   ],
+   "role": {
+    "name": "ingestion-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-ingestion-agent",
+    "title": "Ingestion engine",
+    "skills": [
+     {
+      "name": "asset-extraction",
+      "href": "../../../en/cat-harness/processes/skills/asset-extraction.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html"
+     },
+     {
+      "name": "materialize-on-demand",
+      "href": "../../../en/cat-harness/processes/skills/materialize-on-demand.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "theme-art-intake",
+      "href": "../../../en/cat-harness/processes/skills/theme-art-intake.html"
+     },
+     {
+      "name": "theme-ui-review",
+      "href": "../../../en/cat-harness/processes/skills/theme-ui-review.html"
+     },
+     {
+      "name": "upload-naming",
+      "href": "../../../en/cat-harness/processes/skills/upload-naming.html"
+     }
+    ]
+   }
+  },
+  "Task_RecordReason": {
+   "id": "Task_RecordReason",
+   "name": "Record why",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_RecordReason",
+   "lane": "Lean authoring agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "lean-authoring-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-authoring-agent",
+    "title": "Lean authoring agent",
+    "skills": [
+     {
+      "name": "adopt-methodology-from-source",
+      "href": "../../../en/cat-harness/processes/skills/adopt-methodology-from-source.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "ask-the-person",
+      "href": "../../../en/cat-harness/processes/skills/ask-the-person.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bean-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "before-after-preview",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "blocked-build-dependencies",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "branch-archaeology",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "category-theory",
+      "href": "../../../en/cat-harness/processes/skills/category-theory.html"
+     },
+     {
+      "name": "chapter-analysis",
+      "href": "../../../en/cat-harness/processes/skills/chapter-analysis.html"
+     },
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "cited-result-escalation",
+      "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+     },
+     {
+      "name": "confirmation-waiver",
+      "href": "../../../en/cat-harness/processes/skills/confirmation-waiver.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "content-graph",
+      "href": "../../../en/cat-harness/processes/skills/content-graph.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "continual-progress",
+      "href": "../../../en/cat-harness/processes/skills/continual-progress.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "coordinate",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-detect",
+      "href": "../../../en/cat-harness/processes/skills/crdm-detect.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-requirements-workflow",
+      "href": "../../../en/cat-harness/processes/skills/crdm-requirements-workflow.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-comparison",
+      "href": "../../../en/cat-harness/processes/skills/decision-comparison.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "deletion-requires-confirmation",
+      "href": "../../../en/cat-harness/processes/skills/deletion-requires-confirmation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "delivery-summary",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "directory-conventions",
+      "href": "../../../en/cat-harness/processes/skills/directory-conventions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "formalizer",
+      "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+     },
+     {
+      "name": "gate-tree-mutation",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "generalise-the-fix",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "github-state-inspection",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "graph-detanglement",
+      "href": "../../../en/cat-harness/processes/skills/graph-detanglement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "groebner-basis",
+      "href": "../../../en/cat-harness/processes/skills/groebner-basis.html"
+     },
+     {
+      "name": "issue-working",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "lean-build-fix",
+      "href": "../../../en/cat-harness/processes/skills/lean-build-fix.html"
+     },
+     {
+      "name": "lean-cache-restore",
+      "href": "../../../en/cat-harness/processes/skills/lean-cache-restore.html"
+     },
+     {
+      "name": "lean-environment-setup",
+      "href": "../../../en/cat-harness/processes/skills/lean-environment-setup.html"
+     },
+     {
+      "name": "lean-formal-graph",
+      "href": "../../../en/cat-harness/processes/skills/lean-formal-graph.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-generation",
+      "href": "../../../en/cat-harness/processes/skills/lean-generation.html"
+     },
+     {
+      "name": "lean-mathlibext-curator",
+      "href": "../../../en/cat-harness/processes/skills/lean-mathlibext-curator.html"
+     },
+     {
+      "name": "lean-substantive-pass",
+      "href": "../../../en/cat-harness/processes/skills/lean-substantive-pass.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "literature-search",
+      "href": "../../../en/cat-harness/processes/skills/literature-search.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "merge-to-main",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "methodology-adoption",
+      "href": "../../../en/cat-harness/processes/skills/methodology-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "opening-brief",
+      "href": "../../../en/cat-harness/processes/skills/opening-brief.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "placement",
+      "href": "../../../en/cat-harness/processes/skills/placement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "pr-description",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge-auto",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "proof-triage",
+      "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+     },
+     {
+      "name": "related-work-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-context",
+      "href": "../../../en/cat-harness/processes/skills/session-context.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-state-machine",
+      "href": "../../../en/cat-harness/processes/skills/session-state-machine.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "symbiotic-interaction",
+      "href": "../../../en/cat-harness/processes/skills/symbiotic-interaction.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "test-data-sets",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "todo-manager",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "watch",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "workflow-state",
+      "href": "../../../en/cat-harness/processes/skills/workflow-state.html",
+      "via": "authoring-agent"
+     }
+    ]
+   }
+  },
+  "Task_FormalisePaper": {
+   "id": "Task_FormalisePaper",
+   "name": "State the paper's theorem",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_FormalisePaper",
+   "lane": "Lean authoring agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "formalizer",
+     "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    },
+    {
+     "name": "cited-result-escalation",
+     "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+    }
+   ],
+   "role": {
+    "name": "lean-authoring-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-authoring-agent",
+    "title": "Lean authoring agent",
+    "skills": [
+     {
+      "name": "adopt-methodology-from-source",
+      "href": "../../../en/cat-harness/processes/skills/adopt-methodology-from-source.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "ask-the-person",
+      "href": "../../../en/cat-harness/processes/skills/ask-the-person.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bean-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "before-after-preview",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "blocked-build-dependencies",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "branch-archaeology",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "category-theory",
+      "href": "../../../en/cat-harness/processes/skills/category-theory.html"
+     },
+     {
+      "name": "chapter-analysis",
+      "href": "../../../en/cat-harness/processes/skills/chapter-analysis.html"
+     },
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "cited-result-escalation",
+      "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+     },
+     {
+      "name": "confirmation-waiver",
+      "href": "../../../en/cat-harness/processes/skills/confirmation-waiver.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "content-graph",
+      "href": "../../../en/cat-harness/processes/skills/content-graph.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "continual-progress",
+      "href": "../../../en/cat-harness/processes/skills/continual-progress.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "coordinate",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-detect",
+      "href": "../../../en/cat-harness/processes/skills/crdm-detect.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-requirements-workflow",
+      "href": "../../../en/cat-harness/processes/skills/crdm-requirements-workflow.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-comparison",
+      "href": "../../../en/cat-harness/processes/skills/decision-comparison.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "deletion-requires-confirmation",
+      "href": "../../../en/cat-harness/processes/skills/deletion-requires-confirmation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "delivery-summary",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "directory-conventions",
+      "href": "../../../en/cat-harness/processes/skills/directory-conventions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "formalizer",
+      "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+     },
+     {
+      "name": "gate-tree-mutation",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "generalise-the-fix",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "github-state-inspection",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "graph-detanglement",
+      "href": "../../../en/cat-harness/processes/skills/graph-detanglement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "groebner-basis",
+      "href": "../../../en/cat-harness/processes/skills/groebner-basis.html"
+     },
+     {
+      "name": "issue-working",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "lean-build-fix",
+      "href": "../../../en/cat-harness/processes/skills/lean-build-fix.html"
+     },
+     {
+      "name": "lean-cache-restore",
+      "href": "../../../en/cat-harness/processes/skills/lean-cache-restore.html"
+     },
+     {
+      "name": "lean-environment-setup",
+      "href": "../../../en/cat-harness/processes/skills/lean-environment-setup.html"
+     },
+     {
+      "name": "lean-formal-graph",
+      "href": "../../../en/cat-harness/processes/skills/lean-formal-graph.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-generation",
+      "href": "../../../en/cat-harness/processes/skills/lean-generation.html"
+     },
+     {
+      "name": "lean-mathlibext-curator",
+      "href": "../../../en/cat-harness/processes/skills/lean-mathlibext-curator.html"
+     },
+     {
+      "name": "lean-substantive-pass",
+      "href": "../../../en/cat-harness/processes/skills/lean-substantive-pass.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "literature-search",
+      "href": "../../../en/cat-harness/processes/skills/literature-search.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "merge-to-main",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "methodology-adoption",
+      "href": "../../../en/cat-harness/processes/skills/methodology-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "opening-brief",
+      "href": "../../../en/cat-harness/processes/skills/opening-brief.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "placement",
+      "href": "../../../en/cat-harness/processes/skills/placement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "pr-description",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge-auto",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "proof-triage",
+      "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+     },
+     {
+      "name": "related-work-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-context",
+      "href": "../../../en/cat-harness/processes/skills/session-context.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-state-machine",
+      "href": "../../../en/cat-harness/processes/skills/session-state-machine.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "symbiotic-interaction",
+      "href": "../../../en/cat-harness/processes/skills/symbiotic-interaction.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "test-data-sets",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "todo-manager",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "watch",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "workflow-state",
+      "href": "../../../en/cat-harness/processes/skills/workflow-state.html",
+      "via": "authoring-agent"
+     }
+    ]
+   }
+  },
+  "Task_TryProof": {
+   "id": "Task_TryProof",
+   "name": "Prove it after the paper",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_TryProof",
+   "lane": "Lean authoring agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "formalizer",
+     "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "lean-authoring-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-authoring-agent",
+    "title": "Lean authoring agent",
+    "skills": [
+     {
+      "name": "adopt-methodology-from-source",
+      "href": "../../../en/cat-harness/processes/skills/adopt-methodology-from-source.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "ask-the-person",
+      "href": "../../../en/cat-harness/processes/skills/ask-the-person.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bean-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "before-after-preview",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "blocked-build-dependencies",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "branch-archaeology",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "category-theory",
+      "href": "../../../en/cat-harness/processes/skills/category-theory.html"
+     },
+     {
+      "name": "chapter-analysis",
+      "href": "../../../en/cat-harness/processes/skills/chapter-analysis.html"
+     },
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "cited-result-escalation",
+      "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+     },
+     {
+      "name": "confirmation-waiver",
+      "href": "../../../en/cat-harness/processes/skills/confirmation-waiver.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "content-graph",
+      "href": "../../../en/cat-harness/processes/skills/content-graph.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "continual-progress",
+      "href": "../../../en/cat-harness/processes/skills/continual-progress.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "coordinate",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-detect",
+      "href": "../../../en/cat-harness/processes/skills/crdm-detect.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-requirements-workflow",
+      "href": "../../../en/cat-harness/processes/skills/crdm-requirements-workflow.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-comparison",
+      "href": "../../../en/cat-harness/processes/skills/decision-comparison.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "deletion-requires-confirmation",
+      "href": "../../../en/cat-harness/processes/skills/deletion-requires-confirmation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "delivery-summary",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "directory-conventions",
+      "href": "../../../en/cat-harness/processes/skills/directory-conventions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "formalizer",
+      "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+     },
+     {
+      "name": "gate-tree-mutation",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "generalise-the-fix",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "github-state-inspection",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "graph-detanglement",
+      "href": "../../../en/cat-harness/processes/skills/graph-detanglement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "groebner-basis",
+      "href": "../../../en/cat-harness/processes/skills/groebner-basis.html"
+     },
+     {
+      "name": "issue-working",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "lean-build-fix",
+      "href": "../../../en/cat-harness/processes/skills/lean-build-fix.html"
+     },
+     {
+      "name": "lean-cache-restore",
+      "href": "../../../en/cat-harness/processes/skills/lean-cache-restore.html"
+     },
+     {
+      "name": "lean-environment-setup",
+      "href": "../../../en/cat-harness/processes/skills/lean-environment-setup.html"
+     },
+     {
+      "name": "lean-formal-graph",
+      "href": "../../../en/cat-harness/processes/skills/lean-formal-graph.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-generation",
+      "href": "../../../en/cat-harness/processes/skills/lean-generation.html"
+     },
+     {
+      "name": "lean-mathlibext-curator",
+      "href": "../../../en/cat-harness/processes/skills/lean-mathlibext-curator.html"
+     },
+     {
+      "name": "lean-substantive-pass",
+      "href": "../../../en/cat-harness/processes/skills/lean-substantive-pass.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "literature-search",
+      "href": "../../../en/cat-harness/processes/skills/literature-search.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "merge-to-main",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "methodology-adoption",
+      "href": "../../../en/cat-harness/processes/skills/methodology-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "opening-brief",
+      "href": "../../../en/cat-harness/processes/skills/opening-brief.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "placement",
+      "href": "../../../en/cat-harness/processes/skills/placement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "pr-description",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge-auto",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "proof-triage",
+      "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+     },
+     {
+      "name": "related-work-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-context",
+      "href": "../../../en/cat-harness/processes/skills/session-context.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-state-machine",
+      "href": "../../../en/cat-harness/processes/skills/session-state-machine.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "symbiotic-interaction",
+      "href": "../../../en/cat-harness/processes/skills/symbiotic-interaction.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "test-data-sets",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "todo-manager",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "watch",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "workflow-state",
+      "href": "../../../en/cat-harness/processes/skills/workflow-state.html",
+      "via": "authoring-agent"
+     }
+    ]
+   }
+  },
+  "Task_Carrier": {
+   "id": "Task_Carrier",
+   "name": "Stage as named hypothesis",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_Carrier",
+   "lane": "Lean authoring agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "cited-result-escalation",
+     "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "lean-authoring-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-authoring-agent",
+    "title": "Lean authoring agent",
+    "skills": [
+     {
+      "name": "adopt-methodology-from-source",
+      "href": "../../../en/cat-harness/processes/skills/adopt-methodology-from-source.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "ask-the-person",
+      "href": "../../../en/cat-harness/processes/skills/ask-the-person.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bean-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "before-after-preview",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "blocked-build-dependencies",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "branch-archaeology",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "category-theory",
+      "href": "../../../en/cat-harness/processes/skills/category-theory.html"
+     },
+     {
+      "name": "chapter-analysis",
+      "href": "../../../en/cat-harness/processes/skills/chapter-analysis.html"
+     },
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "cited-result-escalation",
+      "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+     },
+     {
+      "name": "confirmation-waiver",
+      "href": "../../../en/cat-harness/processes/skills/confirmation-waiver.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "content-graph",
+      "href": "../../../en/cat-harness/processes/skills/content-graph.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "continual-progress",
+      "href": "../../../en/cat-harness/processes/skills/continual-progress.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "coordinate",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-detect",
+      "href": "../../../en/cat-harness/processes/skills/crdm-detect.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-requirements-workflow",
+      "href": "../../../en/cat-harness/processes/skills/crdm-requirements-workflow.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-comparison",
+      "href": "../../../en/cat-harness/processes/skills/decision-comparison.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "deletion-requires-confirmation",
+      "href": "../../../en/cat-harness/processes/skills/deletion-requires-confirmation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "delivery-summary",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "directory-conventions",
+      "href": "../../../en/cat-harness/processes/skills/directory-conventions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "formalizer",
+      "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+     },
+     {
+      "name": "gate-tree-mutation",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "generalise-the-fix",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "github-state-inspection",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "graph-detanglement",
+      "href": "../../../en/cat-harness/processes/skills/graph-detanglement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "groebner-basis",
+      "href": "../../../en/cat-harness/processes/skills/groebner-basis.html"
+     },
+     {
+      "name": "issue-working",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "lean-build-fix",
+      "href": "../../../en/cat-harness/processes/skills/lean-build-fix.html"
+     },
+     {
+      "name": "lean-cache-restore",
+      "href": "../../../en/cat-harness/processes/skills/lean-cache-restore.html"
+     },
+     {
+      "name": "lean-environment-setup",
+      "href": "../../../en/cat-harness/processes/skills/lean-environment-setup.html"
+     },
+     {
+      "name": "lean-formal-graph",
+      "href": "../../../en/cat-harness/processes/skills/lean-formal-graph.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-generation",
+      "href": "../../../en/cat-harness/processes/skills/lean-generation.html"
+     },
+     {
+      "name": "lean-mathlibext-curator",
+      "href": "../../../en/cat-harness/processes/skills/lean-mathlibext-curator.html"
+     },
+     {
+      "name": "lean-substantive-pass",
+      "href": "../../../en/cat-harness/processes/skills/lean-substantive-pass.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "literature-search",
+      "href": "../../../en/cat-harness/processes/skills/literature-search.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "merge-to-main",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "methodology-adoption",
+      "href": "../../../en/cat-harness/processes/skills/methodology-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "opening-brief",
+      "href": "../../../en/cat-harness/processes/skills/opening-brief.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "placement",
+      "href": "../../../en/cat-harness/processes/skills/placement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "pr-description",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge-auto",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "proof-triage",
+      "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+     },
+     {
+      "name": "related-work-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-context",
+      "href": "../../../en/cat-harness/processes/skills/session-context.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-state-machine",
+      "href": "../../../en/cat-harness/processes/skills/session-state-machine.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "symbiotic-interaction",
+      "href": "../../../en/cat-harness/processes/skills/symbiotic-interaction.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "test-data-sets",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "todo-manager",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "watch",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "workflow-state",
+      "href": "../../../en/cat-harness/processes/skills/workflow-state.html",
+      "via": "authoring-agent"
+     }
+    ]
+   }
+  },
+  "Task_AddBlock": {
+   "id": "Task_AddBlock",
+   "name": "Add the content block",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_AddBlock",
+   "lane": "Lean authoring agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "lean-formalization",
+     "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "lean-authoring-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-authoring-agent",
+    "title": "Lean authoring agent",
+    "skills": [
+     {
+      "name": "adopt-methodology-from-source",
+      "href": "../../../en/cat-harness/processes/skills/adopt-methodology-from-source.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "ask-the-person",
+      "href": "../../../en/cat-harness/processes/skills/ask-the-person.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bean-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "before-after-preview",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "blocked-build-dependencies",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "branch-archaeology",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "category-theory",
+      "href": "../../../en/cat-harness/processes/skills/category-theory.html"
+     },
+     {
+      "name": "chapter-analysis",
+      "href": "../../../en/cat-harness/processes/skills/chapter-analysis.html"
+     },
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "cited-result-escalation",
+      "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+     },
+     {
+      "name": "confirmation-waiver",
+      "href": "../../../en/cat-harness/processes/skills/confirmation-waiver.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "content-graph",
+      "href": "../../../en/cat-harness/processes/skills/content-graph.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "continual-progress",
+      "href": "../../../en/cat-harness/processes/skills/continual-progress.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "coordinate",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-detect",
+      "href": "../../../en/cat-harness/processes/skills/crdm-detect.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-requirements-workflow",
+      "href": "../../../en/cat-harness/processes/skills/crdm-requirements-workflow.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-comparison",
+      "href": "../../../en/cat-harness/processes/skills/decision-comparison.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "deletion-requires-confirmation",
+      "href": "../../../en/cat-harness/processes/skills/deletion-requires-confirmation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "delivery-summary",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "directory-conventions",
+      "href": "../../../en/cat-harness/processes/skills/directory-conventions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "formalizer",
+      "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+     },
+     {
+      "name": "gate-tree-mutation",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "generalise-the-fix",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "github-state-inspection",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "graph-detanglement",
+      "href": "../../../en/cat-harness/processes/skills/graph-detanglement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "groebner-basis",
+      "href": "../../../en/cat-harness/processes/skills/groebner-basis.html"
+     },
+     {
+      "name": "issue-working",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "lean-build-fix",
+      "href": "../../../en/cat-harness/processes/skills/lean-build-fix.html"
+     },
+     {
+      "name": "lean-cache-restore",
+      "href": "../../../en/cat-harness/processes/skills/lean-cache-restore.html"
+     },
+     {
+      "name": "lean-environment-setup",
+      "href": "../../../en/cat-harness/processes/skills/lean-environment-setup.html"
+     },
+     {
+      "name": "lean-formal-graph",
+      "href": "../../../en/cat-harness/processes/skills/lean-formal-graph.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-generation",
+      "href": "../../../en/cat-harness/processes/skills/lean-generation.html"
+     },
+     {
+      "name": "lean-mathlibext-curator",
+      "href": "../../../en/cat-harness/processes/skills/lean-mathlibext-curator.html"
+     },
+     {
+      "name": "lean-substantive-pass",
+      "href": "../../../en/cat-harness/processes/skills/lean-substantive-pass.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "literature-search",
+      "href": "../../../en/cat-harness/processes/skills/literature-search.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "merge-to-main",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "methodology-adoption",
+      "href": "../../../en/cat-harness/processes/skills/methodology-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "opening-brief",
+      "href": "../../../en/cat-harness/processes/skills/opening-brief.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "placement",
+      "href": "../../../en/cat-harness/processes/skills/placement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "pr-description",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge-auto",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "proof-triage",
+      "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+     },
+     {
+      "name": "related-work-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-context",
+      "href": "../../../en/cat-harness/processes/skills/session-context.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-state-machine",
+      "href": "../../../en/cat-harness/processes/skills/session-state-machine.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "symbiotic-interaction",
+      "href": "../../../en/cat-harness/processes/skills/symbiotic-interaction.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "test-data-sets",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "todo-manager",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "watch",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "workflow-state",
+      "href": "../../../en/cat-harness/processes/skills/workflow-state.html",
+      "via": "authoring-agent"
+     }
+    ]
+   }
+  },
+  "Task_ImportExternal": {
+   "id": "Task_ImportExternal",
+   "name": "Reuse the declaration",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_ImportExternal",
+   "lane": "Lean authoring agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "formalizer",
+     "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "lean-authoring-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-authoring-agent",
+    "title": "Lean authoring agent",
+    "skills": [
+     {
+      "name": "adopt-methodology-from-source",
+      "href": "../../../en/cat-harness/processes/skills/adopt-methodology-from-source.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "ask-the-person",
+      "href": "../../../en/cat-harness/processes/skills/ask-the-person.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bean-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "before-after-preview",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "blocked-build-dependencies",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "branch-archaeology",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "category-theory",
+      "href": "../../../en/cat-harness/processes/skills/category-theory.html"
+     },
+     {
+      "name": "chapter-analysis",
+      "href": "../../../en/cat-harness/processes/skills/chapter-analysis.html"
+     },
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "cited-result-escalation",
+      "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+     },
+     {
+      "name": "confirmation-waiver",
+      "href": "../../../en/cat-harness/processes/skills/confirmation-waiver.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "content-graph",
+      "href": "../../../en/cat-harness/processes/skills/content-graph.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "continual-progress",
+      "href": "../../../en/cat-harness/processes/skills/continual-progress.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "coordinate",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-detect",
+      "href": "../../../en/cat-harness/processes/skills/crdm-detect.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-requirements-workflow",
+      "href": "../../../en/cat-harness/processes/skills/crdm-requirements-workflow.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-comparison",
+      "href": "../../../en/cat-harness/processes/skills/decision-comparison.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "deletion-requires-confirmation",
+      "href": "../../../en/cat-harness/processes/skills/deletion-requires-confirmation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "delivery-summary",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "directory-conventions",
+      "href": "../../../en/cat-harness/processes/skills/directory-conventions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "formalizer",
+      "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+     },
+     {
+      "name": "gate-tree-mutation",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "generalise-the-fix",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "github-state-inspection",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "graph-detanglement",
+      "href": "../../../en/cat-harness/processes/skills/graph-detanglement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "groebner-basis",
+      "href": "../../../en/cat-harness/processes/skills/groebner-basis.html"
+     },
+     {
+      "name": "issue-working",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "lean-build-fix",
+      "href": "../../../en/cat-harness/processes/skills/lean-build-fix.html"
+     },
+     {
+      "name": "lean-cache-restore",
+      "href": "../../../en/cat-harness/processes/skills/lean-cache-restore.html"
+     },
+     {
+      "name": "lean-environment-setup",
+      "href": "../../../en/cat-harness/processes/skills/lean-environment-setup.html"
+     },
+     {
+      "name": "lean-formal-graph",
+      "href": "../../../en/cat-harness/processes/skills/lean-formal-graph.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-generation",
+      "href": "../../../en/cat-harness/processes/skills/lean-generation.html"
+     },
+     {
+      "name": "lean-mathlibext-curator",
+      "href": "../../../en/cat-harness/processes/skills/lean-mathlibext-curator.html"
+     },
+     {
+      "name": "lean-substantive-pass",
+      "href": "../../../en/cat-harness/processes/skills/lean-substantive-pass.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "literature-search",
+      "href": "../../../en/cat-harness/processes/skills/literature-search.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "merge-to-main",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "methodology-adoption",
+      "href": "../../../en/cat-harness/processes/skills/methodology-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "opening-brief",
+      "href": "../../../en/cat-harness/processes/skills/opening-brief.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "placement",
+      "href": "../../../en/cat-harness/processes/skills/placement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "pr-description",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge-auto",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "proof-triage",
+      "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+     },
+     {
+      "name": "related-work-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-context",
+      "href": "../../../en/cat-harness/processes/skills/session-context.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-state-machine",
+      "href": "../../../en/cat-harness/processes/skills/session-state-machine.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "symbiotic-interaction",
+      "href": "../../../en/cat-harness/processes/skills/symbiotic-interaction.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "test-data-sets",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "todo-manager",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "watch",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "workflow-state",
+      "href": "../../../en/cat-harness/processes/skills/workflow-state.html",
+      "via": "authoring-agent"
+     }
+    ]
+   }
+  },
+  "Task_LogAttempt": {
+   "id": "Task_LogAttempt",
+   "name": "Log the attempt",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_LogAttempt",
+   "lane": "Lean authoring agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "proof-triage",
+     "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "lean-authoring-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-authoring-agent",
+    "title": "Lean authoring agent",
+    "skills": [
+     {
+      "name": "adopt-methodology-from-source",
+      "href": "../../../en/cat-harness/processes/skills/adopt-methodology-from-source.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "ask-the-person",
+      "href": "../../../en/cat-harness/processes/skills/ask-the-person.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bean-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "before-after-preview",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "blocked-build-dependencies",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "branch-archaeology",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "category-theory",
+      "href": "../../../en/cat-harness/processes/skills/category-theory.html"
+     },
+     {
+      "name": "chapter-analysis",
+      "href": "../../../en/cat-harness/processes/skills/chapter-analysis.html"
+     },
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "cited-result-escalation",
+      "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+     },
+     {
+      "name": "confirmation-waiver",
+      "href": "../../../en/cat-harness/processes/skills/confirmation-waiver.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "content-graph",
+      "href": "../../../en/cat-harness/processes/skills/content-graph.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "continual-progress",
+      "href": "../../../en/cat-harness/processes/skills/continual-progress.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "coordinate",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-detect",
+      "href": "../../../en/cat-harness/processes/skills/crdm-detect.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-requirements-workflow",
+      "href": "../../../en/cat-harness/processes/skills/crdm-requirements-workflow.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-comparison",
+      "href": "../../../en/cat-harness/processes/skills/decision-comparison.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "deletion-requires-confirmation",
+      "href": "../../../en/cat-harness/processes/skills/deletion-requires-confirmation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "delivery-summary",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "directory-conventions",
+      "href": "../../../en/cat-harness/processes/skills/directory-conventions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "formalizer",
+      "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+     },
+     {
+      "name": "gate-tree-mutation",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "generalise-the-fix",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "github-state-inspection",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "graph-detanglement",
+      "href": "../../../en/cat-harness/processes/skills/graph-detanglement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "groebner-basis",
+      "href": "../../../en/cat-harness/processes/skills/groebner-basis.html"
+     },
+     {
+      "name": "issue-working",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "lean-build-fix",
+      "href": "../../../en/cat-harness/processes/skills/lean-build-fix.html"
+     },
+     {
+      "name": "lean-cache-restore",
+      "href": "../../../en/cat-harness/processes/skills/lean-cache-restore.html"
+     },
+     {
+      "name": "lean-environment-setup",
+      "href": "../../../en/cat-harness/processes/skills/lean-environment-setup.html"
+     },
+     {
+      "name": "lean-formal-graph",
+      "href": "../../../en/cat-harness/processes/skills/lean-formal-graph.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-generation",
+      "href": "../../../en/cat-harness/processes/skills/lean-generation.html"
+     },
+     {
+      "name": "lean-mathlibext-curator",
+      "href": "../../../en/cat-harness/processes/skills/lean-mathlibext-curator.html"
+     },
+     {
+      "name": "lean-substantive-pass",
+      "href": "../../../en/cat-harness/processes/skills/lean-substantive-pass.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "literature-search",
+      "href": "../../../en/cat-harness/processes/skills/literature-search.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "merge-to-main",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "methodology-adoption",
+      "href": "../../../en/cat-harness/processes/skills/methodology-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "opening-brief",
+      "href": "../../../en/cat-harness/processes/skills/opening-brief.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "placement",
+      "href": "../../../en/cat-harness/processes/skills/placement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "pr-description",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge-auto",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "proof-triage",
+      "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+     },
+     {
+      "name": "related-work-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-context",
+      "href": "../../../en/cat-harness/processes/skills/session-context.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-state-machine",
+      "href": "../../../en/cat-harness/processes/skills/session-state-machine.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "symbiotic-interaction",
+      "href": "../../../en/cat-harness/processes/skills/symbiotic-interaction.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "test-data-sets",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "todo-manager",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "watch",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "workflow-state",
+      "href": "../../../en/cat-harness/processes/skills/workflow-state.html",
+      "via": "authoring-agent"
+     }
+    ]
+   }
+  },
+  "Call_Generalise": {
+   "id": "Call_Generalise",
+   "name": "Generalise if wanted",
+   "type": "bpmn:CallActivity",
+   "stepHref": "formalise-literature-result.html#step-Call_Generalise",
+   "lane": "Lean authoring agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Lean",
+   "skills": [],
+   "calls": {
+    "name": "Generalise a literature result",
+    "href": "generalise-literature-result.html",
+    "diagram": "generalise-literature-result.html"
+   },
+   "role": {
+    "name": "lean-authoring-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-authoring-agent",
+    "title": "Lean authoring agent",
+    "skills": [
+     {
+      "name": "adopt-methodology-from-source",
+      "href": "../../../en/cat-harness/processes/skills/adopt-methodology-from-source.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "ask-the-person",
+      "href": "../../../en/cat-harness/processes/skills/ask-the-person.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bean-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "before-after-preview",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "blocked-build-dependencies",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "branch-archaeology",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "category-theory",
+      "href": "../../../en/cat-harness/processes/skills/category-theory.html"
+     },
+     {
+      "name": "chapter-analysis",
+      "href": "../../../en/cat-harness/processes/skills/chapter-analysis.html"
+     },
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "cited-result-escalation",
+      "href": "../../../en/cat-harness/processes/skills/cited-result-escalation.html"
+     },
+     {
+      "name": "confirmation-waiver",
+      "href": "../../../en/cat-harness/processes/skills/confirmation-waiver.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "content-graph",
+      "href": "../../../en/cat-harness/processes/skills/content-graph.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "continual-progress",
+      "href": "../../../en/cat-harness/processes/skills/continual-progress.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "coordinate",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-detect",
+      "href": "../../../en/cat-harness/processes/skills/crdm-detect.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "crdm-requirements-workflow",
+      "href": "../../../en/cat-harness/processes/skills/crdm-requirements-workflow.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "decision-comparison",
+      "href": "../../../en/cat-harness/processes/skills/decision-comparison.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "deletion-requires-confirmation",
+      "href": "../../../en/cat-harness/processes/skills/deletion-requires-confirmation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "delivery-summary",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "directory-conventions",
+      "href": "../../../en/cat-harness/processes/skills/directory-conventions.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "formalizer",
+      "href": "../../../en/cat-harness/processes/skills/formalizer.html"
+     },
+     {
+      "name": "gate-tree-mutation",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "generalise-the-fix",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "github-state-inspection",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "graph-detanglement",
+      "href": "../../../en/cat-harness/processes/skills/graph-detanglement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "groebner-basis",
+      "href": "../../../en/cat-harness/processes/skills/groebner-basis.html"
+     },
+     {
+      "name": "issue-working",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "lean-build-fix",
+      "href": "../../../en/cat-harness/processes/skills/lean-build-fix.html"
+     },
+     {
+      "name": "lean-cache-restore",
+      "href": "../../../en/cat-harness/processes/skills/lean-cache-restore.html"
+     },
+     {
+      "name": "lean-environment-setup",
+      "href": "../../../en/cat-harness/processes/skills/lean-environment-setup.html"
+     },
+     {
+      "name": "lean-formal-graph",
+      "href": "../../../en/cat-harness/processes/skills/lean-formal-graph.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-generation",
+      "href": "../../../en/cat-harness/processes/skills/lean-generation.html"
+     },
+     {
+      "name": "lean-mathlibext-curator",
+      "href": "../../../en/cat-harness/processes/skills/lean-mathlibext-curator.html"
+     },
+     {
+      "name": "lean-substantive-pass",
+      "href": "../../../en/cat-harness/processes/skills/lean-substantive-pass.html"
+     },
+     {
+      "name": "library-ingestion",
+      "href": "../../../en/cat-harness/processes/skills/library-ingestion.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "literature-search",
+      "href": "../../../en/cat-harness/processes/skills/literature-search.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "merge-to-main",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "methodology-adoption",
+      "href": "../../../en/cat-harness/processes/skills/methodology-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "opening-brief",
+      "href": "../../../en/cat-harness/processes/skills/opening-brief.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "placement",
+      "href": "../../../en/cat-harness/processes/skills/placement.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "pr-description",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "prepare-merge-auto",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "proof-triage",
+      "href": "../../../en/cat-harness/processes/skills/proof-triage.html"
+     },
+     {
+      "name": "related-work-coordination",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-context",
+      "href": "../../../en/cat-harness/processes/skills/session-context.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "session-state-machine",
+      "href": "../../../en/cat-harness/processes/skills/session-state-machine.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "symbiotic-interaction",
+      "href": "../../../en/cat-harness/processes/skills/symbiotic-interaction.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "test-data-sets",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "todo-manager",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "voice-authoring-guidance",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "watch",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html",
+      "via": "authoring-agent"
+     },
+     {
+      "name": "workflow-state",
+      "href": "../../../en/cat-harness/processes/skills/workflow-state.html",
+      "via": "authoring-agent"
+     }
+    ]
+   }
+  },
+  "Task_StmtRoundTrip": {
+   "id": "Task_StmtRoundTrip",
+   "name": "Round-trip the statement",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_StmtRoundTrip",
+   "lane": "Proof review agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Review",
+   "skills": [
+    {
+     "name": "proof-narrative-lean-equivalence",
+     "href": "../../../en/cat-harness/processes/skills/proof-narrative-lean-equivalence.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "proof-review-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-proof-review-agent",
+    "title": "Proof review agent",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "critical-path-analysis",
+      "href": "../../../en/cat-harness/processes/skills/critical-path-analysis.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "definition-clarity-audit",
+      "href": "../../../en/cat-harness/processes/skills/definition-clarity-audit.html"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "lean-completeness-audit",
+      "href": "../../../en/cat-harness/processes/skills/lean-completeness-audit.html"
+     },
+     {
+      "name": "lean-proof-review",
+      "href": "../../../en/cat-harness/processes/skills/lean-proof-review.html"
+     },
+     {
+      "name": "lean-proof-vacuity-audit",
+      "href": "../../../en/cat-harness/processes/skills/lean-proof-vacuity-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "via": "reviewer"
+     },
+     {
+      "name": "proof-conciseness",
+      "href": "../../../en/cat-harness/processes/skills/proof-conciseness.html"
+     },
+     {
+      "name": "proof-editor",
+      "href": "../../../en/cat-harness/processes/skills/proof-editor.html"
+     },
+     {
+      "name": "proof-exposition-review",
+      "href": "../../../en/cat-harness/processes/skills/proof-exposition-review.html"
+     },
+     {
+      "name": "proof-gap-audit",
+      "href": "../../../en/cat-harness/processes/skills/proof-gap-audit.html"
+     },
+     {
+      "name": "proof-narrative-lean-equivalence",
+      "href": "../../../en/cat-harness/processes/skills/proof-narrative-lean-equivalence.html"
+     },
+     {
+      "name": "proof-simplifier",
+      "href": "../../../en/cat-harness/processes/skills/proof-simplifier.html"
+     },
+     {
+      "name": "proposition-consolidation-audit",
+      "href": "../../../en/cat-harness/processes/skills/proposition-consolidation-audit.html"
+     },
+     {
+      "name": "remark-audit",
+      "href": "../../../en/cat-harness/processes/skills/remark-audit.html"
+     },
+     {
+      "name": "rendered-impact",
+      "via": "reviewer"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "visual-diff",
+      "via": "reviewer"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../en/cat-harness/processes/skills/voice-overlay-review.html",
+      "via": "reviewer"
+     }
+    ]
+   }
+  },
+  "Task_ResultRoundTrip": {
+   "id": "Task_ResultRoundTrip",
+   "name": "Round-trip the result",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_ResultRoundTrip",
+   "lane": "Proof review agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Review",
+   "skills": [
+    {
+     "name": "proof-narrative-lean-equivalence",
+     "href": "../../../en/cat-harness/processes/skills/proof-narrative-lean-equivalence.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "proof-review-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-proof-review-agent",
+    "title": "Proof review agent",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "critical-path-analysis",
+      "href": "../../../en/cat-harness/processes/skills/critical-path-analysis.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "definition-clarity-audit",
+      "href": "../../../en/cat-harness/processes/skills/definition-clarity-audit.html"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "lean-completeness-audit",
+      "href": "../../../en/cat-harness/processes/skills/lean-completeness-audit.html"
+     },
+     {
+      "name": "lean-proof-review",
+      "href": "../../../en/cat-harness/processes/skills/lean-proof-review.html"
+     },
+     {
+      "name": "lean-proof-vacuity-audit",
+      "href": "../../../en/cat-harness/processes/skills/lean-proof-vacuity-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "via": "reviewer"
+     },
+     {
+      "name": "proof-conciseness",
+      "href": "../../../en/cat-harness/processes/skills/proof-conciseness.html"
+     },
+     {
+      "name": "proof-editor",
+      "href": "../../../en/cat-harness/processes/skills/proof-editor.html"
+     },
+     {
+      "name": "proof-exposition-review",
+      "href": "../../../en/cat-harness/processes/skills/proof-exposition-review.html"
+     },
+     {
+      "name": "proof-gap-audit",
+      "href": "../../../en/cat-harness/processes/skills/proof-gap-audit.html"
+     },
+     {
+      "name": "proof-narrative-lean-equivalence",
+      "href": "../../../en/cat-harness/processes/skills/proof-narrative-lean-equivalence.html"
+     },
+     {
+      "name": "proof-simplifier",
+      "href": "../../../en/cat-harness/processes/skills/proof-simplifier.html"
+     },
+     {
+      "name": "proposition-consolidation-audit",
+      "href": "../../../en/cat-harness/processes/skills/proposition-consolidation-audit.html"
+     },
+     {
+      "name": "remark-audit",
+      "href": "../../../en/cat-harness/processes/skills/remark-audit.html"
+     },
+     {
+      "name": "rendered-impact",
+      "via": "reviewer"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "visual-diff",
+      "via": "reviewer"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../en/cat-harness/processes/skills/voice-overlay-review.html",
+      "via": "reviewer"
+     }
+    ]
+   }
+  },
+  "Task_RecordVerdict": {
+   "id": "Task_RecordVerdict",
+   "name": "Record the verdict node",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_RecordVerdict",
+   "lane": "Proof review agent",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Review",
+   "skills": [
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "proof-review-agent",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-proof-review-agent",
+    "title": "Proof review agent",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "critical-path-analysis",
+      "href": "../../../en/cat-harness/processes/skills/critical-path-analysis.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "definition-clarity-audit",
+      "href": "../../../en/cat-harness/processes/skills/definition-clarity-audit.html"
+     },
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "lean-completeness-audit",
+      "href": "../../../en/cat-harness/processes/skills/lean-completeness-audit.html"
+     },
+     {
+      "name": "lean-proof-review",
+      "href": "../../../en/cat-harness/processes/skills/lean-proof-review.html"
+     },
+     {
+      "name": "lean-proof-vacuity-audit",
+      "href": "../../../en/cat-harness/processes/skills/lean-proof-vacuity-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "via": "reviewer"
+     },
+     {
+      "name": "proof-conciseness",
+      "href": "../../../en/cat-harness/processes/skills/proof-conciseness.html"
+     },
+     {
+      "name": "proof-editor",
+      "href": "../../../en/cat-harness/processes/skills/proof-editor.html"
+     },
+     {
+      "name": "proof-exposition-review",
+      "href": "../../../en/cat-harness/processes/skills/proof-exposition-review.html"
+     },
+     {
+      "name": "proof-gap-audit",
+      "href": "../../../en/cat-harness/processes/skills/proof-gap-audit.html"
+     },
+     {
+      "name": "proof-narrative-lean-equivalence",
+      "href": "../../../en/cat-harness/processes/skills/proof-narrative-lean-equivalence.html"
+     },
+     {
+      "name": "proof-simplifier",
+      "href": "../../../en/cat-harness/processes/skills/proof-simplifier.html"
+     },
+     {
+      "name": "proposition-consolidation-audit",
+      "href": "../../../en/cat-harness/processes/skills/proposition-consolidation-audit.html"
+     },
+     {
+      "name": "remark-audit",
+      "href": "../../../en/cat-harness/processes/skills/remark-audit.html"
+     },
+     {
+      "name": "rendered-impact",
+      "via": "reviewer"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "visual-diff",
+      "via": "reviewer"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../en/cat-harness/processes/skills/voice-overlay-review.html",
+      "via": "reviewer"
+     }
+    ]
+   }
+  },
+  "Task_Gates": {
+   "id": "Task_Gates",
+   "name": "Run the gates",
+   "type": "bpmn:Task",
+   "stepHref": "formalise-literature-result.html#step-Task_Gates",
+   "lane": "Lean toolchain",
+   "laneHref": "formalise-literature-result.html#lane-Lane_Toolchain",
+   "skills": [
+    {
+     "name": "proof-verification",
+     "href": "../../../en/cat-harness/processes/skills/proof-verification.html"
+    },
+    {
+     "name": "formalise-literature-result",
+     "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+    }
+   ],
+   "role": {
+    "name": "lean-toolchain",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-toolchain",
+    "title": "Lean toolchain",
+    "skills": [
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-toolchain-contract",
+      "href": "../../../en/cat-harness/processes/skills/lean-toolchain-contract.html"
+     },
+     {
+      "name": "proof-verification",
+      "href": "../../../en/cat-harness/processes/skills/proof-verification.html"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "arxiv-2406.01940v2",
+    "type": "article-journal",
+    "title": "Process-Driven Autoformalization in Lean 4",
+    "author": [
+      {
+        "family": "Lu1∗",
+        "given": "Jianqiao"
+      },
+      {
+        "family": "Wan2∗",
+        "given": "Yingjia"
+      },
+      {
+        "family": "Liu3",
+        "given": "Zhengying"
+      },
+      {
+        "family": "Huang4",
+        "given": "Yinya"
+      },
+      {
+        "family": "Xiong1",
+        "given": "Jing"
+      }
+    ],
+    "issued": {
+      "raw": "D:20241015"
+    },
+    "URL": "https://arxiv.org/abs/2406.01940",
+    "abstract": "Autoformalization, the conversion of natural language mathematics into formal languages, offers significant potential for advancing mathematical reasoning. How- ever, existing efforts are limited to formal languages with substantial online corpora and struggle to keep pace with rapidly evolving languages like Lean 4. To bridge this gap, we propose a large-scale dataset Formalization for Lean 4 (FORML4) de- signed to comprehensively evaluate the autoformalization capabilities of large lan- guage models (LLMs), encompassing both statements and proofs in natural and for- mal languages. Additionally, we introduce the Process-Driven Autoformalization (PDA) framework that leverages the precise feedback from Lean 4 compilers to enhance autoformalization. Extensive experiments demonstrate that PDA improves autoformalization, enabling higher compiler accuracy and human-evaluation scores using less filtered training data. Moreover, when fine-tuned with data containing detailed process information, PDA exhibits enhanced data utilization, resulting in more substantial improvements in autoformalization for Lean 4.",
+    "note": "arXiv:2406.01940"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/folio-assistant-sci/en/cat-harness/harness/bootstrap/",
+  "url": "https://litlfred.github.io/folio-assistant-sci/en/cat-harness/harness/bootstrap/",
+  "@type": "WebPage",
+  "name": "Bootstrap on folio-assistant-sci",
+  "about": {
+    "@id": "https://litlfred.github.io/bootstrap/",
+    "@type": "SoftwareSourceCode",
+    "identifier": "bootstrap",
+    "name": "Bootstrap",
+    "description": "The graph an agent reads before it knows what this repository is.",
+    "version": "0.1.1",
+    "codeRepository": "https://github.com/litlfred/bootstrap",
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/bootstrap/bootstrap.jsonld",
+      "@type": "Dataset",
+      "name": "Bootstrap knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/folio-assistant-sci/",
+    "name": "folio-assistant-sci"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/folio-assistant/bootstrap/bootstrap.jsonld",
+    "https://litlfred.github.io/folio-assistant/en/cat-harness/processes/bootstrap/",
+    "https://github.com/litlfred/bootstrap",
+    "https://github.com/litlfred/bootstrap/blob/HEAD/README.md",
+    "https://github.com/litlfred/bootstrap/blob/HEAD/AGENTS.md"
+  ]
+}

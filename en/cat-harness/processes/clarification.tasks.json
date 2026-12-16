@@ -1,0 +1,320 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_Clarification",
+ "markers": [
+  {
+   "id": "A_Ask",
+   "name": "Ask the author or editor",
+   "left": 24.87,
+   "top": 5.77,
+   "box": {
+    "left": 18.76,
+    "top": 24.04,
+    "width": 2.02,
+    "height": 4.62
+   }
+  },
+  {
+   "id": "R_Answer",
+   "name": "Answer about intent",
+   "left": 39.2,
+   "top": 38.46,
+   "box": {
+    "left": 33.09,
+    "top": 56.73,
+    "width": 2.02,
+    "height": 4.62
+   }
+  },
+  {
+   "id": "Call_AskKeep",
+   "name": "Ask whether to keep it as a rule",
+   "left": 63.64,
+   "top": 71.15,
+   "box": {
+    "left": 57.53,
+    "top": 89.42,
+    "width": 2.02,
+    "height": 4.62
+   }
+  },
+  {
+   "id": "A_Save",
+   "name": "Save it where its scope says",
+   "left": 86.4,
+   "top": 71.15,
+   "box": {
+    "left": 80.29,
+    "top": 89.42,
+    "width": 2.02,
+    "height": 4.62
+   }
+  }
+ ],
+ "processHref": "clarification.html",
+ "tasks": {
+  "A_Ask": {
+   "id": "A_Ask",
+   "name": "Ask the author or editor",
+   "type": "bpmn:Task",
+   "stepHref": "clarification.html#step-A_Ask",
+   "lane": "Adjudicator",
+   "laneHref": "clarification.html#lane-Lane_Adjudicator",
+   "skills": [
+    {
+     "name": "untainted-verification",
+     "href": "../../../en/cat-harness/processes/skills/untainted-verification.html"
+    }
+   ],
+   "role": {
+    "name": "adjudicator",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-adjudicator",
+    "title": "Adjudicator",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "via": "reviewer"
+     },
+     {
+      "name": "rendered-impact",
+      "via": "reviewer"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "untainted-verification",
+      "href": "../../../en/cat-harness/processes/skills/untainted-verification.html"
+     },
+     {
+      "name": "visual-diff",
+      "via": "reviewer"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../en/cat-harness/processes/skills/voice-overlay-review.html",
+      "via": "reviewer"
+     }
+    ]
+   }
+  },
+  "R_Answer": {
+   "id": "R_Answer",
+   "name": "Answer about intent",
+   "type": "bpmn:Task",
+   "stepHref": "clarification.html#step-R_Answer",
+   "lane": "Author or editor",
+   "laneHref": "clarification.html#lane-Lane_Author",
+   "skills": [],
+   "role": {
+    "name": "author",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-author",
+    "title": "Author",
+    "skills": [
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html"
+     },
+     {
+      "name": "dmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/dmn-authoring.html"
+     },
+     {
+      "name": "evidence-appraisal",
+      "href": "../../../en/cat-harness/processes/skills/evidence-appraisal.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html"
+     },
+     {
+      "name": "negative-voice-and-audience-review",
+      "href": "../../../en/cat-harness/processes/skills/negative-voice-and-audience-review.html"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html"
+     },
+     {
+      "name": "todo-manager"
+     },
+     {
+      "name": "voice-authoring-guidance"
+     }
+    ]
+   }
+  },
+  "Call_AskKeep": {
+   "id": "Call_AskKeep",
+   "name": "Ask whether to keep it as a rule",
+   "type": "bpmn:CallActivity",
+   "stepHref": "clarification.html#step-Call_AskKeep",
+   "lane": "Person",
+   "laneHref": "clarification.html#lane-Lane_Person",
+   "skills": [
+    {
+     "name": "interaction-modality",
+     "href": "../../../en/cat-harness/processes/skills/interaction-modality.html"
+    }
+   ],
+   "calls": {
+    "name": "Ask the person",
+    "href": "ask-the-person.html",
+    "diagram": "ask-the-person.html"
+   },
+   "role": {
+    "name": "user",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-user",
+    "title": "User",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html"
+     },
+     {
+      "name": "dispatch-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html"
+     },
+     {
+      "name": "getting-started",
+      "href": "../../../en/cat-harness/processes/skills/getting-started.html"
+     },
+     {
+      "name": "interaction-modality",
+      "href": "../../../en/cat-harness/processes/skills/interaction-modality.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "merge-to-main"
+     },
+     {
+      "name": "repo-conversion",
+      "href": "../../../en/cat-harness/processes/skills/repo-conversion.html"
+     }
+    ]
+   }
+  },
+  "A_Save": {
+   "id": "A_Save",
+   "name": "Save it where its scope says",
+   "type": "bpmn:Task",
+   "stepHref": "clarification.html#step-A_Save",
+   "lane": "Person",
+   "laneHref": "clarification.html#lane-Lane_Person",
+   "skills": [
+    {
+     "name": "placement",
+     "href": "../../../en/cat-harness/processes/skills/placement.html"
+    }
+   ],
+   "role": {
+    "name": "user",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-user",
+    "title": "User",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+     },
+     {
+      "name": "agent-permissions",
+      "href": "../../../en/cat-harness/processes/skills/agent-permissions.html"
+     },
+     {
+      "name": "dispatch-agent"
+     },
+     {
+      "name": "folio-init",
+      "href": "../../../en/cat-harness/processes/skills/folio-init.html"
+     },
+     {
+      "name": "getting-started",
+      "href": "../../../en/cat-harness/processes/skills/getting-started.html"
+     },
+     {
+      "name": "interaction-modality",
+      "href": "../../../en/cat-harness/processes/skills/interaction-modality.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html"
+     },
+     {
+      "name": "kg-subscription",
+      "href": "../../../en/cat-harness/processes/skills/kg-subscription.html"
+     },
+     {
+      "name": "materialize-remote",
+      "href": "../../../en/cat-harness/processes/skills/materialize-remote.html"
+     },
+     {
+      "name": "merge-to-main"
+     },
+     {
+      "name": "repo-conversion",
+      "href": "../../../en/cat-harness/processes/skills/repo-conversion.html"
+     }
+    ]
+   }
+  }
+ }
+}

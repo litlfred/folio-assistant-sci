@@ -1,0 +1,350 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_Adjudication",
+ "markers": [
+  {
+   "id": "A_StateFinding",
+   "name": "State the finding and what it read",
+   "left": 29.24,
+   "top": 4.39,
+   "box": {
+    "left": 22.33,
+    "top": 21.05,
+    "width": 2.29,
+    "height": 4.21
+   }
+  },
+  {
+   "id": "A_RunChecks",
+   "name": "Run every mechanical check; record each verdict",
+   "left": 46.86,
+   "top": 4.39,
+   "box": {
+    "left": 39.95,
+    "top": 21.05,
+    "width": 2.29,
+    "height": 4.21
+   }
+  },
+  {
+   "id": "A_Dispatch",
+   "name": "Dispatch with adjudicator_sees — never the artefact",
+   "left": 46.86,
+   "top": 35.96,
+   "box": {
+    "left": 39.95,
+    "top": 52.63,
+    "width": 2.29,
+    "height": 4.21
+   }
+  },
+  {
+   "id": "A_Adjudicate",
+   "name": "Adjudicate the disagreement",
+   "left": 61.14,
+   "top": 35.96,
+   "box": {
+    "left": 54.24,
+    "top": 52.63,
+    "width": 2.29,
+    "height": 4.21
+   }
+  },
+  {
+   "id": "Call_Clarify",
+   "name": "Ask the author or editor",
+   "left": 74,
+   "top": 71.05,
+   "box": {
+    "left": 67.1,
+    "top": 87.72,
+    "width": 2.29,
+    "height": 4.21
+   }
+  }
+ ],
+ "processHref": "adjudication.html",
+ "tasks": {
+  "A_StateFinding": {
+   "id": "A_StateFinding",
+   "name": "State the finding and what it read",
+   "type": "bpmn:Task",
+   "stepHref": "adjudication.html#step-A_StateFinding",
+   "lane": "Feedback provider",
+   "laneHref": "adjudication.html#lane-Lane_FeedbackProvider",
+   "skills": [
+    {
+     "name": "content-feedback",
+     "href": "../../../en/cat-harness/processes/skills/content-feedback.html"
+    }
+   ],
+   "role": {
+    "name": "feedback-provider",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-feedback-provider",
+    "title": "Feedback provider",
+    "skills": [
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html"
+     },
+     {
+      "name": "todo-review",
+      "href": "../../../en/cat-harness/processes/skills/todo-review.html"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html"
+     }
+    ]
+   }
+  },
+  "A_RunChecks": {
+   "id": "A_RunChecks",
+   "name": "Run every mechanical check; record each verdict",
+   "type": "bpmn:Task",
+   "stepHref": "adjudication.html#step-A_RunChecks",
+   "lane": "Feedback provider",
+   "laneHref": "adjudication.html#lane-Lane_FeedbackProvider",
+   "skills": [
+    {
+     "name": "platform-gates",
+     "href": "../../../en/cat-harness/processes/skills/platform-gates.html"
+    }
+   ],
+   "role": {
+    "name": "feedback-provider",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-feedback-provider",
+    "title": "Feedback provider",
+    "skills": [
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html"
+     },
+     {
+      "name": "todo-review",
+      "href": "../../../en/cat-harness/processes/skills/todo-review.html"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html"
+     }
+    ]
+   }
+  },
+  "A_Dispatch": {
+   "id": "A_Dispatch",
+   "name": "Dispatch with adjudicator_sees — never the artefact",
+   "type": "bpmn:Task",
+   "stepHref": "adjudication.html#step-A_Dispatch",
+   "lane": "Adjudicator",
+   "laneHref": "adjudication.html#lane-Lane_Adjudicator",
+   "skills": [
+    {
+     "name": "untainted-verification",
+     "href": "../../../en/cat-harness/processes/skills/untainted-verification.html"
+    }
+   ],
+   "role": {
+    "name": "adjudicator",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-adjudicator",
+    "title": "Adjudicator",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "via": "reviewer"
+     },
+     {
+      "name": "rendered-impact",
+      "via": "reviewer"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "untainted-verification",
+      "href": "../../../en/cat-harness/processes/skills/untainted-verification.html"
+     },
+     {
+      "name": "visual-diff",
+      "via": "reviewer"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../en/cat-harness/processes/skills/voice-overlay-review.html",
+      "via": "reviewer"
+     }
+    ]
+   }
+  },
+  "A_Adjudicate": {
+   "id": "A_Adjudicate",
+   "name": "Adjudicate the disagreement",
+   "type": "bpmn:Task",
+   "stepHref": "adjudication.html#step-A_Adjudicate",
+   "lane": "Adjudicator",
+   "laneHref": "adjudication.html#lane-Lane_Adjudicator",
+   "skills": [
+    {
+     "name": "adjudication",
+     "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+    }
+   ],
+   "role": {
+    "name": "adjudicator",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-adjudicator",
+    "title": "Adjudicator",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "via": "reviewer"
+     },
+     {
+      "name": "rendered-impact",
+      "via": "reviewer"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "untainted-verification",
+      "href": "../../../en/cat-harness/processes/skills/untainted-verification.html"
+     },
+     {
+      "name": "visual-diff",
+      "via": "reviewer"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../en/cat-harness/processes/skills/voice-overlay-review.html",
+      "via": "reviewer"
+     }
+    ]
+   }
+  },
+  "Call_Clarify": {
+   "id": "Call_Clarify",
+   "name": "Ask the author or editor",
+   "type": "bpmn:CallActivity",
+   "stepHref": "adjudication.html#step-Call_Clarify",
+   "lane": "Adjudicator",
+   "laneHref": "adjudication.html#lane-Lane_Adjudicator",
+   "skills": [
+    {
+     "name": "untainted-verification",
+     "href": "../../../en/cat-harness/processes/skills/untainted-verification.html"
+    }
+   ],
+   "calls": {
+    "name": "Clarification",
+    "href": "clarification.html",
+    "diagram": "clarification.html"
+   },
+   "role": {
+    "name": "adjudicator",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-adjudicator",
+    "title": "Adjudicator",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code",
+      "via": "reviewer"
+     },
+     {
+      "name": "rendered-impact",
+      "via": "reviewer"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html",
+      "via": "reviewer"
+     },
+     {
+      "name": "untainted-verification",
+      "href": "../../../en/cat-harness/processes/skills/untainted-verification.html"
+     },
+     {
+      "name": "visual-diff",
+      "via": "reviewer"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../en/cat-harness/processes/skills/voice-overlay-review.html",
+      "via": "reviewer"
+     }
+    ]
+   }
+  }
+ }
+}

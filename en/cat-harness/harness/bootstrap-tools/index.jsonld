@@ -1,0 +1,39 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/folio-assistant-sci/en/cat-harness/harness/bootstrap-tools/",
+  "url": "https://litlfred.github.io/folio-assistant-sci/en/cat-harness/harness/bootstrap-tools/",
+  "@type": "WebPage",
+  "name": "Bootstrap tools on folio-assistant-sci",
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "identifier": "bootstrap-tools",
+    "name": "Bootstrap tools",
+    "description": "The Zod source of bootstrap's schemas, the generators that write bootstrap's JSON Schemas, schema page and READMEs, and the checks bootstrap's content must pass — runnable by an agent, with zod, liquidjs, Playwright and bpmn-js as its dependencies.",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/bootstrap-tools",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/bootstrap/"
+      }
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/bootstrap-tools/bootstrap-tools.jsonld",
+      "@type": "Dataset",
+      "name": "Bootstrap tools knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/folio-assistant-sci/",
+    "name": "folio-assistant-sci"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/folio-assistant/bootstrap-tools/bootstrap-tools.jsonld",
+    "https://litlfred.github.io/folio-assistant/en/cat-harness/code/bootstrap-tools/",
+    "https://github.com/litlfred/bootstrap-tools",
+    "https://github.com/litlfred/bootstrap-tools/blob/HEAD/README.md",
+    "https://github.com/litlfred/bootstrap-tools/blob/HEAD/AGENTS.md"
+  ]
+}

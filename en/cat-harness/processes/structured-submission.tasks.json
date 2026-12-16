@@ -1,0 +1,135 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_StructuredSubmission",
+ "markers": [
+  {
+   "id": "Task_Capture",
+   "name": "Capture the record against its kind",
+   "left": 26.22,
+   "top": 9.62,
+   "box": {
+    "left": 21.8,
+    "top": 20.19,
+    "width": 1.46,
+    "height": 4.62
+   }
+  },
+  {
+   "id": "Task_Submit",
+   "name": "Submit through the transport",
+   "left": 47.56,
+   "top": 42.31,
+   "box": {
+    "left": 43.14,
+    "top": 52.88,
+    "width": 1.46,
+    "height": 4.62
+   }
+  },
+  {
+   "id": "Task_ReadBack",
+   "name": "Read the record and its filer back",
+   "left": 58.23,
+   "top": 75,
+   "box": {
+    "left": 53.81,
+    "top": 85.58,
+    "width": 1.46,
+    "height": 4.62
+   }
+  },
+  {
+   "id": "Task_Handover",
+   "name": "Hand it to the kind's process",
+   "left": 79.57,
+   "top": 69.23,
+   "box": {
+    "left": 75.15,
+    "top": 79.81,
+    "width": 1.46,
+    "height": 4.62
+   }
+  }
+ ],
+ "processHref": "structured-submission.html",
+ "tasks": {
+  "Task_Capture": {
+   "id": "Task_Capture",
+   "name": "Capture the record against its kind",
+   "type": "bpmn:Task",
+   "stepHref": "structured-submission.html#step-Task_Capture",
+   "lane": "Submitter (person or agent)",
+   "laneHref": "structured-submission.html#lane-Lane_Submitter",
+   "skills": [
+    {
+     "name": "structured-submission",
+     "href": "../../../en/cat-harness/processes/skills/structured-submission.html"
+    }
+   ],
+   "role": {
+    "name": "feedback-provider",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-feedback-provider",
+    "title": "Feedback provider",
+    "skills": [
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html"
+     },
+     {
+      "name": "todo-review",
+      "href": "../../../en/cat-harness/processes/skills/todo-review.html"
+     },
+     {
+      "name": "wireframe-design-review",
+      "href": "../../../en/cat-harness/processes/skills/wireframe-design-review.html"
+     }
+    ]
+   }
+  },
+  "Task_Submit": {
+   "id": "Task_Submit",
+   "name": "Submit through the transport",
+   "type": "bpmn:ServiceTask",
+   "stepHref": "structured-submission.html#step-Task_Submit",
+   "lane": "Transport (Tool)",
+   "laneHref": "structured-submission.html#lane-Lane_Transport",
+   "skills": [
+    {
+     "name": "structured-submission",
+     "href": "../../../en/cat-harness/processes/skills/structured-submission.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_ReadBack": {
+   "id": "Task_ReadBack",
+   "name": "Read the record and its filer back",
+   "type": "bpmn:ServiceTask",
+   "stepHref": "structured-submission.html#step-Task_ReadBack",
+   "lane": "Recording workflow",
+   "laneHref": "structured-submission.html#lane-Lane_Recorder",
+   "skills": [
+    {
+     "name": "structured-submission",
+     "href": "../../../en/cat-harness/processes/skills/structured-submission.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Handover": {
+   "id": "Task_Handover",
+   "name": "Hand it to the kind's process",
+   "type": "bpmn:Task",
+   "stepHref": "structured-submission.html#step-Task_Handover",
+   "lane": "Recording workflow",
+   "laneHref": "structured-submission.html#lane-Lane_Recorder",
+   "skills": [
+    {
+     "name": "structured-submission",
+     "href": "../../../en/cat-harness/processes/skills/structured-submission.html"
+    }
+   ],
+   "binding": "dangling"
+  }
+ }
+}

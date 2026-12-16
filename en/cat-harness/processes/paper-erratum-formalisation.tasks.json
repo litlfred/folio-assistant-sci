@@ -1,0 +1,345 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_PaperErratumFormalisation",
+ "markers": [
+  {
+   "id": "Task_Printed",
+   "name": "State it as printed, with sorry",
+   "left": 17.65,
+   "top": 10.66,
+   "box": {
+    "left": 13.83,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Test",
+   "name": "Test the printed statement",
+   "left": 25.55,
+   "top": 10.66,
+   "box": {
+    "left": 21.73,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Correct",
+   "name": "State and prove the correction",
+   "left": 43.47,
+   "top": 10.66,
+   "box": {
+    "left": 39.65,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Paper",
+   "name": "Record the erratum in the paper",
+   "left": 51.37,
+   "top": 10.66,
+   "box": {
+    "left": 47.55,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Checks",
+   "name": "Run the mechanical checks",
+   "left": 59.27,
+   "top": 10.66,
+   "box": {
+    "left": 55.45,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Review",
+   "name": "Review the pair against the source",
+   "left": 67.18,
+   "top": 43.44,
+   "box": {
+    "left": 63.36,
+    "top": 52.46,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Call_Ruling",
+   "name": "Author rules on the erratum",
+   "left": 75.08,
+   "top": 76.23,
+   "box": {
+    "left": 71.26,
+    "top": 85.25,
+    "width": 1.26,
+    "height": 3.93
+   }
+  },
+  {
+   "id": "Task_Record",
+   "name": "Record the ruling",
+   "left": 82.98,
+   "top": 10.66,
+   "box": {
+    "left": 79.16,
+    "top": 19.67,
+    "width": 1.26,
+    "height": 3.93
+   }
+  }
+ ],
+ "processHref": "paper-erratum-formalisation.html",
+ "tasks": {
+  "Task_Printed": {
+   "id": "Task_Printed",
+   "name": "State it as printed, with sorry",
+   "type": "bpmn:Task",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Printed",
+   "lane": "Ingesting agent",
+   "laneHref": "paper-erratum-formalisation.html#lane-Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../en/cat-harness/processes/skills/paper-importer.html"
+    },
+    {
+     "name": "lean-discipline",
+     "href": "../../../en/cat-harness/processes/skills/lean-discipline.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Test": {
+   "id": "Task_Test",
+   "name": "Test the printed statement",
+   "type": "bpmn:Task",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Test",
+   "lane": "Ingesting agent",
+   "laneHref": "paper-erratum-formalisation.html#lane-Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../en/cat-harness/processes/skills/paper-importer.html"
+    },
+    {
+     "name": "formalize-first",
+     "href": "../../../en/cat-harness/processes/skills/formalize-first.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Correct": {
+   "id": "Task_Correct",
+   "name": "State and prove the correction",
+   "type": "bpmn:Task",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Correct",
+   "lane": "Ingesting agent",
+   "laneHref": "paper-erratum-formalisation.html#lane-Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../en/cat-harness/processes/skills/paper-importer.html"
+    },
+    {
+     "name": "lean-discipline",
+     "href": "../../../en/cat-harness/processes/skills/lean-discipline.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Paper": {
+   "id": "Task_Paper",
+   "name": "Record the erratum in the paper",
+   "type": "bpmn:Task",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Paper",
+   "lane": "Ingesting agent",
+   "laneHref": "paper-erratum-formalisation.html#lane-Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../en/cat-harness/processes/skills/paper-importer.html"
+    },
+    {
+     "name": "math-md-authoring",
+     "href": "../../../en/cat-harness/processes/skills/math-md-authoring.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Checks": {
+   "id": "Task_Checks",
+   "name": "Run the mechanical checks",
+   "type": "bpmn:Task",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Checks",
+   "lane": "Ingesting agent",
+   "laneHref": "paper-erratum-formalisation.html#lane-Lane_Agent",
+   "skills": [
+    {
+     "name": "lean-discipline",
+     "href": "../../../en/cat-harness/processes/skills/lean-discipline.html"
+    },
+    {
+     "name": "paper-importer",
+     "href": "../../../en/cat-harness/processes/skills/paper-importer.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Review": {
+   "id": "Task_Review",
+   "name": "Review the pair against the source",
+   "type": "bpmn:Task",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Review",
+   "lane": "Reviewer",
+   "laneHref": "paper-erratum-formalisation.html#lane-Lane_Reviewer",
+   "skills": [
+    {
+     "name": "proof-narrative-lean-equivalence",
+     "href": "../../../en/cat-harness/processes/skills/proof-narrative-lean-equivalence.html"
+    }
+   ],
+   "role": {
+    "name": "reviewer",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-reviewer",
+    "title": "Reviewer / SME",
+    "skills": [
+     {
+      "name": "adjudication",
+      "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+     },
+     {
+      "name": "content-feedback",
+      "href": "../../../en/cat-harness/processes/skills/content-feedback.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html"
+     },
+     {
+      "name": "narrative-asserts-code"
+     },
+     {
+      "name": "rendered-impact"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html"
+     },
+     {
+      "name": "visual-diff"
+     },
+     {
+      "name": "voice-overlay-review",
+      "href": "../../../en/cat-harness/processes/skills/voice-overlay-review.html"
+     }
+    ]
+   }
+  },
+  "Call_Ruling": {
+   "id": "Call_Ruling",
+   "name": "Author rules on the erratum",
+   "type": "bpmn:CallActivity",
+   "stepHref": "paper-erratum-formalisation.html#step-Call_Ruling",
+   "lane": "Author",
+   "laneHref": "paper-erratum-formalisation.html#lane-Lane_Author",
+   "skills": [
+    {
+     "name": "adjudication",
+     "href": "../../../en/cat-harness/processes/skills/adjudication.html"
+    }
+   ],
+   "calls": {
+    "name": "Adjudication",
+    "href": "adjudication.html",
+    "diagram": "adjudication.html"
+   },
+   "role": {
+    "name": "author",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-author",
+    "title": "Author",
+    "skills": [
+     {
+      "name": "bpmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/bpmn-authoring.html"
+     },
+     {
+      "name": "content-review",
+      "href": "../../../en/cat-harness/processes/skills/content-review.html"
+     },
+     {
+      "name": "decision-audit",
+      "href": "../../../en/cat-harness/processes/skills/decision-audit.html"
+     },
+     {
+      "name": "dmn-authoring",
+      "href": "../../../en/cat-harness/processes/skills/dmn-authoring.html"
+     },
+     {
+      "name": "evidence-appraisal",
+      "href": "../../../en/cat-harness/processes/skills/evidence-appraisal.html"
+     },
+     {
+      "name": "evidence-gathering-and-provenance",
+      "href": "../../../en/cat-harness/processes/skills/evidence-gathering-and-provenance.html"
+     },
+     {
+      "name": "kg-affordances",
+      "href": "../../../en/cat-harness/processes/skills/kg-affordances.html"
+     },
+     {
+      "name": "negative-voice-and-audience-review",
+      "href": "../../../en/cat-harness/processes/skills/negative-voice-and-audience-review.html"
+     },
+     {
+      "name": "online-sequence-and-knot-databases",
+      "href": "../../../en/cat-harness/processes/skills/online-sequence-and-knot-databases.html"
+     },
+     {
+      "name": "staging-review",
+      "href": "../../../en/cat-harness/processes/skills/staging-review.html"
+     },
+     {
+      "name": "todo-manager"
+     },
+     {
+      "name": "voice-authoring-guidance"
+     }
+    ]
+   }
+  },
+  "Task_Record": {
+   "id": "Task_Record",
+   "name": "Record the ruling",
+   "type": "bpmn:Task",
+   "stepHref": "paper-erratum-formalisation.html#step-Task_Record",
+   "lane": "Ingesting agent",
+   "laneHref": "paper-erratum-formalisation.html#lane-Lane_Agent",
+   "skills": [
+    {
+     "name": "paper-importer",
+     "href": "../../../en/cat-harness/processes/skills/paper-importer.html"
+    }
+   ],
+   "binding": "dangling"
+  }
+ }
+}

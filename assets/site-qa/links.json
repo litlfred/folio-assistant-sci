@@ -1,0 +1,1135 @@
+{
+ "$schema": "site-link-report/v1",
+ "pages": 4605,
+ "unresolved": [
+  {
+   "page": "index.html",
+   "href": "./folio-assistant-sci/guides/writing-a-paper.html"
+  }
+ ],
+ "selfAddress": [
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r10/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r11/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r12/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r13/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r14/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r15/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r16/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r17/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r18/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r19/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r20/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r21/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r22/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r23/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r24/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r25/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r26/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r27/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r28/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r29/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r30/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r31/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r32/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r33/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r34/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r4/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r5/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r6/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r7/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r8/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1.r9/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2003.08005v1/sections/sec-000-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2003.08005v1"
+  },
+  {
+   "page": "v0/references/arxiv-2003.08005v1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2003.08005v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r10/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r11/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r12/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r13/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r14/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r15/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r16/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r17/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r18/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r19/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r20/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r21/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r22/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r23/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r24/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r25/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r26/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r27/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r28/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r29/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r30/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r31/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r32/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r33/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r34/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r35/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r36/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r37/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r38/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r39/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r4/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r40/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r41/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r42/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r43/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r44/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r45/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r46/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r47/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r48/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r49/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r5/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r50/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r51/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r52/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r53/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r54/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r55/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r56/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r57/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r58/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r59/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r6/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r60/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r61/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r62/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r63/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r64/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r65/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r66/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r67/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r68/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r69/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r7/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r70/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r71/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r72/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r73/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r74/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r75/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r76/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r77/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r78/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r79/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r8/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r80/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r81/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r82/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r83/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r84/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r85/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2.r9/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2406.01940v2/sections/sec-016-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2406.01940v2"
+  },
+  {
+   "page": "v0/references/arxiv-2406.01940v2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2406.01940v2/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r10/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r11/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r12/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r13/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r14/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r15/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r16/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r17/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r18/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r19/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r20/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r21/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r22/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r23/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r24/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r25/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r26/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r27/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r28/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r29/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r30/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r31/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r32/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r33/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r34/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r35/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r36/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r37/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r38/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r39/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r4/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r40/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r41/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r42/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r43/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r44/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r45/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r46/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r5/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r6/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r7/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r8/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3.r9/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2512.09874v3/sections/sec-000-document.md"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2512.09874v3"
+  },
+  {
+   "page": "v0/references/arxiv-2512.09874v3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2512.09874v3/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r10/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r11/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r12/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r13/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r14/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r15/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r16/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r17/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r18/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r19/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r20/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r21/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r22/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r23/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r24/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r25/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r26/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r4/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r5/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r6/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r7/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r8/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1.r9/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2601.22554v1"
+  },
+  {
+   "page": "v0/references/arxiv-2601.22554v1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2601.22554v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r10/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r11/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r12/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r13/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r14/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r15/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r16/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r17/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r18/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r19/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r20/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r21/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r22/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r23/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r24/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r25/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r4/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r5/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r6/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r7/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r8/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1.r9/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2602.16554v1/sections/sec-011-conclusion.md"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2602.16554v1"
+  },
+  {
+   "page": "v0/references/arxiv-2602.16554v1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2602.16554v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r10/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r11/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r12/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r13/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r14/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r15/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r16/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r17/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r18/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r19/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r20/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r21/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r22/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r23/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r24/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r25/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r26/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r27/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r28/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r29/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r30/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r31/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r32/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r33/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r34/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r35/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r36/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r37/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r38/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r39/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r4/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r40/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r41/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r42/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r43/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r44/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r5/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r6/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r7/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r8/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1.r9/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2604.00554v1/sections/sec-029-references.md"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2604.00554v1"
+  },
+  {
+   "page": "v0/references/arxiv-2604.00554v1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2604.00554v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/codata-2022/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/codata-2022"
+  },
+  {
+   "page": "v0/references/codata-2022/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/codata-2022/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/milnorlink.r1/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/milnorlink/sections/page-195.md"
+  },
+  {
+   "page": "v0/references/milnorlink.r2/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/milnorlink/sections/page-195.md"
+  },
+  {
+   "page": "v0/references/milnorlink.r3/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/milnorlink/sections/page-195.md"
+  },
+  {
+   "page": "v0/references/milnorlink.r4/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/milnorlink/sections/page-195.md"
+  },
+  {
+   "page": "v0/references/milnorlink/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/milnorlink"
+  },
+  {
+   "page": "v0/references/milnorlink/index.html",
+   "href": "https://litlfred.github.io/folio-assistant-sci/v0/library/milnorlink/manifest.jsonld"
+  }
+ ],
+ "content": [],
+ "diagrams": 109,
+ "inDiagrams": []
+}

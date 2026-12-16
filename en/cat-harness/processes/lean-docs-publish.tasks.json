@@ -1,0 +1,323 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_LeanDocsPublish",
+ "markers": [
+  {
+   "id": "Task_Build",
+   "name": "Build the doc-gen4 render over the warm cache",
+   "left": 22.59,
+   "top": 3.47,
+   "box": {
+    "left": 16.84,
+    "top": 22.86,
+    "width": 1.9,
+    "height": 4.9
+   }
+  },
+  {
+   "id": "Task_Store",
+   "name": "Write the KG render to the Lean branch store",
+   "left": 43.19,
+   "top": 3.47,
+   "box": {
+    "left": 37.45,
+    "top": 22.86,
+    "width": 1.9,
+    "height": 4.9
+   }
+  },
+  {
+   "id": "Task_Mount",
+   "name": "Mount the Lean branch store",
+   "left": 54.29,
+   "top": 58.16,
+   "box": {
+    "left": 48.54,
+    "top": 77.55,
+    "width": 1.9,
+    "height": 4.9
+   }
+  },
+  {
+   "id": "Task_Publish",
+   "name": "Publish the render at its route, railed",
+   "left": 76.48,
+   "top": 58.16,
+   "box": {
+    "left": 70.73,
+    "top": 77.55,
+    "width": 1.9,
+    "height": 4.9
+   }
+  }
+ ],
+ "processHref": "lean-docs-publish.html",
+ "tasks": {
+  "Task_Build": {
+   "id": "Task_Build",
+   "name": "Build the doc-gen4 render over the warm cache",
+   "type": "bpmn:Task",
+   "stepHref": "lean-docs-publish.html#step-Task_Build",
+   "lane": "Lean toolchain",
+   "laneHref": "lean-docs-publish.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "lean-html-docs",
+     "href": "../../../en/cat-harness/processes/skills/lean-html-docs.html"
+    }
+   ],
+   "role": {
+    "name": "lean-toolchain",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-toolchain",
+    "title": "Lean toolchain",
+    "skills": [
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-toolchain-contract",
+      "href": "../../../en/cat-harness/processes/skills/lean-toolchain-contract.html"
+     },
+     {
+      "name": "proof-verification",
+      "href": "../../../en/cat-harness/processes/skills/proof-verification.html"
+     }
+    ]
+   }
+  },
+  "Task_Store": {
+   "id": "Task_Store",
+   "name": "Write the KG render to the Lean branch store",
+   "type": "bpmn:Task",
+   "stepHref": "lean-docs-publish.html#step-Task_Store",
+   "lane": "Lean toolchain",
+   "laneHref": "lean-docs-publish.html#lane-Lane_Lean",
+   "skills": [
+    {
+     "name": "lean-html-docs",
+     "href": "../../../en/cat-harness/processes/skills/lean-html-docs.html"
+    }
+   ],
+   "role": {
+    "name": "lean-toolchain",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-scenarios-roles-json-lean-toolchain",
+    "title": "Lean toolchain",
+    "skills": [
+     {
+      "name": "formalise-literature-result",
+      "href": "../../../en/cat-harness/processes/skills/formalise-literature-result.html"
+     },
+     {
+      "name": "lean-formalization",
+      "href": "../../../en/cat-harness/processes/skills/lean-formalization.html"
+     },
+     {
+      "name": "lean-toolchain-contract",
+      "href": "../../../en/cat-harness/processes/skills/lean-toolchain-contract.html"
+     },
+     {
+      "name": "proof-verification",
+      "href": "../../../en/cat-harness/processes/skills/proof-verification.html"
+     }
+    ]
+   }
+  },
+  "Task_Mount": {
+   "id": "Task_Mount",
+   "name": "Mount the Lean branch store",
+   "type": "bpmn:Task",
+   "stepHref": "lean-docs-publish.html#step-Task_Mount",
+   "lane": "CI/CD Pipeline",
+   "laneHref": "lean-docs-publish.html#lane-Lane_Build",
+   "skills": [
+    {
+     "name": "lean-html-docs",
+     "href": "../../../en/cat-harness/processes/skills/lean-html-docs.html"
+    }
+   ],
+   "role": {
+    "name": "build-pipeline",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-build-pipeline",
+    "title": "Build pipeline",
+    "skills": [
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html"
+     },
+     {
+      "name": "compiled-artefact-cache",
+      "href": "../../../en/cat-harness/processes/skills/compiled-artefact-cache.html"
+     },
+     {
+      "name": "content-test",
+      "href": "../../../en/cat-harness/processes/skills/content-test.html"
+     },
+     {
+      "name": "content-validate",
+      "href": "../../../en/cat-harness/processes/skills/content-validate.html"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html"
+     },
+     {
+      "name": "harness-projections",
+      "href": "../../../en/cat-harness/processes/skills/harness-projections.html"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html"
+     },
+     {
+      "name": "prepare-merge"
+     },
+     {
+      "name": "publish-verification"
+     },
+     {
+      "name": "qa-reports"
+     },
+     {
+      "name": "remote-mount",
+      "href": "../../../en/cat-harness/processes/skills/remote-mount.html"
+     },
+     {
+      "name": "render-kg-to-cdn",
+      "href": "../../../en/cat-harness/processes/skills/render-kg-to-cdn.html"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html"
+     },
+     {
+      "name": "todo-manager"
+     },
+     {
+      "name": "translation-adjudication",
+      "href": "../../../en/cat-harness/processes/skills/translation-adjudication.html"
+     },
+     {
+      "name": "translation-candidate-source",
+      "href": "../../../en/cat-harness/processes/skills/translation-candidate-source.html"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html"
+     },
+     {
+      "name": "watch"
+     }
+    ]
+   }
+  },
+  "Task_Publish": {
+   "id": "Task_Publish",
+   "name": "Publish the render at its route, railed",
+   "type": "bpmn:Task",
+   "stepHref": "lean-docs-publish.html#step-Task_Publish",
+   "lane": "CI/CD Pipeline",
+   "laneHref": "lean-docs-publish.html#lane-Lane_Build",
+   "skills": [
+    {
+     "name": "lean-html-docs",
+     "href": "../../../en/cat-harness/processes/skills/lean-html-docs.html"
+    }
+   ],
+   "role": {
+    "name": "build-pipeline",
+    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-build-pipeline",
+    "title": "Build pipeline",
+    "skills": [
+     {
+      "name": "ci-health",
+      "href": "../../../en/cat-harness/processes/skills/ci-health.html"
+     },
+     {
+      "name": "compiled-artefact-cache",
+      "href": "../../../en/cat-harness/processes/skills/compiled-artefact-cache.html"
+     },
+     {
+      "name": "content-test",
+      "href": "../../../en/cat-harness/processes/skills/content-test.html"
+     },
+     {
+      "name": "content-validate",
+      "href": "../../../en/cat-harness/processes/skills/content-validate.html"
+     },
+     {
+      "name": "feature-staging",
+      "href": "../../../en/cat-harness/processes/skills/feature-staging.html"
+     },
+     {
+      "name": "harness-projections",
+      "href": "../../../en/cat-harness/processes/skills/harness-projections.html"
+     },
+     {
+      "name": "kg-separation",
+      "href": "../../../en/cat-harness/processes/skills/kg-separation.html"
+     },
+     {
+      "name": "platform-gates",
+      "href": "../../../en/cat-harness/processes/skills/platform-gates.html"
+     },
+     {
+      "name": "prepare-merge"
+     },
+     {
+      "name": "publish-verification"
+     },
+     {
+      "name": "qa-reports"
+     },
+     {
+      "name": "remote-mount",
+      "href": "../../../en/cat-harness/processes/skills/remote-mount.html"
+     },
+     {
+      "name": "render-kg-to-cdn",
+      "href": "../../../en/cat-harness/processes/skills/render-kg-to-cdn.html"
+     },
+     {
+      "name": "sub-kg-lifecycle",
+      "href": "../../../en/cat-harness/processes/skills/sub-kg-lifecycle.html"
+     },
+     {
+      "name": "todo-manager"
+     },
+     {
+      "name": "translation-adjudication",
+      "href": "../../../en/cat-harness/processes/skills/translation-adjudication.html"
+     },
+     {
+      "name": "translation-candidate-source",
+      "href": "../../../en/cat-harness/processes/skills/translation-candidate-source.html"
+     },
+     {
+      "name": "translation-manager",
+      "href": "../../../en/cat-harness/processes/skills/translation-manager.html"
+     },
+     {
+      "name": "upstream-version-adoption",
+      "href": "../../../en/cat-harness/processes/skills/upstream-version-adoption.html"
+     },
+     {
+      "name": "watch"
+     }
+    ]
+   }
+  }
+ }
+}

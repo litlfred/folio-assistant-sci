@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/references/arxiv-2601.22554v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "LeanArchitect: Automating Blueprint Generation for Humans and AI",
+      "dcterms:creator": [
+        "Humans, Automating Blueprint Generation for",
+        "AI"
+      ],
+      "dcterms:identifier": "https://arxiv.org/abs/2601.22554",
+      "dcterms:abstract": "Large-scale formalization projects in Lean rely on blueprints: structured dependency graphs linking informal mathematical exposition to formal declarations. While blueprints are central to human collaboration, existing tooling treats the informal (LATEX) and formal (Lean) components as largely decoupled artifacts, leading to maintenance overhead and limiting integration with AI automation. We present LeanArchitect, a Lean package for extracting, managing, and exporting blueprint data directly from Lean code. LeanArchitect introduces a declarative annotation mechanism that associates formal declarations with blueprint metadata, automatically infers dependency information, and generates LATEX blueprint content synchronized with the Lean development. This design eliminates duplication between formal and informal representations and eases fine-grained progress tracking for both human contributors and AI-based theorem provers. We demonstrate the practicality of LeanArchitect through the automated conversion of several large existing blueprint-driven projects, and through a human–AI collaboration case study formalizing a multivariate Taylor theorem. Our results show that LeanArchitect improves maintainability, exposes latent inconsistencies in existing blueprints, and provides an effective interface for integrating AI tools into real-world formalization workflows. arXiv:2601.22554v1 [cs.LO] 30 Jan 2026",
+      "dcterms:source": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2601.22554v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2601.22554v1"
+    }
+  ]
+}

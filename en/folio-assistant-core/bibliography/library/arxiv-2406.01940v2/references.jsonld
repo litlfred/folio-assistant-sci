@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/references/arxiv-2406.01940v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Process-Driven Autoformalization in Lean 4",
+      "dcterms:creator": [
+        "Lu1∗, Jianqiao",
+        "Wan2∗, Yingjia",
+        "Liu3, Zhengying",
+        "Huang4, Yinya",
+        "Xiong1, Jing"
+      ],
+      "dcterms:issued": "D:20241015",
+      "dcterms:identifier": "https://arxiv.org/abs/2406.01940",
+      "dcterms:abstract": "Autoformalization, the conversion of natural language mathematics into formal languages, offers significant potential for advancing mathematical reasoning. How- ever, existing efforts are limited to formal languages with substantial online corpora and struggle to keep pace with rapidly evolving languages like Lean 4. To bridge this gap, we propose a large-scale dataset Formalization for Lean 4 (FORML4) de- signed to comprehensively evaluate the autoformalization capabilities of large lan- guage models (LLMs), encompassing both statements and proofs in natural and for- mal languages. Additionally, we introduce the Process-Driven Autoformalization (PDA) framework that leverages the precise feedback from Lean 4 compilers to enhance autoformalization. Extensive experiments demonstrate that PDA improves autoformalization, enabling higher compiler accuracy and human-evaluation scores using less filtered training data. Moreover, when fine-tuned with data containing detailed process information, PDA exhibits enhanced data utilization, resulting in more substantial improvements in autoformalization for Lean 4.",
+      "dcterms:source": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2406.01940v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2406.01940v2"
+    }
+  ]
+}

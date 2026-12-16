@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>decision-log (skill) | folio-assistant-sci</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="decision-log (skill)" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<meta name="twitter:description" property="og:description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<link rel="canonical" href="https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/decision-log.html" />
+<meta property="og:url" content="https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/decision-log.html" />
+<meta property="og:site_name" content="folio-assistant-sci" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="decision-log (skill)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material.","headline":"decision-log (skill)","url":"https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/skills/decision-log.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "en-cat-harness-processes-skills-decision-log",
+    "src": "../../../../assets/qa/en-cat-harness-processes-skills-decision-log/page.translation.json",
+    "index": "../../../../assets/qa/en-cat-harness-processes-skills-decision-log/qa-index.json",
+    "list": "../../../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "folio-assistant-sci publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../../../assets/translation-status/index.json",
+  "reviewSrc":"../../../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/","jsonld":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld","source":"https://github.com/litlfred/folio-assistant-sci"}</script><meta name="fa-site-index-src" content="../../../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../../../todos.jsonld"><meta name="fa-zoom-src" content="../../../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../../../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
+
+<meta name="fa-beans-src" content="../../../../assets/beans/index.json"><meta name="fa-processes-src" content="../../../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../../../build.json"><link rel="stylesheet" href="../../../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../../../assets/css/docs-ui.css?v=507a17028836"><link rel="stylesheet" href="../../../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../../../assets/css/avatars.css?v=feee8143bc4f"><script type="application/json" id="fa-declared-kinds">["attestations","block-kinds","cat-harness","code","content-adapters","docs","editor-checkers","glossary","lean","library","methodology","pipeline-plugins","processes","qa","qa-checkers","references","scenarios","schemas","skills","software-library","tools","translation-sources","typologies","validators"]</script><script src="../../../../assets/js/harness-data.js" defer></script><script src="../../../../assets/js/kg-render.js" defer></script><script src="../../../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../../../assets/js/docs-ui.js?v=d8480cf38aa7" defer></script><script src="../../../../assets/js/edit-links.js?v=92e5a27eafb6" defer></script><script src="../../../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../.."></head>
+
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/processes/skills/decision-log.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#one-lifecycle-abstracted-from-public-comment","label":"One lifecycle, abstracted from public comment"},{"href":"#synthesis-one-adjudication-for-every-open-question","label":"Synthesis: one adjudication for every open question"},{"href":"#a-change-set-is-an-open-decision","label":"A change-set is an open decision"},{"href":"#every-open-question-sits-under-a-milestone","label":"Every open question sits under a milestone"},{"href":"#large-tables-19-inline-the-rest-behind-see-more","label":"Large tables: 19 inline, the rest behind “see more”"},{"href":"#open-and-closed-items","label":"Open and closed items"},{"href":"#what-a-record-must-hold","label":"What a record must hold"},{"href":"#cleaned-not-verbatim","label":"Cleaned, not verbatim"},{"href":"#where-the-log-is-read","label":"Where the log is read"},{"href":"#rules","label":"Rules"},{"href":"#input-and-output-contracts","label":"Input and output contracts"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant-sci</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">folio-assistant-sci</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant-sci" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search folio-assistant-sci</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <blockquote class="note">
+  <p>The skill <code class="language-plaintext highlighter-rouge">decision-log</code> as its source file <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/cat-harness/skills/process/process-core/decision-log.md"><code class="language-plaintext highlighter-rouge">cat-harness/skills/process/process-core/decision-log.md</code></a> writes it, rendered by <code class="language-plaintext highlighter-rouge">gen-processes-viz.ts</code> because it has no instruction page on this site — do not edit here. <a href="../index.html">All processes</a></p>
+</blockquote>
+
+<h1 id="decision-log">
+  
+  
+    <a href="#decision-log" class="anchor-heading" aria-labelledby="decision-log"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Decision log
+  
+  
+</h1>
+    
+
+<p><strong>Skill <code class="language-plaintext highlighter-rouge">decision-log</code>:</strong> Record every decision, by a person, an agent or a gate, as an item of one decision log: what was decided, who took part, which alternatives were considered, what was debated, on whose authority, the evidence, and what it changed. Open and closed decisions sit in one list. Read the log when a new research thread starts, when work heads for publication, and when a PR enacts a decision.</p>
+
+<p><strong>Named by:</strong> <a href="../decision-log.html">Decision log</a></p>
+
+<p>Owner, 2026-12-11 (cleaned from dictation): keep a decision log as a general,
+documented process, not only for the owner but for any kind of decision-making,
+human or agent. Each entry says who took part, what was decided and what was
+debated. It needs a skill, a contract and a visualiser, it serves as provenance
+for references and PRs, it is part of the list of open and closed items, it
+says where it is reviewed (a new research thread, work going to publication),
+and it reuses the adjudication already running in the reference-architecture
+public-comment work rather than inventing a new one.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Piece</th>
+      <th>Path</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Record contract</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/cat-harness/schemas/skills/decision-log/decision-record.schema.json"><code class="language-plaintext highlighter-rouge">schemas/skills/decision-log/decision-record.schema.json</code></a> (<code class="language-plaintext highlighter-rouge">decision-record/1.0.0</code>)</td>
+    </tr>
+    <tr>
+      <td>Process</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/cat-harness/processes/process/decision-log.bpmn"><code class="language-plaintext highlighter-rouge">processes/process/decision-log.bpmn</code></a> (<code class="language-plaintext highlighter-rouge">Process_DecisionLog</code>)</td>
+    </tr>
+    <tr>
+      <td>Requirement</td>
+      <td><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/cat-harness/skills/requirements/decision-log.json"><code class="language-plaintext highlighter-rouge">skills/requirements/decision-log.json</code></a> (<code class="language-plaintext highlighter-rouge">req:decision-log</code>, derived from <code class="language-plaintext highlighter-rouge">req:agent-workflow</code>)</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="one-lifecycle-abstracted-from-public-comment">
+  
+  
+    <a href="#one-lifecycle-abstracted-from-public-comment" class="anchor-heading" aria-labelledby="one-lifecycle-abstracted-from-public-comment"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> One lifecycle, abstracted from public comment
+  
+  
+</h2>
+    
+
+<p><code class="language-plaintext highlighter-rouge">Process_PublicComment</code> (folio-assistant-core) already adjudicates thousands
+of comments: ingest, triage by a review coordinator, recommendation by a
+committee, decision by an editor, the edit by an author, review of the
+change-set. Strip the subject and that is every decision:</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>public comment</th>
+      <th>decision log</th>
+      <th>role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ingest</td>
+      <td><strong>raise</strong></td>
+      <td>raiser (<code class="language-plaintext highlighter-rouge">feedback-provider</code>)</td>
+    </tr>
+    <tr>
+      <td>triage, duplicate</td>
+      <td><strong>triage</strong>, duplicate, supersede</td>
+      <td>triager (<code class="language-plaintext highlighter-rouge">review-coordinator</code>)</td>
+    </tr>
+    <tr>
+      <td>committee recommendation</td>
+      <td><strong>recommend</strong> (options + debate)</td>
+      <td>recommender (<code class="language-plaintext highlighter-rouge">reviewer</code>)</td>
+    </tr>
+    <tr>
+      <td>editor decides</td>
+      <td><strong>decide</strong></td>
+      <td>decider (<code class="language-plaintext highlighter-rouge">adjudicator</code>; the owner, an editor, a gate, a granted agent)</td>
+    </tr>
+    <tr>
+      <td>author edits on a branch</td>
+      <td><strong>enact</strong> (PR cites the record)</td>
+      <td>enactor (<code class="language-plaintext highlighter-rouge">authoring-agent</code>, <code class="language-plaintext highlighter-rouge">author</code>)</td>
+    </tr>
+    <tr>
+      <td>change-set review</td>
+      <td><strong>review</strong></td>
+      <td>reviewer</td>
+    </tr>
+    <tr>
+      <td>withdraw</td>
+      <td>withdraw</td>
+      <td>raiser</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>A public comment, a QA adjudication (<code class="language-plaintext highlighter-rouge">adjudication</code>), an answered decision
+card (<code class="language-plaintext highlighter-rouge">ask-the-person</code>), a merge gate’s verdict (<code class="language-plaintext highlighter-rouge">decision-audit</code>) and an
+agent’s choice inside a grant are all instances. Each adds its own fields in
+its own schema and keeps a pointer to a decision record; none restates the
+lifecycle.</p>
+<h2 id="synthesis-one-adjudication-for-every-open-question">
+  
+  
+    <a href="#synthesis-one-adjudication-for-every-open-question" class="anchor-heading" aria-labelledby="synthesis-one-adjudication-for-every-open-question"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Synthesis: one adjudication for every open question
+  
+  
+</h2>
+    
+
+<p>The reference-architecture work runs several adjudications that turn out to be
+the same machine with different subjects: public comments
+(<code class="language-plaintext highlighter-rouge">Process_PublicComment</code>), their change-sets (<code class="language-plaintext highlighter-rouge">public-comment-change</code>: edit
+on a branch, staging review, an independent QA gate, incorporate on merge),
+reference checks (<code class="language-plaintext highlighter-rouge">reference-adjudication</code>: a reviewer’s verdict, adjudicated
+when a person and an agent disagree, a closed set of answers), translations
+(<code class="language-plaintext highlighter-rouge">translation-adjudication</code>) and criterion adjudication (<code class="language-plaintext highlighter-rouge">adjudication</code>).
+Abstracted, every one is an <strong>open question</strong> moving to a <strong>closed answer</strong>
+through the same ten moves. The decision log is that machine with the subject
+left generic.</p>
+
+<ol>
+  <li><strong>Raise and anchor.</strong> Every question is placed on what it is about (a
+block, a file, a PR, a claim) and gets a stable id. Unanchored questions
+are not lost; they are triaged first.</li>
+  <li><strong>Triage at a three-way gate.</strong> Duplicate (close, point at the original);
+plain (the decider can answer at once); to be weighed (gather views).
+Superseding an earlier answer is found here, not later.</li>
+  <li><strong>Group.</strong> Many raised questions that one change would answer are grouped
+under one proposal (a change-set; <code class="language-plaintext highlighter-rouge">groups</code> / <code class="language-plaintext highlighter-rouge">groupedIn</code>), and the
+proposal’s requirements are agreed before anyone works on it.</li>
+  <li><strong>Recommend.</strong> Each feedback provider (script, agent, person) gives a view
+with what it read. Views go into <code class="language-plaintext highlighter-rouge">debate</code>; options into <code class="language-plaintext highlighter-rouge">options</code>.</li>
+  <li><strong>Adjudicate on disagreement.</strong> Where providers disagree (above all a
+person and an agent), an adjudicator settles it with a reason citing the
+findings, or asks a clarifying question; it never guesses intent. The
+judgement is scoped to the subject as it stood and is not precedent.</li>
+  <li><strong>Decide by the role with the authority</strong>, choosing from the process’s
+closed set of outcomes (<code class="language-plaintext highlighter-rouge">outcome</code>), with the anchor of that authority.</li>
+  <li><strong>Enact on a branch.</strong> The edit cites the record ids it answers.</li>
+  <li><strong>Independent QA gate.</strong> Someone who did not make the change checks that
+the change does what was decided, no more; a failure goes back to step 7
+(<code class="language-plaintext highlighter-rouge">qa-fail</code>), a pass moves on (<code class="language-plaintext highlighter-rouge">qa-pass</code>).</li>
+  <li><strong>Incorporate on merge, and cascade.</strong> Merging closes the change-set as
+enacted, and every grouped question with it.</li>
+  <li><strong>Exit at any time</strong> by withdrawal, duplicate or supersession; each is a
+closed state, never a deletion.</li>
+</ol>
+
+<p>Open questions are the records in moves 1 to 6; closed questions are those
+past 6 or exited by 10. A public comment, a change-set, a reference check, a
+translation dispute, an owner’s card and a PR are each just a <code class="language-plaintext highlighter-rouge">kind</code>.</p>
+<h2 id="a-change-set-is-an-open-decision">
+  
+  
+    <a href="#a-change-set-is-an-open-decision" class="anchor-heading" aria-labelledby="a-change-set-is-an-open-decision"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> A change-set is an open decision
+  
+  
+</h2>
+    
+
+<p>In the reference-architecture review a change-set (<code class="language-plaintext highlighter-rouge">changeset/1.0.0</code>, one
+proposed edit grouping the comments it answers) is itself an open question
+until it is adjudicated: <code class="language-plaintext highlighter-rouge">proposed</code>, <code class="language-plaintext highlighter-rouge">discussing</code>, <code class="language-plaintext highlighter-rouge">editing</code>. The same holds
+for a pull request: opening it asks “should this change land?”. So a
+change-set is a decision record of kind <code class="language-plaintext highlighter-rouge">change-set</code>:</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>change-set / PR</th>
+      <th>record status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>proposed, draft PR</td>
+      <td>raised</td>
+    </tr>
+    <tr>
+      <td>discussing, PR ready for review</td>
+      <td>recommended</td>
+    </tr>
+    <tr>
+      <td>editing (decided to make the change)</td>
+      <td>decided</td>
+    </tr>
+    <tr>
+      <td>merged</td>
+      <td>enacted</td>
+    </tr>
+    <tr>
+      <td>closed unmerged</td>
+      <td>withdrawn</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The PR or changeset is a <code class="language-plaintext highlighter-rouge">pull-request</code> (or <code class="language-plaintext highlighter-rouge">decision</code>) source, its author a
+<code class="language-plaintext highlighter-rouge">raiser</code> or <code class="language-plaintext highlighter-rouge">enactor</code>, its reviewers <code class="language-plaintext highlighter-rouge">recommender</code>s, and whoever merges or
+closes it the <code class="language-plaintext highlighter-rouge">decider</code>. The PRs that never landed stay in the closed list,
+which is the provenance of what was tried and not taken.</p>
+<h2 id="every-open-question-sits-under-a-milestone">
+  
+  
+    <a href="#every-open-question-sits-under-a-milestone" class="anchor-heading" aria-labelledby="every-open-question-sits-under-a-milestone"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Every open question sits under a milestone
+  
+  
+</h2>
+    
+
+<p>A record names its <code class="language-plaintext highlighter-rouge">milestone</code> (a work-plan milestone or epic id). The
+milestone is the unit a person tracks; it is done when every record under it
+is closed. A register of open questions, such as a paper’s table of named
+choices, is one milestone, and its table is generated from the records
+(<code class="language-plaintext highlighter-rouge">extensions</code> keeps the columns the table needs), so the register and the log
+cannot drift apart. The same viewer serves the log and every such register,
+filtered by milestone.</p>
+<h2 id="large-tables-19-inline-the-rest-behind-see-more">
+  
+  
+    <a href="#large-tables-19-inline-the-rest-behind-see-more" class="anchor-heading" aria-labelledby="large-tables-19-inline-the-rest-behind-see-more"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Large tables: 19 inline, the rest behind “see more”
+  
+  
+</h2>
+    
+
+<p>Owner, 2026-12-11: a generated table of open questions shows at most <strong>19
+top-level open items</strong> inline. Past that, the website puts the rest (and the
+closed items) behind a “see more” control, and the PDF moves them to an
+appendix that the inline table links to. A registry as large as the
+reference architecture’s open questions is the case this is for.</p>
+<h2 id="open-and-closed-items">
+  
+  
+    <a href="#open-and-closed-items" class="anchor-heading" aria-labelledby="open-and-closed-items"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Open and closed items
+  
+  
+</h2>
+    
+
+<p>A decision record is a todo kind. <strong>Open</strong>: <code class="language-plaintext highlighter-rouge">raised</code>, <code class="language-plaintext highlighter-rouge">triaged</code>,
+<code class="language-plaintext highlighter-rouge">recommended</code>, a question still to be settled, with who must settle it.
+<strong>Closed</strong>: <code class="language-plaintext highlighter-rouge">decided</code>, <code class="language-plaintext highlighter-rouge">enacted</code>, <code class="language-plaintext highlighter-rouge">closed</code>, <code class="language-plaintext highlighter-rouge">withdrawn</code>, <code class="language-plaintext highlighter-rouge">duplicate</code>,
+<code class="language-plaintext highlighter-rouge">superseded</code>. The visualiser shows both lists; a board that reads todos reads
+them too.</p>
+<h2 id="what-a-record-must-hold">
+  
+  
+    <a href="#what-a-record-must-hold" class="anchor-heading" aria-labelledby="what-a-record-must-hold"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What a record must hold
+  
+  
+</h2>
+    
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">decides</code>: the question, as what will differ.</li>
+  <li><code class="language-plaintext highlighter-rouge">participants</code>: everyone who raised, argued, decided, relayed or enacted,
+provider-qualified (<code class="language-plaintext highlighter-rouge">github:litlfred</code>, <code class="language-plaintext highlighter-rouge">agent:coordinator</code>). A relayer is
+never recorded as the decider.</li>
+  <li><code class="language-plaintext highlighter-rouge">options</code>: every alternative considered, the chosen one marked. A
+back-filled record may know only the option taken; say so rather than
+invent the others.</li>
+  <li><code class="language-plaintext highlighter-rouge">debate</code>: positions taken, by whom, with a source.</li>
+  <li><code class="language-plaintext highlighter-rouge">authority</code>: <code class="language-plaintext highlighter-rouge">own-tap</code>, <code class="language-plaintext highlighter-rouge">own-words</code>, <code class="language-plaintext highlighter-rouge">standing-rule</code>, <code class="language-plaintext highlighter-rouge">delegated</code>, <code class="language-plaintext highlighter-rouge">gate</code>,
+or <code class="language-plaintext highlighter-rouge">unrecorded</code>. Each but the last cites its anchor in <code class="language-plaintext highlighter-rouge">sources</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">statement</code>: the <strong>cleaned</strong> outcome.</li>
+  <li><code class="language-plaintext highlighter-rouge">sources</code> and <code class="language-plaintext highlighter-rouge">effects</code>: links both ways; PRs, cards, messages, beans,
+files, KG nodes.</li>
+</ul>
+<h2 id="cleaned-not-verbatim">
+  
+  
+    <a href="#cleaned-not-verbatim" class="anchor-heading" aria-labelledby="cleaned-not-verbatim"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Cleaned, not verbatim
+  
+  
+</h2>
+    
+
+<p>Decisions given by voice arrive with transcription errors. The log’s
+<code class="language-plaintext highlighter-rouge">statement</code> and <code class="language-plaintext highlighter-rouge">title</code> are a faithful paraphrase: errors fixed, filler
+dropped, every identifier kept, nothing added. The verbatim words stay where
+they were said; <code class="language-plaintext highlighter-rouge">sources[].quote</code> may carry an excerpt for provenance, and a
+view shows it only on request. A paraphrase that changes meaning is a defect:
+when unsure, quote.</p>
+<h2 id="where-the-log-is-read">
+  
+  
+    <a href="#where-the-log-is-read" class="anchor-heading" aria-labelledby="where-the-log-is-read"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Where the log is read
+  
+  
+</h2>
+    
+
+<ol>
+  <li><strong>A new research thread starts.</strong> Before deriving anything it reads every
+active record whose topics or effects touch its subject: open ones first
+(it may be the one they wait on), then superseded chains, so it does not
+revive a reversed choice.</li>
+  <li><strong>Work heads for publication.</strong> A decision-chain review: for each claim,
+choice and convention in the release, the record that decided it, that the
+record is still active, and that its authority is recorded. Open records
+touching the release go to the decider before release.</li>
+  <li><strong>A PR enacts a decision.</strong> Its body carries <code class="language-plaintext highlighter-rouge">Decisions: DR-0042, DR-0107</code>.
+The reviewer checks each id resolves, is decided and not superseded, and
+the record gains the PR in <code class="language-plaintext highlighter-rouge">effects</code>. This is the provenance a reference or
+a PR cites.</li>
+</ol>
+<h2 id="rules">
+  
+  
+    <a href="#rules" class="anchor-heading" aria-labelledby="rules"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Rules
+  
+  
+</h2>
+    
+
+<ul>
+  <li><strong>Record in the same turn.</strong> A decision taken and not logged in that turn is
+lost the moment the session ends.</li>
+  <li><strong>Never overwrite; supersede.</strong> A reversed decision gets a new record with
+<code class="language-plaintext highlighter-rouge">supersedes</code>, and the old one moves to <code class="language-plaintext highlighter-rouge">superseded</code> with <code class="language-plaintext highlighter-rouge">supersededBy</code>.</li>
+  <li><strong>No authority invented.</strong> A tap claimed without its card id is
+<code class="language-plaintext highlighter-rouge">unrecorded</code>, never <code class="language-plaintext highlighter-rouge">own-tap</code>.</li>
+  <li><strong>One record per decision</strong>, stable <code class="language-plaintext highlighter-rouge">DR-</code> id, one file each, so churn is a
+line per change (<code class="language-plaintext highlighter-rouge">git-friendly-churn</code>).</li>
+</ul>
+
+<p>Related: <code class="language-plaintext highlighter-rouge">decision-audit</code> (why a QA decision went as it did; its Decision is
+cited from the record), <code class="language-plaintext highlighter-rouge">decision-comparison</code> (what the person sees before
+deciding), <code class="language-plaintext highlighter-rouge">ask-the-person</code> (how the question is put), <code class="language-plaintext highlighter-rouge">adjudication</code>.</p>
+<h2 id="input-and-output-contracts">
+  
+  
+    <a href="#input-and-output-contracts" class="anchor-heading" aria-labelledby="input-and-output-contracts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Input and output contracts
+  
+  
+</h2>
+    
+
+<p>What this skill takes and gives, as a class diagram drawn from its JSON Schema contracts by the schemas viewer’s own renderer. Each box links to its definition; each type to its specification.</p>
+<style>.cd { max-width: none; height: auto; display: block; } .cd-box { fill: var(--fa-uml-schema, #e9edf3); stroke: var(--fa-uml-edge, #1b2432); stroke-width: 1; } .cd-box.cd-skill { fill: var(--fa-uml-scenario, #e8f0ee); } .cd-box.cd-sel { stroke: #2f5d9e; stroke-width: 2.2; } .cd-box.cd-ext { fill: var(--fa-uml-other, #f4f4f1); stroke-dasharray: 2 3; } .cd-box.cd-und { fill: var(--fa-uml-other, #f4f4f1); stroke-dasharray: 5 4; } .cd-t { fill: var(--fa-uml-edge, #1b2432); font: 600 12px ui-monospace, Menlo, Consolas, monospace; } .cd-st { fill: #4a5568; font: 10px ui-monospace, Menlo, Consolas, monospace; } .cd-f { fill: var(--fa-uml-edge, #1b2432); font: 11px ui-monospace, Menlo, Consolas, monospace; } .cd-c { fill: #4a5568; } .cd-k { fill: #7a3e9d; font-style: italic; } .cd-n-note { fill: #8a4b00; font: italic 11px ui-sans-serif, system-ui, sans-serif; } .cd-e { stroke: var(--fa-uml-edge, #1b2432); fill: none; stroke-width: 1.2; } .cd-e.cd-id { stroke-dasharray: 5 4; } .cd-l { fill: var(--fa-uml-edge, #1b2432); font: 10.5px ui-monospace, Menlo, Consolas, monospace; } .cd-lb { fill: #fbfcfd; } .cd-genhead { fill: #fbfcfd; stroke: var(--fa-uml-edge, #1b2432); stroke-width: 1.2; } .cd-tiphead { fill: none; stroke: var(--fa-uml-edge, #1b2432); stroke-width: 1.3; } .cd-diahead { fill: var(--fa-uml-edge, #1b2432); } .cd-a { cursor: pointer; } .cd-a .cd-ty { fill: #2f5d9e; text-decoration: underline; } .cd-a:hover .cd-t, .cd-a:focus-visible .cd-t { fill: #2f5d9e; text-decoration: underline; } .cd-wrap { overflow-x: auto; background: #fbfcfd; border: 1px solid #d5dbe3; border-radius: 6px; padding: 8px; margin: 8px 0 16px; }</style>
+
+<div class="cd-wrap"><svg class="cd" viewBox="-2 0 733 993" width="733" height="993" role="img" aria-label="decision-log: decision-record"><defs><marker id="cd1ueq43k-gen" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M1 1 L13 7 L1 13 z" class="cd-genhead" /></marker><marker id="cd1ueq43k-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" class="cd-tiphead" /></marker><marker id="cd1ueq43k-dia" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="9" orient="auto"><path d="M1 5 L8 1 L15 5 L8 9 z" class="cd-diahead" /></marker></defs><path class="cd-e" d="M348.55 65 V102 H348.55 V139" marker-end="url(#cd1ueq43k-tip)" /><rect class="cd-lb" x="351.55" y="117" width="148.8" height="14" rx="2" /><text class="cd-l" x="354.55" y="127">decision-record [1..1]</text><path class="cd-e" d="M198.95 346 V383 H107.15 V420" marker-end="url(#cd1ueq43k-tip)" marker-start="url(#cd1ueq43k-dia)" /><rect class="cd-lb" x="110.15" y="398" width="91.2" height="14" rx="2" /><text class="cd-l" x="113.15" y="408">debate [0..*]</text><path class="cd-e" d="M273.75 346 V391 H455.95000000000005 V420" marker-end="url(#cd1ueq43k-tip)" marker-start="url(#cd1ueq43k-dia)" /><rect class="cd-lb" x="458.95000000000005" y="398" width="97.60000000000001" height="14" rx="2" /><text class="cd-l" x="461.95000000000005" y="408">history [1..*]</text><path class="cd-e" d="M348.55 346 V383 H210.55 V574 H224.4 V611" marker-end="url(#cd1ueq43k-tip)" /><rect class="cd-lb" x="227.4" y="589" width="129.60000000000002" height="14" rx="2" /><text class="cd-l" x="230.4" y="599">participants [1..*]</text><path class="cd-e" d="M423.35 346 V387 H697.35 V582 H589.95 V611" marker-end="url(#cd1ueq43k-tip)" /><rect class="cd-lb" x="592.95" y="589" width="97.60000000000001" height="14" rx="2" /><text class="cd-l" x="595.95" y="599">options [0..*]</text><path class="cd-e" d="M107.15 507 V578 H465.8 V825 H348.55 V862" marker-end="url(#cd1ueq43k-tip)" /><rect class="cd-lb" x="351.55" y="840" width="91.2" height="14" rx="2" /><text class="cd-l" x="354.55" y="850">source [0..1]</text><path class="cd-e" d="M498.15 346 V391 H718.1 V825 H348.55 V862" marker-end="url(#cd1ueq43k-tip)" /><rect class="cd-lb" x="351.55" y="840" width="193.60000000000002" height="14" rx="2" /><text class="cd-l" x="354.55" y="850">sources, effects [1..*, 0..*]</text><g class="cd-n" data-id="owner:decision-log"><title>decision-log</title><rect class="cd-box cd-skill cd-sel" x="207.9" y="8" width="281.3" height="57" rx="4" /><text class="cd-st" x="483.20000000000005" y="20" text-anchor="end">«skill»</text><text class="cd-t" x="348.55" y="35" text-anchor="middle">decision-log</text><line class="cd-e" x1="207.9" y1="42" x2="489.20000000000005" y2="42" /><text class="cd-f" x="217.9" y="57">decision-record : <tspan>DecisionRecord</tspan><tspan class="cd-c"> [1..1]</tspan></text></g><g class="cd-n" data-id="cat-harness/schemas/skills/decision-log/decision-record.schema.json#DecisionRecord"><title>DecisionRecord</title><rect class="cd-box" x="124.15" y="139" width="448.8" height="207" rx="4" /><text class="cd-st" x="566.95" y="151" text-anchor="end">«json-schema»</text><text class="cd-t" x="348.55" y="166" text-anchor="middle">DecisionRecord</text><line class="cd-e" x1="124.15" y1="173" x2="572.95" y2="173" /><text class="cd-f" x="134.15" y="188">$schema : <tspan>&quot;decision-record/1.0.0&quot;</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="134.15" y="203">id : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="134.15" y="218">status : <tspan>&quot;raised&quot; | &quot;triaged&quot; | &quot;recommended&quot; | &quot;decided…</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="134.15" y="233">kind : <tspan>&quot;ruling&quot; | &quot;working-instruction&quot; | &quot;standing-rule…</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="134.15" y="248">title : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="134.15" y="263">decides : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="134.15" y="278">statement : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="134.15" y="293">context : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="134.15" y="308">topics : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string[]</tspan></a><tspan class="cd-c"> [0..*]</tspan></text><text class="cd-f" x="134.15" y="323">participants : <tspan>identity[]</tspan><tspan class="cd-c"> [1..*]</tspan></text><text class="cd-f" x="134.15" y="338">… 26 more</text></g><g class="cd-n" data-id="cat-harness/schemas/skills/decision-log/decision-record.schema.json#DecisionRecord.debate"><title>DecisionRecord.debate</title><rect class="cd-box" x="16.75" y="420" width="180.8" height="87" rx="4" /><text class="cd-st" x="191.55" y="432" text-anchor="end">«json-schema»</text><text class="cd-t" x="107.15" y="447" text-anchor="middle">DecisionRecord.debate</text><line class="cd-e" x1="16.75" y1="454" x2="197.55" y2="454" /><text class="cd-f" x="26.75" y="469">by : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="26.75" y="484">position : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="26.75" y="499">source : <tspan>ref</tspan><tspan class="cd-c"> [0..1]</tspan></text></g><g class="cd-n" data-id="cat-harness/schemas/skills/decision-log/decision-record.schema.json#DecisionRecord.history"><title>DecisionRecord.history</title><rect class="cd-box" x="231.55" y="420" width="448.8" height="117" rx="4" /><text class="cd-st" x="674.35" y="432" text-anchor="end">«json-schema»</text><text class="cd-t" x="455.95000000000005" y="447" text-anchor="middle">DecisionRecord.history</text><line class="cd-e" x1="231.55" y1="454" x2="680.35" y2="454" /><text class="cd-f" x="241.55" y="469">at : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="241.55" y="484">transition : <tspan>&quot;raise&quot; | &quot;triage&quot; | &quot;recommend&quot; | &quot;decide&quot;…</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="241.55" y="499">by : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="241.55" y="514">task : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="241.55" y="529">note : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text></g><g class="cd-n" data-id="cat-harness/schemas/skills/decision-log/decision-record.schema.json#identity"><title>identity</title><rect class="cd-box" x="0" y="611" width="448.8" height="102" rx="4" /><text class="cd-st" x="442.8" y="623" text-anchor="end">«json-schema»</text><text class="cd-t" x="224.4" y="638" text-anchor="middle">identity</text><line class="cd-e" x1="0" y1="645" x2="448.8" y2="645" /><text class="cd-f" x="10" y="660">id : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="10" y="675">name : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="10" y="690">kind : <tspan>&quot;person&quot; | &quot;agent&quot; | &quot;script&quot; | &quot;committee&quot;</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="10" y="705">role : <tspan>&quot;raiser&quot; | &quot;triager&quot; | &quot;recommender&quot; | &quot;decider&quot; …</tspan><tspan class="cd-c"> [1..1]</tspan></text></g><g class="cd-n" data-id="cat-harness/schemas/skills/decision-log/decision-record.schema.json#ref"><title>ref</title><rect class="cd-box" x="124.15" y="862" width="448.8" height="117" rx="4" /><text class="cd-st" x="566.95" y="874" text-anchor="end">«json-schema»</text><text class="cd-t" x="348.55" y="889" text-anchor="middle">ref</text><line class="cd-e" x1="124.15" y1="896" x2="572.95" y2="896" /><text class="cd-f" x="134.15" y="911">kind : <tspan>&quot;message&quot; | &quot;card&quot; | &quot;pull-request&quot; | &quot;issue&quot; | &quot;…</tspan><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="134.15" y="926">ref : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="134.15" y="941">url : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="134.15" y="956">quote : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="134.15" y="971">what : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text></g><g class="cd-n" data-id="cat-harness/schemas/skills/decision-log/decision-record.schema.json#option"><title>option</title><rect class="cd-box" x="482.8" y="611" width="214.3" height="177" rx="4" /><text class="cd-st" x="691.1" y="623" text-anchor="end">«json-schema»</text><text class="cd-t" x="589.95" y="638" text-anchor="middle">option</text><line class="cd-e" x1="482.8" y1="645" x2="697.1" y2="645" /><text class="cd-f" x="492.8" y="660">label : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [1..1]</tspan></text><text class="cd-f" x="492.8" y="675">does : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="492.8" y="690">pro : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="492.8" y="705">con : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="492.8" y="720">downstream : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="492.8" y="735">reversibility : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="492.8" y="750">recommended : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/boolean"><tspan class="cd-ty">boolean</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="492.8" y="765">chosen : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/boolean"><tspan class="cd-ty">boolean</tspan></a><tspan class="cd-c"> [0..1]</tspan></text><text class="cd-f" x="492.8" y="780">proposedBy : <a class="cd-a" href="https://json-schema.org/understanding-json-schema/reference/string"><tspan class="cd-ty">string</tspan></a><tspan class="cd-c"> [0..1]</tspan></text></g></svg></div>
+
+<ul>
+  <li><strong>decision-record</strong>: <code class="language-plaintext highlighter-rouge">cat-harness/schemas/skills/decision-log/decision-record.schema.json</code></li>
+</ul>
+
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">folio-assistant-sci — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

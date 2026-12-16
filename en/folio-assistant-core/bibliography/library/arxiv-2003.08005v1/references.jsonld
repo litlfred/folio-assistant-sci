@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/references/arxiv-2003.08005v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "ScanSSD: Scanning Single Shot Detector for Mathematical Formulas in PDF Document Images",
+      "dcterms:creator": [
+        "Parag Mali, Puneeth Kukkadapu, Mahshad Mahdavi, and, Richard Zanibbi"
+      ],
+      "dcterms:issued": "D:20200319",
+      "dcterms:identifier": "https://arxiv.org/abs/2003.08005",
+      "dcterms:abstract": "We introduce the Scanning Single Shot Detector (ScanSSD) for locating math formulas offset from text and embedded in textlines. ScanSSD uses only visual features for detection: no formatting or typesetting information such as layout, font, or character labels are employed. Given a 600 dpi document page image, a Single Shot Detector (SSD) locates formulas at multiple scales using sliding windows, after which candidate detections are pooled to obtain page-level results. For our experiments we use the TFD-ICDAR2019v2 dataset, a modiﬁcation of the GTDB scanned math article collection. ScanSSD detects characters in formulas with high accuracy, obtaining a 0.926 f-score, and detects formulas with high recall overall. Detection errors are largely minor, such as splitting formulas at large whitespace gaps (e.g., for variable constraints) and merging formulas on adjacent textlines. Formula detection f-scores of 0.796 (IOU ≥0.5) and 0.733 (IOU ≥0.75) are obtained. Our data, evaluation tools, and code are publicly available. I. INTRODUCTION The PDF format is used ubiquitously for sharing and printing documents. Unfortunately, while the latest PDF speciﬁcation supports embedding structural information for graphical elements (e.g., ﬁgures, tables, and footnotes1), most born-digital PDF documents contain only rendering-level information such as characters, lines, and images. These low-level objects can be recovered by parsing the document [1], but graphic regions must be located using detection algorithms. For example, PDFFigures [2] extracts ﬁgures and tables from born-digital Computer Science research papers for Semantic Scholar.2 Unfortunately, older PDF documents may contain only scanned images of document pages, providing no information about characters or other graphical objects in the page images. We present a new image-based detector for mathematical formulas in in both born-digital and scanned PDF documents. Math expressions may be displayed and offset from the main text",
+      "dcterms:source": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2003.08005v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/folio-assistant-sci/v0/library/arxiv-2003.08005v1"
+    }
+  ]
+}

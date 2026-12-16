@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Processes · auto-docs | folio-assistant-sci</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Processes · auto-docs" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<meta name="twitter:description" property="og:description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<link rel="canonical" href="https://litlfred.github.io/folio-assistant-sci/cat-harness/auto-docs/index/processes/" />
+<meta property="og:url" content="https://litlfred.github.io/folio-assistant-sci/cat-harness/auto-docs/index/processes/" />
+<meta property="og:site_name" content="folio-assistant-sci" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Processes · auto-docs" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material.","headline":"Processes · auto-docs","url":"https://litlfred.github.io/folio-assistant-sci/cat-harness/auto-docs/index/processes/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "cat-harness-auto-docs-index-processes-index.html",
+    "src": "../../../../assets/qa/cat-harness-auto-docs-index-processes-index.html/page.translation.json",
+    "index": "../../../../assets/qa/cat-harness-auto-docs-index-processes-index.html/qa-index.json",
+    "list": "../../../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "folio-assistant-sci publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../../../assets/translation-status/index.json",
+  "reviewSrc":"../../../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/","jsonld":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld","source":"https://github.com/litlfred/folio-assistant-sci"}</script><meta name="fa-site-index-src" content="../../../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../../../todos.jsonld"><meta name="fa-zoom-src" content="../../../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../../../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
+
+<meta name="fa-beans-src" content="../../../../assets/beans/index.json"><meta name="fa-processes-src" content="../../../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../../../build.json"><link rel="stylesheet" href="../../../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../../../assets/css/docs-ui.css?v=507a17028836"><link rel="stylesheet" href="../../../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../../../assets/css/avatars.css?v=feee8143bc4f"><script type="application/json" id="fa-declared-kinds">["attestations","block-kinds","cat-harness","code","content-adapters","docs","editor-checkers","glossary","lean","library","methodology","pipeline-plugins","processes","qa","qa-checkers","references","scenarios","schemas","skills","software-library","tools","translation-sources","typologies","validators"]</script><script src="../../../../assets/js/harness-data.js" defer></script><script src="../../../../assets/js/kg-render.js" defer></script><script src="../../../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../../../assets/js/docs-ui.js?v=d8480cf38aa7" defer></script><script src="../../../../assets/js/edit-links.js?v=92e5a27eafb6" defer></script><script src="../../../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../.."></head>
+
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-igvh2sp8v0","here":"/cat-harness/auto-docs/index/processes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">folio-assistant-sci</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">folio-assistant-sci</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant-sci" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search folio-assistant-sci</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <!--
+  GENERATED by cat-harness-tools/scripts/gen-auto-docs.ts: the next run of
+  bun run auto:docs overwrites it, and its --check fails on the
+  difference. A hand-edit here is a change nothing else in the tree knows about.
+-->
+
+<style>
+  .da-page h1 { margin: 0 0 .3rem; }
+  .da-page .lede { opacity: .9; margin: 0 0 1.4rem; }
+  .da-page .note { border-left: 4px solid rgba(127,127,127,.4); padding: .7rem 1rem; margin: 1.4rem 0; font-size: .93rem; }
+  .da-page table { display: table; width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .da-page th, .da-page td { text-align: left; padding: .6rem .6rem; border: 0; border-bottom: 1px solid rgba(127,127,127,.4); vertical-align: top; background: transparent; }
+  .da-page th { background: rgba(127,127,127,.12); }
+  .da-page td:first-child { width: 20rem; }
+  /* A repo-relative path is long and has no spaces, so it breaks mid-word
+     unless the breakpoints are named. Slashes are where a reader expects it. */
+  .da-page .p { opacity: .9; font-size: .8rem; font-family: var(--fa-font-mono,Menlo,Consolas,monospace); word-break: normal; overflow-wrap: anywhere; line-break: anywhere; }
+  .da-page .none { opacity: .9; font-style: italic; }
+  .da-page .f { margin-top: .35rem; font-size: .85rem; opacity: .9; }
+  .da-page .f .k { display: inline-block; min-width: 5.2rem; font-weight: 600; }
+  .da-page ul.subs { list-style: none; padding: 0; margin: 0 0 1.6rem; }
+  /* The theme puts a bullet before every list item in .main-content; this
+     list is rows, not bullets. */
+  .da-page ul.subs > li::before { content: none; }
+  /* display:flow-root CONTAINS the floated count, and it is not cosmetic.
+     .n is float:right and is emitted AFTER the name and the path, so it is
+     floated onto whichever line box it is reached on. At 390 px the longer
+     ids wrap, the float lands on the second line, and a plain block li does
+     not contain a float — so it overflowed into the NEXT row.
+
+     Measured 2026-10-04 on /cat-harness/auto-docs/index/docs/who-iris-docs/
+     at 390 px: the smart-trust-docs li occupied y 721-756 while its own count
+     2153 rendered at y 750-775, i.e. 19 px inside the who-iris-docs row
+     beneath it, beside THAT row's count. Two readings wrong from one overflow
+     — a DAK IG showed no count, and the IRIS replica appeared to show "6 2153".
+     overflowX was 0 and no gate was red; only a browser at phone width showed
+     it, which is the gjli lesson again.
+
+     The phone-width block below already fixed the same class of defect for the
+     #da-index TABLE (bean n5be, finding 4). This list was not covered by it
+     and kept the float. */
+  .da-page ul.subs li { display: flow-root; margin: 0; padding: .3rem 0; border-bottom: 1px solid rgba(127,127,127,.4); }
+  .da-page .fa-table-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: .75rem 0 .5rem; }
+  .da-page .fa-table-filter label { font-weight: 600; }
+  .da-page .fa-table-filter input { flex: 1 1 14rem; min-width: 0; max-width: 28rem; min-height: 44px; padding: 0 .75rem;
+    font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 4px; }
+  .da-page .fa-table-filter-count { font-size: .875em; opacity: .9; }
+  .da-page table[data-fa-filtered] tr[hidden] { display: none !important; }
+  .da-page .n { float: right; opacity: .9; font-variant-numeric: tabular-nums; }
+  /* ON A PHONE THE TERM SITS ABOVE ITS DEFINITION (bean n5be, finding 4).
+     Two side-by-side columns at 390 px left the term 89 px and broke its path
+     over four lines, and narrow-viewport.css then made the table a sideways
+     scroll box. Each row becomes a block: the name, then the definition at
+     the full width of the screen. By id, so it outranks that file's
+     type selector; the header row is dropped because each cell is now
+     self-evidently what it is. */
+  @media (max-width: 799.98px) {
+    .da-page #da-index, .da-page #da-index tbody, .da-page #da-index tr, .da-page #da-index td { display: block; width: auto; min-width: 0; }
+    .da-page #da-index { mask-image: none; animation: none; overflow: visible; }
+    .da-page #da-index thead { display: none; }
+    .da-page #da-index td { border-bottom: 0; padding: .25rem 0; overflow-wrap: anywhere; }
+    .da-page #da-index tr { border-bottom: 1px solid rgba(127,127,127,.4); padding: .5rem 0; }
+  }
+</style>
+<div class="da-page">
+<h1 id="da-title">
+  
+  
+    <a href="#da-title" class="anchor-heading" aria-labelledby="da-title"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Processes
+  
+  
+</h1>
+    
+<p class="lede">Derived: every BPMN process, with its own documentation, its lanes, and the skills its activities name.</p>
+
+<div class="note">
+  <strong>This is an index, not the documentation.</strong> It says what exists and what each
+  artefact declares about itself. What a process is <em>for</em>, when you would be in it, and
+  what it is not, is authored beside it and reuses these entries rather than restating them —
+  see the <code>auto-docs</code> skill.
+</div>
+
+<ul class="subs">
+<li><a href="collab-processes/">collab-processes</a> <span class="p">collab/processes</span> <span class="n" data-da-count="index/processes/collab-processes" data-da-count-state="pending">…</span></li>
+<li><a href="core-processes/">core-processes</a> <span class="p">folio-assistant-core/processes</span> <span class="n" data-da-count="index/processes/core-processes" data-da-count-state="pending">…</span></li>
+<li><a href="library-processes/">library-processes</a> <span class="p">cat-harness/library/processes</span> <span class="n" data-da-count="index/processes/library-processes" data-da-count-state="pending">…</span></li>
+<li><a href="processes/">processes</a> <span class="p">cat-harness/processes</span> <span class="n" data-da-count="index/processes/processes" data-da-count-state="pending">…</span></li>
+<li><a href="sci-processes/">sci-processes</a> <span class="p">processes</span> <span class="n" data-da-count="index/processes/sci-processes" data-da-count-state="pending">…</span></li>
+</ul>
+
+<div class="fa-table-filter">
+<label for="fa-table-filter-0">Filter this table</label>
+<input type="search" id="fa-table-filter-0" autocomplete="off" spellcheck="false" aria-describedby="fa-table-filter-0-count">
+<span class="fa-table-filter-count" id="fa-table-filter-0-count" aria-live="polite"></span>
+</div>
+<div class="table-wrapper"><table id="da-index" data-fa-filtered="true">
+<thead><tr><th>Artefact</th><th>What it declares about itself</th></tr></thead>
+<tbody>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/content-acquisition.bpmn"><code>Content acquisition</code></a><br><span class="p">cat-harness/library/processes/content-acquisition.bpmn</span></td>
+  <td>How a resource gets into the graph in the first place.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Contributor · Agent</div><div class="f"><span class="k">skills</span> content-acquisition, library-ingestion, uploads-watch</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/copy-out-materialized.bpmn"><code>Copy out materialized content — to work on somebody else's bytes</code></a><br><span class="p">cat-harness/library/processes/copy-out-materialized.bpmn</span></td>
+  <td>Somebody wants to change content this repository holds a read-only materialized copy of: copy it into their own <code>folio/</code>, recording which original it came out of.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Reader (any actor) · Source graph — read-only · Copier's own folio/ · Verification</div><div class="f"><span class="k">skills</span> copy-out-materialized</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/document-ingestion.bpmn"><code>Basic ingestion — an upload to an asset catalogued in library/</code></a><br><span class="p">cat-harness/library/processes/document-ingestion.bpmn</span></td>
+  <td>Accepts an upload, records its extracted metadata in the knowledge graph, and catalogues the asset in <code>library/</code> — held if materialized, referenced if not.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Contributor (human or agent) · Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> asset-extraction, library-ingestion, upload-routes</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/human-translation-workflow.bpmn"><code>Human Translation Workflow</code></a><br><span class="p">cat-harness/library/processes/human-translation-workflow.bpmn</span></td>
+  <td>The human half of translation: a coordinator assigns a locale to a qualified translator, the translator works in their own tool, a subject-matter expert judges accuracy, and only then is the result official.<div class="f"><span class="k">activities</span> 16</div><div class="f"><span class="k">lanes</span> Human Translator · Translation Coordinator · Automated Pipeline · Subject-Matter Expert / Reviewer</div><div class="f"><span class="k">skills</span> translation-manager</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/materialize-remote.bpmn"><code>Materialize remote content: the shared subprocess</code></a><br><span class="p">cat-harness/library/processes/materialize-remote.bpmn</span></td>
+  <td>One process, called wherever remote content is landed locally: a large remote collection with no restrictions known in context may be materialized locally, size permitting, and bootstrapping a harness is the same shape.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> Contributor (human or agent) · Ingestion engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> materialize-remote</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/methodology-from-source.bpmn"><code>Adopt a methodology from a source document</code></a><br><span class="p">cat-harness/library/processes/methodology-from-source.bpmn</span></td>
+  <td>The general process an agent follows when someone shares a paper, book or standard and asks for its method to be used: establish origin and licence, ingest it, render what the method says with what is adopted and refuse…<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Owner · Agent</div><div class="f"><span class="k">skills</span> adopt-methodology-from-source, methodology-adoption</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/multi-locale-translation.bpmn"><code>Multi-locale translation</code></a><br><span class="p">cat-harness/library/processes/multi-locale-translation.bpmn</span></td>
+  <td>Translate one or more layers into several locales at once, as a team: one source-language lead, one translator per locale, an untainted round trip, and the owner's merge window.<div class="f"><span class="k">activities</span> 13</div><div class="f"><span class="k">lanes</span> Owner · Source-language lead · Locale translator (one per locale)</div><div class="f"><span class="k">skills</span> translation-manager, translation-refresh</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/refresh-materialized.bpmn"><code>Refresh materialized remote content</code></a><br><span class="p">cat-harness/library/processes/refresh-materialized.bpmn</span></td>
+  <td>Keep a materialized copy of remote content current: what changed upstream, what changed locally, and what to do when both did — an archival copy is never re-fetched and gets a fixity check instead.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Contributor (human or agent) · Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> adjudication, materialize-remote</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/sample-import.bpmn"><code>Sample import into a structured data store</code></a><br><span class="p">cat-harness/library/processes/sample-import.bpmn</span></td>
+  <td>The SDLC for testing an import of a SAMPLE of a remote source into a knowledge graph or other structured store.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> Contributor (human or agent) · Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> materialize-remote, sample-import</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/subscribe-kg.bpmn"><code>Subscribe to an external knowledge graph</code></a><br><span class="p">cat-harness/library/processes/subscribe-kg.bpmn</span></td>
+  <td>Subscribe a folio or harness to an external knowledge graph pinned to a full commit SHA, then take each chosen part from referenced to materialized through <code>materialize-remote</code> and instantiate each chosen harness once i…<div class="f"><span class="k">activities</span> 11</div><div class="f"><span class="k">lanes</span> Subscriber (the folio's owner) · Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> index-config, kg-subscription, materialize-remote</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/translation-refresh.bpmn"><code>Translation refresh (watcher)</code></a><br><span class="p">cat-harness/library/processes/translation-refresh.bpmn</span></td>
+  <td>Keep every locale current after the source moves: detect, refresh the templates, merge them into each locale, translate only what is new or fuzzy, check it, and land one PR per layer on main.<div class="f"><span class="k">activities</span> 11</div><div class="f"><span class="k">lanes</span> Locale translator · Source-language lead (watcher)</div><div class="f"><span class="k">skills</span> translation-manager, translation-refresh</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/translation-review-adjudication.bpmn"><code>Translation review and adjudication</code></a><br><span class="p">cat-harness/library/processes/translation-review-adjudication.bpmn</span></td>
+  <td>A person's word on a translation, carried from the page they read it on to the record.<div class="f"><span class="k">activities</span> 14</div><div class="f"><span class="k">lanes</span> Automated pipeline · Reviewer (adjudicator) · Maintainer</div><div class="f"><span class="k">skills</span> translation-adjudication, translation-candidate-source</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/translation-round-trip.bpmn"><code>Translation round trip (untainted)</code></a><br><span class="p">cat-harness/library/processes/translation-round-trip.bpmn</span></td>
+  <td>Did the meaning survive the translation? The untainted round trip on a sample of one locale's strings, with the two parties kept apart: a back-translator who sees only the target text, and an adjudicator who sees only t…<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Locale translator · Back-translator · Round-trip adjudicator</div><div class="f"><span class="k">skills</span> translation-manager, untainted-verification</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/library/processes/translation-workflow.bpmn"><code>Translation Workflow</code></a><br><span class="p">cat-harness/library/processes/translation-workflow.bpmn</span></td>
+  <td>The machine half of translation, end to end: extract the translatable strings, inject a catalogue back, check the result by back-translating it, and track whether the source has moved since.<div class="f"><span class="k">activities</span> 12</div><div class="f"><span class="k">lanes</span> Author (source content) · Agent / platform (automated) · Human reviewer / adjudicator</div><div class="f"><span class="k">skills</span> adjudication, translation-manager</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/content/evidence-gathering-and-provenance.bpmn"><code>Evidence gathering and provenance</code></a><br><span class="p">cat-harness/processes/content/evidence-gathering-and-provenance.bpmn</span></td>
+  <td>Five-step research and authoring-provenance workflow executed whenever a research or authoring agent investigates a topic: decompose topic areas and shortlist needed papers and datasets, query accessible scholarly and d…<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Research and authoring agent · Ingestion engine</div><div class="f"><span class="k">skills</span> evidence-gathering-and-provenance, library-ingestion, literature-search, online-sequence-and-knot-databases</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/content/review-narrative.bpmn"><code>Narrative review</code></a><br><span class="p">cat-harness/processes/content/review-narrative.bpmn</span></td>
+  <td>Judging changed PROSE: read what the mechanical checkers flagged, decide which findings are real, then look at the two things no checker can judge — whether the editorial dependencies still hold and whether a translatio…<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Narrative reviewer</div><div class="f"><span class="k">skills</span> adjudication, content-feedback, content-review, negative-voice-and-audience-review, translation-manager, voice-editorial-review, voice-overlay-review</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/content/review-task.bpmn"><code>Review task</code></a><br><span class="p">cat-harness/processes/content/review-task.bpmn</span></td>
+  <td>The generic review position: classify what changed, descend into the review that fits it, consolidate what comes back, and accept or send back.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Reviewer / SME · Editors + authoring agents</div><div class="f"><span class="k">skills</span> content-review, content-validate, staging-review</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/content/voice-review.bpmn"><code>Voice overlay review</code></a><br><span class="p">cat-harness/processes/content/voice-review.bpmn</span></td>
+  <td>The voice axis: load whichever editorial voices are active, run each rule's mechanical half, and decide — for each finding — whether the prose is wrong, the rule does not apply to this content, or this block is a stated…<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Narrative reviewer</div><div class="f"><span class="k">skills</span> adjudication, voice-overlay-review</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/global-tasks.bpmn"><code>Shared steps (cat-harness)</code></a><br><span class="p">cat-harness/processes/global-tasks.bpmn</span></td>
+  <td>12 global task(s) that this layer's processes call by id.<div class="f"><span class="k">activities</span> 0</div><div class="f"><span class="k">global tasks</span> 12</div><div class="f"><span class="k">skills</span> adjudication, ci-health, deletion-requires-confirmation, kg-separation, opening-brief, render-logging, translation-manager</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/content-overlay.bpmn"><code>Overlay existing content</code></a><br><span class="p">cat-harness/processes/kg/content-overlay.bpmn</span></td>
+  <td>Adds knowledge-graph information to content the harness did not author (a repository, a formal library, a dataset) without editing it: the source stays as its owners wrote it, the overlay lives beside it and points in,…<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Authoring agent</div><div class="f"><span class="k">skills</span> content-overlay, data-modelling, schema-management</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/copy-into-folio.bpmn"><code>Copy a knowledge-graph asset into a folio</code></a><br><span class="p">cat-harness/processes/kg/copy-into-folio.bpmn</span></td>
+  <td>Taking an asset from an upstream knowledge graph into your own folio so you can edit it, comment on it or raise todos against it — without touching the upstream source and without losing where it came from.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Folio author · Authoring agent · Source knowledge graph — read-only · Validation pipeline</div><div class="f"><span class="k">skills</span> directory-conventions, kg-affordances</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/graph-detanglement.bpmn"><code>A sub-graph wants to leave</code></a><br><span class="p">cat-harness/processes/kg/graph-detanglement.bpmn</span></td>
+  <td>Part of a repository wants to leave, for size or a semantic reason: four gated stages measure it out of the graph before anything moves, and an administrator authorises the extraction.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Authoring agent · Administrator</div><div class="f"><span class="k">skills</span> deletion-requires-confirmation, graph-detanglement, opening-brief</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/kg-separation-authorise.bpmn"><code>Authorise the extraction</code></a><br><span class="p">cat-harness/processes/kg/kg-separation-authorise.bpmn</span></td>
+  <td>Reports what would move, with sizes and what breaks, and asks the administrator to authorise the extraction; the gateway after the ask reads the answer.<div class="f"><span class="k">activities</span> 2</div><div class="f"><span class="k">lanes</span> Authoring agent · Administrator</div><div class="f"><span class="k">skills</span> deletion-requires-confirmation</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/kg-separation-cutover.bpmn"><code>Cut over to the separated graph</code></a><br><span class="p">cat-harness/processes/kg/kg-separation-cutover.bpmn</span></td>
+  <td>Retires the parent's copy and measures the cutover with separation:cutover:check until every condition holds.<div class="f"><span class="k">activities</span> 2</div><div class="f"><span class="k">lanes</span> Administrator · Build pipeline</div><div class="f"><span class="k">skills</span> deletion-requires-confirmation, kg-separation</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/kg-separation-move.bpmn"><code>Move the graph into its repositories</code></a><br><span class="p">cat-harness/processes/kg/kg-separation-move.bpmn</span></td>
+  <td>Creates the repositories, drains the open PRs until the source settles, seeds them, re-points the declaration and verifies a fresh clone, then has the parent consume the result additively, makes the first release and ch…<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Administrator · Authoring agent · Build pipeline · Platform authoring agent · Publication manager</div><div class="f"><span class="k">skills</span> kg-separation, sub-kg-lifecycle, upstream-version-adoption</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/kg-separation-prepare.bpmn"><code>Prepare a graph to stand alone</code></a><br><span class="p">cat-harness/processes/kg/kg-separation-prepare.bpmn</span></td>
+  <td>Gets a detangled graph ready to stand alone: its identity, the harness output about it moved to the host, its content split from its tools, its publication planned, and a standalone rehearsal.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Platform authoring agent · Publication manager · Build pipeline</div><div class="f"><span class="k">skills</span> instance-publication, kg-separation</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/kg-separation.bpmn"><code>A knowledge graph leaves for its own repositories</code></a><br><span class="p">cat-harness/processes/kg/kg-separation.bpmn</span></td>
+  <td>Move part of a knowledge graph into repositories of its own: the content (files to read, no code) and its tools (the code that writes and checks it) separate as a pair, into two repositories, not one.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Authoring agent · Platform authoring agent · Administrator</div><div class="f"><span class="k">skills</span> deletion-requires-confirmation, graph-detanglement, kg-separation, opening-brief</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/kg-to-portal.bpmn"><code>KG to public portal</code></a><br><span class="p">cat-harness/processes/kg/kg-to-portal.bpmn</span></td>
+  <td>How a knowledge graph reaches a public portal this repository does not run: select, serialize, package, sign, distribute, and verify on the portal's side.<div class="f"><span class="k">activities</span> 10</div><div class="f"><span class="k">lanes</span> Editorial · Deployment owner · Build pipeline · Attestation (GDHCN / WHO SMART Trust) · Publish target · Portal (external consumer)</div><div class="f"><span class="k">skills</span> continual-progress, decision-audit, kg-export, kg-to-portal</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/mount-dependency.bpmn"><code>Remote-mount a dependency</code></a><br><span class="p">cat-harness/processes/kg/mount-dependency.bpmn</span></td>
+  <td>Laying a harness — and every layer it needs — down from another repository at a pinned commit, as declared directories, with a lock that says exactly what arrived.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Downstream author · Build pipeline</div><div class="f"><span class="k">skills</span> agent-memory, ci-health, index-config, remote-mount</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/mount-subgraph.bpmn"><code>Mount a declared subgraph</code></a><br><span class="p">cat-harness/processes/kg/mount-subgraph.bpmn</span></td>
+  <td>Making a declared subgraph's content available at its declared path, whatever its content source.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> Build pipeline</div><div class="f"><span class="k">skills</span> npm-kg-distribution, remote-mount, sub-kg-lifecycle</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/review-code.bpmn"><code>Code node review</code></a><br><span class="p">cat-harness/processes/kg/review-code.bpmn</span></td>
+  <td>Judging changed CODE NODES — Tool definitions and schema definition nodes — on whether they are correct NODES, not merely correct code.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Code reviewer</div><div class="f"><span class="k">skills</span> code-node-review, covered-is-not-reachable, site-presentation-assets, skills-and-tools</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/slice-sqlite-publish.bpmn"><code>Build and publish a per-slice SQLite file</code></a><br><span class="p">cat-harness/processes/kg/slice-sqlite-publish.bpmn</span></td>
+  <td>Build one named slice of a knowledge graph as a SQLite file a browser mounts without parsing, and publish it beside its manifest and its payloads.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> Platform authoring agent · CI/CD Pipeline</div><div class="f"><span class="k">skills</span> kg-export, rendered-verification</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/kg/sub-kg-lifecycle.bpmn"><code>A sub-KG is staged in place, then leaves for its own repository</code></a><br><span class="p">cat-harness/processes/kg/sub-kg-lifecycle.bpmn</span></td>
+  <td>Create a knowledge graph inside a harnessed repository as a layer of its own, grow it there, and when it should leave, stage it for separation and move it whole into a new repository.<div class="f"><span class="k">activities</span> 11</div><div class="f"><span class="k">lanes</span> Authoring agent · Platform authoring agent · Build pipeline · Administrator (owner)</div><div class="f"><span class="k">skills</span> deletion-requires-confirmation, graph-detanglement, kg-separation, opening-brief, sub-kg-lifecycle</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/actor-role-administration.bpmn"><code>Actor and role administration</code></a><br><span class="p">cat-harness/processes/process/actor-role-administration.bpmn</span></td>
+  <td>Changing who can do what: adding an actor, opening or closing a role to one, granting or revoking a permission — and auditing the graph afterwards, because the declaration and the graph are two things that can disagree.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Administrator · Graph audit (system)</div><div class="f"><span class="k">skills</span> continual-progress, deletion-requires-confirmation, role-model</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/adjudication.bpmn"><code>Adjudication</code></a><br><span class="p">cat-harness/processes/process/adjudication.bpmn</span></td>
+  <td>A criterion's reviewer entries disagree and no mechanism can settle them: this is the judgement that does, and the record it must leave.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Feedback provider · Adjudicator</div><div class="f"><span class="k">skills</span> adjudication, content-feedback, platform-gates, untainted-verification</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/ask-the-person.bpmn"><code>Ask the person</code></a><br><span class="p">cat-harness/processes/process/ask-the-person.bpmn</span></td>
+  <td>The ONE way a question or decision is put to a person.<div class="f"><span class="k">activities</span> 3</div><div class="f"><span class="k">lanes</span> Agent</div><div class="f"><span class="k">skills</span> ask-the-person, decision-comparison, hand-back-to-discussion, interaction-modality, symbiotic-interaction</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/blind-round-trip.bpmn"><code>Blind round trip</code></a><br><span class="p">cat-harness/processes/process/blind-round-trip.bpmn</span></td>
+  <td>The cull every piece of agent-written content gets (req:propose-and-cull#blind-round-trip): a second party that did not write it reconstructs what it says from the content alone, and a third compares that reconstruction…<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Producer · Blind checker · Adjudicator</div><div class="f"><span class="k">skills</span> untainted-verification</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/clarification.bpmn"><code>Clarification</code></a><br><span class="p">cat-harness/processes/process/clarification.bpmn</span></td>
+  <td>An adjudicator who cannot judge without knowing what was meant asks the author or editor, rather than guessing; and when the answer is a rule that will hold beyond this case, the person is asked whether to keep it, and…<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Adjudicator · Author or editor · Person</div><div class="f"><span class="k">skills</span> interaction-modality, placement, untainted-verification</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/crdm-close.bpmn"><code>CRDM close-out</code></a><br><span class="p">cat-harness/processes/process/crdm-close.bpmn</span></td>
+  <td>The stakeholders sign off, the BA confirms every criterion is met, the feature lands on <code>main</code> through the <code>merge-to-main</code> sub-process, and only then does the agent close the issue.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> BA / Feature Requestor · Agent · Stakeholders</div><div class="f"><span class="k">skills</span> adjudication, crdm-requirements-workflow</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/crdm-data-model.bpmn"><code>CRDM data model</code></a><br><span class="p">cat-harness/processes/process/crdm-data-model.bpmn</span></td>
+  <td>Draft the data model from the BPA and the requirements, have the BA confirm the entities and the stakeholders confirm the cardinalities, and loop until both.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> BA / Feature Requestor · Agent · Stakeholders</div><div class="f"><span class="k">skills</span> crdm-data-model</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/crdm-deliver.bpmn"><code>CRDM Phase 6 — implement, MVP, acceptance</code></a><br><span class="p">cat-harness/processes/process/crdm-deliver.bpmn</span></td>
+  <td>One phase and not three, because the loops say so: an increment the BA rejects, an MVP that is not ready, and stakeholder findings all route back into implementation.<div class="f"><span class="k">activities</span> 9</div><div class="f"><span class="k">lanes</span> BA / Feature Requestor · Agent · Stakeholders</div><div class="f"><span class="k">skills</span> continual-progress, crdm-requirements-workflow, feature-staging, staging-review</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/crdm-issue-linking.bpmn"><code>CRDM — link the work to an issue</code></a><br><span class="p">cat-harness/processes/process/crdm-issue-linking.bpmn</span></td>
+  <td>Scan for a GitHub issue matching the feature work, then link it or ask — an issue is never created without the BA's permission.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Agent</div><div class="f"><span class="k">skills</span> crdm-requirements-workflow</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/crdm-needs.bpmn"><code>CRDM Phase 1 — needs</code></a><br><span class="p">cat-harness/processes/process/crdm-needs.bpmn</span></td>
+  <td>Identify the stakeholders, synthesise a needs statement from the sources, and loop until the BA and the stakeholders both recognise it.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> BA / Feature Requestor · Agent · Stakeholders</div><div class="f"><span class="k">skills</span> crdm-requirements-workflow</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/crdm-requirements-definition.bpmn"><code>CRDM Phases 2–4 — BPA and requirements</code></a><br><span class="p">cat-harness/processes/process/crdm-requirements-definition.bpmn</span></td>
+  <td>Map the current workflow, then define the requirements and the impact they carry, and loop until approved.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> BA / Feature Requestor · Agent · Stakeholders</div><div class="f"><span class="k">skills</span> bpmn-authoring, crdm-requirements-workflow, data-modelling, decision-comparison, wireframe-design-review</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/crdm-requirements.bpmn"><code>CRDM requirements</code></a><br><span class="p">cat-harness/processes/process/crdm-requirements.bpmn</span></td>
+  <td>A feature request turned into agreed, signed-off requirements and delivered, with one call activity per CRDM phase from issue linking to close-out.<div class="f"><span class="k">activities</span> 9</div><div class="f"><span class="k">lanes</span> BA / Feature Requestor · Agent</div><div class="f"><span class="k">skills</span> crdm-detect, crdm-requirements-workflow</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/crdm-signoff.bpmn"><code>CRDM Phase 5 — beans and sign-off</code></a><br><span class="p">cat-harness/processes/process/crdm-signoff.bpmn</span></td>
+  <td>The approved requirements become work-plan items, the BA signs off, and the branch is announced on the issue.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> BA / Feature Requestor · Agent</div><div class="f"><span class="k">skills</span> adjudication, crdm-requirements-workflow, kg-contribution-offer, placement</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/criterion-adjudication.bpmn"><code>Criterion adjudication</code></a><br><span class="p">cat-harness/processes/process/criterion-adjudication.bpmn</span></td>
+  <td>Two reviewer entries for ONE QA criterion disagree: ask the adjudication, then do the one of three things that a criterion disagreement admits.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Adjudicator</div><div class="f"><span class="k">skills</span> adjudication</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/decision-log.bpmn"><code>Decision log</code></a><br><span class="p">cat-harness/processes/process/decision-log.bpmn</span></td>
+  <td>One lifecycle for every decision: an owner's ruling, an editor's call on a public comment, an adjudication, a gate's verdict, an agent's choice inside a grant.<div class="f"><span class="k">activities</span> 13</div><div class="f"><span class="k">lanes</span> Raiser · Triager · Recommender · Decider · Enactor</div><div class="f"><span class="k">skills</span> adjudication, ask-the-person, decision-comparison, decision-log</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/hand-back-to-discussion.bpmn"><code>Hand back to the discussion</code></a><br><span class="p">cat-harness/processes/process/hand-back-to-discussion.bpmn</span></td>
+  <td>How a sibling agent gets a card, question, result, blocker or context in front of the person: through the discussion agent that is talking with them, never only in its own thread.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Sibling · Discussion agent</div><div class="f"><span class="k">skills</span> ask-the-person, hand-back-to-discussion, symbiotic-interaction</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/options-analysis.bpmn"><code>Options analysis</code></a><br><span class="p">cat-harness/processes/process/options-analysis.bpmn</span></td>
+  <td>A decision reached by a NAMED methodology, with its rejected options recorded.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Business analyst</div><div class="f"><span class="k">skills</span> decision-audit, literature-search, methodology-adoption, opening-brief</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/propose-and-cull.bpmn"><code>Propose, then cull</code></a><br><span class="p">cat-harness/processes/process/propose-and-cull.bpmn</span></td>
+  <td>The loop every harness process instantiates.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Agent · Gates · Person</div><div class="f"><span class="k">skills</span> adjudication, interaction-modality, platform-gates, propose-and-cull</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/related-work.bpmn"><code>Related work: find, sort, summarize, ask to coordinate</code></a><br><span class="p">cat-harness/processes/process/related-work.bpmn</span></td>
+  <td>Before new work takes shape, find the work it touches.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Agent · User</div><div class="f"><span class="k">skills</span> interaction-modality</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/render-kg-to-cdn.bpmn"><code>Render a Knowledge Graph to a CDN</code></a><br><span class="p">cat-harness/processes/process/render-kg-to-cdn.bpmn</span></td>
+  <td>Render a Knowledge Graph — the whole of it, or a list of its Subgraphs — for publication to a CDN at a publication root URL, and report a STATUS and a MESSAGE.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Build pipeline</div><div class="f"><span class="k">skills</span> render-kg-to-cdn</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/secure-agent-permissions.bpmn"><code>Secure agent permissions</code></a><br><span class="p">cat-harness/processes/process/secure-agent-permissions.bpmn</span></td>
+  <td>Secure the permissions a coding agent needs to take part in this harness's processes, from the human who can grant them, and write each grant into the agent Tool's own configuration through that Tool's adapter.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Agent · Owner</div><div class="f"><span class="k">skills</span> agent-permissions</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/session-state-machine.bpmn"><code>Session state machine</code></a><br><span class="p">cat-harness/processes/process/session-state-machine.bpmn</span></td>
+  <td>The shape of a session from the outside: establish who is acting, open a record for them, take each turn in, and write down only what actually changed.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Agent (playing the machine) · Human actor</div><div class="f"><span class="k">skills</span> agent-permissions, interaction-modality, session-context</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/process/swot-analysis.bpmn"><code>SWOT situation analysis</code></a><br><span class="p">cat-harness/processes/process/swot-analysis.bpmn</span></td>
+  <td>Situation analysis over two axes — internal/external and helpful/harmful — producing the raw material a decision is made from, and NEVER the decision.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> Business analyst · Stakeholder</div><div class="f"><span class="k">skills</span> methodology-adoption, swot-analysis</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/ui/archimate-publish.bpmn"><code>Publish an ArchiMate model — every picture derived from it</code></a><br><span class="p">cat-harness/processes/ui/archimate-publish.bpmn</span></td>
+  <td>An ArchiMate model is authored in Archi and committed; everything a reader sees is derived from it by three mechanical Tools, in order, in the pipeline lane: <code>archimate-check</code> (it parses and resolves), `archimate-metamo…<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Model author · CI/CD Pipeline</div><div class="f"><span class="k">skills</span> archimate-models</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/ui/harness-default-rendering.bpmn"><code>A harness's default rendering</code></a><br><span class="p">cat-harness/processes/ui/harness-default-rendering.bpmn</span></td>
+  <td>Renders a harness layer as its default interface: its left-hand nav and docs on its own theme's art, and a board of its todos and beans from which a reader reads, reviews and, when a write tool is available, proposes ch…<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Build pipeline · Board renderer · Reviewer</div><div class="f"><span class="k">skills</span> board-windows, content-feedback, content-review, harness-tiles, kg-affordances, kg-viewer, liquid-templates</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/ui/ingest-theme.bpmn"><code>Ingestion subprocess — ingest a theme</code></a><br><span class="p">cat-harness/processes/ui/ingest-theme.bpmn</span></td>
+  <td>Decide whether an ingested artefact is a theme source and, when it is, extract its palette roles and layouts and send them to theme and UI review.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> theme-art-intake, theme-ui-review</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/ui/staging-render-log.bpmn"><code>Render log — the publish branch keeps its own history</code></a><br><span class="p">cat-harness/processes/ui/staging-render-log.bpmn</span></td>
+  <td>Every change to the publish branch appends an entry to <code>_render-log/&lt;day&gt;.jsonl</code>.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> CI/CD Pipeline</div><div class="f"><span class="k">skills</span> render-logging</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/ui/theme-ui-review.bpmn"><code>Theme and UI review — at ingestion</code></a><br><span class="p">cat-harness/processes/ui/theme-ui-review.bpmn</span></td>
+  <td>Reviewing GRAPHICAL ASSETS AS THEY ARE INGESTED — accessibility, branding, languages — in the context of the website or app design they are for, to determine what the graphical assets and the UI are going to be.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Reviewer · Agent</div><div class="f"><span class="k">skills</span> theme-ui-review</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/ui/web-app-publish.bpmn"><code>Publish a web app — declared, translated, built at its own route</code></a><br><span class="p">cat-harness/processes/ui/web-app-publish.bpmn</span></td>
+  <td>How any layer publishes an interactive app it holds as source, without becoming a harness.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> App author · CI/CD Pipeline · Translators</div><div class="f"><span class="k">skills</span> web-apps</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/cat-harness/processes/ui/wireframe-design-review.bpmn"><code>Wireframe design review</code></a><br><span class="p">cat-harness/processes/ui/wireframe-design-review.bpmn</span></td>
+  <td>WireGen (methodologies/wiregen) made executable: a written design intent, at least two mid-fidelity candidates each with a web AND a mobile layout, mechanical checks, a blind per-criterion review, adjudication where rev…<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Designer · Feedback providers · Adjudicator</div><div class="f"><span class="k">skills</span> wireframe-design-review</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/collab/processes/content/authoring-a-paper.bpmn"><code>Authoring a paper</code></a><br><span class="p">collab/processes/content/authoring-a-paper.bpmn</span></td>
+  <td>How a scientific paper or book folio is authored end to end, with Lean for its formal claims and LaTeX for its typesetting.<div class="f"><span class="k">activities</span> 12</div><div class="f"><span class="k">lanes</span> Author (person) · Work plan (beans) · Authoring agent (system) · Lean toolchain (lean-mcp) · Build pipeline</div><div class="f"><span class="k">skills</span> bean-coordination, content-author, content-plan, content-review, content-validate, latex-authoring, lean-formalization, proof-verification, publish-extracted-statements, todo-manager, visual-development</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/contributor-feedback.bpmn"><code>Contributor feedback on a working draft</code></a><br><span class="p">folio-assistant-core/processes/content/contributor-feedback.bpmn</span></td>
+  <td>A document is still being written, and the Authoring Committee gives feedback on it in a shared Contributor Feedback sheet.<div class="f"><span class="k">activities</span> 9</div><div class="f"><span class="k">lanes</span> Authoring Committee · Authoring agent · Editor · QA reviewer (independent)</div><div class="f"><span class="k">skills</span> review-sheet-agent-columns, review-sheet-script</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/folio-review-publish.bpmn"><code>Review and publish a folio</code></a><br><span class="p">folio-assistant-core/processes/content/folio-review-publish.bpmn</span></td>
+  <td>Review a rendered folio and publish it, or send it back with changes.<div class="f"><span class="k">activities</span> 3</div><div class="f"><span class="k">lanes</span> Build pipeline · Reviewer · Authoring Committee</div><div class="f"><span class="k">skills</span> content-publish, content-review, empirical-paper-results, negative-voice-and-audience-review, review-sheet-script, staging-review, trusted-data-observatory</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/record-agent-step.bpmn"><code>Record agent step</code></a><br><span class="p">folio-assistant-core/processes/content/record-agent-step.bpmn</span></td>
+  <td>The one way an agent reports a move on a change set.<div class="f"><span class="k">activities</span> 3</div><div class="f"><span class="k">lanes</span> Authoring agent</div><div class="f"><span class="k">skills</span> review-log-watch, review-sheet-agent-columns, review-sheet-script</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/review-log-watch.bpmn"><code>Review-log watch</code></a><br><span class="p">folio-assistant-core/processes/content/review-log-watch.bpmn</span></td>
+  <td>One poll of one review log (a drafting Contributor Feedback sheet, or a public-comment sheet's Review Change Sets) and its folio repository.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> Log watcher (authoring agent)</div><div class="f"><span class="k">skills</span> review-log-watch, review-sheet-agent-columns, review-sheet-script</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/structured-submission.bpmn"><code>Structured submission</code></a><br><span class="p">folio-assistant-core/processes/content/structured-submission.bpmn</span></td>
+  <td>Someone has a structured record for a folio&amp;#x27;s process: feedback on a block, a review of a reference, a translation review.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Submitter (person or agent) · Transport (Tool) · Recording workflow</div><div class="f"><span class="k">skills</span> structured-submission</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/visual-business-diagram.bpmn"><code>Draw a business diagram</code></a><br><span class="p">folio-assistant-core/processes/content/visual-business-diagram.bpmn</span></td>
+  <td>The business-diagram subprocess of Process_VisualDevelopment: a BPMN process, a DMN table, an ArchiMate view, a value chain or a data model.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Visual designer (agent) · Build pipeline</div><div class="f"><span class="k">skills</span> figure-rebuild, rendered-verification, visual-development</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/visual-computed.bpmn"><code>Draw a math or data visual</code></a><br><span class="p">folio-assistant-core/processes/content/visual-computed.bpmn</span></td>
+  <td>The computed subprocess of Process_VisualDevelopment: a figure whose every mark is computed from a definition or a dataset (an orbit, a polytope, a braid, a deformation family, a plot of a quantity, a chart of observato…<div class="f"><span class="k">activities</span> 3</div><div class="f"><span class="k">lanes</span> Visual designer (agent) · Build pipeline</div><div class="f"><span class="k">skills</span> rendered-verification, visual-development</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/visual-development.bpmn"><code>Visual development</code></a><br><span class="p">folio-assistant-core/processes/content/visual-development.bpmn</span></td>
+  <td>How every visual in a folio is made: a mathematical figure, a sketch, a business diagram or a BPMN process.<div class="f"><span class="k">activities</span> 13</div><div class="f"><span class="k">lanes</span> Author (person) · Visual designer (agent) · Review panel (agents)</div><div class="f"><span class="k">skills</span> adjudication, content-author, figure-rebuild, rendered-verification, visual-development</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/content/visual-sketch.bpmn"><code>Sketch a visual</code></a><br><span class="p">folio-assistant-core/processes/content/visual-sketch.bpmn</span></td>
+  <td>The sketch subprocess of Process_VisualDevelopment: a non-mathematical illustration (a concept picture, a pictogram diagram, a schematic overview, a journey sketch).<div class="f"><span class="k">activities</span> 3</div><div class="f"><span class="k">lanes</span> Visual designer (agent)</div><div class="f"><span class="k">skills</span> figure-rebuild, visual-development</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/deep-document-research.bpmn"><code>Deep document research</code></a><br><span class="p">folio-assistant-core/processes/library/deep-document-research.bpmn</span></td>
+  <td>Answer a question from a corpus this folio ALREADY HOLDS, iteratively, stopping on a stated condition.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Deep researcher</div><div class="f"><span class="k">skills</span> deep-document-research</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/ingest-build-l1-kg.bpmn"><code>Ingestion subprocess — build the L1 knowledge graph</code></a><br><span class="p">folio-assistant-core/processes/library/ingest-build-l1-kg.bpmn</span></td>
+  <td>Build the L1 knowledge graph from what ingestion derived: Dublin Core, the manifest, the assets, their binding and their links.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> document-intake, empirical-paper-results, glossary-terms, l1-document-ingestion, trusted-data-observatory</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/ingest-derive-content.bpmn"><code>Ingestion subprocess — derive content from the assets</code></a><br><span class="p">folio-assistant-core/processes/library/ingest-derive-content.bpmn</span></td>
+  <td>Derive content from an ingested source's assets: the archive, technical metadata, figures and tables, images, audio, tabular data, footnotes and provenance.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> document-intake, l1-document-ingestion</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/ingest-extract-structure.bpmn"><code>Ingestion subprocess — extract structure</code></a><br><span class="p">folio-assistant-core/processes/library/ingest-extract-structure.bpmn</span></td>
+  <td>Extract the structure of an uploaded source: its text layer, OCR where it has none or where a page's text layer fails the page check, sections, structure and claim candidates.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> document-intake, l1-document-ingestion</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/ingest-l1-completeness-gate.bpmn"><code>Ingestion subprocess — the L1 completeness gate</code></a><br><span class="p">folio-assistant-core/processes/library/ingest-l1-completeness-gate.bpmn</span></td>
+  <td>Decide whether the derived content is complete enough to promote to the L1 graph, and who says so.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Ingestion Engine (agent, runs unattended) · Reviewer (SME or editor)</div><div class="f"><span class="k">skills</span> adjudication, document-intake, translation-manager, untainted-verification</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/private-document-store.bpmn"><code>Private document store</code></a><br><span class="p">folio-assistant-core/processes/library/private-document-store.bpmn</span></td>
+  <td>A third-party work reaches a folio: dropped in the private store&amp;#x27;s inbox, cited in a review, or found while ingesting.<div class="f"><span class="k">activities</span> 9</div><div class="f"><span class="k">lanes</span> Curator (person or agent) · Store owner · check:private-store</div><div class="f"><span class="k">skills</span> bib-review, document-intake, l1-document-ingestion, private-document-store</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/publish-extracted-statements.bpmn"><code>Publish extracted statements with source links</code></a><br><span class="p">folio-assistant-core/processes/library/publish-extracted-statements.bpmn</span></td>
+  <td>Makes every statement extracted from a library source readable, with a link back to where it came from, in the folio's working artifact AND in the shared extraction viewer, and keeps the pages current.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> publish-extracted-statements</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/realise-statements.bpmn"><code>Realise a source's statements in layers</code></a><br><span class="p">folio-assistant-core/processes/library/realise-statements.bpmn</span></td>
+  <td>Takes a statement a folio cites from a library source (L1) to a precise reading in words (L2) and an executable form (L3), and shows the three side by side wherever the source is shown: the library entry's page and the…<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Folio author (person or agent) · Ingestion Engine (agent, runs unattended)</div><div class="f"><span class="k">skills</span> realisation-layers</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/library/reference-adjudication.bpmn"><code>Reference review and adjudication</code></a><br><span class="p">folio-assistant-core/processes/library/reference-adjudication.bpmn</span></td>
+  <td>A block cites a source, and someone (a person, an agent, or an agent and then a person) says whether the source says what the block cites it for, where it says it, or that the block is missing a source.<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Reviewer (person or agent) · Recording workflow · Adjudicator</div><div class="f"><span class="k">skills</span> adjudication, bib-human-review, bib-review, content-author, structured-submission</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/ui/board-open-close.bpmn"><code>Board: open and close content</code></a><br><span class="p">folio-assistant-core/processes/ui/board-open-close.bpmn</span></td>
+  <td>What a reader does to a board and what the renderer does back: every card rests as its avatar, a window opens onto the one the reader chose, and it closes back to where it came from.<div class="f"><span class="k">activities</span> 7</div><div class="f"><span class="k">lanes</span> Reader · Board renderer</div><div class="f"><span class="k">skills</span> board-windows</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/ui/board-place-note.bpmn"><code>Board: place a note</code></a><br><span class="p">folio-assistant-core/processes/ui/board-place-note.bpmn</span></td>
+  <td>Putting a note at a spot on a board: write the note into the folio, record where it was drawn on THIS board, and sweep any position whose note has gone.<div class="f"><span class="k">activities</span> 3</div><div class="f"><span class="k">lanes</span> Author · Layout layer</div><div class="f"><span class="k">skills</span> board-diagram-interchange</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/folio-assistant-core/processes/ui/board-relocate.bpmn"><code>Board: relocate content to the trashcan</code></a><br><span class="p">folio-assistant-core/processes/ui/board-relocate.bpmn</span></td>
+  <td>Moving open content to the trashcan from the board, with the reader's confirmation in front of the move and not behind it.<div class="f"><span class="k">activities</span> 5</div><div class="f"><span class="k">lanes</span> Reader · Board renderer</div><div class="f"><span class="k">skills</span> board-diagram-interchange, board-windows, deletion-requires-confirmation</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/atomic-mass-drift-check.bpmn"><code>Is AtomicMass.lean still in sync with its data table?</code></a><br><span class="p">processes/content/atomic-mass-drift-check.bpmn</span></td>
+  <td>Check that <code>AtomicMass.lean</code> is still in sync with the data table it is generated from: the job regenerates and diffs, and any difference fails.<div class="f"><span class="k">activities</span> 1</div><div class="f"><span class="k">lanes</span> Build pipeline</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/estimate-with-error.bpmn"><code>Model estimate with error</code></a><br><span class="p">processes/content/estimate-with-error.bpmn</span></td>
+  <td>Set a model value beside a measured value, with error: observation (value, standard uncertainty, provenance) in; estimate with propagated uncertainty, comparison and a two-axis status (derivation status x agreement, est…<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Authoring agent · Reviewer / SME · Author</div><div class="f"><span class="k">skills</span> adjudication, claim-status-discipline, empirical-paper-results, fitting-discipline, model-estimates-with-error, reference-dataset-ingestion, trusted-data-observatory, visual-development</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/formalise-literature-result.bpmn"><code>Formalise a literature result</code></a><br><span class="p">processes/content/formalise-literature-result.bpmn</span></td>
+  <td>One result of one published paper, from the paper to a Lean declaration whose statement a reviewer has judged equivalent to the paper's.<div class="f"><span class="k">activities</span> 20</div><div class="f"><span class="k">lanes</span> Author · Ingestion agent · Lean toolchain · Lean authoring agent · Proof review agent</div><div class="f"><span class="k">skills</span> cited-result-escalation, content-review, formalise-literature-result, formalizer, lean-formalization, paper-importer, proof-narrative-lean-equivalence, proof-triage, proof-verification</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/formalized-publication-authoring.bpmn"><code>Formalized Scientific Publication Authoring</code></a><br><span class="p">processes/content/formalized-publication-authoring.bpmn</span></td>
+  <td>One mathematical result, from the author's intent to a merged change set.<div class="f"><span class="k">activities</span> 11</div><div class="f"><span class="k">lanes</span> Author · Independent reviewers · Authoring agent · Build pipeline · Lean toolchain</div><div class="f"><span class="k">skills</span> content-plan, content-review, content-validate, deep-document-research, devils-advocate-paper, evidence-gathering-and-provenance, lean-formalization, lean-proof-vacuity-audit, library-ingestion, literature-search, proof-gap-audit, proof-narrative-lean-equivalence, proof-verification, reference-dataset-ingestion, witnessed-values</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/generalise-literature-result.bpmn"><code>Generalise a literature result</code></a><br><span class="p">processes/content/generalise-literature-result.bpmn</span></td>
+  <td>Called by <code>Process_FormaliseLiteratureResult</code> once the paper's own statement has an equivalent round-trip verdict, and callable on its own by a research agent that needs a general form of a held result.<div class="f"><span class="k">activities</span> 6</div><div class="f"><span class="k">lanes</span> Lean authoring agent</div><div class="f"><span class="k">skills</span> formalise-literature-result, formalizer, lean-substantive-pass</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/lean-docs-publish.bpmn"><code>Publish a folio's Lean render with the harness chrome</code></a><br><span class="p">processes/content/lean-docs-publish.bpmn</span></td>
+  <td>Build a folio's Lean render — the doc-gen4 HTML of the Lake packages the folio holds — keep it on its own branch store, and publish it inside the folio's site with the harness navbar and rail.<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Lean toolchain · CI/CD Pipeline</div><div class="f"><span class="k">skills</span> lean-html-docs</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/lean-library-ingestion.bpmn"><code>Ingest a Lean library as a textbook volume</code></a><br><span class="p">processes/content/lean-library-ingestion.bpmn</span></td>
+  <td>Turn one library of a Lean code base (a mathlib top-level library, or a Lake package) into a volume of a folio: a paper whose structure is chosen on purpose and whose results are narrated from what the library and its l…<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Ingestion agent · Editor · Authoring agent</div><div class="f"><span class="k">skills</span> lean-library-ingestion</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/lean-strangler.bpmn"><code>Lean strangler: move a Lean backlog across lines that only drain</code></a><br><span class="p">processes/content/lean-strangler.bpmn</span></td>
+  <td>The Lean specialisation of Process_CodeStrangulation.<div class="f"><span class="k">activities</span> 14</div><div class="f"><span class="k">lanes</span> Authoring agent · Authoring agent (2) · Authoring agent (3) · Merge steward</div><div class="f"><span class="k">skills</span> code-strangulation, graph-detanglement, lean-strangler, lean-strangler-axiom-strata, lean-strangler-base-ring, lean-strangler-coev-routing, lean-strangler-divided-powers, lean-strangler-local-classical, lean-strangler-matrix-to-end, lean-strangler-namespace-hygiene, lean-strangler-pre-transcription, lean-strangler-transcendental-boundary, lean-strangler-transcendental-per-theorem</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/mathematical-illustration.bpmn"><code>Mathematical illustration</code></a><br><span class="p">processes/content/mathematical-illustration.bpmn</span></td>
+  <td>Decide where a mathematics paper needs a figure, then make each chosen figure through Process_VisualDevelopment (folio-assistant-core).<div class="f"><span class="k">activities</span> 4</div><div class="f"><span class="k">lanes</span> Author · Authoring agent</div><div class="f"><span class="k">skills</span> ask-the-person, mathematical-illustration, visual-development</div></td>
+</tr>
+<tr>
+  <td><a href="https://github.com/litlfred/folio-assistant/blob/main/processes/content/paper-erratum-formalisation.bpmn"><code>Formalise a paper erratum</code></a><br><span class="p">processes/content/paper-erratum-formalisation.bpmn</span></td>
+  <td>An erratum found while a paper is ingested into Lean becomes a PAIR linked by its erratum id: the statement as printed, kept with sorry, a -- Ref: line and an -- Erratum: line, and the corrected statement, proved with n…<div class="f"><span class="k">activities</span> 8</div><div class="f"><span class="k">lanes</span> Ingesting agent · Reviewer · Author</div><div class="f"><span class="k">skills</span> adjudication, formalize-first, lean-discipline, math-md-authoring, paper-importer, proof-narrative-lean-equivalence</div></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<script>
+/* The sub-graph this page indexes. Read by orphanSubjectPages() to establish
+   ownership before pruning — the same line the viewer generators emit. */
+var SCOPE = "";
+</script>
+<script>
+(function () {
+  var input = document.getElementById("fa-table-filter-0");
+  var count = document.getElementById("fa-table-filter-0-count");
+  var table = document.querySelector("table[data-fa-filtered]");
+  if (!input || !count || !table || !table.tBodies[0]) return;
+  var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+  var texts = rows.map(function (r) { return (r.textContent || "").toLowerCase(); });
+  function apply() {
+    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = 0;
+    rows.forEach(function (row, n) {
+      var hit = words.every(function (w) { return texts[n].indexOf(w) !== -1; });
+      row.hidden = !hit;
+      if (hit) shown++;
+    });
+    count.textContent = shown + " of " + rows.length + " rows";
+  }
+  input.addEventListener("input", apply);
+  apply();
+})();
+</script>
+<script>
+(function () {
+  var badges = document.querySelectorAll(".da-page [data-da-count]");
+  if (!badges.length) return;
+  function set(counts) {
+    Array.prototype.forEach.call(badges, function (b) {
+      var n = counts ? counts[b.getAttribute("data-da-count")] : undefined;
+      var ok = typeof n === "number" && isFinite(n);
+      b.textContent = ok ? String(n) : "";
+      b.setAttribute("data-da-count-state", ok ? "some" : counts ? "absent" : "error");
+    });
+  }
+  fetch("../../../../assets/auto-docs/index.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { set(j && j.counts && typeof j.counts === "object" ? j.counts : null); })
+    .catch(function () { set(null); });
+})();
+</script>
+
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">folio-assistant-sci — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

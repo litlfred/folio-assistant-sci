@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Decision log | folio-assistant-sci</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Decision log" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<meta name="twitter:description" property="og:description" content="Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material." />
+<link rel="canonical" href="https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/decision-log.html" />
+<meta property="og:url" content="https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/decision-log.html" />
+<meta property="og:site_name" content="folio-assistant-sci" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Decision log" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Scientific source material used by folios that formalise mathematics, and the methodologies for formalising it in Lean that this layer adopts from that material.","headline":"Decision log","url":"https://litlfred.github.io/folio-assistant-sci/en/cat-harness/processes/decision-log.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "en-cat-harness-processes-decision-log",
+    "src": "../../../assets/qa/en-cat-harness-processes-decision-log/page.translation.json",
+    "index": "../../../assets/qa/en-cat-harness-processes-decision-log/qa-index.json",
+    "list": "../../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "folio-assistant-sci publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../../assets/translation-status/index.json",
+  "reviewSrc":"../../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/","jsonld":"https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld","source":"https://github.com/litlfred/folio-assistant-sci"}</script><meta name="fa-site-index-src" content="../../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../../todos.jsonld"><meta name="fa-zoom-src" content="../../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
+
+<link rel="alternate" type="application/ld+json" href="https://litlfred.github.io/folio-assistant/cat-harness/process/Process_DecisionLog.jsonld"><meta name="fa-beans-src" content="../../../assets/beans/index.json"><meta name="fa-processes-src" content="../../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../../build.json"><link rel="stylesheet" href="../../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../../assets/css/docs-ui.css?v=507a17028836"><link rel="stylesheet" href="../../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../../assets/css/avatars.css?v=feee8143bc4f"><script type="application/json" id="fa-declared-kinds">["attestations","block-kinds","cat-harness","code","content-adapters","docs","editor-checkers","glossary","lean","library","methodology","pipeline-plugins","processes","qa","qa-checkers","references","scenarios","schemas","skills","software-library","tools","translation-sources","typologies","validators"]</script><script src="../../../assets/js/harness-data.js" defer></script><script src="../../../assets/js/kg-render.js" defer></script><script src="../../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../../assets/js/docs-ui.js?v=d8480cf38aa7" defer></script><script src="../../../assets/js/edit-links.js?v=92e5a27eafb6" defer></script><script src="../../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-igvh2sp8v0.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../.."></head>
+
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-igvh2sp8v0","here":"/en/cat-harness/processes/decision-log.html","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#how-it-connects","label":"How it connects"},{"href":"#lanes--who-acts","label":"Lanes — who acts"},{"href":"#steps","label":"Steps"},{"href":"#decisions","label":"Decisions"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">folio-assistant-sci</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">folio-assistant-sci</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search folio-assistant-sci" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search folio-assistant-sci</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <blockquote class="note">
+  <p>Generated from <code class="language-plaintext highlighter-rouge">cat-harness/processes/process/decision-log.bpmn</code> by <code class="language-plaintext highlighter-rouge">gen-processes-viz.ts</code> — do not edit here. <a href="index.html">All processes</a> · <a href="cat-harness/">cat-harness processes</a></p>
+</blockquote>
+<h1 id="decision-log">
+  
+  
+    <a href="#decision-log" class="anchor-heading" aria-labelledby="decision-log"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Decision log
+  
+  
+</h1>
+    
+
+<p><code class="language-plaintext highlighter-rouge">Process_DecisionLog</code> · advisory · 13 step(s)</p>
+
+<p>One lifecycle for every decision: an owner’s ruling, an editor’s call on a public comment, an adjudication, a gate’s verdict, an agent’s choice inside a grant. It is Process_PublicComment (folio-assistant-core) with its subject abstracted: ingest becomes RAISE, triage stays TRIAGE, the committee’s recommendation becomes RECOMMEND, the editor’s decision becomes DECIDE, the author’s edit becomes ENACT and the change-set review becomes REVIEW. The record is schemas/skills/decision-log/decision-record.schema.json; each step is one history entry on it, so the record, not this diagram, says where a decision stands.</p>
+
+<p>OPEN AND CLOSED. A record is a todo kind. Raised, triaged and recommended records are the open list; decided, enacted, closed, withdrawn, duplicate and superseded records are the closed list. A board that reads todos reads both.</p>
+
+<p>WHERE IT IS READ. The three read points are drawn as their own start events, because they are where the log earns its keep: a new research thread, work heading for publication, and a PR that enacts a decision.</p>
+
+<p><em>No rendered diagram — run <code class="language-plaintext highlighter-rouge">bun run cat render:bpmn</code>.</em></p>
+<h2 id="how-it-connects">
+  
+  
+    <a href="#how-it-connects" class="anchor-heading" aria-labelledby="how-it-connects"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> How it connects
+  
+  
+</h2>
+    
+
+<ul>
+  <li><strong>Called by:</strong> no call activity names this process</li>
+  <li><strong>Calls:</strong> <a href="adjudication.html">Adjudication</a>, <a href="ask-the-person.html">Ask the person</a></li>
+  <li><strong>Presented on:</strong> no docs page section shows this diagram</li>
+  <li><strong>Skill:</strong> <a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></li>
+  <li><strong>Running instances:</strong> none recorded</li>
+</ul>
+<h2 id="lanes--who-acts">
+  
+  
+    <a href="#lanes--who-acts" class="anchor-heading" aria-labelledby="lanes--who-acts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Lanes — who acts
+  
+  
+</h2>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>lane</th>
+      <th>role</th>
+      <th>what it does here</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="lane-Lane_Raiser"></a>Raiser</td>
+      <td><code class="language-plaintext highlighter-rouge">feedback-provider</code></td>
+      <td>Anyone, person or agent, who puts a question that needs deciding, or reports one already taken.</td>
+    </tr>
+    <tr>
+      <td><a id="lane-Lane_Triager"></a>Triager</td>
+      <td><code class="language-plaintext highlighter-rouge">review-coordinator</code></td>
+      <td>Keeps the log: places the record, finds earlier decisions it repeats or overturns, names who decides, and writes the cleaned statement.</td>
+    </tr>
+    <tr>
+      <td><a id="lane-Lane_Recommender"></a>Recommender</td>
+      <td><code class="language-plaintext highlighter-rouge">reviewer</code></td>
+      <td>Lays out the options and argues for one: a committee, a reviewing agent, a sibling thread. Every position taken goes into the record’s debate with its source.</td>
+    </tr>
+    <tr>
+      <td><a id="lane-Lane_Decider"></a>Decider</td>
+      <td><code class="language-plaintext highlighter-rouge">adjudicator</code></td>
+      <td>Whoever holds the authority for this kind of decision: the owner, an editor, an adjudicator, a gate, or an agent acting within a recorded grant. A relayer who carries an answer is not the decider.</td>
+    </tr>
+    <tr>
+      <td><a id="lane-Lane_Enactor"></a>Enactor</td>
+      <td><code class="language-plaintext highlighter-rouge">authoring-agent</code></td>
+      <td>Carries the decision out, human or agent, on a branch. The PR names the record id; the record lists the PR.</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="steps">
+  
+  
+    <a href="#steps" class="anchor-heading" aria-labelledby="steps"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Steps
+  
+  
+</h2>
+    
+
+<p><strong>4</strong> of 13 step(s) carry no documentation — <code class="language-plaintext highlighter-rouge">activity-documented</code> lists them.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>step</th>
+      <th>lane</th>
+      <th>skill / sub-process</th>
+      <th>what it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="step-Task_Raise"></a><strong>Raise the record</strong><br /><code class="language-plaintext highlighter-rouge">Task_Raise</code></td>
+      <td>Raiser</td>
+      <td><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>New DR-id; title, decides, context, raiser, source. Status raised (or decided, from Start_Taken).</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_Triage"></a><strong>Triage: place it, link earlier decisions, name the decider</strong><br /><code class="language-plaintext highlighter-rouge">Task_Triage</code></td>
+      <td>Triager</td>
+      <td><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>Search the log by topic. An earlier record that settles the same question makes this a duplicate; one it overturns gets <code class="language-plaintext highlighter-rouge">supersededBy</code>. Name the decider from the standing rules (which decisions need the owner’s own tap).</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_Recommend"></a><strong>Lay out the options and recommend</strong><br /><code class="language-plaintext highlighter-rouge">Task_Recommend</code></td>
+      <td>Recommender</td>
+      <td><a href="../../../en/cat-harness/processes/skills/decision-comparison.html"><code class="language-plaintext highlighter-rouge">decision-comparison</code></a><br /><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>Options with what each does, gains, costs, changes downstream and how reversible it is; one recommended. Every argument made is a debate entry with its source.</td>
+    </tr>
+    <tr>
+      <td><a id="step-Call_Adjudicate"></a><strong>Adjudicate the disagreement</strong><br /><code class="language-plaintext highlighter-rouge">Call_Adjudicate</code></td>
+      <td>Recommender</td>
+      <td>calls <a href="adjudication.html">Adjudication</a><br /><a href="../../../en/cat-harness/processes/skills/adjudication.html"><code class="language-plaintext highlighter-rouge">adjudication</code></a></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_Decide"></a><strong>Decide</strong><br /><code class="language-plaintext highlighter-rouge">Task_Decide</code></td>
+      <td>Decider</td>
+      <td>calls <a href="ask-the-person.html">Ask the person</a><br /><a href="../../../en/cat-harness/processes/skills/ask-the-person.html"><code class="language-plaintext highlighter-rouge">ask-the-person</code></a><br /><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>When the decider is a person, through <a href="ask-the-person.html">Process_AskThePerson</a> (one card, one tap). A gate or a granted agent decides directly. Record chosen option, authority and its anchor (card id, message id, grant record).</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_Clean"></a><strong>Write the cleaned statement</strong><br /><code class="language-plaintext highlighter-rouge">Task_Clean</code></td>
+      <td>Triager</td>
+      <td><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>A faithful paraphrase: dictation errors fixed, filler dropped, every id kept. The verbatim wording stays at the source, quoted in <code class="language-plaintext highlighter-rouge">sources[].quote</code> when worth keeping.</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_Enact"></a><strong>Enact on a branch; the PR cites the record</strong><br /><code class="language-plaintext highlighter-rouge">Task_Enact</code></td>
+      <td>Enactor</td>
+      <td><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_Review"></a><strong>Independent QA: does the change do what was decided?</strong><br /><code class="language-plaintext highlighter-rouge">Task_Review</code></td>
+      <td>Enactor</td>
+      <td>—</td>
+      <td>By someone who did not make the change (public-comment-change’s QA gate, generalised). Does the change do what the cleaned statement says, no more?</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_Incorporate"></a><strong>On merge: close as enacted, and every grouped record with it</strong><br /><code class="language-plaintext highlighter-rouge">Task_Incorporate</code></td>
+      <td>Enactor</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_Withdraw"></a><strong>Record the withdrawal</strong><br /><code class="language-plaintext highlighter-rouge">Task_Withdraw</code></td>
+      <td>Raiser</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_ReadForThread"></a><strong>Brief the thread with the decisions on its topic</strong><br /><code class="language-plaintext highlighter-rouge">Task_ReadForThread</code></td>
+      <td>Triager</td>
+      <td><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>Before deriving anything: every active record whose topics or effects touch the thread’s subject, open ones first (they may be waiting on this thread), then superseded chains so the thread does not revive a reversed choice.</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_ReadForPublication"></a><strong>Decision-chain review of what is published</strong><br /><code class="language-plaintext highlighter-rouge">Task_ReadForPublication</code></td>
+      <td>Triager</td>
+      <td><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>For every claim, choice and convention in the release: which record decided it, is that record still active, is its authority recorded, and is every named choice it rests on stated as one in the text. Open records touching the release are listed for the decider before it goes out.</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_CheckCitations"></a><strong>Check the PR’s Decisions line resolves</strong><br /><code class="language-plaintext highlighter-rouge">Task_CheckCitations</code></td>
+      <td>Enactor</td>
+      <td><a href="../../../en/cat-harness/processes/skills/decision-log.html"><code class="language-plaintext highlighter-rouge">decision-log</code></a></td>
+      <td>Each DR-id the PR body names exists, is decided and not superseded; the record gets the PR in <code class="language-plaintext highlighter-rouge">effects</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="decisions">
+  
+  
+    <a href="#decisions" class="anchor-heading" aria-labelledby="decisions"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Decisions
+  
+  
+</h2>
+    
+
+<p><strong>3</strong> of 4 decision(s) carry no documentation — <code class="language-plaintext highlighter-rouge">gateway-documented</code> lists them.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>decision</th>
+      <th>what decides it</th>
+      <th>branches</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Duplicate, already decided, or to be weighed?</strong><br /><code class="language-plaintext highlighter-rouge">GW_Triage</code></td>
+      <td>—</td>
+      <td><strong>duplicate</strong> → Closed as a duplicate<br /><strong>to be weighed</strong> → Lay out the options and recommend<br /><strong>already decided</strong> → Decide</td>
+    </tr>
+    <tr>
+      <td><strong>Do the providers disagree?</strong><br /><code class="language-plaintext highlighter-rouge">GW_Disagree</code></td>
+      <td>A person and an agent, or two providers, reach different views: adjudicate before the decision (reference-adjudication’s GW_Disagree, generalised).</td>
+      <td><strong>yes</strong> → Adjudicate the disagreement<br /><strong>no</strong> → Decide</td>
+    </tr>
+    <tr>
+      <td><strong>Does it change an artefact?</strong><br /><code class="language-plaintext highlighter-rouge">GW_Changes</code></td>
+      <td>—</td>
+      <td><strong>no</strong> → Decided (status decided)<br /><strong>yes</strong> → Enact on a branch; the PR cites the record</td>
+    </tr>
+    <tr>
+      <td><strong>QA passed?</strong><br /><code class="language-plaintext highlighter-rouge">GW_QaPassed</code></td>
+      <td>—</td>
+      <td><strong>failed</strong> → Enact on a branch; the PR cites the record<br /><strong>passed</strong> → On merge: close as enacted, and every grouped record with it</td>
+    </tr>
+  </tbody>
+</table></div>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">folio-assistant-sci — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

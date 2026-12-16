@@ -1,0 +1,262 @@
+{
+ "$schema": "process-task-panel/v1",
+ "process": "Process_PrivateDocumentStore",
+ "markers": [
+  {
+   "id": "Task_Licence",
+   "name": "Record its licence",
+   "left": 17.1,
+   "top": 16.13,
+   "box": {
+    "left": 14.21,
+    "top": 25,
+    "width": 0.95,
+    "height": 3.87
+   }
+  },
+  {
+   "id": "Task_Full",
+   "name": "Ingest it fully in the public folio",
+   "left": 37.97,
+   "top": 4.84,
+   "box": {
+    "left": 35.09,
+    "top": 13.71,
+    "width": 0.95,
+    "height": 3.87
+   }
+  },
+  {
+   "id": "Task_Referenced",
+   "name": "Catalogue it publicly as referenced",
+   "left": 37.97,
+   "top": 27.42,
+   "box": {
+    "left": 35.09,
+    "top": 36.29,
+    "width": 0.95,
+    "height": 3.87
+   }
+  },
+  {
+   "id": "Task_Hold",
+   "name": "Hold the copy in the private store",
+   "left": 44.93,
+   "top": 51.61,
+   "box": {
+    "left": 42.05,
+    "top": 60.48,
+    "width": 0.95,
+    "height": 3.87
+   }
+  },
+  {
+   "id": "Task_Pointer",
+   "name": "Write the entry's pointer",
+   "left": 51.89,
+   "top": 16.13,
+   "box": {
+    "left": 49.01,
+    "top": 25,
+    "width": 0.95,
+    "height": 3.87
+   }
+  },
+  {
+   "id": "Task_Check",
+   "name": "Check the folio against its store",
+   "left": 58.85,
+   "top": 79.03,
+   "box": {
+    "left": 55.96,
+    "top": 87.9,
+    "width": 0.95,
+    "height": 3.87
+   }
+  },
+  {
+   "id": "Task_Locate",
+   "name": "Locate the passage in the held copy",
+   "left": 72.76,
+   "top": 27.42,
+   "box": {
+    "left": 69.88,
+    "top": 36.29,
+    "width": 0.95,
+    "height": 3.87
+   }
+  },
+  {
+   "id": "Task_State",
+   "name": "State it in the folio's own words",
+   "left": 79.72,
+   "top": 27.42,
+   "box": {
+    "left": 76.84,
+    "top": 36.29,
+    "width": 0.95,
+    "height": 3.87
+   }
+  },
+  {
+   "id": "Task_Record",
+   "name": "Record the located part on the pointer",
+   "left": 86.68,
+   "top": 27.42,
+   "box": {
+    "left": 83.8,
+    "top": 36.29,
+    "width": 0.95,
+    "height": 3.87
+   }
+  }
+ ],
+ "processHref": "private-document-store.html",
+ "tasks": {
+  "Task_Licence": {
+   "id": "Task_Licence",
+   "name": "Record its licence",
+   "type": "bpmn:Task",
+   "stepHref": "private-document-store.html#step-Task_Licence",
+   "lane": "Curator (person or agent)",
+   "laneHref": "private-document-store.html#lane-Lane_Curator",
+   "skills": [
+    {
+     "name": "private-document-store",
+     "href": "../../../en/cat-harness/processes/skills/private-document-store.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Full": {
+   "id": "Task_Full",
+   "name": "Ingest it fully in the public folio",
+   "type": "bpmn:Task",
+   "stepHref": "private-document-store.html#step-Task_Full",
+   "lane": "Curator (person or agent)",
+   "laneHref": "private-document-store.html#lane-Lane_Curator",
+   "skills": [
+    {
+     "name": "l1-document-ingestion",
+     "href": "../../../en/cat-harness/processes/skills/l1-document-ingestion.html",
+     "methodologies": [
+      {
+       "name": "lsi",
+       "href": "../../../en/cat-harness/methodologies/cat-harness/lsi/"
+      },
+      {
+       "name": "correspondence-analysis",
+       "href": "../../../en/cat-harness/methodologies/cat-harness/correspondence-analysis/"
+      }
+     ]
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Referenced": {
+   "id": "Task_Referenced",
+   "name": "Catalogue it publicly as referenced",
+   "type": "bpmn:Task",
+   "stepHref": "private-document-store.html#step-Task_Referenced",
+   "lane": "Curator (person or agent)",
+   "laneHref": "private-document-store.html#lane-Lane_Curator",
+   "skills": [
+    {
+     "name": "document-intake",
+     "href": "../../../en/cat-harness/processes/skills/document-intake.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Hold": {
+   "id": "Task_Hold",
+   "name": "Hold the copy in the private store",
+   "type": "bpmn:Task",
+   "stepHref": "private-document-store.html#step-Task_Hold",
+   "lane": "Store owner",
+   "laneHref": "private-document-store.html#lane-Lane_Owner",
+   "skills": [
+    {
+     "name": "private-document-store",
+     "href": "../../../en/cat-harness/processes/skills/private-document-store.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Pointer": {
+   "id": "Task_Pointer",
+   "name": "Write the entry's pointer",
+   "type": "bpmn:Task",
+   "stepHref": "private-document-store.html#step-Task_Pointer",
+   "lane": "Curator (person or agent)",
+   "laneHref": "private-document-store.html#lane-Lane_Curator",
+   "skills": [
+    {
+     "name": "private-document-store",
+     "href": "../../../en/cat-harness/processes/skills/private-document-store.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Check": {
+   "id": "Task_Check",
+   "name": "Check the folio against its store",
+   "type": "bpmn:ServiceTask",
+   "stepHref": "private-document-store.html#step-Task_Check",
+   "lane": "check:private-store",
+   "laneHref": "private-document-store.html#lane-Lane_Check",
+   "skills": [
+    {
+     "name": "private-document-store",
+     "href": "../../../en/cat-harness/processes/skills/private-document-store.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Locate": {
+   "id": "Task_Locate",
+   "name": "Locate the passage in the held copy",
+   "type": "bpmn:Task",
+   "stepHref": "private-document-store.html#step-Task_Locate",
+   "lane": "Curator (person or agent)",
+   "laneHref": "private-document-store.html#lane-Lane_Curator",
+   "skills": [
+    {
+     "name": "bib-review",
+     "href": "../../../en/cat-harness/processes/skills/bib-review.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_State": {
+   "id": "Task_State",
+   "name": "State it in the folio's own words",
+   "type": "bpmn:Task",
+   "stepHref": "private-document-store.html#step-Task_State",
+   "lane": "Curator (person or agent)",
+   "laneHref": "private-document-store.html#lane-Lane_Curator",
+   "skills": [
+    {
+     "name": "private-document-store",
+     "href": "../../../en/cat-harness/processes/skills/private-document-store.html"
+    }
+   ],
+   "binding": "dangling"
+  },
+  "Task_Record": {
+   "id": "Task_Record",
+   "name": "Record the located part on the pointer",
+   "type": "bpmn:Task",
+   "stepHref": "private-document-store.html#step-Task_Record",
+   "lane": "Curator (person or agent)",
+   "laneHref": "private-document-store.html#lane-Lane_Curator",
+   "skills": [
+    {
+     "name": "private-document-store",
+     "href": "../../../en/cat-harness/processes/skills/private-document-store.html"
+    }
+   ],
+   "binding": "dangling"
+  }
+ }
+}
