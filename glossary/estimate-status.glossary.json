@@ -11,7 +11,7 @@
     {
       "id": "derivation-status",
       "prefLabel": "derivation status",
-      "definition": "How a model estimate was obtained from the model's declared inputs: one of calibration, derived, conditional, selected or unclassified. It says nothing about how close the estimate is to the observation; that is its agreement.",
+      "definition": "How a model estimate was obtained from the model's declared inputs: one of calibration, derived, conditional, identification, selected or unclassified. It says nothing about how close the estimate is to the observation; that is its agreement.",
       "related": ["agreement"],
       "source": "folio-assistant-sci/schemas/estimate-status.dmn",
       "status": "authored"
@@ -42,6 +42,16 @@
       "notation": "CON",
       "definition": "Computed from the declared calibration inputs, but resting on a stated conjecture or an unproved step, which the estimate names.",
       "scopeNote": "A theorem proved under a hypothesis does not establish the hypothesis (req:math-sci-discipline#conditional-not-premise); the estimate stays conditional until the hypothesis itself is proved.",
+      "broader": ["derivation-status"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "identification",
+      "prefLabel": "identification",
+      "notation": "IDN",
+      "definition": "Computed from the declared calibration inputs, with every step proved except named identifications: readings that a physical quantity is a proved or defined algebraic object, which the estimate names. No conjecture is outstanding.",
+      "scopeNote": "An identification is tested by measurement and is never proved inside the model, so an estimate resting only on identifications is not conditional on anything the model could still prove. One conjecture among its hypotheses makes the estimate conditional (owner ruling, litlfred/qou, 2026-12-15).",
       "broader": ["derivation-status"],
       "source": "folio-assistant-sci/schemas/estimate-status.dmn",
       "status": "authored"

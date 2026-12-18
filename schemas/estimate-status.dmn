@@ -8,6 +8,9 @@
     hasSelection     an ingredient was chosen because it lands near the observation
     classified       a basis file with a verbatim excerpt decides the status
     openHypotheses   number of stated, unproved hypotheses the value rests on
+    openConjectures  how many of those are conjectures rather than identifications
+                     (readings of proved algebra as a physical quantity; owner
+                     ruling, litlfred/qou, 2026-12-15)
 
   Agreement, meaning how well it matches its observation (hit policy FIRST):
     observationIsInput  the observation was an input (a calibration's own row)
@@ -42,6 +45,11 @@
           <text>openHypotheses</text>
         </inputExpression>
       </input>
+      <input id="In_OpenConjectures" label="stated unproved hypotheses that are conjectures, not identifications">
+        <inputExpression id="Expr_OpenConjectures" typeRef="number">
+          <text>openConjectures</text>
+        </inputExpression>
+      </input>
       <output id="Out_DerivationStatus" name="derivationStatus" typeRef="string" />
 
       <rule id="Rule_Calibration">
@@ -50,6 +58,7 @@
         <inputEntry id="IE_Cal_2"><text>-</text></inputEntry>
         <inputEntry id="IE_Cal_3"><text>-</text></inputEntry>
         <inputEntry id="IE_Cal_4"><text>-</text></inputEntry>
+        <inputEntry id="IE_Cal_5"><text>-</text></inputEntry>
         <outputEntry id="OE_Cal"><text>"calibration"</text></outputEntry>
       </rule>
       <rule id="Rule_Selected">
@@ -58,6 +67,7 @@
         <inputEntry id="IE_Sel_2"><text>true</text></inputEntry>
         <inputEntry id="IE_Sel_3"><text>-</text></inputEntry>
         <inputEntry id="IE_Sel_4"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sel_5"><text>-</text></inputEntry>
         <outputEntry id="OE_Sel"><text>"selected"</text></outputEntry>
       </rule>
       <rule id="Rule_Unclassified">
@@ -66,15 +76,26 @@
         <inputEntry id="IE_Unc_2"><text>-</text></inputEntry>
         <inputEntry id="IE_Unc_3"><text>false</text></inputEntry>
         <inputEntry id="IE_Unc_4"><text>-</text></inputEntry>
+        <inputEntry id="IE_Unc_5"><text>-</text></inputEntry>
         <outputEntry id="OE_Unc"><text>"unclassified"</text></outputEntry>
       </rule>
       <rule id="Rule_Conditional">
-        <description>The value rests on at least one stated, unproved hypothesis.</description>
+        <description>The value rests on at least one stated, unproved conjecture.</description>
         <inputEntry id="IE_Con_1"><text>-</text></inputEntry>
         <inputEntry id="IE_Con_2"><text>-</text></inputEntry>
         <inputEntry id="IE_Con_3"><text>-</text></inputEntry>
-        <inputEntry id="IE_Con_4"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="IE_Con_4"><text>-</text></inputEntry>
+        <inputEntry id="IE_Con_5"><text>&gt; 0</text></inputEntry>
         <outputEntry id="OE_Con"><text>"conditional"</text></outputEntry>
+      </rule>
+      <rule id="Rule_Identification">
+        <description>Every stated, unproved hypothesis the value rests on is an identification: a reading of proved algebra as a physical quantity, tested by measurement and never proved.</description>
+        <inputEntry id="IE_Idn_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_Idn_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_Idn_3"><text>-</text></inputEntry>
+        <inputEntry id="IE_Idn_4"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="IE_Idn_5"><text>-</text></inputEntry>
+        <outputEntry id="OE_Idn"><text>"identification"</text></outputEntry>
       </rule>
       <rule id="Rule_Derived">
         <description>Classified, not a calibration, nothing selected and no open hypothesis.</description>
@@ -82,6 +103,7 @@
         <inputEntry id="IE_Der_2"><text>-</text></inputEntry>
         <inputEntry id="IE_Der_3"><text>-</text></inputEntry>
         <inputEntry id="IE_Der_4"><text>-</text></inputEntry>
+        <inputEntry id="IE_Der_5"><text>-</text></inputEntry>
         <outputEntry id="OE_Der"><text>"derived"</text></outputEntry>
       </rule>
     </decisionTable>

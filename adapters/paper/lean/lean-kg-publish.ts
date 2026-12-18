@@ -52,6 +52,8 @@
  * (`folio-lean-axioms/v1`, `lean-axioms.ts`) records each declaration's axioms,
  * and with `--from-kg` the store's own `data/axioms.json` is carried.
  *
+ * `--boundary-modules QOU.Transcendental[,…]` names the modules where the folio
+ * keeps its one archimedean step; their declarations are flagged on their cards.
  * `--doc-style` defaults to `<doc-data>/../doc/style.css` (doc-gen4's own); the
  * viewer still works without it, signatures just lose doc-gen4's styling.
  *
@@ -62,7 +64,7 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { collectContentBlocks, ingest, parseLakeFailures, parseSiblings, splitFromKg, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
+import { collectContentBlocks, collectFormalUses, ingest, parseLakeFailures, parseSiblings, splitFromKg, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
 import { writePages, type AxiomsFile } from "./lean-kg-pages.ts";
 import { RAIL_SCRIPTS, findPlatform, runRail } from "./lean-render.ts";
 import { kgRenderScript } from "@litlfred/cat-harness-tools/scripts/thin-page.ts";
@@ -88,10 +90,13 @@ export function signatureStyles(css: string): string {
     if (clean[i] === "{") depth++;
     else if (clean[i] === "}") { depth--; if (depth === 0) { top.push(clean.slice(start, i + 1)); start = i + 1; } }
   }
+  let scheme: "dark" | undefined;
   const rule = (r: string, inner: boolean): string | undefined => {
     const b = r.indexOf("{");
     const sel = r.slice(0, b).trim(), body = r.slice(b);
     if (sel.startsWith("@media") || sel.startsWith("@supports")) {
+      const outer = scheme;
+      scheme = /prefers-color-scheme:\s*dark/.test(sel) ? "dark" : scheme;
       const inside: string[] = [];
       let d = 0, s0 = 0;
       const content = body.slice(1, -1);
@@ -99,9 +104,19 @@ export function signatureStyles(css: string): string {
         if (content[i] === "{") d++;
         else if (content[i] === "}") { d--; if (d === 0) { const x = rule(content.slice(s0, i + 1), true); if (x) inside.push(x); s0 = i + 1; } }
       }
+      scheme = outer;
       return inside.length ? `${sel}{${inside.join("")}}` : undefined;
     }
     if (sel.startsWith("@")) return inner ? undefined : undefined;
+    // doc-gen4 picks its palette by the OS (`@media (prefers-color-scheme:
+    // dark) { :root {…} }`) and by its own `[data-theme]` switch. On a folio
+    // page the reader's choice is `data-fa-scheme` on <html> (cat-harness
+    // docs-ui.js), so the OS palette yields to it and the switch's palettes
+    // are kept and keyed on it too (owner, 2026-12-15: "lean rendering still
+    // does not respect light/dark mode").
+    const theme = /^\[data-theme="(light|dark)"\]$/.exec(sel);
+    if (theme) return `:root[data-fa-scheme="${theme[1]}"],:root[data-theme="${theme[1]}"]${body}`;
+    if (/^:root$/.test(sel) && inner && scheme === "dark") return `:root:not([data-fa-scheme="light"]):not([data-theme="light"])${body}`;
     if (/^:root\b/.test(sel)) return `${sel}${body}`;
     const sels = sel.split(",").map((x) => x.trim()).filter((x) => SIG.test(x) && !/^(body|header|nav|main|html)\b/.test(x));
     if (!sels.length) return undefined;
@@ -131,7 +146,7 @@ async function main(): Promise<number> {
   const fromKg = at("--from-kg");
   const site = at("--site");
   if ((!docData && !fromKg) || (docData && fromKg) || !site) {
-    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--decl-pages paper|all|none] [--library-base <rel dir>] [--axioms <file>] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
+    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--decl-pages paper|all|none] [--library-base <rel dir>] [--axioms <file>] [--boundary-modules A.B[,…]] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
     return 2;
   }
   const route = (at("--route") ?? "lean").replace(/^\/+|\/+$/g, "");
@@ -230,13 +245,18 @@ async function main(): Promise<number> {
   if (fromKg !== undefined && notBuilt.length) { console.error("? --lake-log/--not-built apply to --doc-data; --from-kg carries the store's own list"); return 2; }
   const contentRoot = at("--content-root");
   const blocks = contentRoot !== undefined ? collectContentBlocks(resolve(contentRoot), at("--content-prefix")) : undefined;
+  // The folio's formal cache gives each declaration its used-in edges: the
+  // blocks whose Lean invokes it. Default: docs/audits/lean-atlas-deps.json
+  // beside the content root, when it is there.
+  const formalDeps = at("--formal-deps") ?? (contentRoot !== undefined && existsSync(join(resolve(contentRoot), "..", "docs", "audits", "lean-atlas-deps.json")) ? join(resolve(contentRoot), "..", "docs", "audits", "lean-atlas-deps.json") : undefined);
+  if (blocks && formalDeps !== undefined) collectFormalUses(blocks, resolve(formalDeps));
 
   let r;
   try {
     r =
       kgData !== undefined
         ? splitFromKg({ kg: kgData, out: join(dest, "data"), modules, externalBase: at("--external-base"), rootBases, blocks })
-        : ingest({ docData: docData!, out: join(dest, "data"), modules, contentRoot, contentPrefix: at("--content-prefix"), externalBase: at("--external-base"), rootBases, base, baseIndex: base ? await loadBase(base) : undefined, notBuilt });
+        : ingest({ docData: docData!, out: join(dest, "data"), modules, contentRoot, contentPrefix: at("--content-prefix"), formalDeps, externalBase: at("--external-base"), rootBases, base, baseIndex: base ? await loadBase(base) : undefined, notBuilt });
   } catch (e) {
     console.error(`? ${(e as Error).message}`);
     return 2;
@@ -246,7 +266,12 @@ async function main(): Promise<number> {
       (kgData !== undefined ? ` (split from ${kgData})` : "") +
       (r.overlay ? `; overlay of ${r.written} changed module(s) on ${base}` : ""),
   );
-  const pages = writePages({ dest, pages: declPages, ...(paperBase !== undefined ? { paperBase } : {}), ...(libraryBase !== undefined ? { libraryBase } : {}), repo: at("--repo"), ref: at("--ref"), contentPrefix: at("--content-prefix"), ...(axioms ? { axioms } : {}) });
+  const boundaryModules = (at("--boundary-modules") ?? "").split(",").map((r) => r.trim()).filter(Boolean);
+  if (boundaryModules.some((r) => !/^[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)*$/.test(r))) {
+    console.error(`? --boundary-modules takes Lean module names separated by commas (e.g. QOU.Transcendental), got "${at("--boundary-modules")}"`);
+    process.exit(2);
+  }
+  const pages = writePages({ dest, pages: declPages, ...(boundaryModules.length ? { boundaryModules } : {}), ...(paperBase !== undefined ? { paperBase } : {}), ...(libraryBase !== undefined ? { libraryBase } : {}), repo: at("--repo"), ref: at("--ref"), contentPrefix: at("--content-prefix"), ...(axioms ? { axioms } : {}) });
   console.log(`  thin pages: ${pages.modulePages} module page(s), ${pages.declPages} declaration page(s) (--decl-pages ${declPages}), ${pages.nodes} declaration node(s)${axioms ? `, axioms for ${Object.keys(axioms.axioms).length}` : ", axioms not recorded"}`);
   const nb = (JSON.parse(readFileSync(join(dest, "data", "index.json"), "utf-8")) as IndexFile).notBuilt ?? [];
   if (nb.length) console.log(`  ${nb.length} module(s) do not build and are badged: ${nb.map((n) => `${n.name} (${n.reason})`).join(", ")}`);

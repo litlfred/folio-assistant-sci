@@ -44,7 +44,7 @@ describe("estimate status decision tables", () => {
     for (const isCalibration of bools)
       for (const hasSelection of bools)
         for (const classified of bools)
-          for (const openHypotheses of [0, 2])
+          for (const [openHypotheses, openConjectures] of [[0, 0], [2, 0], [2, 1], [2, 2]] as const)
             for (const observationIsInput of bools)
               for (const compared of bools)
                 for (const absPull of [0.4, 1, 2.5, 3, 9.7]) {
@@ -53,6 +53,7 @@ describe("estimate status decision tables", () => {
                     hasSelection,
                     classified,
                     openHypotheses,
+                    openConjectures,
                     observationIsInput,
                     compared,
                     absPull: compared ? absPull : null,

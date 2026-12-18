@@ -49,23 +49,41 @@ export interface DefinitionBlock extends BlockBase {
   examples?: string[];
 }
 
+/**
+ * The external work that proves a result this document states but does not
+ * prove itself: case (c) of `result-trichotomy`. A `cites[]` entry alone does
+ * not say this, because a document's own results cite papers too.
+ */
+export interface ProvedIn {
+  /** Bibliography key of the paper or book that proves the result. */
+  cite: string;
+  /** Where in it: "Theorem 3.2", "§4, Prop. 7". */
+  locator?: string;
+}
+
+/** Fields every theorem-family result may carry beyond `ProvableBase`. */
+export interface ResultFields {
+  /** Set when the result is proved in an external work, not here. */
+  provedIn?: ProvedIn;
+}
+
 /** Theorem — a major result. Lean expected; proof may be inline or in .lean. */
-export interface TheoremBlock extends ProvableBase {
+export interface TheoremBlock extends ProvableBase, ResultFields {
   kind: "theorem";
 }
 
 /** Lemma — auxiliary result supporting a theorem. */
-export interface LemmaBlock extends ProvableBase {
+export interface LemmaBlock extends ProvableBase, ResultFields {
   kind: "lemma";
 }
 
 /** Proposition — a result of moderate significance. */
-export interface PropositionBlock extends ProvableBase {
+export interface PropositionBlock extends ProvableBase, ResultFields {
   kind: "proposition";
 }
 
 /** Corollary — a consequence of a theorem or proposition. */
-export interface CorollaryBlock extends ProvableBase {
+export interface CorollaryBlock extends ProvableBase, ResultFields {
   kind: "corollary";
 }
 
@@ -91,6 +109,11 @@ export interface ConjectureBlock extends BlockBase {
   conjectureKind?: ConjectureClaimKind;
   /** Alias for {@link conjectureKind}: `"formal"` | `"identification"`. */
   formality?: ConjectureClaimKind;
+  /**
+   * Ids of the work items (beans, issues) that track the work toward proving
+   * or settling this conjecture: case (b) of `result-trichotomy`.
+   */
+  tracking?: string[];
 }
 
 /**
@@ -114,6 +137,24 @@ export interface ProofBlock extends BlockBase {
   computation?: Computation;
 }
 
+/**
+ * Identification — a reading that maps a proved, cited or defined algebraic
+ * object to a physical thing (a particle, a measured quantity, a phase), or a
+ * numerical match. It can be compared with measurement but never proved inside
+ * the model, so it is neither a provable nor a conjecture. Any provable
+ * mathematics it contains is split into its own proposition first; what it
+ * reads is named in `reads`. Owner ruling, litlfred/qou, 2026-12-15:
+ * "when it is an identification, we should move them away from Conjecture or
+ * Conditional to Identification".
+ */
+export interface IdentificationBlock extends BlockBase {
+  kind: "identification";
+  /** Labels of the proved, cited or defined blocks whose objects this block reads. */
+  reads?: string[];
+  /** Optional Lean carrier (a named-hypothesis class for the reading). */
+  lean?: LeanRef;
+}
+
 /** A block of this vocabulary. */
 export type MathpaperBlock =
   | DefinitionBlock
@@ -122,9 +163,12 @@ export type MathpaperBlock =
   | PropositionBlock
   | CorollaryBlock
   | ConjectureBlock
+  | IdentificationBlock
   | ProofBlock;
 
 // ── Schemas ───────────────────────────────────────────────────────
+
+export const ProvedInSchema = z.object({ cite: z.string().min(1), locator: z.string().optional() }).strict();
 
 export const DefinitionSchema = BlockBaseSchema.extend({
   kind: z.literal("definition"),
@@ -136,21 +180,25 @@ export const DefinitionSchema = BlockBaseSchema.extend({
 export const TheoremSchema = ProvableBaseSchema.extend({
   kind: z.literal("theorem"),
   label: labelForKind("theorem"),
+  provedIn: ProvedInSchema.optional(),
 });
 
 export const LemmaSchema = ProvableBaseSchema.extend({
   kind: z.literal("lemma"),
   label: labelForKind("lemma"),
+  provedIn: ProvedInSchema.optional(),
 });
 
 export const PropositionSchema = ProvableBaseSchema.extend({
   kind: z.literal("proposition"),
   label: labelForKind("proposition"),
+  provedIn: ProvedInSchema.optional(),
 });
 
 export const CorollarySchema = ProvableBaseSchema.extend({
   kind: z.literal("corollary"),
   label: labelForKind("corollary"),
+  provedIn: ProvedInSchema.optional(),
 });
 
 export const ConjectureSchema = BlockBaseSchema.extend({
@@ -159,6 +207,14 @@ export const ConjectureSchema = BlockBaseSchema.extend({
   lean: LeanRefSchema.optional(),
   conjectureKind: ConjectureClaimKindSchema.optional(),
   formality: ConjectureClaimKindSchema.optional(),
+  tracking: z.array(z.string().min(1)).optional(),
+});
+
+export const IdentificationSchema = BlockBaseSchema.extend({
+  kind: z.literal("identification"),
+  label: labelForKind("identification"),
+  reads: z.array(z.string().min(1)).optional(),
+  lean: LeanRefSchema.optional(),
 });
 
 export const ProofSchema = BlockBaseSchema.extend({
@@ -179,6 +235,7 @@ export const blockSchemas = [
   PropositionSchema,
   CorollarySchema,
   ConjectureSchema,
+  IdentificationSchema,
   ProofSchema,
 ] as const;
 
@@ -232,12 +289,16 @@ export function conjecture(data: Omit<ConjectureBlock, "kind">): ConjectureBlock
   });
 }
 
+export function identification(data: Omit<IdentificationBlock, "kind">): IdentificationBlock {
+  return validated(IdentificationSchema, { kind: "identification" as const, ...data });
+}
+
 export function proof(data: Omit<ProofBlock, "kind">): ProofBlock {
   return validated(ProofSchema, { kind: "proof" as const, ...data });
 }
 
 /** The vocabulary's builders, by name: what a folio's builders shim re-exports. */
-export const builders = { definition, theorem, lemma, proposition, corollary, conjecture, proof };
+export const builders = { definition, theorem, lemma, proposition, corollary, conjecture, identification, proof };
 
 // ── Constraint context ────────────────────────────────────────────
 
@@ -379,6 +440,16 @@ export const constraintRules: ConstraintRule[] = [
     check: (block, ctx) => narrativeProofGap(block as unknown as ProvableBase, ctx),
   },
   {
+    id: "result-trichotomy",
+    description:
+      "Every result is exactly one of: (a) proved here, with a narrative statement (.md), a narrative " +
+      "proof and a lean.ref; (b) a conjecture naming tracking work (`tracking[]`) or citing the paper " +
+      "that poses it; (c) proved elsewhere, with `provedIn` naming the external work (warning). " +
+      "Whether narrative and Lean agree is a QA verdict, read by the folio's ratchet, not by this rule.",
+    appliesTo: ["theorem", "lemma", "proposition", "corollary", "conjecture"],
+    check: (block, ctx) => resultTrichotomyGap(block as unknown as TrichotomyBlock, ctx),
+  },
+  {
     id: "lean-stub-conjecture-kind-check",
     description:
       "If the sibling .lean stub is a §3b-cond conjectural class axiomatisation, " +
@@ -450,5 +521,44 @@ export function narrativeProofGap(block: { label: string; proofs?: string[] }, c
     `[warning] ${block.label}: no narrative proof — add a proof block prf:${stem} ` +
     `(proof({ of: "${block.label}" }) with a .md) and list it in proofs[]` +
     (dangling.length ? `; proofs[] names ${dangling.join(", ")}, which no block in this document has` : "")
+  );
+}
+
+/** The fields `result-trichotomy` reads. */
+type TrichotomyBlock = {
+  kind: string;
+  label: string;
+  proofs?: string[];
+  lean?: LeanRef;
+  cites?: string[];
+  provedIn?: ProvedIn;
+  tracking?: string[];
+};
+
+/**
+ * Why a result fits none of the three cases, or null when it fits one. Read
+ * by `result-trichotomy`. Owner of qou, 2026-12-07: a result carries "the
+ * narrative statement, the narrative proof and a lean proof", and if it is not
+ * proved "there should be proper stories and it should be stated as a
+ * conjecture or there should be a citation to an external paper".
+ */
+export function resultTrichotomyGap(block: TrichotomyBlock, ctx: ConstraintContext): string | null {
+  if (block.kind === "conjecture") {
+    if ((block.tracking ?? []).length || (block.cites ?? []).length) return null;
+    return (
+      `[warning] ${block.label}: conjecture with no tracking work and no citation — ` +
+      `add tracking: ["<work item id>"] or cite the paper that poses it`
+    );
+  }
+  if (block.provedIn?.cite) return null;
+  const missing: string[] = [];
+  if (!ctx.mdContent || !ctx.mdContent.trim()) missing.push("narrative statement");
+  if (narrativeProofGap(block, ctx)) missing.push("narrative proof");
+  if (!block.lean?.ref) missing.push("lean.ref");
+  if (!missing.length) return null;
+  return (
+    `[warning] ${block.label}: not proved here (missing ${missing.join(", ")}), not provedIn an ` +
+    `external work, and not a conjecture — complete it, add provedIn: { cite, locator }, or restate ` +
+    `it as a conjecture with tracking[]`
   );
 }

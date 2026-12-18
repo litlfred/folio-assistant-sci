@@ -294,7 +294,7 @@
   {\bfseries}                    % Theorem head font
   {.}                            % Punctuation after theorem head
   {0.5em}                        % Space after theorem head
-  {}                             % Theorem head spec
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}} % Theorem head spec (keep \bfseries on block title)
 
 \newtheoremstyle{condenseddef}
   {0.8ex plus 0.2ex minus 0.1ex} % Space above
@@ -304,7 +304,7 @@
   {\bfseries}                    % Theorem head font
   {.}                            % Punctuation after theorem head
   {0.5em}                        % Space after theorem head
-  {}                             % Theorem head spec
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}} % Theorem head spec (keep \bfseries on block title)
 
 \theoremstyle{condensed}
 \newtheorem{theorem}{Theorem}[section]
@@ -312,6 +312,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{identification}[theorem]{Identification}
 
 \theoremstyle{condenseddef}
 \newtheorem{definition}[theorem]{Definition}

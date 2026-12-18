@@ -58,7 +58,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 ### 5. Author blocks (`Task_AuthorBlocks`)
 
 - Who: the `Authoring agent (system)` lane (role `authoring-agent`).
-- Skill: `content-author`.
+- Skill: `content-author`, `math-md-authoring`, `milnor-exposition-standard`.
 - What: Every block edit runs the HCI validation gate — see editing-hci-validation.bpmn.
 - Record it: `workflow_complete` with `node: "Task_AuthorBlocks"`.
 - next: → `GW_NeedsVisual` (Needs a visual?)
@@ -73,7 +73,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 ### 6. Develop the visual (`Call_VisualDevelopment`)
 
 - Who: the `Authoring agent (system)` lane (role `authoring-agent`).
-- Skill: `visual-development`.
+- Skill: `visual-development`, `mathematical-illustration`.
 - What: Process_VisualDevelopment (folio-assistant-core): need, spec, two or more candidates, checks, a blind review panel, caption and the author's choice, for a math figure, a sketch or a business diagram alike.
 - A subprocess (`Process_VisualDevelopment`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Task_Formalize` (Formalise in Lean)
@@ -81,7 +81,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 ### 7. Formalise in Lean (`Task_Formalize`)
 
 - Who: the `Lean toolchain (lean-mcp)` lane (role `lean-toolchain`).
-- Skill: `lean-formalization`, `proof-verification`.
+- Skill: `lean-formalization`, `lean-discipline`, `formalizer`, `proof-verification`.
 - What: Give each formal block (definition, theorem, lemma, proposition, corollary, conjecture, proof) a .lean sibling that Lean 4 accepts, in the order lean-formalization sets out.
 - Record it: `workflow_complete` with `node: "Task_Formalize"`.
 - next: → `Gateway_LeanGreen` (Build green, no sorries?)
@@ -96,7 +96,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 ### 8. Validate (`Task_Validate`)
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
-- Skill: `content-validate`.
+- Skill: `content-validate`, `lean-proof-vacuity-audit`, `proof-narrative-lean-equivalence`.
 - What: Run content validation over the folio: schemas, the content profile (formal kinds only in a paper), cross-block consistency and that the Lean builds.
 - Record it: `workflow_complete` with `node: "Task_Validate"`.
 - next: → `Call_PublishStatements` (Publish extracted statements)
@@ -112,7 +112,7 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 ### 10. Render PDF and HTML (`Task_Render`)
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
-- Skill: `latex-authoring`.
+- Skill: `latex-authoring`, `build-pdf`.
 - What: Typeset the paper through LaTeX to PDF and HTML.
 - Record it: `workflow_complete` with `node: "Task_Render"`.
 - next: → `Call_ReviewPublish` (Review and publish)

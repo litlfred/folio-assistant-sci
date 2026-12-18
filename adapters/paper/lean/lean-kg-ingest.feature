@@ -120,3 +120,9 @@ Feature: lean-kg-ingest — turning doc-gen4 doc-data into the Lean KG viewer's 
   @test:adapters/paper/lean/lean-kg-ingest.test.ts::lean-kg-ingest_—_one_sub-KG_per_package_(root_bases,_split)::splitFromKgRefusesOverlayEmptySelectionAndNonKg
   Scenario: the split refuses a directory that is not a KG, an empty selection, and an overlay
     Then each throws with its reason
+
+  @test:adapters/paper/lean/lean-kg-ingest.test.ts::lean-kg-ingest-paper-links::blockTitleRidesOnTheFormalizesEdge
+  Scenario: a block's title rides on its formalizes edge
+    Given a block .ts with a double-quoted title, escaped quotes included
+    Then collectContentBlocks records the unescaped title on the block
+    And attachBlocks copies it onto the declaration's formalizes edge

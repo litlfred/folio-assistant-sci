@@ -137,6 +137,17 @@ export interface PagesOptions {
   ref?: string;
   contentPrefix?: string;
   axioms?: AxiomsFile;
+  /**
+   * Module roots where the folio keeps its one archimedean (analytic) step
+   * (qou: `QOU.Transcendental`): a declaration in one of them, or below it,
+   * gets `boundary: true`, and the card flags it.
+   */
+  boundaryModules?: string[];
+}
+
+/** Whether `module` is one of `roots` or sits below one. */
+export function inBoundary(module: string, roots: readonly string[] | undefined): boolean {
+  return (roots ?? []).some((r) => module === r || module.startsWith(`${r}.`));
 }
 
 interface ShardNode {
@@ -148,7 +159,8 @@ interface ShardNode {
   doc?: string;
   signatureChunk?: number;
   imports?: string[];
-  formalizes?: Array<{ "@id"?: string; label: string; md: string; via?: string }>;
+  formalizes?: Array<{ "@id"?: string; label: string; md: string; title?: string; via?: string }>;
+  usedIn?: Array<{ "@id"?: string; label: string; md: string; title?: string; decl: string; how: string; source: string }>;
   block?: { label: string; md: string };
 }
 
@@ -241,7 +253,7 @@ export function writePages(o: PagesOptions): PagesReport {
     if (!existsSync(shardFile)) continue; // an overlay's unchanged module: its nodes are the base's
     const graph = (JSON.parse(readFileSync(shardFile, "utf-8")) as { "@graph"?: ShardNode[] })["@graph"] ?? [];
     const decls = graph.filter((n) => n["@type"] === "LeanDeclaration" && n.name);
-    const wanted = decls.map((d, i) => ({ d, i, cites: citedResults(d.doc) })).filter(({ d, cites }) => mode === "all" || (d.formalizes?.length ?? 0) > 0 || cites.length > 0);
+    const wanted = decls.map((d, i) => ({ d, i, cites: citedResults(d.doc) })).filter(({ d, cites }) => mode === "all" || (d.formalizes?.length ?? 0) > 0 || (d.usedIn?.length ?? 0) > 0 || cites.length > 0);
     if (!wanted.length) continue;
     const chunks = new Map<number, string[]>();
     const chunk = (k: number): string[] => {
@@ -272,7 +284,9 @@ export function writePages(o: PagesOptions): PagesReport {
         signature: rebaseSignature(chunk(k)[i - k * index.chunkSize] ?? "", up),
         build: { status: "elaborated", ...(o.ref ? { ref: o.ref } : {}) },
         ...(axioms && name in axioms ? { axioms: axioms[name] } : {}),
+        ...(inBoundary(m.name, o.boundaryModules) ? { boundary: true } : {}),
         ...(d.formalizes?.length ? { formalizes: d.formalizes.map((f) => ({ ...f, ...(blockHref(f, o, up) ? { href: blockHref(f, o, up) } : {}) })) } : {}),
+        ...(d.usedIn?.length ? { usedIn: d.usedIn.map((f) => ({ ...f, ...(blockHref(f, o, up) ? { href: blockHref(f, o, up) } : {}) })) } : {}),
         ...(cites.length ? { citesResult: cites.map((c) => ({ claim: c, ...(o.libraryBase !== undefined ? { href: `${up}${o.libraryBase}${c.split("#")[0]}/#${claimAnchor(c)}` } : {}) })) } : {}),
         page: `${up}d/${ds}/`,
       };
@@ -297,6 +311,16 @@ export function writePages(o: PagesOptions): PagesReport {
     const s = stemOf.get(row[0]);
     if (s !== undefined) row[3] = s;
     else row.length = 3;
+  }
+  // Per module, how many declarations still depend on sorry: the tree's "pending only" view (qou-uiln).
+  if (axioms) {
+    const pending = new Map<number, number>();
+    for (const [name, mi] of names) if (axioms[name]?.some((a) => /sorryAx$/.test(a))) pending.set(mi, (pending.get(mi) ?? 0) + 1);
+    index.modules.forEach((m, i) => {
+      const k = pending.get(i);
+      if (k) (m as { pending?: number }).pending = k;
+      else delete (m as { pending?: number }).pending;
+    });
   }
   (index as { pages?: unknown }).pages = { schema: "folio-lean-kg-pages/v1", declPages: mode, ...(overlay ? { overlay: true } : {}) };
   writeFileSync(join(data, "index.json"), JSON.stringify(index));

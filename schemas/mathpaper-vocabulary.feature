@@ -10,7 +10,7 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     Given the kinds of the block-kind nodes whose adapter is mathpaper
     When readVocabulary reads the mathpaper module
     Then its schemas are exactly those kinds
-    And its constraint rules are lean-file-exists, lean-stub-conjecture-kind-check, mathpaper-md-exists, proof-of-provable-prefix, provable-lean-warning and provable-narrative-proof
+    And its constraint rules are lean-file-exists, lean-stub-conjecture-kind-check, mathpaper-md-exists, proof-of-provable-prefix, provable-lean-warning, provable-narrative-proof and result-trichotomy
 
   @test:schemas/mathpaper-vocabulary.test.ts::the_mathpaper_vocabulary_module::buildersBuildAcceptedRefuseWrongLabel
   Scenario: each builder builds a block its schema accepts, and a label of the wrong kind is refused
@@ -46,3 +46,13 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     And a provable with none of these gets a warning naming the proof block to add
     And a proofs[] entry that names no block in the document is reported in the warning
     And the rule applies to theorem, lemma, proposition and corollary
+
+  @test:schemas/mathpaper-vocabulary.test.ts::the_mathpaper_vocabulary_module::enforcesResultTrichotomy
+  Scenario: every result is proved here, a tracked conjecture, or provedIn an external work
+    Then a theorem with a statement, a proof block prf:x and a lean.ref has no gap
+    And a lemma with provedIn naming a bib key has no gap
+    And a conjecture with tracking[] or with cites[] has no gap
+    And a conjecture with neither gets a warning
+    And a proposition that only cites a paper, with no proof and no Lean, is warned with what it lacks
+    And a corollary with an empty statement is warned
+    And the schemas accept provedIn and tracking and refuse an empty provedIn cite
