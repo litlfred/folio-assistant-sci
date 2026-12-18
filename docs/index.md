@@ -46,10 +46,12 @@ steps by hand.
 
 ## Guides
 
-The guide walks the authoring process end to end, from planning the paper to
-publishing it.
+Start here if you are setting up your first formalized paper from scratch — on
+Day 1 of a proofs class or in a new research repository — using **GitHub** with
+**Claude Web** (`claude.ai/code`, zero local install) or **Google Antigravity**:
 
-- [Writing a paper with folio-assistant]({{ '/folio-assistant-sci/guides/writing-a-paper.html' | relative_url }})
+- **[Writing a paper with folio-assistant]({{ '/folio-assistant-sci/guides/writing-a-paper.html' | relative_url }})** — hands-on first-day tutorial: create a paper repository from scratch, connect Claude Web or Google Antigravity, state and prove your first proposition in both mathematical prose and Lean 4 (`0 sorry`), pass mechanical + blind round-trip QA checks, and review on a GitHub Pull Request (plus verified external resources for learning Lean 4).
+- **[Publishing your paper to GitHub Pages]({{ '/folio-assistant-sci/guides/publishing-to-github-pages.html' | relative_url }})** — step-by-step guide to enabling GitHub Actions permissions and `gh-pages` deployment, wiring `site-publish.yml` and `index.config.json`, understanding every published URL (live paper, `/en/<slug>/`, PDF, QA dashboard, and `/branches/<branch>/` PR previews), and troubleshooting first-time Pages deploys.
 
 ---
 

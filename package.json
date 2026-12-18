@@ -45,7 +45,9 @@
     "../bootstrap-tool[s]"
   ],
   "scripts": {
-    "security:gate": "bun run scripts/check-workflows-security.ts"
+    "check:workflows:security": "bun run scripts/check-workflows-security.ts",
+    "sci:site:own-docs": "bun run scripts/stage-own-docs.ts --source",
+    "sci:site:guide-forwards": "bun run scripts/stage-own-docs.ts --site"
   },
   "overrides": {
     "@fastify/busboy": "^3.2.4",

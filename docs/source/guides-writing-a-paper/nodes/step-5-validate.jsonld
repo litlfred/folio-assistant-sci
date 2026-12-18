@@ -12,7 +12,7 @@
   ],
   "label": "step-5-validate",
   "provenance": "authored",
-  "title": "Step 5 — Validate",
+  "title": "Step 5 — Validate (mechanical + blind equivalence)",
   "text": "step-5-validate.md",
   "meta": {
     "sourceDir": "docs/source/guides-writing-a-paper"

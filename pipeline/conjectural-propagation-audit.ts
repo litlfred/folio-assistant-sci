@@ -21,6 +21,7 @@
  */
 import { folioDir, deferResolution} from "@litlfred/cat-harness-tools/schemas/kg/cat-harness.js";
 import { readFile, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { leanPackageByName } from "@litlfred/cat-harness-tools/schemas/lean-packages.ts";
 import { findContentRepoRoot } from "@litlfred/cat-harness-tools/pipeline/repo-root.ts";
@@ -186,6 +187,113 @@ async function isClassAxiomatised(conjBlock: Block): Promise<boolean> {
   }
 }
 
+/**
+ * §3b-cond ITEM 2 — the downstream block's OWN Lean declaration must take the
+ * conjecture's class as a hypothesis. Item 1 (above) only asks whether the
+ * cone's conjectures are class-carried; it never opens the downstream block,
+ * so a block can be reported conditional-on-class while its Lean states the
+ * result unconditionally. Ported from qou's
+ * `scripts/conditional-on-class-hypothesis-audit.ts` (bean qou-y3x4), whose
+ * header records four narrowings of this name-shaped test that each
+ * OVERSTATED the failure count. The rules it learned are kept here:
+ *
+ *  - both binder styles count: `[C M]` and `(h : C M)` carry the hypothesis
+ *    in the type identically;
+ *  - a `structure` binds exactly as a `class` does;
+ *  - a carrier declared in ANY file of the Lake tree counts, not just the
+ *    declaration's own file;
+ *  - a file-level `variable [C M]` never appears in the binder region, and
+ *    whether Lean auto-includes it is not decidable by regex, so it is
+ *    reported UNDECIDED, never as a failure.
+ *
+ * The test is NECESSARY, not sufficient: binding a class is item 2 only if the
+ * proof uses it. And an `unbound` block is a CANDIDATE for triage, not a
+ * violation count: an unconditionally true theorem correctly binds nothing
+ * (qou hand-checks: a numeric refutation; generic linear algebra).
+ */
+type Item2 =
+  | "binds_cone_class"
+  | "variable_undecided"
+  | "binds_other_carrier"
+  | "unbound"
+  | "decl_unresolvable"
+  | "no_cone_class";
+
+/** Resolve a block's `lean.ref` to (file, binder region of its declaration). */
+async function resolveDeclSig(tsFile: string): Promise<{ file: string; sig: string } | null> {
+  let ts: string;
+  try { ts = await readFile(tsFile, "utf8"); } catch { return null; }
+  const m = ts.match(/ref:\s*"([^:"]+):([^"]+)"/);
+  if (!m) return null;
+  const pkg = leanPackageByName(m[1]);
+  if (!pkg) return null;
+  const declPath = m[2];
+  const decl = declPath.split(".").pop()!;
+  if (!decl) return null;
+  const declRe = new RegExp(
+    String.raw`^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+|scoped\s+)*` +
+    String.raw`(?:class|structure|theorem|lemma|def|abbrev|instance|axiom|opaque)\s+` +
+    escapeRe(decl) + String.raw`\b`,
+    "m",
+  );
+  const lakeRoot = join(REPO_ROOT, pkg.lakeRoot);
+  const cands = [
+    tsFile.replace(/\.ts$/, ".lean"),
+    join(lakeRoot, declPath.replace(/\./g, "/") + ".lean"),
+    ...(await leanFilesUnder(lakeRoot)),
+  ];
+  for (const f of cands) {
+    let text: string;
+    try { text = await readFile(f, "utf8"); } catch { continue; }
+    const hit = declRe.exec(text);
+    if (!hit) continue;
+    const rest = text.slice(hit.index);
+    const ends = [rest.indexOf(":="), rest.indexOf("\nwhere"), 4000].filter((n) => n > 0);
+    return { file: f, sig: rest.slice(0, Math.min(...ends)) };
+  }
+  return null;
+}
+
+/** Names of every `class` declared in the file carrying a conjecture. */
+async function coneClassNames(conjBlock: Block): Promise<string[]> {
+  const d = await resolveDeclSig(conjBlock.file);
+  const file = d?.file ?? conjBlock.file.replace(/\.ts$/, ".lean");
+  const text = await readFile(file, "utf8").catch(() => "");
+  return [...text.matchAll(/^\s*class\s+(\w+)/gm)].map((x) => x[1]);
+}
+
+/** Every `class` / `structure` name declared under the given roots. */
+async function allCarriers(roots: string[]): Promise<Set<string>> {
+  const out = new Set<string>();
+  for (const root of roots) {
+    for (const f of await leanFilesUnder(root)) {
+      const t = await readFile(f, "utf8").catch(() => "");
+      for (const m of t.matchAll(/^\s*(?:class|structure)\s+(\w+)/gm)) out.add(m[1]);
+    }
+  }
+  return out;
+}
+
+const bindsName = (text: string, n: string) =>
+  new RegExp(String.raw`[\[(]\s*(?:\w+\s*:\s*)?` + escapeRe(n) + String.raw`\b`).test(text);
+
+async function classifyItem2(
+  block: Block,
+  coneClasses: Set<string>,
+  carriers: Set<string>,
+): Promise<Item2> {
+  const d = await resolveDeclSig(block.file);
+  if (!d) return "decl_unresolvable";
+  if (coneClasses.size === 0) return "no_cone_class";
+  if ([...coneClasses].some((n) => bindsName(d.sig, n))) return "binds_cone_class";
+  const fileText = await readFile(d.file, "utf8").catch(() => "");
+  const varLines = fileText.split("\n").filter((l) => /^\s*variable\b/.test(l)).join("\n");
+  if ([...coneClasses].some((n) => bindsName(varLines, n))) return "variable_undecided";
+  const bindsSome = [...d.sig.matchAll(/[\[(]\s*(?:\w+\s*:\s*)?([A-Z][\w.]*)/g)]
+    .some((m) => carriers.has(m[1].split(".").pop()!));
+  return bindsSome ? "binds_other_carrier" : "unbound";
+}
+
 /** Escape a declaration name for use inside a RegExp. */
 function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -243,6 +351,32 @@ function transitivelyTouchesConjecture(
   return conjAncestors;
 }
 
+// The lean.ref routes (b) and (c) above, and the item-2 check, need the
+// folio's Lean package list. Without it `leanPackageByName` answers
+// "not found" for every ref, so only sibling `.lean` files were ever read:
+// measured on qou (2026-12-15), 4 conditional-on-class blocks, every one of
+// which then had an unresolvable declaration. Same wiring as
+// `lean-triviality-probe.ts`.
+{
+  const pkgModule = join(REPO_ROOT, "schemas", "lean-packages.ts");
+  let pkgCount = 0;
+  if (existsSync(pkgModule)) {
+    const { configureLeanPackages } = await import("./lean-formal-ref.ts");
+    const m = (await import(pkgModule)) as {
+      LEAN_PACKAGES?: Parameters<typeof configureLeanPackages>[0];
+      default?: Parameters<typeof configureLeanPackages>[0];
+    };
+    const pkgs = m.LEAN_PACKAGES ?? m.default;
+    if (Array.isArray(pkgs)) { configureLeanPackages(pkgs); pkgCount = pkgs.length; }
+  }
+  if (!pkgCount) {
+    console.log(
+      `  !! no Lean packages configured (looked for ${pkgModule}): only sibling .lean files ` +
+        `are read, so class detection and item 2 are UNCHECKED for lean.ref blocks, not clean.`,
+    );
+  }
+}
+
 const blocks = await loadAll();
 console.log(`Loaded ${blocks.size} blocks.`);
 
@@ -259,9 +393,25 @@ await Promise.all(
 console.log(`Class-axiomatised conjectures (§3b-cond eligible): ${classAxiomatised.size}`);
 for (const c of [...classAxiomatised].sort()) console.log(`  ${c}`);
 
+// Class names per class-axiomatised conjecture, and every carrier in the
+// Lake trees the corpus's blocks point into (for item 2).
+const conjClasses = new Map<string, string[]>();
+await Promise.all([...classAxiomatised].map(async (c) =>
+  conjClasses.set(c, await coneClassNames(blocks.get(c)!))));
+const lakeRoots = new Set<string>();
+for (const [, b] of blocks) {
+  const ts = await readFile(b.file, "utf8").catch(() => "");
+  const m = ts.match(/ref:\s*"([^:"]+):/);
+  const pkg = m ? leanPackageByName(m[1]) : undefined;
+  if (pkg) lakeRoots.add(join(REPO_ROOT, pkg.lakeRoot));
+}
+const carriers = await allCarriers([...lakeRoots, ROOT()]);
+
+type Entry = { label: string; kind: string; conj: string[]; file: string };
 const cache = new Map<string, Set<string>>();
-const violators: { label: string; kind: string; conj: string[]; file: string }[] = [];
-const conditional: { label: string; kind: string; conj: string[]; file: string }[] = [];
+const violators: Entry[] = [];
+const conditional: (Entry & { item2: Item2 })[] = [];
+const item2Unbound: Entry[] = [];
 for (const [label, block] of blocks) {
   if (!PROVABLE.has(block.kind)) continue;
   const conjAncestors = transitivelyTouchesConjecture(label, blocks, cache);
@@ -275,14 +425,23 @@ for (const [label, block] of blocks) {
     conj: [...conjAncestors],
     file: block.file.replace(REPO_ROOT + "/", ""),
   };
-  if (allClassAxiomatised) conditional.push(entry);
-  else violators.push(entry);
+  if (!allClassAxiomatised) { violators.push(entry); continue; }
+  const cone = new Set<string>();
+  for (const c of conjAncestors) for (const n of conjClasses.get(c) ?? []) cone.add(n);
+  const item2 = await classifyItem2(block, cone, carriers);
+  if (item2 === "unbound") item2Unbound.push(entry);
+  else conditional.push({ ...entry, item2 });
 }
 
 violators.sort((a, b) => a.label.localeCompare(b.label));
 conditional.sort((a, b) => a.label.localeCompare(b.label));
+item2Unbound.sort((a, b) => a.label.localeCompare(b.label));
+const item2Counts: Record<string, number> = {};
+for (const c of conditional) item2Counts[c.item2] = (item2Counts[c.item2] ?? 0) + 1;
 console.log(`\nViolators (cone touches non-class-axiomatised conjecture): ${violators.length}`);
-console.log(`Conditional-on-class (cone fully class-axiomatised): ${conditional.length}`);
+console.log(`Conditional-on-class (cone fully class-axiomatised, item 2 not refuted): ${conditional.length}`);
+for (const [k, n] of Object.entries(item2Counts).sort()) console.log(`  item 2 ${k.padEnd(22)} ${n}`);
+console.log(`Item-1 pass, item-2 fail (Lean binds no carrier; CANDIDATES, not violations): ${item2Unbound.length}`);
 console.log();
 if (conditional.length > 0) {
   console.log(`--- Conditional-on-class (eligible under §3b-cond) ---`);
@@ -297,6 +456,11 @@ for (const v of violators.slice(0, 20)) {
   console.log(`  ${v.kind.padEnd(11)} ${v.label.padEnd(60)} via {${v.conj.slice(0, 3).join(", ")}${v.conj.length > 3 ? ", …" : ""}}`);
 }
 if (violators.length > 20) console.log(`  … (${violators.length - 20} more)`);
+if (item2Unbound.length > 0) {
+  console.log(`\n--- Item-1 pass, item-2 fail (§3b-cond item 2: the block's Lean binds no class) ---`);
+  for (const v of item2Unbound.slice(0, 20)) console.log(`  ${v.kind.padEnd(11)} ${v.label}`);
+  if (item2Unbound.length > 20) console.log(`  … (${item2Unbound.length - 20} more)`);
+}
 
 // Also emit a witness JSON.
 await Bun.write(
@@ -313,9 +477,17 @@ await Bun.write(
       failed_to_load: LOAD_FAILURES.map((f) => f.file),
       class_axiomatised_conjectures: [...classAxiomatised].sort(),
       provable_blocks_touching_conjecture:
-        violators.length + conditional.length,
+        violators.length + conditional.length + item2Unbound.length,
       violators,
+      // Item 1 AND item 2 not refuted. Each entry's `item2` says how item 2
+      // was decided; only `binds_cone_class` is a positive check, and even it
+      // is necessary, not sufficient (item 5 is not checked here).
       conditional_on_class: conditional,
+      conditional_item2_counts: item2Counts,
+      // Item 1 passes, item 2 fails: the block's own Lean declaration binds
+      // no class or structure at all. A candidate set for triage — an
+      // unconditionally true theorem correctly binds nothing.
+      item2_unbound: item2Unbound,
     },
     null,
     2,
