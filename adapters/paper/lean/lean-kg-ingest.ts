@@ -177,12 +177,70 @@ export interface FormalizesEdge {
   via: "lean.ref" | "sibling";
 }
 
+/**
+ * A used-in edge: a content block whose formalisation invokes this declaration
+ * (owner, 2026-12-15: "lean rendering should also show back references to
+ * where it is used in proof in paper(S)"). `decl` is the block's own
+ * declaration that invokes it; `how` is whether it appears in that
+ * declaration's statement (`type`) or only in its proof (`value`); `source` is
+ * how the formal cache found the edge (`scan` is a text scan of the `.lean`
+ * file, so it can miss uses; `atlas` and `elaborated` come from Lean itself).
+ */
+export interface UsedInEdge {
+  "@id": string;
+  label: string;
+  md: string;
+  title?: string;
+  decl: string;
+  how: "type" | "value";
+  source: string;
+}
+
 /** The content blocks a Lean graph can link to, read once from the content tree. */
 export interface ContentBlocks {
   /** `<Decl>` (the part of a `<pkg>:<Decl>` lean.ref after the package) → the blocks whose lean.ref names it. */
   byRef: Map<string, BlockRef[]>;
   /** Repository path of a block's `.lean` sibling (`<contentPrefix><md with .lean>`) → that block. */
   bySource: Map<string, BlockRef>;
+  /** Declaration → the blocks whose formalisation invokes it ({@link collectFormalUses}). */
+  usedIn?: Map<string, UsedInEdge[]>;
+}
+
+/**
+ * Invert the folio's formal cache (`lean-atlas-deps/v1`, `docs/audits/lean-atlas-deps.json`,
+ * written by `lean-formal-edges` / `lean-atlas-ingest`) into used-in edges: for
+ * every cached declaration D that a block owns (its `lean.ref` names D, or D
+ * sits in the block's `.lean` sibling), each declaration D's statement or
+ * proof invokes gets an edge back to that block. A block is not listed as
+ * using a declaration it formalizes itself. Mutates and returns `blocks`.
+ */
+export function collectFormalUses(blocks: ContentBlocks, depsFile: string): ContentBlocks {
+  const cache = JSON.parse(readFileSync(depsFile, "utf-8")) as {
+    source?: string;
+    decls?: Record<string, { type_deps?: string[]; value_deps?: string[]; lean_path?: string; source?: string }>;
+  };
+  const usedIn = new Map<string, UsedInEdge[]>();
+  for (const [decl, e] of Object.entries(cache.decls ?? {})) {
+    const owners = [...(blocks.byRef.get(decl) ?? [])];
+    const sib = e.lean_path !== undefined ? blocks.bySource.get(e.lean_path) : undefined;
+    if (sib && !owners.some((b) => b.label === sib.label)) owners.push(sib);
+    if (!owners.length) continue;
+    const deps: [string, UsedInEdge["how"]][] = [...(e.type_deps ?? []).map((x): [string, UsedInEdge["how"]] => [x, "type"]), ...(e.value_deps ?? []).map((x): [string, UsedInEdge["how"]] => [x, "value"])];
+    for (const [x, how] of deps) {
+      if (x === decl) continue;
+      const own = new Set((blocks.byRef.get(x) ?? []).map((b) => b.label));
+      const list = usedIn.get(x) ?? [];
+      for (const b of owners) {
+        if (own.has(b.label) || list.some((u) => u.label === b.label && u.decl === decl)) continue;
+        list.push({ "@id": `block:${b.label}`, label: b.label, md: b.md, ...(b.title ? { title: b.title } : {}), decl, how, source: e.source ?? cache.source ?? "scan" });
+      }
+      if (list.length) usedIn.set(x, list);
+    }
+  }
+  // A declaration in both the statement and the proof of one block's declaration is listed once, as `type` (seen first).
+  for (const list of usedIn.values()) list.sort((a, b) => a.label.localeCompare(b.label) || a.decl.localeCompare(b.decl));
+  blocks.usedIn = usedIn;
+  return blocks;
 }
 
 /**
@@ -238,6 +296,7 @@ interface GraphNode {
   name?: string;
   sourceLink?: string;
   formalizes?: FormalizesEdge[];
+  usedIn?: UsedInEdge[];
   block?: BlockRef;
 }
 
@@ -276,6 +335,9 @@ export function attachBlocks(graph: GraphNode[], blocks: ContentBlocks): { forma
       n.formalizes = edges;
       formalized++;
     } else delete n.formalizes;
+    const used = blocks.usedIn?.get(n.name);
+    if (used?.length) n.usedIn = used;
+    else if (blocks.usedIn) delete n.usedIn;
   }
   const mod = graph.find((n) => n["@type"] === "LeanModule");
   const only = sourced > 0 && siblings.size === 1 ? [...siblings.values()][0] : undefined;
@@ -298,6 +360,8 @@ export interface IngestOptions {
   contentRoot?: string;
   /** The content root's path in the repository (`folio/`), to match declarations to block siblings by `sourceLink`. */
   contentPrefix?: string;
+  /** The folio's formal cache (`lean-atlas-deps/v1`): each declaration gets `usedIn` edges to the blocks whose Lean invokes it. */
+  formalDeps?: string;
   externalBase?: string;
   /** Sibling sub-KGs, by module root ({@link RootBases}). */
   rootBases?: RootBases;
@@ -384,6 +448,7 @@ export function ingest(o: IngestOptions): IngestReport {
   const files = readdirSync(dir).filter((f) => f.startsWith("declaration-data-") && f.endsWith(".bmp"));
   if (files.length === 0) throw new Error(`${dir}: no declaration-data-*.bmp files — not a doc-gen4 doc-data directory`);
   const blocks: ContentBlocks = o.contentRoot ? collectContentBlocks(resolve(o.contentRoot), o.contentPrefix) : { byRef: new Map(), bySource: new Map() };
+  if (o.formalDeps !== undefined) collectFormalUses(blocks, resolve(o.formalDeps));
   const externalBase = o.externalBase ?? DEFAULT_EXTERNAL_BASE;
   const baseHashes = new Map((o.baseIndex?.modules ?? []).map((m) => [m.name, m.hash]));
   const overlay = o.baseIndex !== undefined;

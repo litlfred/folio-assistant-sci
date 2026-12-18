@@ -264,6 +264,8 @@ export function extractDefinedMacros(records: LineRecord[]): {
   const defRe =
     /\\(newcommand|renewcommand|providecommand|DeclareRobustCommand|DeclareMathOperator\*?|DeclarePairedDelimiter|DeclareDocumentCommand|NewDocumentCommand|RenewDocumentCommand|ProvideDocumentCommand|def|edef|gdef|xdef|let)\s*\*?\s*\{?\s*(\\[a-zA-Z@]+)/g;
   const ifRe = /\\newif\s*\\(if[a-zA-Z@]+)/g;
+  // `\@for\var:={a,b}\do{…}` binds \var for the loop body (LaTeX kernel).
+  const forRe = /\\@for\s*(\\[a-zA-Z@]+)\s*:=/g;
 
   for (const rec of records) {
     if (!rec.text) continue;
@@ -279,6 +281,8 @@ export function extractDefinedMacros(records: LineRecord[]): {
         definitions.set(name, arr);
       }
     }
+    forRe.lastIndex = 0;
+    while ((m = forRe.exec(rec.text)) !== null) defined.add(m[1]);
     ifRe.lastIndex = 0;
     while ((m = ifRe.exec(rec.text)) !== null) {
       const base = m[1].slice(2);
@@ -298,10 +302,15 @@ export function extractUsedMacros(
   for (const rec of records) {
     if (!rec.text) continue;
     // Multi-letter control words only. Single-char control symbols
-    // (\&, \%, \\, \{, \|, …) are always defined and never the culprit.
-    const re = /\\([a-zA-Z@]+)/g;
+    // (\&, \%, \\, \{, \|, …) are always defined and never the culprit,
+    // but they must still be READ as one token: `0&x\\x&0` is a row break
+    // then the letter x, not a control word \x (qou fothleitner2003 hp1,
+    // 2026-12-11). So the regex consumes a control symbol whole and only a
+    // control word is recorded.
+    const re = /\\(?:([a-zA-Z@]+)|[^a-zA-Z@])/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(rec.text)) !== null) {
+      if (m[1] === undefined) continue;
       used.push({ name: "\\" + m[1], file: rec.file, line: rec.line });
     }
   }
@@ -352,6 +361,13 @@ export function extractMappedUnicode(records: LineRecord[]): Set<string> {
     const reDecl = /\\DeclareUnicodeCharacter\s*\{\s*([0-9A-Fa-f]{4,6})\s*\}/gu;
     while ((m = reDecl.exec(rec.text)) !== null) {
       mapped.add(String.fromCodePoint(parseInt(m[1], 16)));
+    }
+    // `\usepackage[T2A,…]{fontenc}` makes utf8 inputenc load t2aenc.dfu, which
+    // maps the basic Cyrillic block (U+0400–U+045F) to T2A glyphs. qou loads
+    // it in its layout (qou, 2026-12-11): every Cyrillic letter in the paper
+    // read as unmapped although pdflatex typeset it.
+    if (/\\usepackage\s*\[[^\]]*\bT2A\b[^\]]*\]\s*\{fontenc\}/.test(rec.text)) {
+      for (let cp = 0x0400; cp <= 0x045f; cp++) mapped.add(String.fromCodePoint(cp));
     }
   }
   return mapped;

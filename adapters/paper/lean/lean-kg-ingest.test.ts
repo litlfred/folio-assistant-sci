@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CHUNK_SIZE, attachBlocks, collectContentBlocks, ingest, linkFor, parseLakeFailures, moduleOfDocPath, parseSiblings, rerouteSignature, rewriteHeader, sourcePath, splitFromKg, type IndexFile } from "./lean-kg-ingest.ts";
+import { CHUNK_SIZE, attachBlocks, collectContentBlocks, collectFormalUses, ingest, linkFor, parseLakeFailures, moduleOfDocPath, parseSiblings, rerouteSignature, rewriteHeader, sourcePath, splitFromKg, type IndexFile } from "./lean-kg-ingest.ts";
 import { signatureStyles } from "./lean-kg-publish.ts";
 
 const decl = (name: string, kind = "theorem") => ({
@@ -155,7 +155,16 @@ describe("signatureStyles", () => {
     expect(out).toContain(".lkg-sig .decl_header");
     expect(out).toContain(".lkg-sig .impl_arg");
     expect(out).not.toMatch(/(^|[},\n])\s*(body|nav|\*)\s*\{/);
-    expect(out).toContain("@media (prefers-color-scheme: dark){:root{ --x: 2 }}");
+    expect(out).toContain('@media (prefers-color-scheme: dark){:root:not([data-fa-scheme="light"]):not([data-theme="light"]){ --x: 2 }}');
+  });
+  test("signatureStylesFollowTheSiteScheme", () => {
+    // doc-gen4's own [data-theme] palettes are kept and keyed on the site's
+    // data-fa-scheme too; the OS palette yields to a site that chose light.
+    const css = `:root { --x: 1 }\n@media (prefers-color-scheme: dark) { :root { --x: 2 } }\n[data-theme="light"] { --x: 1 }\n[data-theme="dark"] { --x: 2 }`;
+    const out = signatureStyles(css);
+    expect(out).toContain(':root[data-fa-scheme="light"],:root[data-theme="light"]{ --x: 1 }');
+    expect(out).toContain(':root[data-fa-scheme="dark"],:root[data-theme="dark"]{ --x: 2 }');
+    expect(out.indexOf("@media")).toBeLessThan(out.indexOf(':root[data-fa-scheme="dark"]'));
   });
 });
 
@@ -198,6 +207,28 @@ describe("lean-kg-ingest-paper-links", () => {
     expect(graph[0].block).toEqual({ label: "def:sib", md: "paper/ch/sib.md" });
     expect(graph[1].formalizes?.map((e) => [e.label, e.via])).toEqual([["prop:lib", "lean.ref"], ["def:sib", "sibling"]]);
     expect(graph[2].formalizes?.map((e) => e.label)).toEqual(["def:sib"]);
+  });
+
+  test("collectFormalUsesListsTheBlocksWhoseLeanUsesADeclaration", () => {
+    // Owner, 2026-12-15: "lean rendering should also show back references to where it is used in proof in paper(S)".
+    const blocks = collectContentBlocks(tree(), "folio/");
+    const deps = join(mkdtempSync(join(tmpdir(), "lkg-deps-")), "lean-atlas-deps.json");
+    writeFileSync(deps, JSON.stringify({ $schema: "lean-atlas-deps/v1", source: "scan", decls: {
+      // the sibling's theorem uses QOU.A.x in its proof, and Lib.y in its statement
+      "Ch.Sib.t": { type_deps: ["Lib.y"], value_deps: ["QOU.A.x", "Lib.y"], lean_path: "folio/paper/ch/sib.lean", source: "scan" },
+      // prop:lib formalizes QOU.A.x; it is not listed as using itself
+      "QOU.A.x": { type_deps: [], value_deps: ["QOU.A.x", "Lib.z"], lean_path: "folio/elsewhere.lean", source: "elaborated" },
+      // a declaration no block owns contributes nothing
+      "Orphan.o": { type_deps: ["Lib.y"], value_deps: [], lean_path: "folio/none.lean" },
+    } }));
+    collectFormalUses(blocks, deps);
+    expect(blocks.usedIn?.get("QOU.A.x")?.map((u) => [u.label, u.decl, u.how, u.source])).toEqual([["def:sib", "Ch.Sib.t", "value", "scan"]]);
+    expect(blocks.usedIn?.get("Lib.y")?.map((u) => [u.label, u.how])).toEqual([["def:sib", "type"]]);
+    expect(blocks.usedIn?.get("Lib.z")?.map((u) => [u.label, u.source])).toEqual([["prop:lib", "elaborated"]]);
+    const graph: Graph = [{ "@type": "LeanModule", name: "Lib" }, node("Lib.y", "x/Lib.lean"), node("Lib.w", "x/Lib.lean")];
+    attachBlocks(graph, blocks);
+    expect(graph[1].usedIn?.map((u) => u.label)).toEqual(["def:sib"]);
+    expect(graph[2].usedIn).toBeUndefined();
   });
 
   test("attachBlocksMarksTheModuleWhenTheBlockAlsoNamesItByLeanRef", () => {
