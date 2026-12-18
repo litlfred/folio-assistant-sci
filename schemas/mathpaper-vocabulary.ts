@@ -135,6 +135,16 @@ export interface ProofBlock extends BlockBase {
   lean?: LeanRef;
   /** Optional computational verification (Python/SnapPea/sympy/etc.). */
   computation?: Computation;
+  /**
+   * The Markdown is a proof SKETCH: the shape of the argument, not intended
+   * as a full human narrative proof. Rendered "Proof (sketch)", and QA warns
+   * (`proof-sketch`) so it stays on the list to be written out. A provable
+   * may carry both a sketch and a full proof in `proofs[]`. Owner,
+   * litlfred/qou, 2026-12-18: "add a fourth markdown component 'proof
+   * sketch' which indicates: not intended to be full human narrative proof
+   * ... write Proof(sketch)".
+   */
+  sketch?: boolean;
 }
 
 /**
@@ -225,6 +235,7 @@ export const ProofSchema = BlockBaseSchema.extend({
   of: z.string().optional(),
   lean: LeanRefSchema.optional(),
   computation: ComputationSchema.optional(),
+  sketch: z.boolean().optional(),
 });
 
 /** The vocabulary's schemas, one per kind: what `vocabulary-modules.ts` reads. */
@@ -478,6 +489,32 @@ export const constraintRules: ConstraintRule[] = [
     },
   },
   {
+    id: "proof-sketch",
+    description:
+      "A proof block marked `sketch: true` is a proof sketch, not a full human narrative proof (warning). " +
+      "It renders as \"Proof (sketch)\"; the warning keeps it listed until a full proof is written.",
+    appliesTo: ["proof"],
+    check: (block, _ctx) =>
+      (block as unknown as ProofBlock).sketch === true
+        ? `[warning] ${block.label}: proof sketch, not a full narrative proof`
+        : null,
+  },
+  {
+    id: "proof-sketch-candidate",
+    description:
+      "A proof block not marked `sketch` whose Markdown reads like a sketch (says sketch/outline/heuristic, " +
+      "defers the work: straightforward, left to the reader, details omitted, standard argument, analogous; " +
+      "or is a line or two) is flagged for review (warning): mark it `sketch: true`, or write it out.",
+    appliesTo: ["proof"],
+    check: (block, ctx) => {
+      if ((block as unknown as ProofBlock).sketch !== undefined) return null;
+      const why = sketchSignals(ctx.mdContent ?? "", block.title);
+      return why.length
+        ? `[warning] ${block.label}: may be only a proof sketch (${why.join("; ")}) — review, then set sketch: true or sketch: false`
+        : null;
+    },
+  },
+  {
     id: "proof-of-provable-prefix",
     description:
       "When a proof block sets `of` (reverse navigation link of `ProvableBase.proofs[]`), " +
@@ -496,6 +533,43 @@ export const constraintRules: ConstraintRule[] = [
     },
   },
 ];
+
+/**
+ * Whether a Lean reference is a full formalization: built sorry-free
+ * (`validation: "leanok"`, or `sorryFree: true`). `axioms_only`, `validated`
+ * (built, sorry not ruled out), `stub` and `not_checked` are not. What makes a
+ * proof render "Proof (Lean verified)" (owner, litlfred/qou, 2026-12-18:
+ * "if a proof full lean formalization, then write Proof (lean verified)").
+ */
+export function isLeanVerified(lean: { validation?: string; sorryFree?: boolean } | undefined): boolean {
+  return !!lean && (lean.validation === "leanok" || lean.sorryFree === true);
+}
+
+const SKETCH_WORDS = /\b(sketch(?:ed)?|outline|proof idea|idea of the proof|heuristic(?:ally)?)\b/i;
+const SKETCH_DEFERRALS =
+  /\b(straightforward|routine (?:check|computation|verification)|left to the reader|leave it to the reader|details (?:are )?omitted|we omit (?:the )?details|omitted here|standard argument|is standard|by a similar argument|analogous(?:ly)?|is similar)\b/i;
+
+/**
+ * Why a proof's Markdown reads like a sketch rather than a full narrative
+ * proof, or [] when nothing suggests it. Heuristic: it only queues a proof for
+ * review (`proof-sketch-candidate`); the author decides.
+ */
+export function sketchSignals(md: string, title?: string): string[] {
+  const plain = md
+    .replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, "M")
+    .replace(/```[\s\S]*?```/g, "C")
+    .replace(/\s+/g, " ")
+    .trim();
+  const why: string[] = [];
+  const t = title && SKETCH_WORDS.exec(title);
+  if (t) why.push(`title says "${t[0]}"`);
+  const w = SKETCH_WORDS.exec(plain);
+  if (w) why.push(`says "${w[0]}"`);
+  const d = SKETCH_DEFERRALS.exec(plain);
+  if (d) why.push(`defers: "${d[0]}"`);
+  if (plain.length > 0 && plain.length < 100) why.push(`short (${plain.length} characters)`);
+  return why;
+}
 
 /**
  * An inline proof in a provable's own `.md`: a paragraph opening with an

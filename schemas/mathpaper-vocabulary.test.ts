@@ -32,6 +32,8 @@ describe("the mathpaper vocabulary module", () => {
       "lean-stub-conjecture-kind-check",
       "mathpaper-md-exists",
       "proof-of-provable-prefix",
+      "proof-sketch",
+      "proof-sketch-candidate",
       "provable-lean-warning",
       "provable-narrative-proof",
       "result-trichotomy",
@@ -132,6 +134,27 @@ describe("the mathpaper vocabulary module", () => {
     expect(dangling).toContain("proofs[] names prf:gone");
     const rule = mathpaper.constraintRules.find((r) => r.id === "provable-narrative-proof")!;
     expect(rule.appliesTo.sort()).toEqual(["corollary", "lemma", "proposition", "theorem"]);
+  });
+
+  test("marksProofSketchesAndLeanVerified", () => {
+    const ctx = (mdContent?: string) => ({ rootName: "x", dir: "ch", allLabels: new Set<string>(), fileExists: () => false, mdContent });
+    const rule = (id: string) => mathpaper.constraintRules.find((r) => r.id === id)!;
+    const sketch = mathpaper.proof({ label: "prf:x", of: "thm:x", sketch: true });
+    expect(sketch.sketch).toBe(true);
+    expect(rule("proof-sketch").check(sketch as never, ctx("By induction."))).toStartWith("[warning] prf:x: proof sketch");
+    const full = mathpaper.proof({ label: "prf:y", of: "thm:y" });
+    expect(rule("proof-sketch").check(full as never, ctx("x"))).toBeNull();
+    const cand = rule("proof-sketch-candidate");
+    expect(cand.check(full as never, ctx("Straightforward. $\\square$"))).toContain("may be only a proof sketch");
+    expect(cand.check(full as never, ctx("**Proof sketch.** We outline the argument. " + "x ".repeat(100)))).toContain('says "sketch"');
+    const long = "Write $a = 2k$ and $b = 2l$. Then $a + b = 2(k + l)$, which is even because $k + l$ is an integer, and the sum of two even numbers is therefore even as claimed. ";
+    expect(cand.check(full as never, ctx(long))).toBeNull();
+    const decided = mathpaper.proof({ label: "prf:z", of: "thm:z", sketch: false });
+    expect(cand.check(decided as never, ctx("Straightforward."))).toBeNull();
+    expect(mathpaper.isLeanVerified({ validation: "leanok" })).toBe(true);
+    expect(mathpaper.isLeanVerified({ sorryFree: true })).toBe(true);
+    for (const v of ["validated", "axioms_only", "stub", "not_checked"]) expect(mathpaper.isLeanVerified({ validation: v })).toBe(false);
+    expect(mathpaper.isLeanVerified(undefined)).toBe(false);
   });
 
   test("enforcesResultTrichotomy", () => {
