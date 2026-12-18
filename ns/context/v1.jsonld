@@ -6,6 +6,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "doco": "http://purl.org/spar/doco/",
     "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
+    "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/",
     "prov": "http://www.w3.org/ns/prov#",
     "contains": {
       "@id": "dcterms:hasPart",
