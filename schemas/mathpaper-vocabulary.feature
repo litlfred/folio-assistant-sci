@@ -10,7 +10,7 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     Given the kinds of the block-kind nodes whose adapter is mathpaper
     When readVocabulary reads the mathpaper module
     Then its schemas are exactly those kinds
-    And its constraint rules are lean-file-exists, lean-stub-conjecture-kind-check, mathpaper-md-exists, proof-of-provable-prefix, provable-lean-warning and provable-narrative-proof
+    And its constraint rules are lean-file-exists, lean-stub-conjecture-kind-check, mathpaper-md-exists, proof-of-provable-prefix, proof-sketch, proof-sketch-candidate, provable-lean-warning and provable-narrative-proof
 
   @test:schemas/mathpaper-vocabulary.test.ts::the_mathpaper_vocabulary_module::buildersBuildAcceptedRefuseWrongLabel
   Scenario: each builder builds a block its schema accepts, and a label of the wrong kind is refused
@@ -46,3 +46,12 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     And a provable with none of these gets a warning naming the proof block to add
     And a proofs[] entry that names no block in the document is reported in the warning
     And the rule applies to theorem, lemma, proposition and corollary
+
+  @test:schemas/mathpaper-vocabulary.test.ts::the_mathpaper_vocabulary_module::marksProofSketchesAndLeanVerified
+  Scenario: a proof sketch is marked and warned, a sketch-like proof is queued for review, and Lean verified means sorry-free
+    Then proof({sketch true}) keeps sketch true and proof-sketch warns "proof sketch"
+    And a proof with no sketch flag gets no proof-sketch warning
+    And proof-sketch-candidate flags "Straightforward." and a proof that says "sketch"
+    And it does not flag a written-out argument, nor a proof whose sketch flag is already decided
+    And isLeanVerified holds for validation "leanok" and for sorryFree true
+    And it fails for validated, axioms_only, stub, not_checked and a missing Lean ref
