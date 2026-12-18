@@ -36,6 +36,7 @@ describe("the mathpaper vocabulary module", () => {
       "proof-sketch-candidate",
       "provable-lean-warning",
       "provable-narrative-proof",
+      "result-trichotomy",
     ]);
   });
 
@@ -154,5 +155,28 @@ describe("the mathpaper vocabulary module", () => {
     expect(mathpaper.isLeanVerified({ sorryFree: true })).toBe(true);
     for (const v of ["validated", "axioms_only", "stub", "not_checked"]) expect(mathpaper.isLeanVerified({ validation: v })).toBe(false);
     expect(mathpaper.isLeanVerified(undefined)).toBe(false);
+  });
+
+  test("enforcesResultTrichotomy", () => {
+    const ctx = (labels: string[], mdContent?: string) => ({
+      rootName: "x",
+      dir: "ch",
+      allLabels: new Set(labels),
+      fileExists: () => false,
+      mdContent,
+    });
+    const gap = mathpaper.resultTrichotomyGap;
+    const lean = { ref: "qou:QOU.X" };
+    expect(gap({ kind: "theorem", label: "thm:x", lean }, ctx(["thm:x", "prf:x"], "Statement."))).toBeNull();
+    expect(gap({ kind: "lemma", label: "lem:x", provedIn: { cite: "kassel1995", locator: "Thm X.2.3" } }, ctx(["lem:x"]))).toBeNull();
+    expect(gap({ kind: "conjecture", label: "conj:x", tracking: ["qou-abcd"] }, ctx(["conj:x"]))).toBeNull();
+    expect(gap({ kind: "conjecture", label: "conj:y", cites: ["riemann1859"] }, ctx(["conj:y"]))).toBeNull();
+    expect(gap({ kind: "conjecture", label: "conj:z" }, ctx(["conj:z"]))).toStartWith("[warning] conj:z: conjecture with no tracking");
+    const cited = gap({ kind: "proposition", label: "prop:x", cites: ["kassel1995"] }, ctx(["prop:x"], "Statement."));
+    expect(cited).toContain("missing narrative proof, lean.ref");
+    expect(gap({ kind: "corollary", label: "cor:x", lean }, ctx(["cor:x", "prf:x"], ""))).toContain("narrative statement");
+    expect(mathpaper.TheoremSchema.parse({ kind: "theorem", label: "thm:p", provedIn: { cite: "k" } }).provedIn).toEqual({ cite: "k" });
+    expect(() => mathpaper.TheoremSchema.parse({ kind: "theorem", label: "thm:p", provedIn: { cite: "" } })).toThrow();
+    expect(mathpaper.ConjectureSchema.parse({ kind: "conjecture", label: "conj:t", tracking: ["qou-abcd"] }).tracking).toEqual(["qou-abcd"]);
   });
 });

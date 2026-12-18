@@ -37,6 +37,8 @@ Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `sci-scripts`, ho
 | [`lean-coverage.ts`](lean-coverage.ts) | a file |  |
 | [`lsi-lean-decls.ts`](lsi-lean-decls.ts) | a file |  |
 | [`math-heat.ts`](math-heat.ts) | a file |  |
+| [`qa-checkers-knuth.feature`](qa-checkers-knuth.feature) | a file |  |
+| [`qa-checkers-knuth.test.ts`](qa-checkers-knuth.test.ts) | a file |  |
 | [`refresh-authors-note.ts`](refresh-authors-note.ts) | a file |  |
 | [`reseed-lean-cache.bat`](reseed-lean-cache.bat) | a file |  |
 | [`reseed-lean-cache.sh`](reseed-lean-cache.sh) | a file |  |
