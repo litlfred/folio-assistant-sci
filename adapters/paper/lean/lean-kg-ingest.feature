@@ -19,7 +19,7 @@ Feature: lean-kg-ingest — turning doc-gen4 doc-data into the Lean KG viewer's 
     When ingest runs keeping the module root QOU
     Then it reports 2 modules, 2 + CHUNK_SIZE + 3 declarations and 1 formalized
     And index.json lists QOU.A and QOU.Big, with QOU.Big in 2 chunks
-    And the QOU.Big files are QOU.Big.0.sig.json, QOU.Big.1.sig.json and QOU.Big.jsonld
+    And the QOU.Big files are QOU.Big.0.sig.json.gz, QOU.Big.1.sig.json.gz and QOU.Big.jsonld
     And in QOU.A.jsonld, QOU.A.x formalizes block:prop:x with md "ch/blk.md", via lean.ref
 
   @test:adapters/paper/lean/lean-kg-ingest.test.ts::lean-kg-ingest::overlayWritesOnlyChangedModules
@@ -126,3 +126,11 @@ Feature: lean-kg-ingest — turning doc-gen4 doc-data into the Lean KG viewer's 
     Given a block .ts with a double-quoted title, escaped quotes included
     Then collectContentBlocks records the unescaped title on the block
     And attachBlocks copies it onto the declaration's formalizes edge
+
+  @test:adapters/paper/lean/lean-kg-ingest.test.ts::sigChunk::sigChunkGzipRoundTripReplacesPlain
+  Scenario: signature chunks are stored gzip-compressed and older plain chunks are still read
+    Given an older render's uncompressed chunk M.0.sig.json
+    Then readSigChunkText reads it as is
+    When writeSigChunk writes the same chunk
+    Then the only file is M.0.sig.json.gz, gzip-compressed and under a tenth of the size
+    And readSigChunkText reads back the same JSON

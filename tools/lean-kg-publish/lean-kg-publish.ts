@@ -33,7 +33,7 @@ export default toolFactory((t) =>
         { name: "noRail", schema: t("Flag"), required: false, arg: { flag: "--no-rail" }, description: "Publish only; the caller rails the site." },
       ],
       outputs: [
-        { name: "viewer", schema: t("RepoPath"), description: "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, d/<stem>.jsonld, axioms.json, overlay.json)." },
+        { name: "viewer", schema: t("RepoPath"), description: "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json.gz, d/<stem>.jsonld, axioms.json, overlay.json)." },
       ],
     },
     satisfies: ["lean-html-docs"],

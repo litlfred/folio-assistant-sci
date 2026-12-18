@@ -102,7 +102,7 @@ bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id <id>
 | `data/index.json` | modules, declaration counts, chunk counts, a content hash per module |
 | `data/names.json` | every declaration name, for search; fetched on first search |
 | `data/m/<Module>.jsonld` | the module node, `imports` edges, one node per declaration with `formalizes` edges to the blocks whose `lean.ref` names it |
-| `data/m/<Module>.<k>.sig.json` | rendered signatures, 500 per chunk, fetched as cards scroll in |
+| `data/m/<Module>.<k>.sig.json.gz` | rendered signatures, 500 per chunk, gzip-compressed and decompressed in the browser, fetched as cards scroll in |
 
 | `data/d/<stem>.jsonld` | a paged declaration's node: the rendered declaration (signature, doc comment, kind, module, source line, build status, axioms, the blocks it formalizes, the cited results it states), every href relative to the node |
 | `data/axioms.json` | `folio-lean-axioms/v1`, when `lean-axioms.ts` recorded them |
@@ -151,7 +151,16 @@ pages and 463 declaration nodes written in 3.5 s; the rail pass over the
 4,944 pages took about a second.
 
 Measured on qou: 3,011 modules, 53,565 declarations, 651 formalizing a block,
-171 MB in 6,005 files, 13 s. The 12,804-declaration
+171 MB in 6,005 files, 13 s.
+
+**Signature chunks are stored compressed** (2026-12-14). doc-gen4's signature
+markup repeats itself, and the chunks were 262 of the 335 MB of qou's four
+sub-KGs. A static host serves a `.gz` as bytes, so `lean-kg-ingest` writes
+`.sig.json.gz` and `lean-decl.js` (`getSigChunk`) decompresses it with the
+browser's `DecompressionStream`; a reader meeting an older render reads
+`.sig.json`. Measured from the store at `a1316aa`: 335 MB to 82 MB, the
+chunks 262 MB to 8.4 MB. The `.jsonld` nodes (51 MB) stay plain: they are
+linked data, fetched by URL. The 12,804-declaration
 `QOU.BraidKnot.AllKnownIsotopesUniqueness` opens on a target declaration in
 about 2 s (it was a 55 MB HTML page in the static render).
 
