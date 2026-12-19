@@ -13,6 +13,11 @@
         "block": "overview"
       },
       {
+        "id": "learning-lean-resources",
+        "title": "Getting started with Lean 4 — outside tutorials, textbooks & videos",
+        "block": "learning-lean-resources"
+      },
+      {
         "id": "the-end-to-end-workflow",
         "title": "The end-to-end workflow",
         "asset": {
@@ -21,6 +26,14 @@
           "rendered": "../assets/img/workflows/authoring-a-paper.svg",
           "alt": "BPMN swimlane diagram: the author plans, the plan is seeded as beans, the authoring agent scaffolds the repo and drafts blocks, Lean formalisation loops until the build is green with no sorries, the build pipeline validates and renders, a reviewer either sends it back to authoring or approves it for publication.",
           "sourceLinks": [
+            {
+              "text": "Interactive process in Knowledge Graph",
+              "href": "../en/cat-harness/processes/authoring-a-paper.html"
+            },
+            {
+              "text": "Per-result verification process",
+              "href": "../en/cat-harness/processes/formalized-publication-authoring.html"
+            },
             {
               "text": "BPMN 2.0 source",
               "href": "https://github.com/litlfred/folio-assistant-sci/blob/main/collab/processes/content/authoring-a-paper.bpmn"
@@ -36,7 +49,7 @@
       },
       {
         "id": "before-you-start",
-        "title": "Before you start",
+        "title": "Before you start — GitHub + Claude Web or Google Antigravity",
         "block": "before-you-start"
       },
       {
@@ -62,27 +75,27 @@
       },
       {
         "id": "step-4-formalize-in-lean",
-        "title": "Step 4 — Formalize in Lean",
+        "title": "Step 4 — Formalize in Lean 4",
         "block": "step-4-formalize-in-lean"
       },
       {
         "id": "step-5-validate",
-        "title": "Step 5 — Validate",
+        "title": "Step 5 — Validate (mechanical + blind equivalence)",
         "block": "step-5-validate"
       },
       {
         "id": "step-6-render",
-        "title": "Step 6 — Render",
+        "title": "Step 6 — Render web site & LaTeX PDF",
         "block": "step-6-render"
       },
       {
         "id": "step-7-review-feedback",
-        "title": "Step 7 — Review & feedback",
+        "title": "Step 7 — Review & feedback on a GitHub Pull Request",
         "block": "step-7-review-feedback"
       },
       {
         "id": "step-8-publish",
-        "title": "Step 8 — Publish",
+        "title": "Step 8 — Publish via GitHub Pages",
         "block": "step-8-publish"
       },
       {

@@ -38,7 +38,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { escHtml, nodeAttrs, thinPageHtml, type Prefixes } from "@litlfred/cat-harness-tools/scripts/thin-page.ts";
-import type { IndexFile, NotBuilt } from "./lean-kg-ingest.ts";
+import { readSigChunk, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
 
 /** folio-assistant-sci's namespace (`instanceNamespaceOf` over its declaration): where LeanModule and LeanDeclaration are named. */
 export const LEAN_NS = "https://litlfred.github.io/folio-assistant-sci/v0/ns/";
@@ -257,7 +257,7 @@ export function writePages(o: PagesOptions): PagesReport {
     if (!wanted.length) continue;
     const chunks = new Map<number, string[]>();
     const chunk = (k: number): string[] => {
-      if (!chunks.has(k)) chunks.set(k, JSON.parse(readFileSync(join(data, "m", `${m.name}.${k}.sig.json`), "utf-8")) as string[]);
+      if (!chunks.has(k)) chunks.set(k, readSigChunk(data, m.name, k));
       return chunks.get(k)!;
     };
     for (const { d, i, cites } of wanted) {

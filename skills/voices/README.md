@@ -4,16 +4,21 @@
 
 # voices
 
-The `milnor` voice skill — a mathematics-exposition voice derived from the exemplar paper, as `voice.json` (12 rules, each citing what it was read from) beside `SKILL.md` — and the `address-*` voices, each saying how to write for the scenario role it names. Under `skills/` because a voice is a skill.
+The `milnor` and `knuth` voice skills — mathematics-exposition voices derived from their ingested primary texts (`library/milnorlink` and `library/knuth-larrabee-roberts-1988-mathematical-writing`), each as `voice.json` beside `SKILL.md` — and the `address-*` voices, each saying how to write for the scenario role it names. Under `skills/` because a voice is a skill.
 
 Part of [folio-assistant-sci](../../README.md) 0.1.0, declared as `voices`, holding `voices`.
 
+**See it rendered:** Voices (_could not determine its address: no published site address is configured (`readme.pagesBaseUrl`), and no git remote names one_)
+
 | file | what it is | used by |
 |---|---|---|
-| [`address-compute-authoring-agent/`](address-compute-authoring-agent/) | _nothing declares what this holds_ | |
-| [`address-lean-authoring-agent/`](address-lean-authoring-agent/) | _nothing declares what this holds_ | |
-| [`address-proof-review-agent/`](address-proof-review-agent/) | _nothing declares what this holds_ | |
-| [`milnor/`](milnor/) | _nothing declares what this holds_ | |
+| [`address-compute-authoring-agent/`](address-compute-authoring-agent/) | _holds `.json` files_ | |
+| [`address-lean-authoring-agent/`](address-lean-authoring-agent/) | _holds `.json` files_ | |
+| [`address-proof-review-agent/`](address-proof-review-agent/) | _holds `.json` files_ | |
+| [`knuth/`](knuth/) | _holds `.json`, `.jsonld` and `.md` files_ | |
+| [`lean-textbook/`](lean-textbook/) | _holds `.json` and `.md` files_ | |
+| [`milnor/`](milnor/) | _holds `.json` and `.md` files_ | |
+
 <!-- kg:subgraph:end -->
 
 ## `milnor` — the Milnor Exposition Standard
@@ -32,3 +37,21 @@ hallmarks of mathematical exposition (H1-H8).
 - **Key rules:** economy of introductions; naming the tool's purpose before its
   definition; linear arguments without excessive lemmas; measured prose (no
   superlatives, minimal first-person pronouns except for acknowledgements).
+
+## `knuth` — the Knuth Mathematical Writing Standard
+
+Derived from Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts, *Mathematical
+Writing* (`STAN-CS-88-1193`, January 1988,
+[`library/knuth-larrabee-roberts-1988-mathematical-writing/`](../../library/knuth-larrabee-roberts-1988-mathematical-writing/)),
+with methodology node
+[`knuth-mathematical-writing`](../../methodologies/knuth-mathematical-writing.md)
+and author-facing rubric
+[`knuth-mathematical-writing-standard`](../content/authoring-math/knuth-mathematical-writing-standard.md).
+[`SKILL.md`](knuth/SKILL.md) · [`voice.json`](knuth/voice.json)
+
+- **Scope:** sentence-level mathematical micro-grammar, formula–prose parsing,
+  and subscript/notation economy (composing orthogonally with `milnor`).
+- **Key rules:** word separation between adjacent formulas; no sentence-initial
+  symbols; English words in place of bare logic shorthand in prose; `"that"`
+  clause disambiguation and display-colon hygiene; the `"blah"` formula-skimming
+  test; flat subscript depth (`pipeline/qa-checkers-knuth.ts`).

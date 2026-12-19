@@ -49,23 +49,41 @@ export interface DefinitionBlock extends BlockBase {
   examples?: string[];
 }
 
+/**
+ * The external work that proves a result this document states but does not
+ * prove itself: case (c) of `result-trichotomy`. A `cites[]` entry alone does
+ * not say this, because a document's own results cite papers too.
+ */
+export interface ProvedIn {
+  /** Bibliography key of the paper or book that proves the result. */
+  cite: string;
+  /** Where in it: "Theorem 3.2", "§4, Prop. 7". */
+  locator?: string;
+}
+
+/** Fields every theorem-family result may carry beyond `ProvableBase`. */
+export interface ResultFields {
+  /** Set when the result is proved in an external work, not here. */
+  provedIn?: ProvedIn;
+}
+
 /** Theorem — a major result. Lean expected; proof may be inline or in .lean. */
-export interface TheoremBlock extends ProvableBase {
+export interface TheoremBlock extends ProvableBase, ResultFields {
   kind: "theorem";
 }
 
 /** Lemma — auxiliary result supporting a theorem. */
-export interface LemmaBlock extends ProvableBase {
+export interface LemmaBlock extends ProvableBase, ResultFields {
   kind: "lemma";
 }
 
 /** Proposition — a result of moderate significance. */
-export interface PropositionBlock extends ProvableBase {
+export interface PropositionBlock extends ProvableBase, ResultFields {
   kind: "proposition";
 }
 
 /** Corollary — a consequence of a theorem or proposition. */
-export interface CorollaryBlock extends ProvableBase {
+export interface CorollaryBlock extends ProvableBase, ResultFields {
   kind: "corollary";
 }
 
@@ -91,6 +109,11 @@ export interface ConjectureBlock extends BlockBase {
   conjectureKind?: ConjectureClaimKind;
   /** Alias for {@link conjectureKind}: `"formal"` | `"identification"`. */
   formality?: ConjectureClaimKind;
+  /**
+   * Ids of the work items (beans, issues) that track the work toward proving
+   * or settling this conjecture: case (b) of `result-trichotomy`.
+   */
+  tracking?: string[];
 }
 
 /**
@@ -112,6 +135,16 @@ export interface ProofBlock extends BlockBase {
   lean?: LeanRef;
   /** Optional computational verification (Python/SnapPea/sympy/etc.). */
   computation?: Computation;
+  /**
+   * The Markdown is a proof SKETCH: the shape of the argument, not intended
+   * as a full human narrative proof. Rendered "Proof (sketch)", and QA warns
+   * (`proof-sketch`) so it stays on the list to be written out. A provable
+   * may carry both a sketch and a full proof in `proofs[]`. Owner,
+   * litlfred/qou, 2026-12-18: "add a fourth markdown component 'proof
+   * sketch' which indicates: not intended to be full human narrative proof
+   * ... write Proof(sketch)".
+   */
+  sketch?: boolean;
 }
 
 /**
@@ -145,6 +178,8 @@ export type MathpaperBlock =
 
 // ── Schemas ───────────────────────────────────────────────────────
 
+export const ProvedInSchema = z.object({ cite: z.string().min(1), locator: z.string().optional() }).strict();
+
 export const DefinitionSchema = BlockBaseSchema.extend({
   kind: z.literal("definition"),
   label: labelForKind("definition"),
@@ -155,21 +190,25 @@ export const DefinitionSchema = BlockBaseSchema.extend({
 export const TheoremSchema = ProvableBaseSchema.extend({
   kind: z.literal("theorem"),
   label: labelForKind("theorem"),
+  provedIn: ProvedInSchema.optional(),
 });
 
 export const LemmaSchema = ProvableBaseSchema.extend({
   kind: z.literal("lemma"),
   label: labelForKind("lemma"),
+  provedIn: ProvedInSchema.optional(),
 });
 
 export const PropositionSchema = ProvableBaseSchema.extend({
   kind: z.literal("proposition"),
   label: labelForKind("proposition"),
+  provedIn: ProvedInSchema.optional(),
 });
 
 export const CorollarySchema = ProvableBaseSchema.extend({
   kind: z.literal("corollary"),
   label: labelForKind("corollary"),
+  provedIn: ProvedInSchema.optional(),
 });
 
 export const ConjectureSchema = BlockBaseSchema.extend({
@@ -178,6 +217,7 @@ export const ConjectureSchema = BlockBaseSchema.extend({
   lean: LeanRefSchema.optional(),
   conjectureKind: ConjectureClaimKindSchema.optional(),
   formality: ConjectureClaimKindSchema.optional(),
+  tracking: z.array(z.string().min(1)).optional(),
 });
 
 export const IdentificationSchema = BlockBaseSchema.extend({
@@ -195,6 +235,7 @@ export const ProofSchema = BlockBaseSchema.extend({
   of: z.string().optional(),
   lean: LeanRefSchema.optional(),
   computation: ComputationSchema.optional(),
+  sketch: z.boolean().optional(),
 });
 
 /** The vocabulary's schemas, one per kind: what `vocabulary-modules.ts` reads. */
@@ -410,6 +451,16 @@ export const constraintRules: ConstraintRule[] = [
     check: (block, ctx) => narrativeProofGap(block as unknown as ProvableBase, ctx),
   },
   {
+    id: "result-trichotomy",
+    description:
+      "Every result is exactly one of: (a) proved here, with a narrative statement (.md), a narrative " +
+      "proof and a lean.ref; (b) a conjecture naming tracking work (`tracking[]`) or citing the paper " +
+      "that poses it; (c) proved elsewhere, with `provedIn` naming the external work (warning). " +
+      "Whether narrative and Lean agree is a QA verdict, read by the folio's ratchet, not by this rule.",
+    appliesTo: ["theorem", "lemma", "proposition", "corollary", "conjecture"],
+    check: (block, ctx) => resultTrichotomyGap(block as unknown as TrichotomyBlock, ctx),
+  },
+  {
     id: "lean-stub-conjecture-kind-check",
     description:
       "If the sibling .lean stub is a §3b-cond conjectural class axiomatisation, " +
@@ -438,6 +489,32 @@ export const constraintRules: ConstraintRule[] = [
     },
   },
   {
+    id: "proof-sketch",
+    description:
+      "A proof block marked `sketch: true` is a proof sketch, not a full human narrative proof (warning). " +
+      "It renders as \"Proof (sketch)\"; the warning keeps it listed until a full proof is written.",
+    appliesTo: ["proof"],
+    check: (block, _ctx) =>
+      (block as unknown as ProofBlock).sketch === true
+        ? `[warning] ${block.label}: proof sketch, not a full narrative proof`
+        : null,
+  },
+  {
+    id: "proof-sketch-candidate",
+    description:
+      "A proof block not marked `sketch` whose Markdown reads like a sketch (says sketch/outline/heuristic, " +
+      "defers the work: straightforward, left to the reader, details omitted, standard argument, analogous; " +
+      "or is a line or two) is flagged for review (warning): mark it `sketch: true`, or write it out.",
+    appliesTo: ["proof"],
+    check: (block, ctx) => {
+      if ((block as unknown as ProofBlock).sketch !== undefined) return null;
+      const why = sketchSignals(ctx.mdContent ?? "", block.title);
+      return why.length
+        ? `[warning] ${block.label}: may be only a proof sketch (${why.join("; ")}) — review, then set sketch: true or sketch: false`
+        : null;
+    },
+  },
+  {
     id: "proof-of-provable-prefix",
     description:
       "When a proof block sets `of` (reverse navigation link of `ProvableBase.proofs[]`), " +
@@ -456,6 +533,43 @@ export const constraintRules: ConstraintRule[] = [
     },
   },
 ];
+
+/**
+ * Whether a Lean reference is a full formalization: built sorry-free
+ * (`validation: "leanok"`, or `sorryFree: true`). `axioms_only`, `validated`
+ * (built, sorry not ruled out), `stub` and `not_checked` are not. What makes a
+ * proof render "Proof (Lean verified)" (owner, litlfred/qou, 2026-12-18:
+ * "if a proof full lean formalization, then write Proof (lean verified)").
+ */
+export function isLeanVerified(lean: { validation?: string; sorryFree?: boolean } | undefined): boolean {
+  return !!lean && (lean.validation === "leanok" || lean.sorryFree === true);
+}
+
+const SKETCH_WORDS = /\b(sketch(?:ed)?|outline|proof idea|idea of the proof|heuristic(?:ally)?)\b/i;
+const SKETCH_DEFERRALS =
+  /\b(straightforward|routine (?:check|computation|verification)|left to the reader|leave it to the reader|details (?:are )?omitted|we omit (?:the )?details|omitted here|standard argument|is standard|by a similar argument|analogous(?:ly)?|is similar)\b/i;
+
+/**
+ * Why a proof's Markdown reads like a sketch rather than a full narrative
+ * proof, or [] when nothing suggests it. Heuristic: it only queues a proof for
+ * review (`proof-sketch-candidate`); the author decides.
+ */
+export function sketchSignals(md: string, title?: string): string[] {
+  const plain = md
+    .replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, "M")
+    .replace(/```[\s\S]*?```/g, "C")
+    .replace(/\s+/g, " ")
+    .trim();
+  const why: string[] = [];
+  const t = title && SKETCH_WORDS.exec(title);
+  if (t) why.push(`title says "${t[0]}"`);
+  const w = SKETCH_WORDS.exec(plain);
+  if (w) why.push(`says "${w[0]}"`);
+  const d = SKETCH_DEFERRALS.exec(plain);
+  if (d) why.push(`defers: "${d[0]}"`);
+  if (plain.length > 0 && plain.length < 100) why.push(`short (${plain.length} characters)`);
+  return why;
+}
 
 /**
  * An inline proof in a provable's own `.md`: a paragraph opening with an
@@ -481,5 +595,44 @@ export function narrativeProofGap(block: { label: string; proofs?: string[] }, c
     `[warning] ${block.label}: no narrative proof — add a proof block prf:${stem} ` +
     `(proof({ of: "${block.label}" }) with a .md) and list it in proofs[]` +
     (dangling.length ? `; proofs[] names ${dangling.join(", ")}, which no block in this document has` : "")
+  );
+}
+
+/** The fields `result-trichotomy` reads. */
+type TrichotomyBlock = {
+  kind: string;
+  label: string;
+  proofs?: string[];
+  lean?: LeanRef;
+  cites?: string[];
+  provedIn?: ProvedIn;
+  tracking?: string[];
+};
+
+/**
+ * Why a result fits none of the three cases, or null when it fits one. Read
+ * by `result-trichotomy`. Owner of qou, 2026-12-07: a result carries "the
+ * narrative statement, the narrative proof and a lean proof", and if it is not
+ * proved "there should be proper stories and it should be stated as a
+ * conjecture or there should be a citation to an external paper".
+ */
+export function resultTrichotomyGap(block: TrichotomyBlock, ctx: ConstraintContext): string | null {
+  if (block.kind === "conjecture") {
+    if ((block.tracking ?? []).length || (block.cites ?? []).length) return null;
+    return (
+      `[warning] ${block.label}: conjecture with no tracking work and no citation — ` +
+      `add tracking: ["<work item id>"] or cite the paper that poses it`
+    );
+  }
+  if (block.provedIn?.cite) return null;
+  const missing: string[] = [];
+  if (!ctx.mdContent || !ctx.mdContent.trim()) missing.push("narrative statement");
+  if (narrativeProofGap(block, ctx)) missing.push("narrative proof");
+  if (!block.lean?.ref) missing.push("lean.ref");
+  if (!missing.length) return null;
+  return (
+    `[warning] ${block.label}: not proved here (missing ${missing.join(", ")}), not provedIn an ` +
+    `external work, and not a conjecture — complete it, add provedIn: { cite, locator }, or restate ` +
+    `it as a conjecture with tracking[]`
   );
 }

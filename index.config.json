@@ -7,6 +7,23 @@
         "local": {
           "at": "."
         }
+      },
+      "site": {
+        "build": {
+          "home": "docs/index.md",
+          "sourceSteps": [
+            "sci:site:own-docs"
+          ],
+          "siteSteps": [
+            "sci:site:guide-forwards"
+          ],
+          "links": "refuse",
+          "keep": [
+            "v0",
+            "ns",
+            "0.1.0"
+          ]
+        }
       }
     }
   ],
@@ -14,5 +31,8 @@
     {
       "name": "folio-assistant-sci"
     }
-  ]
+  ],
+  "site": {
+    "landing": "folio-assistant-sci"
+  }
 }
