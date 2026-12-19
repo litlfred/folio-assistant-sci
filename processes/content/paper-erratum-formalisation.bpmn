@@ -20,7 +20,7 @@
       <cat-harness.processes:policy enforcement="strict"/>
     </bpmn:extensionElements>
     <bpmn:laneSet id="LaneSet_Process_PaperErratumFormalisation">
-      <bpmn:lane id="Lane_Agent" name="Ingesting agent" partitionElementRef="ingesting-agent">
+      <bpmn:lane id="Lane_Agent" name="Ingesting agent" partitionElementRef="ingestion-agent">
         <bpmn:documentation>Formalises the paper. Keeps the printed statement, tests it, proposes and proves the correction, records the erratum in the paper, and runs the mechanical checks before anything reaches the author.</bpmn:documentation>
         <bpmn:flowNodeRef>Start_Found</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Printed</bpmn:flowNodeRef>
