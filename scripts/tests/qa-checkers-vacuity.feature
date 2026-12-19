@@ -115,6 +115,12 @@ Feature: the Lean vacuity checkers — vacuous instance data, docstring honesty,
     When lean-docstring-honesty checks it
     Then it passes
 
+  @test:scripts/tests/qa-checkers-vacuity.test.ts::lean-docstring-honesty::ratherThanCarriedAsSorryPasses
+  Scenario: does NOT fire on "named rather than carried as a sorry" — a negation
+    Given a docstring saying a refuted claim is "named rather than carried as a sorry"
+    When lean-docstring-honesty checks it
+    Then it passes
+
   @test:scripts/tests/qa-checkers-vacuity.test.ts::lean-docstring-honesty::pastTenseSorryPasses
   Scenario: does NOT fire on a PAST-TENSE sorry that has since been removed
     Given a docstring saying a version "was carried here as a sorry until 2026-08-17" and was deleted
