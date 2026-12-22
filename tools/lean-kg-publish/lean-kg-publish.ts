@@ -18,6 +18,7 @@ export default toolFactory((t) =>
         { name: "route", schema: t("Slug"), required: false, arg: { flag: "--route" }, description: "Where under the site. Default `lean`." },
         { name: "module", schema: t("PackageName"), required: false, arg: { flag: "--module" }, description: "A module root to keep (`qou` keeps `QOU`). Repeat for several." },
         { name: "contentRoot", schema: t("RepoPath"), required: false, arg: { flag: "--content-root" }, description: "Content tree whose blocks' `lean.ref` become `formalizes` edges." },
+        { name: "formalDeps", schema: t("RepoPath"), required: false, arg: { flag: "--formal-deps" }, description: "The folio's formal cache (`lean-atlas-deps/v1`): each declaration lists the blocks whose Lean uses it. Default `docs/audits/lean-atlas-deps.json` beside the content root, when present." },
         { name: "repo", schema: t("RepoFullName"), required: false, arg: { flag: "--repo" }, description: "`owner/repo` for block links." },
         { name: "ref", schema: t("Branch"), required: false, arg: { flag: "--ref" }, description: "Branch or sha for block links." },
         { name: "contentPrefix", schema: t("RepoPath"), required: false, arg: { flag: "--content-prefix" }, description: "Path of the content root inside the repo, for block links." },
@@ -32,7 +33,7 @@ export default toolFactory((t) =>
         { name: "noRail", schema: t("Flag"), required: false, arg: { flag: "--no-rail" }, description: "Publish only; the caller rails the site." },
       ],
       outputs: [
-        { name: "viewer", schema: t("RepoPath"), description: "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, d/<stem>.jsonld, axioms.json, overlay.json)." },
+        { name: "viewer", schema: t("RepoPath"), description: "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json.gz, d/<stem>.jsonld, axioms.json, overlay.json)." },
       ],
     },
     satisfies: ["lean-html-docs"],

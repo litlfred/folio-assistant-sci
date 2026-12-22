@@ -37,11 +37,16 @@ Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `sci-scripts`, ho
 | [`lean-coverage.ts`](lean-coverage.ts) | a file |  |
 | [`lsi-lean-decls.ts`](lsi-lean-decls.ts) | a file |  |
 | [`math-heat.ts`](math-heat.ts) | a file |  |
+| [`qa-checkers-knuth.feature`](qa-checkers-knuth.feature) | a file |  |
+| [`qa-checkers-knuth.test.ts`](qa-checkers-knuth.test.ts) | a file |  |
 | [`refresh-authors-note.ts`](refresh-authors-note.ts) | a file |  |
 | [`reseed-lean-cache.bat`](reseed-lean-cache.bat) | a file |  |
 | [`reseed-lean-cache.sh`](reseed-lean-cache.sh) | a file |  |
 | [`setup-lean-toolchain.bat`](setup-lean-toolchain.bat) | a file |  |
 | [`setup-lean-toolchain.sh`](setup-lean-toolchain.sh) | a file |  |
+| [`stage-own-docs.feature`](stage-own-docs.feature) | a file |  |
+| [`stage-own-docs.test.ts`](stage-own-docs.test.ts) | a file |  |
+| [`stage-own-docs.ts`](stage-own-docs.ts) | a file |  |
 | [`witness-audit.ts`](witness-audit.ts) | a file |  |
 | [`docker-latex-build/`](docker-latex-build/) | _nothing declares what this holds_ | |
 | [`extractors/`](extractors/) | _nothing declares what this holds_ | |

@@ -32,8 +32,11 @@ describe("the mathpaper vocabulary module", () => {
       "lean-stub-conjecture-kind-check",
       "mathpaper-md-exists",
       "proof-of-provable-prefix",
+      "proof-sketch",
+      "proof-sketch-candidate",
       "provable-lean-warning",
       "provable-narrative-proof",
+      "result-trichotomy",
     ]);
   });
 
@@ -43,6 +46,17 @@ describe("the mathpaper vocabulary module", () => {
     expect(mathpaper.definition({ label: "def:widget" }).lean.ref).toBe("qou:QOU.Widget");
     expect(() => mathpaper.lemma({ label: "thm:x" })).toThrow();
     for (const name of Object.keys(mathpaper.builders)) expect(declared).toContain(name);
+  });
+
+  test("identificationIsItsOwnKindWithIdentPrefix", () => {
+    const id = mathpaper.identification({
+      label: "ident:higgs-torus-link",
+      title: "The Higgs scalar is T(2,8)",
+      reads: ["prop:torus-link-genera"],
+    });
+    expect(id.kind).toBe("identification");
+    expect(id.reads).toEqual(["prop:torus-link-genera"]);
+    expect(() => mathpaper.identification({ label: "conj:higgs-torus-link" })).toThrow();
   });
 
   test("conjectureClassificationRejectsConflicts", () => {
@@ -120,5 +134,49 @@ describe("the mathpaper vocabulary module", () => {
     expect(dangling).toContain("proofs[] names prf:gone");
     const rule = mathpaper.constraintRules.find((r) => r.id === "provable-narrative-proof")!;
     expect(rule.appliesTo.sort()).toEqual(["corollary", "lemma", "proposition", "theorem"]);
+  });
+
+  test("marksProofSketchesAndLeanVerified", () => {
+    const ctx = (mdContent?: string) => ({ rootName: "x", dir: "ch", allLabels: new Set<string>(), fileExists: () => false, mdContent });
+    const rule = (id: string) => mathpaper.constraintRules.find((r) => r.id === id)!;
+    const sketch = mathpaper.proof({ label: "prf:x", of: "thm:x", sketch: true });
+    expect(sketch.sketch).toBe(true);
+    expect(rule("proof-sketch").check(sketch as never, ctx("By induction."))).toStartWith("[warning] prf:x: proof sketch");
+    const full = mathpaper.proof({ label: "prf:y", of: "thm:y" });
+    expect(rule("proof-sketch").check(full as never, ctx("x"))).toBeNull();
+    const cand = rule("proof-sketch-candidate");
+    expect(cand.check(full as never, ctx("Straightforward. $\\square$"))).toContain("may be only a proof sketch");
+    expect(cand.check(full as never, ctx("**Proof sketch.** We outline the argument. " + "x ".repeat(100)))).toContain('says "sketch"');
+    const long = "Write $a = 2k$ and $b = 2l$. Then $a + b = 2(k + l)$, which is even because $k + l$ is an integer, and the sum of two even numbers is therefore even as claimed. ";
+    expect(cand.check(full as never, ctx(long))).toBeNull();
+    const decided = mathpaper.proof({ label: "prf:z", of: "thm:z", sketch: false });
+    expect(cand.check(decided as never, ctx("Straightforward."))).toBeNull();
+    expect(mathpaper.isLeanVerified({ validation: "leanok" })).toBe(true);
+    expect(mathpaper.isLeanVerified({ sorryFree: true })).toBe(true);
+    for (const v of ["validated", "axioms_only", "stub", "not_checked"]) expect(mathpaper.isLeanVerified({ validation: v })).toBe(false);
+    expect(mathpaper.isLeanVerified(undefined)).toBe(false);
+  });
+
+  test("enforcesResultTrichotomy", () => {
+    const ctx = (labels: string[], mdContent?: string) => ({
+      rootName: "x",
+      dir: "ch",
+      allLabels: new Set(labels),
+      fileExists: () => false,
+      mdContent,
+    });
+    const gap = mathpaper.resultTrichotomyGap;
+    const lean = { ref: "qou:QOU.X" };
+    expect(gap({ kind: "theorem", label: "thm:x", lean }, ctx(["thm:x", "prf:x"], "Statement."))).toBeNull();
+    expect(gap({ kind: "lemma", label: "lem:x", provedIn: { cite: "kassel1995", locator: "Thm X.2.3" } }, ctx(["lem:x"]))).toBeNull();
+    expect(gap({ kind: "conjecture", label: "conj:x", tracking: ["qou-abcd"] }, ctx(["conj:x"]))).toBeNull();
+    expect(gap({ kind: "conjecture", label: "conj:y", cites: ["riemann1859"] }, ctx(["conj:y"]))).toBeNull();
+    expect(gap({ kind: "conjecture", label: "conj:z" }, ctx(["conj:z"]))).toStartWith("[warning] conj:z: conjecture with no tracking");
+    const cited = gap({ kind: "proposition", label: "prop:x", cites: ["kassel1995"] }, ctx(["prop:x"], "Statement."));
+    expect(cited).toContain("missing narrative proof, lean.ref");
+    expect(gap({ kind: "corollary", label: "cor:x", lean }, ctx(["cor:x", "prf:x"], ""))).toContain("narrative statement");
+    expect(mathpaper.TheoremSchema.parse({ kind: "theorem", label: "thm:p", provedIn: { cite: "k" } }).provedIn).toEqual({ cite: "k" });
+    expect(() => mathpaper.TheoremSchema.parse({ kind: "theorem", label: "thm:p", provedIn: { cite: "" } })).toThrow();
+    expect(mathpaper.ConjectureSchema.parse({ kind: "conjecture", label: "conj:t", tracking: ["qou-abcd"] }).tracking).toEqual(["qou-abcd"]);
   });
 });

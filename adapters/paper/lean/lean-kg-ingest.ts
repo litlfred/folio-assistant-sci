@@ -21,13 +21,26 @@
  *                              `formalizes` edges to the content blocks whose
  *                              `lean.ref` names it, and the chunk holding its
  *                              rendered signature)
- *   m/<Module>.<k>.sig.json    rendered signature HTML, CHUNK_SIZE declarations
- *                              per chunk, links rewritten for the viewer
+ *   m/<Module>.<k>.sig.json.gz rendered signature HTML, CHUNK_SIZE declarations
+ *                              per chunk, links rewritten for the viewer, stored
+ *                              gzip-compressed (see "Stored compressed" below)
  *
  * Signatures are chunked because one module can be enormous: qou's
  * `QOU.BraidKnot.AllKnownIsotopesUniqueness` carries 12,804 declarations and
  * ~50 MB of signature HTML. The shard itself stays small enough to list the
  * module at once; the viewer fetches signature chunks as they scroll in.
+ *
+ * ## Stored compressed
+ *
+ * doc-gen4's signature HTML repeats itself: the same `<span class="fn">`
+ * wrappers, the same external-docs URLs, near-identical signatures across a
+ * generated module. Measured on qou's published render (2026-12-14): 254 MB of
+ * the 350 MB published Lean was signature chunks, and a sample of them gzips to
+ * 3.9 % of its size. A static host serves a `.gz` file as bytes and does not
+ * decompress it, so the chunk is written as `.sig.json.gz` and the viewer
+ * (`lean-decl.js` `getSigChunk`) decompresses it in the browser. Readers that
+ * meet an older render read `.sig.json` ({@link readSigChunk}), and writing one
+ * form removes the other, so a store refreshed in place does not keep both.
  *
  * ## Incremental (branches/) mode
  *
@@ -61,9 +74,36 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { DEFAULT_EXTERNAL_BASE } from "./lean-render.ts";
 
 export const CHUNK_SIZE = 500;
+
+/** A signature chunk's file: `m/<Module>.<k>.sig.json.gz` (written), `.sig.json` (an older render). */
+export function sigChunkFile(dir: string, module: string, k: number, gz = true): string {
+  return join(dir, "m", `${module}.${k}.sig.json${gz ? ".gz" : ""}`);
+}
+
+/** Write a chunk's JSON text compressed, and remove an uncompressed copy left by an older render. */
+export function writeSigChunk(dir: string, module: string, k: number, json: string): void {
+  writeFileSync(sigChunkFile(dir, module, k), gzipSync(Buffer.from(json, "utf-8"), { level: 9 }));
+  rmSync(sigChunkFile(dir, module, k, false), { force: true });
+}
+
+/** Read a chunk's JSON text, compressed or (an older render) not; undefined when neither exists. */
+export function readSigChunkText(dir: string, module: string, k: number): string | undefined {
+  const gz = sigChunkFile(dir, module, k);
+  if (existsSync(gz)) return gunzipSync(readFileSync(gz)).toString("utf-8");
+  const plain = sigChunkFile(dir, module, k, false);
+  return existsSync(plain) ? readFileSync(plain, "utf-8") : undefined;
+}
+
+/** A chunk's signatures; throws naming the file when the chunk is absent. */
+export function readSigChunk(dir: string, module: string, k: number): string[] {
+  const t = readSigChunkText(dir, module, k);
+  if (t === undefined) throw new Error(`${sigChunkFile(dir, module, k)}: listed in index.json but absent`);
+  return JSON.parse(t) as string[];
+}
 export const KINDS = ["theorem", "def", "structure", "class", "instance", "inductive", "ctor", "axiom", "opaque", "other"] as const;
 
 export interface DocGenDecl {
@@ -177,12 +217,70 @@ export interface FormalizesEdge {
   via: "lean.ref" | "sibling";
 }
 
+/**
+ * A used-in edge: a content block whose formalisation invokes this declaration
+ * (owner, 2026-12-15: "lean rendering should also show back references to
+ * where it is used in proof in paper(S)"). `decl` is the block's own
+ * declaration that invokes it; `how` is whether it appears in that
+ * declaration's statement (`type`) or only in its proof (`value`); `source` is
+ * how the formal cache found the edge (`scan` is a text scan of the `.lean`
+ * file, so it can miss uses; `atlas` and `elaborated` come from Lean itself).
+ */
+export interface UsedInEdge {
+  "@id": string;
+  label: string;
+  md: string;
+  title?: string;
+  decl: string;
+  how: "type" | "value";
+  source: string;
+}
+
 /** The content blocks a Lean graph can link to, read once from the content tree. */
 export interface ContentBlocks {
   /** `<Decl>` (the part of a `<pkg>:<Decl>` lean.ref after the package) → the blocks whose lean.ref names it. */
   byRef: Map<string, BlockRef[]>;
   /** Repository path of a block's `.lean` sibling (`<contentPrefix><md with .lean>`) → that block. */
   bySource: Map<string, BlockRef>;
+  /** Declaration → the blocks whose formalisation invokes it ({@link collectFormalUses}). */
+  usedIn?: Map<string, UsedInEdge[]>;
+}
+
+/**
+ * Invert the folio's formal cache (`lean-atlas-deps/v1`, `docs/audits/lean-atlas-deps.json`,
+ * written by `lean-formal-edges` / `lean-atlas-ingest`) into used-in edges: for
+ * every cached declaration D that a block owns (its `lean.ref` names D, or D
+ * sits in the block's `.lean` sibling), each declaration D's statement or
+ * proof invokes gets an edge back to that block. A block is not listed as
+ * using a declaration it formalizes itself. Mutates and returns `blocks`.
+ */
+export function collectFormalUses(blocks: ContentBlocks, depsFile: string): ContentBlocks {
+  const cache = JSON.parse(readFileSync(depsFile, "utf-8")) as {
+    source?: string;
+    decls?: Record<string, { type_deps?: string[]; value_deps?: string[]; lean_path?: string; source?: string }>;
+  };
+  const usedIn = new Map<string, UsedInEdge[]>();
+  for (const [decl, e] of Object.entries(cache.decls ?? {})) {
+    const owners = [...(blocks.byRef.get(decl) ?? [])];
+    const sib = e.lean_path !== undefined ? blocks.bySource.get(e.lean_path) : undefined;
+    if (sib && !owners.some((b) => b.label === sib.label)) owners.push(sib);
+    if (!owners.length) continue;
+    const deps: [string, UsedInEdge["how"]][] = [...(e.type_deps ?? []).map((x): [string, UsedInEdge["how"]] => [x, "type"]), ...(e.value_deps ?? []).map((x): [string, UsedInEdge["how"]] => [x, "value"])];
+    for (const [x, how] of deps) {
+      if (x === decl) continue;
+      const own = new Set((blocks.byRef.get(x) ?? []).map((b) => b.label));
+      const list = usedIn.get(x) ?? [];
+      for (const b of owners) {
+        if (own.has(b.label) || list.some((u) => u.label === b.label && u.decl === decl)) continue;
+        list.push({ "@id": `block:${b.label}`, label: b.label, md: b.md, ...(b.title ? { title: b.title } : {}), decl, how, source: e.source ?? cache.source ?? "scan" });
+      }
+      if (list.length) usedIn.set(x, list);
+    }
+  }
+  // A declaration in both the statement and the proof of one block's declaration is listed once, as `type` (seen first).
+  for (const list of usedIn.values()) list.sort((a, b) => a.label.localeCompare(b.label) || a.decl.localeCompare(b.decl));
+  blocks.usedIn = usedIn;
+  return blocks;
 }
 
 /**
@@ -238,6 +336,7 @@ interface GraphNode {
   name?: string;
   sourceLink?: string;
   formalizes?: FormalizesEdge[];
+  usedIn?: UsedInEdge[];
   block?: BlockRef;
 }
 
@@ -276,6 +375,9 @@ export function attachBlocks(graph: GraphNode[], blocks: ContentBlocks): { forma
       n.formalizes = edges;
       formalized++;
     } else delete n.formalizes;
+    const used = blocks.usedIn?.get(n.name);
+    if (used?.length) n.usedIn = used;
+    else if (blocks.usedIn) delete n.usedIn;
   }
   const mod = graph.find((n) => n["@type"] === "LeanModule");
   const only = sourced > 0 && siblings.size === 1 ? [...siblings.values()][0] : undefined;
@@ -298,6 +400,8 @@ export interface IngestOptions {
   contentRoot?: string;
   /** The content root's path in the repository (`folio/`), to match declarations to block siblings by `sourceLink`. */
   contentPrefix?: string;
+  /** The folio's formal cache (`lean-atlas-deps/v1`): each declaration gets `usedIn` edges to the blocks whose Lean invokes it. */
+  formalDeps?: string;
   externalBase?: string;
   /** Sibling sub-KGs, by module root ({@link RootBases}). */
   rootBases?: RootBases;
@@ -384,6 +488,7 @@ export function ingest(o: IngestOptions): IngestReport {
   const files = readdirSync(dir).filter((f) => f.startsWith("declaration-data-") && f.endsWith(".bmp"));
   if (files.length === 0) throw new Error(`${dir}: no declaration-data-*.bmp files — not a doc-gen4 doc-data directory`);
   const blocks: ContentBlocks = o.contentRoot ? collectContentBlocks(resolve(o.contentRoot), o.contentPrefix) : { byRef: new Map(), bySource: new Map() };
+  if (o.formalDeps !== undefined) collectFormalUses(blocks, resolve(o.formalDeps));
   const externalBase = o.externalBase ?? DEFAULT_EXTERNAL_BASE;
   const baseHashes = new Map((o.baseIndex?.modules ?? []).map((m) => [m.name, m.hash]));
   const overlay = o.baseIndex !== undefined;
@@ -438,7 +543,7 @@ export function ingest(o: IngestOptions): IngestReport {
     }
     changed.push(mod.name);
     writeFileSync(join(out, "m", `${mod.name}.jsonld`), shardText);
-    sigText.forEach((s, c) => writeFileSync(join(out, "m", `${mod.name}.${c}.sig.json`), s));
+    sigText.forEach((s, c) => writeSigChunk(out, mod.name, c, s));
     report.written++;
   });
 
@@ -519,13 +624,11 @@ export function splitFromKg(o: SplitOptions): IngestReport {
     }
     const sigText: string[] = [];
     for (let c = 0; c < m.chunks; c++) {
-      const f = join(kg, "m", `${m.name}.${c}.sig.json`);
-      if (!existsSync(f)) throw new Error(`${f}: listed in index.json but absent`);
-      const sigs = JSON.parse(readFileSync(f, "utf-8")) as string[];
+      const sigs = readSigChunk(kg, m.name, c);
       sigText.push(JSON.stringify(sigs.map((h) => rerouteSignature(h, keep, externalBase, o.rootBases))));
     }
     writeFileSync(join(out, "m", `${m.name}.jsonld`), shardText);
-    sigText.forEach((t, c) => writeFileSync(join(out, "m", `${m.name}.${c}.sig.json`), t));
+    sigText.forEach((t, c) => writeSigChunk(out, m.name, c, t));
     newIdx.set(i, index.modules.length);
     index.modules.push({ name: m.name, decls: m.decls, chunks: m.chunks, hash: sha12(shardText + sigText.join("\n")), ...(block ? { block } : {}) });
     report.modules++;

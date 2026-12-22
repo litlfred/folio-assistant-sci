@@ -7,9 +7,11 @@ generated: "scripts/subgraph-readmes.ts of the bootstrap toolset (https://github
 
 # folio-assistant-sci-qa-checkers
 
-The QA checkers this instance's Lean tooling provides, one folio-qa-checker/v1 node per criterion, naming COST_AUTOMATED_CHECKERS in pipeline/qa-checkers-cost.ts, and the maths checkers: VACUITY_AUTOMATED_CHECKERS (Lean vacuity, four criteria), RENDER_AUTOMATED_CHECKERS (render-math-mode-envelope), TRIVIALITY_AUTOMATED_CHECKERS (proof-not-machine-trivial), EXTENDED_AUTOMATED_CHECKERS (the paper proof-*, canonical-* and compute-* criteria), USES_AUTOMATED_CHECKERS (uses-formal-coverage, lean-ref-owns-decl), Q_USAGE_AUTOMATED_CHECKERS in pipeline/qa-checkers-q-usage.ts (the seven q-usage-* criteria, run on their own by pipeline/q-usage-audit.ts) and WALL_AUTOMATED_CHECKERS in pipeline/qa-checkers-wall.ts (framework-canonical and the §7c archimedean wall: wall-side-correct, wall-base-ring-minimal). Registered for a folio by loadContributions through its dependency tree.
+The QA checkers this instance's Lean and mathematical-writing tooling provides, one folio-qa-checker/v1 node per criterion, naming COST_AUTOMATED_CHECKERS in pipeline/qa-checkers-cost.ts, and the maths checkers: VACUITY_AUTOMATED_CHECKERS (Lean vacuity, four criteria), RENDER_AUTOMATED_CHECKERS (render-math-mode-envelope), KNUTH_AUTOMATED_CHECKERS in pipeline/qa-checkers-knuth.ts (the four knuth-* micro-grammar and subscript-depth criteria), TRIVIALITY_AUTOMATED_CHECKERS (proof-not-machine-trivial), EXTENDED_AUTOMATED_CHECKERS (the paper proof-*, canonical-* and compute-* criteria), USES_AUTOMATED_CHECKERS (uses-formal-coverage, lean-ref-owns-decl), Q_USAGE_AUTOMATED_CHECKERS in pipeline/qa-checkers-q-usage.ts (the seven q-usage-* criteria, run on their own by pipeline/q-usage-audit.ts) and WALL_AUTOMATED_CHECKERS in pipeline/qa-checkers-wall.ts (framework-canonical and the §7c archimedean wall: wall-side-correct, wall-base-ring-minimal). Registered for a folio by loadContributions through its dependency tree.
 
 Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `folio-assistant-sci-qa-checkers`, holding `qa-checkers`.
+
+**See it rendered:** QA checkers (_could not determine its address: no published site address is configured (`readme.pagesBaseUrl`), and no git remote names one_)
 
 | file | what it is | used by |
 |---|---|---|
@@ -27,6 +29,10 @@ Part of [folio-assistant-sci](../README.md) 0.1.0, declared as `folio-assistant-
 | [`compute-prop-has-probe.json`](compute-prop-has-probe.json) | data |  |
 | [`compute-witness-exists.json`](compute-witness-exists.json) | data |  |
 | [`framework-canonical.json`](framework-canonical.json) | data |  |
+| [`knuth-no-adjacent-formulas.json`](knuth-no-adjacent-formulas.json) | data |  |
+| [`knuth-no-logic-shorthand-in-prose.json`](knuth-no-logic-shorthand-in-prose.json) | data |  |
+| [`knuth-subscript-depth-budget.json`](knuth-subscript-depth-budget.json) | data |  |
+| [`knuth-that-clause-hygiene.json`](knuth-that-clause-hygiene.json) | data |  |
 | [`lean-docstring-honesty.json`](lean-docstring-honesty.json) | data |  |
 | [`lean-no-definitional-laundering.json`](lean-no-definitional-laundering.json) | data |  |
 | [`lean-no-vacuous-instance-data.json`](lean-no-vacuous-instance-data.json) | data |  |

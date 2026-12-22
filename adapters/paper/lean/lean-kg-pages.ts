@@ -38,7 +38,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { escHtml, nodeAttrs, thinPageHtml, type Prefixes } from "@litlfred/cat-harness-tools/scripts/thin-page.ts";
-import type { IndexFile, NotBuilt } from "./lean-kg-ingest.ts";
+import { readSigChunk, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
 
 /** folio-assistant-sci's namespace (`instanceNamespaceOf` over its declaration): where LeanModule and LeanDeclaration are named. */
 export const LEAN_NS = "https://litlfred.github.io/folio-assistant-sci/v0/ns/";
@@ -160,6 +160,7 @@ interface ShardNode {
   signatureChunk?: number;
   imports?: string[];
   formalizes?: Array<{ "@id"?: string; label: string; md: string; title?: string; via?: string }>;
+  usedIn?: Array<{ "@id"?: string; label: string; md: string; title?: string; decl: string; how: string; source: string }>;
   block?: { label: string; md: string };
 }
 
@@ -252,11 +253,11 @@ export function writePages(o: PagesOptions): PagesReport {
     if (!existsSync(shardFile)) continue; // an overlay's unchanged module: its nodes are the base's
     const graph = (JSON.parse(readFileSync(shardFile, "utf-8")) as { "@graph"?: ShardNode[] })["@graph"] ?? [];
     const decls = graph.filter((n) => n["@type"] === "LeanDeclaration" && n.name);
-    const wanted = decls.map((d, i) => ({ d, i, cites: citedResults(d.doc) })).filter(({ d, cites }) => mode === "all" || (d.formalizes?.length ?? 0) > 0 || cites.length > 0);
+    const wanted = decls.map((d, i) => ({ d, i, cites: citedResults(d.doc) })).filter(({ d, cites }) => mode === "all" || (d.formalizes?.length ?? 0) > 0 || (d.usedIn?.length ?? 0) > 0 || cites.length > 0);
     if (!wanted.length) continue;
     const chunks = new Map<number, string[]>();
     const chunk = (k: number): string[] => {
-      if (!chunks.has(k)) chunks.set(k, JSON.parse(readFileSync(join(data, "m", `${m.name}.${k}.sig.json`), "utf-8")) as string[]);
+      if (!chunks.has(k)) chunks.set(k, readSigChunk(data, m.name, k));
       return chunks.get(k)!;
     };
     for (const { d, i, cites } of wanted) {
@@ -285,6 +286,7 @@ export function writePages(o: PagesOptions): PagesReport {
         ...(axioms && name in axioms ? { axioms: axioms[name] } : {}),
         ...(inBoundary(m.name, o.boundaryModules) ? { boundary: true } : {}),
         ...(d.formalizes?.length ? { formalizes: d.formalizes.map((f) => ({ ...f, ...(blockHref(f, o, up) ? { href: blockHref(f, o, up) } : {}) })) } : {}),
+        ...(d.usedIn?.length ? { usedIn: d.usedIn.map((f) => ({ ...f, ...(blockHref(f, o, up) ? { href: blockHref(f, o, up) } : {}) })) } : {}),
         ...(cites.length ? { citesResult: cites.map((c) => ({ claim: c, ...(o.libraryBase !== undefined ? { href: `${up}${o.libraryBase}${c.split("#")[0]}/#${claimAnchor(c)}` } : {}) })) } : {}),
         page: `${up}d/${ds}/`,
       };

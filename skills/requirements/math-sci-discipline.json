@@ -3,6 +3,7 @@
   "title": "Mathematical and scientific claim discipline",
   "description": "What a folio that formalises mathematics, or compares a mathematical model with measurement, must check before a durable artifact states a claim's status. Moved out of litlfred/qou AGENTS.md (qou#10342, owner request 2026-11-29); each statement's procedure is the skill it names.",
   "derivedFrom": [
+    "req:agent-workflow",
     "req:content-lifecycle",
     "req:lean-verification"
   ],
@@ -166,6 +167,19 @@
           "key": "conditional-row-same-scale",
           "criterion": "The row's headline error is reported beside production's and is of the same order of magnitude.",
           "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "fictional-tutorial-handles-and-refuse-broken-links",
+      "label": "Authoring guides use explicitly fictional example-* handles and refuse unrouted links",
+      "conformance": "SHALL",
+      "requirement": "Scientific authoring tutorials, publishing guides, URL tables, and rendered walkthrough screenshots SHALL use an explicitly fictional example-* GitHub handle (such as example-math-student, verified HTTP 404 unregistered) or RFC 2606 reserved domains rather than plausible real-world short handles (alice, bob, student), and the layer's standalone site build in index.config.json SHALL declare \"links\": \"refuse\" so unrouted guide links fail the build (req:agent-workflow#fictional-example-identifiers).",
+      "successCriteria": [
+        {
+          "key": "sci-docs-source-fictional-handles-and-links-refuse",
+          "criterion": "Automated tests verify index.config.json keeps \"links\": \"refuse\" and scan every .md, .ts, and .html file under docs/source/ with zero occurrences of alice.github.io, bob.github.io, student.github.io, or github.com/{alice,bob,student}/.",
+          "verification": "test"
         }
       ]
     }

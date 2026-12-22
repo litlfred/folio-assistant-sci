@@ -26,6 +26,11 @@ layer, so a readability pass over it also runs these checks.
   environment.
 - Forward-reference hygiene applies to lemmas, theorems and propositions:
   no example, remark or definition references one that has not been stated.
+- Sentence-level formula–prose integration, subscript depth (`<= 2`), and the
+  `"blah"` formula-skimming pass follow
+  [`knuth-mathematical-writing-standard`](knuth-mathematical-writing-standard.md)
+  and [`notation-and-subscript-economy`](notation-and-subscript-economy.md)
+  (`bun run folio-assistant-sci/pipeline/qa-checkers-knuth.ts --strict <block.md>`).
 
 ## Opening & Key-Results Approachability Rule (No Cold Jargon or Audit-Speak)
 

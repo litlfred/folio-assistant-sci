@@ -18,7 +18,8 @@
 //   data/index.json            modules (each with its `page`), totals, notBuilt
 //   data/names.json            [name, moduleIdx, kindIdx, stem?] — stem when the declaration has a page
 //   data/m/<Module>.jsonld     module graph: module node + declaration nodes
-//   data/m/<Module>.<k>.sig.json  rendered signatures, fetched as cards scroll in
+//   data/m/<Module>.<k>.sig.json.gz  rendered signatures, gzip-compressed, fetched
+//                                 as cards scroll in (faLeanDecl.getSigChunk)
 //   data/d/<stem>.jsonld       a paged declaration's node
 //   data/overlay.json          optional: a branches/ overlay; modules not in
 //                              `changed` are fetched from `base` instead
@@ -63,7 +64,7 @@
   }
   function chunk(name, k) {
     const key = `${name}#${k}`;
-    if (!state.chunks.has(key)) state.chunks.set(key, getJSON(`${moduleBase(name)}m/${name}.${k}.sig.json`));
+    if (!state.chunks.has(key)) state.chunks.set(key, L.getSigChunk(`${moduleBase(name)}m/${name}`, k));
     return state.chunks.get(key);
   }
 
@@ -105,6 +106,13 @@
     const title = b.via === "sibling" ? "the content block whose Lean file holds this declaration" : "the content block whose lean.ref names this declaration";
     const h = blockHref(b);
     return h ? el("a", { class: "lkg-badge lkg-block", href: safeHref(h), title, text: b.label }) : el("span", { class: "lkg-badge lkg-block", title, text: b.label });
+  }
+  /** A block whose Lean uses this declaration (`usedIn`, from the folio's formal cache). */
+  function usedInBadge(u) {
+    const title = `used in ${u.how === "type" ? "the statement" : "the proof"} of ${u.decl}` + (u.source === "scan" ? " (found by a text scan of the Lean source, so the list can be incomplete)" : "");
+    const h = blockHref(u);
+    const text = `\u21a9 ${u.label}`;
+    return h ? el("a", { class: "lkg-badge lkg-block lkg-used", href: safeHref(h), title, text }) : el("span", { class: "lkg-badge lkg-block lkg-used", title, text });
   }
   /** The build failure recorded for a module, if it has one. */
   function notBuilt(name) { return (state.index.notBuilt ?? []).find((n) => n.name === name) ?? null; }
@@ -333,6 +341,7 @@
         stem ? el("a", { href: `${ROOT}d/${stem}/`, title: "this declaration's own page: its build status, axioms, blocks and cited results", text: "page" }) : null,
         safeHref(d.sourceLink) ? el("a", { href: safeHref(d.sourceLink), target: "_blank", rel: "noopener", text: `source${d.line ? ` L${d.line}` : ""}` }) : null,
         ...(d.formalizes ?? []).map(blockBadge),
+        ...((d.usedIn ?? []).length ? [el("span", { class: "lkg-used-h", text: "used in" }), ...d.usedIn.map(usedInBadge)] : []),
       ]);
       const card = el("section", { class: "lkg-decl", id: d.name, "data-i": String(i), "data-k": String(d.signatureChunk) },
         [meta, el("div", { class: "lkg-sig pending", text: "signature loading…" })]);

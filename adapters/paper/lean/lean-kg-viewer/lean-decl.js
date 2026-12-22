@@ -135,14 +135,35 @@
       return r.json();
     });
   }
+  /** A signature chunk, `<stem>.<k>.sig.json.gz` (lean-kg-ingest stores it compressed), else an older render's `.sig.json`.
+   *  A static host serves the .gz as bytes, so it is decompressed here; a host that already decoded it (gzip magic absent) is read as is. */
+  function getSigChunk(stemUrl, k) {
+    var base = stemUrl + "." + k + ".sig.json";
+    return fetch(base + ".gz").then(function (r) {
+      if (!r.ok) return getJSON(base);
+      return r.arrayBuffer().then(function (buf) {
+        var b = new Uint8Array(buf);
+        if (b.length < 2 || b[0] !== 0x1f || b[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(b));
+        if (typeof DecompressionStream !== "function") throw new Error("this browser cannot decompress " + base + ".gz");
+        return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+      });
+    });
+  }
 
-  var STYLE = ".lkg-declcard .lkg-facts{display:grid;grid-template-columns:max-content 1fr;gap:.2rem .8rem;margin:.6rem 0 0;font-size:.85rem}" +
+  // The card's colours follow the site's scheme (data-fa-scheme on <html>,
+  // cat-harness docs-ui.js), else the OS: on a page without viewer.css (the
+  // block panel) the light fallbacks below were drawn on a dark page.
+  var DARK = "--lkg-fg:#e8e8ea;--lkg-muted:#a0a3a8;--lkg-line:#2c2e33;--lkg-panel:#1d1f23;--lkg-accent:#8ab4f8;--lkg-badge:#24324a";
+  var STYLE = "@media (prefers-color-scheme:dark){:root:not([data-fa-scheme=light]):not([data-theme=light]) .lkg-declcard{" + DARK + "}}" +
+    ":root[data-fa-scheme=dark] .lkg-declcard,:root[data-theme=dark] .lkg-declcard{" + DARK + "}" +
+    ".lkg-declcard a:not(.lkg-badge){color:var(--lkg-accent,#2a62c9)}" +
+    ".lkg-declcard .lkg-facts{display:grid;grid-template-columns:max-content 1fr;gap:.2rem .8rem;margin:.6rem 0 0;font-size:.85rem}" +
     ".lkg-declcard .lkg-facts dt{color:var(--lkg-muted,#5f6368)}.lkg-declcard .lkg-facts dd{margin:0;overflow-wrap:anywhere}" +
     ".lkg-declcard .lkg-badge{background:var(--lkg-badge,#e8f0fe);border-radius:999px;padding:0 .55rem;text-decoration:none;color:inherit;display:inline-block;margin:0 .25rem .2rem 0}" +
     ".lkg-declcard a.lkg-badge{color:var(--lkg-accent,#2a62c9)}.lkg-declcard .lkg-broken{background:#b3261e;color:#fff}.lkg-declcard .lkg-ok{background:#2e7d32;color:#fff}" +
     ".lkg-declcard .lkg-status{font-weight:600;margin-left:.4rem}.lkg-declcard .lkg-st-broken,.lkg-declcard .lkg-st-pending{background:#b3261e;color:#fff}" +
     ".lkg-declcard .lkg-st-open{background:#6a1b9a;color:#fff}.lkg-declcard .lkg-st-axiom{background:#8d6e00;color:#fff}.lkg-declcard .lkg-st-ok{background:#2e7d32;color:#fff}" +
-    ".lkg-declcard .lkg-st-unknown{background:#5f6368;color:#fff}.lkg-declcard .lkg-st-boundary{background:#fff;color:#8d6e00;border:1px solid #8d6e00}.lkg-declcard .lkg-block{white-space:normal;text-align:left}" +
+    ".lkg-declcard .lkg-st-unknown{background:#5f6368;color:#fff}.lkg-declcard .lkg-st-boundary{background:transparent;color:#c79a00;border:1px solid #c79a00}.lkg-declcard .lkg-block{white-space:normal;text-align:left}" +
     ".lkg-declcard .lkg-sig{overflow-x:auto;margin:.4rem 0}.lkg-declcard.compact .lkg-sig{font-size:.85em;overflow-wrap:anywhere}" +
     ".lkg-declcard .lkg-src{font-size:.78rem;color:var(--lkg-muted,#5f6368)}.lkg-declcard .lkg-name{font-weight:600;overflow-wrap:anywhere}";
   function style() {
@@ -164,7 +185,7 @@
       return getJSON(new URL("../index.json", shardUrl).href).catch(function () { return {}; }).then(function (idx) {
         var size = idx.chunkSize || 500;
         var k = d.signatureChunk || 0;
-        return getJSON(stem + "." + k + ".sig.json").then(function (sigs) {
+        return getSigChunk(stem, k).then(function (sigs) {
           return {
             url: shardUrl,
             node: {
@@ -282,6 +303,15 @@
       var text = f.title ? f.label + ": " + f.title : f.label;
       return h ? el("a", { class: "lkg-badge lkg-block", href: h, title: title, text: text }) : el("span", { class: "lkg-badge lkg-block", title: title, text: text });
     }));
+    // Back-references (owner, 2026-12-15): the paper blocks whose Lean
+    // invokes this declaration, in a statement or a proof.
+    var used = n.usedIn || [];
+    fact(dl, "Used in", used.map(function (u) {
+      var h = u.href ? safeHref(u.href, url) : null;
+      var title = "used in " + (u.how === "type" ? "the statement" : "the proof") + " of " + u.decl + (u.source === "scan" ? " (found by a text scan of the Lean source, so the list can be incomplete)" : "");
+      var text = u.title ? u.label + ": " + u.title : u.label;
+      return h ? el("a", { class: "lkg-badge lkg-block", href: h, title: title, text: text }) : el("span", { class: "lkg-badge lkg-block", title: title, text: text });
+    }));
     fact(dl, "Cited results", (n.citesResult || []).map(function (c) {
       var h = c.href ? safeHref(c.href, url) : null;
       return h ? el("a", { class: "lkg-badge", href: h, title: "the library statement this declaration states", text: c.claim }) : el("span", { class: "lkg-badge", text: c.claim });
@@ -312,7 +342,7 @@
     });
   }
 
-  window.faLeanDecl = { NS: NS, render: render, declStatus: declStatus, declStem: declStem, setSafeHTML: setSafeHTML, safeHref: safeHref, resolveLinks: resolveLinks, renderDoc: renderDoc, ready: ready, typeset: typeset, el: el };
+  window.faLeanDecl = { NS: NS, render: render, declStatus: declStatus, declStem: declStem, setSafeHTML: setSafeHTML, getSigChunk: getSigChunk, safeHref: safeHref, resolveLinks: resolveLinks, renderDoc: renderDoc, ready: ready, typeset: typeset, el: el };
   // On a thin page: the generic renderer hands over every element declaring a LeanDeclaration.
   (window.kgRenderers = window.kgRenderers || []).push({
     match: NS + "LeanDeclaration",
