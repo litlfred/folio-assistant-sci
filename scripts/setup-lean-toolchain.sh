@@ -20,14 +20,28 @@
 #   0 — toolchain is installed AND the per-repo override resolves it,
 #       verified by a final `lake --version` matching the pinned VERSION
 #   non-zero — verification failed; stderr identifies the failing step
+#
+# Configured by the folio that runs it (environment variables):
+#   REPO_ROOT            the folio checkout holding `lean-toolchain`
+#                        (default: the git top level of the current directory)
+#   LEAN_CACHE_FETCH     the script that restores the folio's olean cache in
+#                        step 6 (default: this directory's lake-cache-fetch.sh)
+#   LEAN_TOOLCHAIN_LOCK  the lock file shared by every workspace on the host
+#                        (default: /tmp/lean-toolchain.lock)
+# litlfred/qou's copy merged into this one (bean qou-aq9i, T11).
 
 set -uo pipefail
 
-# Acquire global lock to prevent parallel downloads/extracts across agent workspaces
-exec 200>"/tmp/qou-toolchain.lock"
-flock 200
+# Acquire global lock to prevent parallel downloads/extracts across agent workspaces (if flock is available)
+if command -v flock >/dev/null 2>&1; then
+  exec 200>"${LEAN_TOOLCHAIN_LOCK:-/tmp/lean-toolchain.lock}"
+  flock 200
+fi
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -z "${REPO_ROOT:-}" ]; then
+  REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" \
+    || REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+fi
 TOOLCHAIN_FILE="$REPO_ROOT/lean-toolchain"
 ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
 export PATH="$ELAN_HOME/bin:$PATH"
@@ -78,8 +92,18 @@ if [ "$VERSION" = "$TOOLCHAIN_SPEC" ] || [ -z "$VERSION" ]; then
   echo "setup-lean-toolchain: unsupported toolchain spec '$TOOLCHAIN_SPEC'" >&2
   exit 0
 fi
-LINK_NAME="lean-$VERSION"
+
+OS_NAME="$(uname -s)"
+if [ "$OS_NAME" = "Darwin" ]; then
+  LINK_NAME="$TOOLCHAIN_SPEC"
+else
+  LINK_NAME="lean-$VERSION"
+fi
 EXTRACT_DIR="/tmp/lean-$VERSION"
+# elan's canonical name for the pinned spec `leanprover/lean4:vX.Y.Z`
+# (`/`→`--`, `:`→`---`) — what the Lean LSP server resolves, distinct from
+# the `lean-<version>` LINK_NAME this script overrides to. See step 3a.
+CANONICAL_NAME="leanprover--lean4---$VERSION"
 ZIP_URL="https://github.com/leanprover/lean4/releases/download/$VERSION/lean-${VERSION#v}-linux.zip"
 ZIP_PATH="/tmp/lean-$VERSION-linux.zip"
 
@@ -102,15 +126,65 @@ lake_ok() {
   [ "$v" = "Lean version ${VERSION#v}" ]
 }
 
-# 1. Fully-ready short-circuit: linked + override + lake works.
-if elan toolchain list 2>/dev/null | grep -qE "^$LINK_NAME( |$)" \
-   && override_ok && lake_ok
+# Helper: the canonical-name entry the LSP resolves is present AND, if a
+# symlink, points at THIS toolchain (`$EXTRACT_DIR`). A stale canonical
+# link to a different directory would make the LSP resolve a different
+# toolchain than the repo override (mismatched oleans — hard to debug), so
+# it must NOT satisfy the short-circuit; step 3a repairs it. macOS uses the
+# native toolchain, so no symlink is needed.
+canonical_ok() {
+  [ "$OS_NAME" = "Darwin" ] && return 0
+  local link="$ELAN_HOME/toolchains/$CANONICAL_NAME"
+  [ -e "$link" ] || return 1
+  # Symlink: target must match EXTRACT_DIR. A real directory (not created by
+  # this script) is left untouched and accepted as-is.
+  if [ -L "$link" ]; then
+    [ "$(readlink "$link")" = "$EXTRACT_DIR" ]
+  else
+    return 0
+  fi
+}
+
+# 1. Fully-ready short-circuit: linked + override + lake works, AND (on
+#    Linux) the canonical-name symlink the LSP needs is present and points
+#    at this toolchain (`canonical_ok`). A warm session missing OR
+#    mis-targeting that link does NOT short-circuit — it falls through to
+#    step 3a, which (re)creates it. macOS uses the native toolchain.
+if elan toolchain list 2>/dev/null | grep -qF "$LINK_NAME" \
+   && override_ok && lake_ok && canonical_ok
 then
   exit 0
 fi
 
+# On macOS, if not short-circuited, set override and check.
+if [ "$OS_NAME" = "Darwin" ]; then
+  echo "setup-lean-toolchain: macOS detected. Setting override to $TOOLCHAIN_SPEC..." >&2
+  (cd "$REPO_ROOT" && elan override set "$TOOLCHAIN_SPEC" 2>/dev/null) || true
+  if lake_ok; then
+    echo "setup-lean-toolchain: native macOS toolchain $TOOLCHAIN_SPEC is ready" >&2
+    exit 0
+  else
+    echo "setup-lean-toolchain: ERROR — native toolchain not working or not installed. Please run: elan toolchain install $TOOLCHAIN_SPEC" >&2
+    exit 1
+  fi
+fi
+
 # 2. Ensure the extracted toolchain exists on disk. Download if missing.
 if [ ! -d "$EXTRACT_DIR/bin" ]; then
+  # Disk preflight.  Staging needs ~5.0 GB (697 MB zip + 4.3 GB extract).
+  # Without this the download proceeds until the filesystem is full, and a full
+  # filesystem is not a degraded session -- it is a dead one: the agent harness
+  # cannot write a child process's stdout, so EVERY command fails, including the
+  # rm that would fix it.  Measured on this repo 2026-09-06, three times in one
+  # session, twice reaching <100 KB free.  Skipping leaves Lean unavailable,
+  # which is recoverable; filling the disk is not.
+  _free_kb=$(df -k /tmp 2>/dev/null | awk 'NR==2 {print $4}')
+  if [ -n "${_free_kb:-}" ] && [ "$_free_kb" -lt $((6*1024*1024)) ]; then
+    echo "setup-lean-toolchain: only $((_free_kb/1024)) MB free; staging needs ~6 GB." >&2
+    echo "setup-lean-toolchain: SKIPPING toolchain staging to keep the container usable." >&2
+    echo "setup-lean-toolchain: free space, then re-run this script to get Lean." >&2
+    exit 0
+  fi
   if [ ! -f "$ZIP_PATH" ]; then
     echo "setup-lean-toolchain: downloading $ZIP_URL (~730 MB) ..." >&2
     # --fail: error out on non-2xx instead of downloading an HTML error
@@ -145,10 +219,44 @@ if [ ! -d "$EXTRACT_DIR/bin" ]; then
   fi
   mv "$inner" "$EXTRACT_DIR"
   rm -rf "$EXTRACT_DIR.tmp"
+  # The zip is 697 MB and is pure redundancy once the tree is extracted: it is
+  # kept only to skip a re-download if the extract is later removed, and /tmp
+  # does not survive a new container anyway, so that saving is worth far less
+  # than the space.  Measured 2026-09-06: zip 697 MB + extract 4.3 GB = 5.0 GB
+  # staged per session start, in a ~38 GB quota holding a 33 GB repo.
+  rm -f "$ZIP_PATH"
 fi
 
 # 3. Register with elan (idempotent; harmless if already linked).
 elan toolchain link "$LINK_NAME" "$EXTRACT_DIR" 2>/dev/null || true
+
+# 3a. Also register under elan's CANONICAL toolchain name for the pinned
+#     spec (`leanprover/lean4:vX.Y.Z` → `leanprover--lean4---vX.Y.Z`), so
+#     tools that resolve the *spec* directly rather than the per-repo
+#     override's `LINK_NAME` find the toolchain locally. The Lean LSP
+#     server (lean-lsp-mcp) does exactly this: it reads `lean-toolchain`
+#     and looks up the canonical name, NOT the `lean-<version>` link this
+#     script overrides to. Without this symlink the LSP fails to
+#     initialize — it tries to fetch the toolchain from the firewalled
+#     `release.lean-lang.org` and times out — even though `lake`/`lean`
+#     work fine via the override. `elan toolchain link` cannot be used
+#     (its names may not contain `/` or `:`), so we create the canonical
+#     symlink directly, mirroring how `elan toolchain link` registers.
+#     `ln -sfn` replaces a stale/mismatched symlink in place, so a
+#     canonical link left pointing at a *different* toolchain by a prior
+#     run is corrected rather than left to mis-resolve (Copilot review).
+#     `canonical_ok` (above) both gates this and guards a real directory at
+#     that path (accepted as-is, never clobbered).
+if [ "$OS_NAME" != "Darwin" ] \
+   && [ "$CANONICAL_NAME" != "$LINK_NAME" ] \
+   && [ -d "$ELAN_HOME/toolchains" ] \
+   && ! canonical_ok; then
+  if ln -sfn "$EXTRACT_DIR" "$ELAN_HOME/toolchains/$CANONICAL_NAME" 2>/dev/null; then
+    echo "setup-lean-toolchain: linked canonical name $CANONICAL_NAME -> $EXTRACT_DIR (LSP toolchain resolution)" >&2
+  else
+    echo "setup-lean-toolchain: could not link canonical name $CANONICAL_NAME (best-effort; LSP may not start)" >&2
+  fi
+fi
 
 # 4. Set repo-level override (always — survives container restarts where
 #    the elan settings file resets but /tmp survives).
@@ -165,16 +273,16 @@ fi
 
 echo "setup-lean-toolchain: ready ($LINK_NAME, override set on $REPO_ROOT)" >&2
 
-# 6. Auto-fetch pre-built oleans from the Tier-2 orphan-branch cache
-#    if .lake/build/lib/ isn't already populated. This is what makes
-#    `lake build` complete in seconds rather than the 1-3 hour
-#    from-source rebuild that would otherwise be needed when the
-#    Mathlib oleans cache host 403s in restricted containers.
-#    Best-effort: if the orphan branch is missing or extraction fails,
-#    fall through to whatever lake build can do on its own.
-FETCH_SCRIPT="$REPO_ROOT/scripts/lake-cache-fetch.sh"
+# 6. Auto-fetch pre-built oleans from the GitHub Release cache (or
+#    legacy orphan-branch fallback) if .lake/build/lib/ isn't already
+#    populated. This is what makes `lake build` complete in seconds
+#    rather than the 1-3 hour from-source rebuild that would otherwise
+#    be needed when the Mathlib oleans cache host 403s in restricted
+#    containers. Best-effort: if neither the release nor the branch
+#    is available, fall through to whatever lake build can do on its own.
+FETCH_SCRIPT="${LEAN_CACHE_FETCH:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lake-cache-fetch.sh}"
 if [ -x "$FETCH_SCRIPT" ] && [ ! -d "$REPO_ROOT/.lake/packages/mathlib/.lake/build/lib" ]; then
-  echo "setup-lean-toolchain: .lake/ not warm — fetching Tier-2 orphan-branch cache" >&2
+  echo "setup-lean-toolchain: .lake/ not warm — fetching olean cache (release → orphan-branch fallback)" >&2
   "$FETCH_SCRIPT" >&2 || echo "setup-lean-toolchain: cache fetch failed (best-effort) — lake build will go from source" >&2
 fi
 
