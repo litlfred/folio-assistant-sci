@@ -9,7 +9,7 @@ export default toolFactory((t) =>
     id: "cited-result-audit",
     title: "Cited-result escalation audit",
     description:
-      "List every external result a paper folio cites (Lean `-- Ref: [key] Theorem 3.2`, `\\cite[Thm. 3.2]{key}`, claim ids), resolve each to its library claim node, and report its rung: not-held, paper-only, not-extracted, extracted, stated (a named hypothesis linked by `Cited result: <claim id>`), proved, or defect (a sorry or an axiom carries it). A result whose own proof the source gives elsewhere lists the external markers it builds on. Report-only: it exits 0.",
+      "List every external result a paper folio cites (Lean `-- Ref: [key] Theorem 3.2`, `\\cite[Thm. 3.2]{key}`, claim ids), resolve each to its library claim node, and report its rung: not-held, paper-only, not-extracted, extracted, stated (a named hypothesis linked by `Cited result: <claim id>`), partial (a theorem that proves only part of it, marked `(part; missing: …)`), proved, or defect (a sorry or an axiom carries it). A result whose own proof the source gives elsewhere lists the external markers it builds on. Report-only: it exits 0.",
     install: { none: true },
     invoke: { shell: "python3 folio-assistant-sci/scripts/cited-result-audit.py" },
     io: {

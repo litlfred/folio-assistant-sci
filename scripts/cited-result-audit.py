@@ -12,6 +12,7 @@ that a folio author actually CITES is taken further, one rung at a time:
     not-extracted  the result is not a candidate of the entry    -> extract it
     extracted      no Lean statement is linked to the claim     -> state it
     stated         a named hypothesis states it (no proof)      -> prove it
+    partial        a theorem proves only part of it, and says so -> prove the rest
     proved         a theorem states it, with no sorry           -> done
     defect         a sorry or an axiom carries it               -> restate it
 
@@ -26,7 +27,9 @@ Where it reads (all deterministic, nothing is built or fetched):
              Markdown/TypeScript `\\cite[Thm. 3.2]{key}`; claim ids
              `<doc-id>#<kind>:<number>` anywhere in those files.
   links      a Lean declaration whose doc comment holds
-             `Cited result: <doc-id>#<kind>:<number>`.
+             `Cited result: <doc-id>#<kind>:<number>`. A theorem that proves
+             a special case, one clause, or a conditional form says so:
+             `Cited result: <id> (part; missing: <what is not proved>)`.
   refs       `<references>/<file>.json` (folio-reference/v1), whose
              `library.dir` names the entry.
   claims     `<library>/<doc-id>/candidates.json` (ingest-candidates/v1).
@@ -86,7 +89,10 @@ RE_LOCATOR = re.compile(
 RE_LEAN_REF = re.compile(r"(?:--\s*|^\s*)Ref:\s*\[(?P<key>[A-Za-z0-9_:.+-]+)\](?P<rest>[^\n]*)", re.M)
 RE_TEX_CITE = re.compile(r"\\cite(?:\[(?P<loc>[^\]]{1,60})\])?\{(?P<keys>[^}]+)\}")
 RE_CLAIM_ID = re.compile(r"\b(?P<doc>[A-Za-z0-9][A-Za-z0-9._-]{2,80})#(?P<kind>[a-z]+):(?P<num>" + NUM + r")(?![\w])")
-RE_CITED_LINK = re.compile(r"Cited result:\s*(?P<id>[A-Za-z0-9][A-Za-z0-9._-]{2,80}#[a-z]+:" + NUM + r")(?![\w])")
+RE_CITED_LINK = re.compile(
+    r"Cited result:\s*(?P<id>[A-Za-z0-9][A-Za-z0-9._-]{2,80}#[a-z]+:" + NUM + r")(?![\w])"
+    r"(?P<part>\s*\(part\s*[;:,]\s*missing:\s*(?P<missing>[^()]*)\))?"
+)
 RE_DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|nonrec)\s+)*"
     r"(?P<kw>theorem|lemma|def|abbrev|class|structure|axiom|instance)\s+(?P<name>[^\s:({\[]+)",
@@ -96,7 +102,7 @@ SKIP_DIRS = {".git", ".lake", "node_modules", "library", "uploads", "beans", "bu
 SCAN_EXT = (".lean", ".md", ".ts")
 
 RUNG_ORDER = ["defect", "not-held", "unknown-reference", "paper-only", "not-extracted",
-              "extracted", "stated", "proved"]
+              "extracted", "stated", "partial", "proved"]
 ACTION = {
     "unknown-reference": "add the reference record, or correct the key",
     "not-held": "ingest the cited work into the library (an open-access ingest bean names the result)",
@@ -104,6 +110,7 @@ ACTION = {
     "not-extracted": "add the result to the entry's candidates.json (by hand, in the same shape)",
     "extracted": "state the result in Lean as a named hypothesis whose doc comment says `Cited result: <claim id>`",
     "stated": "prove it: replace the named hypothesis by a theorem with the same doc-comment link",
+    "partial": "prove the rest: the doc comment says what is missing; then drop the `(part; …)` mark",
     "proved": None,
     "defect": "restate it as a named hypothesis: a sorry or an axiom is not a statement of a cited result",
 }
@@ -219,7 +226,7 @@ def lean_links(path: str, text: str) -> list[dict[str, Any]]:
         if kw == "axiom" or re.search(r"\bsorry\b", body):
             status = "defect"
         elif kw in ("theorem", "lemma"):
-            status = "proved"
+            status = "partial" if m.group("part") else "proved"
         else:
             status = "stated"
         name = nxt.group("name")
@@ -227,7 +234,8 @@ def lean_links(path: str, text: str) -> list[dict[str, Any]]:
         full = name[len("_root_."):] if name.startswith("_root_.") else f"{ns}.{name}" if ns else name
         links.append({"claim_id": m.group("id"), "decl": name, "name": full, "keyword": kw,
                       "status": status, "file": path, "line": text.count("\n", 0, nxt.start()) + 1,
-                      "doc": doc_comment(text, m.start())})
+                      "doc": doc_comment(text, m.start())}
+                     | ({"missing": " ".join(m.group("missing").split())} if status == "partial" else {}))
     return links
 
 
@@ -307,9 +315,9 @@ def audit(root: str, ref_dir: str, lib_dir: str, scan: list[str]) -> dict[str, A
                         e["builds_on"] = ext
     for cid, ls in links.items():
         e = claims.setdefault(cid, {"claim_id": cid, "doc": cid.split("#")[0], "sites": [], "rung": "extracted"})
-        best = min(ls, key=lambda l: ["defect", "proved", "stated"].index(l["status"]))
+        best = min(ls, key=lambda l: ["defect", "proved", "partial", "stated"].index(l["status"]))
         e["rung"] = best["status"]
-        e["lean"] = [{k: l[k] for k in ("decl", "name", "keyword", "status", "file", "line", "doc")} for l in ls]
+        e["lean"] = [{k: l[k] for k in ("decl", "name", "keyword", "status", "file", "line", "doc", "missing") if k in l} for l in ls]
     rows = list(claims.values()) + list(paper_only.values()) + list(unknown.values())
     for r in rows:
         r["action"] = ACTION.get(r["rung"])
@@ -434,7 +442,11 @@ def realisations(res: dict[str, Any], root: str, lib: "Library", scan: list[str]
                 form["href"] = lean_page.format(package=pm[0], module=pm[1], name=l["name"])
             if l.get("doc"):
                 # The doc comment is the L2 reading: the statement in words, beside its L3 form.
-                text = "\n".join(x for x in l["doc"].splitlines() if not RE_CITED_LINK.search(x)).strip()
+                # A `(part; missing: …)` mark can run over several lines: fold it first, then say what is missing.
+                doc_text = RE_CITED_LINK.sub(lambda m: f"Cited result: {m.group('id')}", l["doc"])
+                text = "\n".join(x for x in doc_text.splitlines() if not RE_CITED_LINK.search(x)).strip()
+                if l.get("missing"):
+                    text = f"{text}\n\nProved in part. Missing: {l['missing']}.".strip()
                 if text:
                     form["description"] = {"layer": "L2", "text": text}
             form["usedBy"] = [{k: b[k] for k in ("label", "title", "document", "path", "how")}
@@ -473,6 +485,8 @@ NOT_RESULTS = frozenset({"remark"})  # kinds an overview counts but does not lis
 
 
 def overview_status(rung: str | None, lean_status: str | None) -> str:
+    if rung == "partial":
+        return "stated"  # the platform's overview has no status for a partial proof, and it is not proved
     if rung in ("proved", "stated", "defect"):
         return rung
     if lean_status in ("proved-here", "proved-in-mathlib"):

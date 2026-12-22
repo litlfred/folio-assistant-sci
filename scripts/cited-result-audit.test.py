@@ -42,6 +42,19 @@ namespace Pent
 Cited result: doc1#theorem:I -/
 theorem pentagon_I : True := trivial
 
+/-- The segment case.
+Cited result: doc1#theorem:7.1 (part; missing: the statement for a
+general polytope) -/
+theorem segment_case : True := trivial
+
+/-- Half of Theorem 7.2.
+Cited result: doc1#theorem:7.2 (part; missing: uniqueness) -/
+theorem half_7_2 : True := trivial
+
+/-- Theorem 7.2.
+Cited result: doc1#theorem:7.2 -/
+theorem all_7_2 : True := trivial
+
 end Pent
 """
 
@@ -107,6 +120,8 @@ def main() -> int:
         "doc1#proposition:9.9": "not-extracted",
         "doc1#proposition:6.1": "extracted",
         "doc1#theorem:I": "proved",          # a Roman-numeral number is a number
+        "doc1#theorem:7.1": "partial",       # a theorem that says what it does not prove
+        "doc1#theorem:7.2": "proved",        # one theorem proves part of it, another all of it
         "doc1": "paper-only",
         "ref:nothold": "not-held",
         "missing": "unknown-reference",
@@ -121,6 +136,9 @@ def main() -> int:
         failures.append(f"a bare-string marker is read: {by.get('doc1#proposition:6.1')}")
     if by.get("doc1#corollary:5.5", {}).get("action") is not None:
         failures.append("a proved result has no action")
+    t71 = by.get("doc1#theorem:7.1", {})
+    if (t71.get("lean") or [{}])[0].get("missing") != "the statement for a general polytope" or not t71.get("action"):
+        failures.append(f"a partial proof says what is missing and has an action: {t71}")
     st = {x["claim"]: x for x in real.get("doc1", {}).get("statements", [])}
     pent = st.get("doc1#theorem:I", {})
     form = (pent.get("realisations") or [{}])[0]
@@ -130,9 +148,15 @@ def main() -> int:
         failures.append(f"the doc comment, less its link line, is the L2 reading: {form.get('description')}")
     if [u["href"] for u in form.get("usedBy", [])] != ["en/paper/#thm:pent"] or form["usedBy"][0]["how"] != "formalises":
         failures.append(f"the block that formalises it is in its document, not its chapter: {form.get('usedBy')}")
+    seg = (st.get("doc1#theorem:7.1", {}).get("realisations") or [{}])[0]
+    if (seg.get("description") or {}).get("text") != \
+            "The segment case.\n\nProved in part. Missing: the statement for a general polytope.":
+        failures.append(f"the page says what a partial proof leaves out: {seg.get('description')}")
+    if CRA.overview_status("partial", None) != "stated":
+        failures.append("an overview never counts a partial proof as proved")
     if pent.get("excerpt") != {"text": "The pentagon holds.", "truncated": False, "layer": "L1"} or pent.get("block") != "thm-b-01":
         failures.append(f"the source's statement is quoted beside it: {pent}")
-    if res["summary"]["proved"] != 2 or res["summary"]["stated"] != 1:
+    if res["summary"]["proved"] != 3 or res["summary"]["stated"] != 1:
         failures.append(f"summary: {res['summary']}")
     want_src = {"title": "t", "reference": "held", "authors": ["A. Smith"], "issued": "2024",
                 "url": "https://arxiv.org/abs/2401.01234"}
