@@ -34,7 +34,24 @@ const folioDirOf = folioDirDeferred(REPO_ROOT, import.meta.url);
 const _paperArg = paperArg() ?? process.argv[2];
 const PAPER_NAME = requirePaper(_paperArg);
 const PAPER_DIR = join(folioDirOf(), PAPER_NAME);
-const INDEX_MD = join(PAPER_DIR, "index-of-definitions", "definition-index.md");
+/**
+ * Where the index goes, relative to the paper's directory (`--out`; default
+ * `index-of-definitions/definition-index.md`), and how each kind's heading is
+ * written (`--headings h2|bold`; default `h2`). A folio that keeps the index
+ * as one block's text inside an enclosing section (litlfred/qou keeps it at
+ * `notation/definition-index.md`) needs bold lines, not new sections; without
+ * these options its copy was never refreshed and went stale (qou bean qou-bb2z).
+ */
+function optArg(name: string): string | undefined {
+  const i = process.argv.indexOf(name);
+  return i >= 0 ? process.argv[i + 1] : undefined;
+}
+const INDEX_MD = join(PAPER_DIR, optArg("--out") ?? join("index-of-definitions", "definition-index.md"));
+const HEADINGS = optArg("--headings") ?? "h2";
+if (HEADINGS !== "h2" && HEADINGS !== "bold") {
+  console.error(`--headings must be h2 or bold, not ${HEADINGS}`);
+  process.exit(2);
+}
 
 /** A `SectionRef` is `{ name }` only; an inline `Section` carries `blocks`. */
 function isInlineSection(s: Section | SectionRef): s is Section {
@@ -150,7 +167,7 @@ async function main() {
     const kindTitle = KIND_HEADINGS[kind]
       ?? kind.charAt(0).toUpperCase() + kind.slice(1)
          + (/[^aeiou]y$/.test(kind) ? "" : "s");
-    lines.push(`## ${kindTitle}\n`);
+    lines.push(HEADINGS === "bold" ? `**${kindTitle}**\n` : `## ${kindTitle}\n`);
     lines.push("| Label | Title | Chapter | Lean |");
     lines.push("|-------|-------|---------|------|");
 
