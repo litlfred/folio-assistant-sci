@@ -184,6 +184,21 @@ def main() -> int:
         failures.append(f"the other ingestion statuses: {rows2}")
     if any("statement" in r or "excerpt" in r for r in ov2.get("results", [])):
         failures.append("an overview row quotes no statement text")
+    # A number alone does not name a result: the kind counts too, except between
+    # the kinds of proved result in a source that numbers them in one sequence.
+    with tempfile.TemporaryDirectory() as lib_root:
+        entry = lambda *ks: {"candidates": [{"kind": k, "number": n} for k, n in ks]}  # noqa: E731
+        write(f"{lib_root}/one/candidates.json", entry(("proposition", "3.20"), ("lemma", "3.12"), ("remark", "14")))
+        write(f"{lib_root}/two/candidates.json", entry(("theorem", "1"), ("lemma", "1"), ("lemma", "2")))
+        lib = CRA.Library(lib_root)
+        for doc, kind, num, want in [
+            ("one", "theorem", "3.20", "proposition"), ("one", "theorem", "14", None), ("one", "remark", "14", "remark"),
+            ("one", "definition", "3.12", None), ("one", None, "14", "remark"),
+            ("two", "theorem", "2", None), ("two", "lemma", "2", "lemma"),
+        ]:
+            got = (lib.find(doc, kind, num) or {}).get("kind")
+            if got != want:
+                failures.append(f"{kind} {num} in entry {doc!r}: matched {got}, wanted {want}")
     # An arXiv id stored as a string is read as the id; any other shape gives no PDF.
     with tempfile.TemporaryDirectory() as lib_root, tempfile.TemporaryDirectory() as cache:
         shapes = {"object": {"id": "math/0001057", "version": "1"}, "string": "math/0001057v1", "prefixed": "arXiv:math/0001057v1",
