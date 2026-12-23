@@ -35,7 +35,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 
 import { DocumentContentAdapter } from "../../../folio-assistant-core/adapters/document/index.js";
 import { registerLeanTools } from "./tools/lean.js";
-import { registerLatexRenderTools } from "../../../folio-assistant-core/adapters/document/tools/render.js";
+import { registerLatexRenderTools } from "./tools/render.js";
 import { registerPaperAuditTools } from "../../../folio-assistant-core/adapters/document/tools/audit.js";
 import { registerPaperQaTools } from "../../../folio-assistant-core/adapters/document/tools/qa.js";
 import { registerPaperBuildTools } from "../../../folio-assistant-core/adapters/document/tools/validate.js";
