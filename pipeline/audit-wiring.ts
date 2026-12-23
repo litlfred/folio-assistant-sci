@@ -53,7 +53,8 @@ const PAPER_DIR = deferResolution(() => join(folioDir(findContentRepoRoot()),  P
   what: "PAPER_DIR",
   under: findContentRepoRoot(),
 });
-const OUT_JSON = resolve(__dirname, "../audit-wiring.json");
+const outIdx = process.argv.indexOf("--out");
+const OUT_JSON = resolve((outIdx >= 0 ? process.argv[outIdx + 1] : undefined) ?? join(__dirname, "../audit-wiring.json"));
 
 // Block kinds that don't require a .lean file.
 const LEAN_EXEMPT_KINDS = new Set([

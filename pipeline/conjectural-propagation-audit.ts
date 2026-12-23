@@ -134,6 +134,44 @@ async function leanFilesUnder(root: string): Promise<string[]> {
   return out;
 }
 
+const DECL_HEAD =
+  String.raw`^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+|scoped\s+)*` +
+  String.raw`(?:class|structure|theorem|lemma|def|abbrev|instance|axiom|opaque)\s+`;
+
+/** Matches the declaration of `decl` in a Lean file. */
+const declarationOf = (decl: string) =>
+  new RegExp(DECL_HEAD + escapeRe(decl) + String.raw`\b`, "m");
+
+/**
+ * Per Lake root, the first file (in {@link leanFilesUnder} order) that declares
+ * each name. One pass over the tree; a scan per declaration took minutes.
+ */
+const DECLARED_IN = new Map<string, Promise<Map<string, string>>>();
+async function indexDeclarations(root: string): Promise<Map<string, string>> {
+  const index = new Map<string, string>();
+  for (const f of await leanFilesUnder(root)) {
+    const text = await readFile(f, "utf8").catch(() => "");
+    for (const m of text.matchAll(new RegExp(DECL_HEAD + String.raw`(\w+)`, "gm"))) {
+      if (!index.has(m[1])) index.set(m[1], f);
+    }
+  }
+  return index;
+}
+
+/** The first file under a Lake root that declares `decl`. */
+async function fileDeclaring(root: string, decl: string): Promise<string | undefined> {
+  if (/^\w+$/.test(decl)) {
+    if (!DECLARED_IN.has(root)) DECLARED_IN.set(root, indexDeclarations(root));
+    return (await DECLARED_IN.get(root)!).get(decl);
+  }
+  // A name with a character outside \w (`foo'`, `«a b»`) is not an index key.
+  const declRe = declarationOf(decl);
+  for (const f of await leanFilesUnder(root)) {
+    if (declRe.test(await readFile(f, "utf8").catch(() => ""))) return f;
+  }
+  return undefined;
+}
+
 async function isClassAxiomatised(conjBlock: Block): Promise<boolean> {
   const checkText = (text: string) => /\bclass\s+\w+/.test(text);
 
@@ -170,18 +208,8 @@ async function isClassAxiomatised(conjBlock: Block): Promise<boolean> {
     // segment. Matches the `lean.ref` resolution order in AGENTS.md §0a.
     const decl = declPath.split(".").pop()!;
     if (!decl) return false;
-    const declRe = new RegExp(
-      String.raw`^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+|scoped\s+)*` +
-      String.raw`(?:class|structure|theorem|lemma|def|abbrev|instance|axiom|opaque)\s+` +
-      escapeRe(decl) + String.raw`\b`,
-      "m",
-    );
-    for (const f of await leanFilesUnder(join(REPO_ROOT, pkg.lakeRoot))) {
-      let text: string;
-      try { text = await readFile(f, "utf8"); } catch { continue; }
-      if (declRe.test(text)) return checkText(text);
-    }
-    return false;
+    const file = await fileDeclaring(join(REPO_ROOT, pkg.lakeRoot), decl);
+    return file !== undefined && checkText(await readFile(file, "utf8"));
   } catch {
     return false;
   }
@@ -230,19 +258,16 @@ async function resolveDeclSig(tsFile: string): Promise<{ file: string; sig: stri
   const declPath = m[2];
   const decl = declPath.split(".").pop()!;
   if (!decl) return null;
-  const declRe = new RegExp(
-    String.raw`^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+|scoped\s+)*` +
-    String.raw`(?:class|structure|theorem|lemma|def|abbrev|instance|axiom|opaque)\s+` +
-    escapeRe(decl) + String.raw`\b`,
-    "m",
-  );
+  const declRe = declarationOf(decl);
   const lakeRoot = join(REPO_ROOT, pkg.lakeRoot);
   const cands = [
     tsFile.replace(/\.ts$/, ".lean"),
     join(lakeRoot, declPath.replace(/\./g, "/") + ".lean"),
-    ...(await leanFilesUnder(lakeRoot)),
   ];
-  for (const f of cands) {
+  const inTree = async () => fileDeclaring(lakeRoot, decl);
+  for (const candidate of [...cands, inTree]) {
+    const f = typeof candidate === "string" ? candidate : await candidate();
+    if (f === undefined) continue;
     let text: string;
     try { text = await readFile(f, "utf8"); } catch { continue; }
     const hit = declRe.exec(text);
