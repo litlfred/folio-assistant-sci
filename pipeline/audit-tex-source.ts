@@ -45,6 +45,7 @@ import { referenceEntries, referencesModule } from "@litlfred/cat-harness-tools/
 const REPO_ROOT = findContentRepoRoot();
 const args = process.argv.slice(2);
 const strict = args.includes("--strict");
+const outIdx = args.indexOf("--out");
 
 interface Finding {
   rule: string;
@@ -317,9 +318,9 @@ for (const f of findings) {
 }
 
 // Sidecar: machine-readable findings (e.g. the math-text-seam list) for
-// downstream tooling / a content-fix worklist. Written every run.
+// downstream tooling / a content-fix worklist. Written every run, to `--out <file>` if given.
 // declared-path-literal: the folio content root. Resolving it through `directoryForGraph` is bean `hs08`; the harness-side callers hit `ot9a`'s layering boundary, so the literal is COUNTED here rather than hidden.
-const OUT_JSON = resolve(REPO_ROOT, "folio/audit-tex-source.json");
+const OUT_JSON = resolve(REPO_ROOT, (outIdx >= 0 ? args[outIdx + 1] : undefined) ?? "folio/audit-tex-source.json");
 writeFileSync(
   OUT_JSON,
   JSON.stringify(

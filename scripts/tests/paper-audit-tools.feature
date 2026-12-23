@@ -9,3 +9,8 @@ Feature: the paper adapter's audit and QA tools
   Scenario: every script those tools run is found
     When the paper adapter has registered its tools
     Then the pipeline script behind each tool resolves to a file
+
+  @test:scripts/tests/paper-audit-tools.test.ts::the_paper_adapter's_audit_and_QA_tools::writersGetATemporaryPath
+  Scenario: an audit whose script writes its findings to a file does not touch the folio
+    When the scripts behind the audits are read
+    Then each one that writes a file is given a temporary path by its tool
