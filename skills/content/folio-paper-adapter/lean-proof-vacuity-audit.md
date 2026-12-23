@@ -262,6 +262,10 @@ because the docstring already argues it is fine.
 
 ## Detection heuristic (candidate grep → agent confirmation)
 
+Tool `lean-shape-audits` lists the candidates of four more shapes: a constant
+`def` under an axiom, a decoy hypothesis (`P : Prop`, `p : P`, `f : P → C` in one
+class), a stated `t = t`, and a tactic proof that only projects its own context.
+
 0. **Runnable scanner (preferred).** `bun run
    content/pipeline/lean-vacuity-axiom-audit.ts` walks every `.lean` (library
    trees + content-block siblings), strips comments/docstrings, and emits a
