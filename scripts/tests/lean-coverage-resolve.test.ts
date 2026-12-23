@@ -32,6 +32,16 @@ describe("resolveLeanFile follows lean.ref for any package", () => {
     const src = `export default theorem({ label: "thm:lagrange", lean: { ref: "qou:Demo.Algebra.Groups.lagrange" } });`;
     expect(resolveLeanFile(ts, src, leanRoot)).toBe(lib);
   });
+
+  test("declFoundAnywhereInTree", () => {
+    const root = join(dir, "other");
+    mkdirSync(root);
+    const file = join(root, "Rings.lean");
+    writeFileSync(file, "-- theorem absent\n\n  noncomputable def outer.inner := 1\ntheorem prime' : 1 = 1 := rfl\n");
+    const at = (decl: string) => resolveLeanFile(ts, `lean: { ref: "demo:Demo.Moved.${decl}" }`, root);
+    expect([at("outer"), at("prime")]).toEqual([file, file]);
+    expect([at("inner"), at("absent"), at("pri")]).toEqual([null, null, null]);
+  });
 });
 
 describe("the block-status-overlay slot overlays live Lean status (bean saqd)", () => {

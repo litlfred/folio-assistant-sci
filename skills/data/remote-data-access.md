@@ -88,6 +88,29 @@ below.
 8. **Draft the narrative.** What the data is about, as a `draft` narrative; a
    person confirms it.
 
+## When the environment refuses the host
+
+A refusal from one download path does not mean the data is out of reach. Before
+recording a source as unavailable, try in this order:
+
+1. **Read the refusal.** A proxy that refuses a host says so and names it; any
+   other error comes from the site. Test git access with a real request
+   (`git ls-remote <url> HEAD`), not by fetching a site's front page, which can
+   fail while clones work.
+2. **The same authority on an open host**, for example `export.arxiv.org` for an
+   arXiv paper, or a release file for a toolchain.
+3. **The project's repository**: `git clone --depth 1`, with
+   `GIT_LFS_SKIP_SMUDGE=1` where large files may not be served. They then arrive
+   as pointer stubs, so say so if their contents are needed.
+4. **A published package that carries the data.** Many projects ship their
+   reference tables or test fixtures in the wheel or tarball.
+5. **An address the tool lets you set**, an environment variable or a local path.
+
+Whatever route worked goes in `transport` and `via` (step 2 above). If none did,
+record the exact host and path, the reply, and what a session with access should
+run, and tell the person which host to allow. Never turn off TLS verification or
+unset the proxy, and never propose either.
+
 ## Instance: PDG 2024 (qou `library/pdg-2024`)
 
 | part | value |
