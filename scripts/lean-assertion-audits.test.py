@@ -58,6 +58,29 @@ axiom duality : ∀ (lp : Program), lp.gap = 0
 theorem bounded (n : ℕ) : 3 ≤ n := by sorry
 theorem proved (n : ℕ) (c : ℕ) : f c = n := by exact foo
 """,
+    "Field.lean": """
+class Picked where
+  claim : Prop
+  h_claim : claim
+class Unused where
+  open_input : Prop
+  holds : open_input
+class Relation where
+  noble : Prop
+  full : Prop
+  iff_full : noble ↔ full
+theorem from_field [c : Picked] : c.claim := c.h_claim
+instance (priority := 100) given (C : Type) [Category C] : Relation where
+  noble := True
+def label : Nat → String
+  | _ => "Unused is only text here"
+""",
+    "Word.lean": """
+theorem poleCusp_bijection (z : R) : ∃ k, f k = z := foo
+theorem root_unique (a b : R) (h : f a = f b) : a = b := foo
+theorem same_iff (a b : R) : a ≤ b := foo
+theorem mapContinuous : Continuous f := foo
+""",
     ".lake/Skipped.lean": "axiom skipped (n : ℕ) : 3 ≤ n\n",
 }
 WANT = {
@@ -65,7 +88,13 @@ WANT = {
     "empty-carrier": {"SaysNothing": {"strong"}, "AlsoNothing": {"strong"}},
     "one-sided-binder": {
         "markov": {"medium"}, "sum_one": {"weak"}, "rows": {"strong"}, "duality": {"medium"}, "bounded": {"strong"}},
+    "self-proved-field": {"Picked.claim": {"strong"}, "Unused.open_input": {"weak"}},
+    "structure-word": {"poleCusp_bijection": {"medium"}, "same_iff": {"medium"}},
+    "uninhabited-class": {"Picked": {"weak"}, "Unused": {"weak"}},
 }
+FILE = {
+    "wide-axiom": "Wide.lean", "empty-carrier": "Carrier.lean", "one-sided-binder": "Binder.lean",
+    "self-proved-field": "Field.lean", "structure-word": "Word.lean", "uninhabited-class": "Field.lean"}
 
 with tempfile.TemporaryDirectory() as tmp:
     root = pathlib.Path(tmp)
@@ -83,7 +112,7 @@ if read != len(LEAN) - 1:
 for audit, want in WANT.items():
     got: dict[str, set] = {}
     for f in findings:
-        if f["audit"] == audit and f["file"] == {"w": "Wide.lean", "e": "Carrier.lean", "o": "Binder.lean"}[audit[0]]:
+        if f["audit"] == audit and f["file"] == FILE[audit]:
             got.setdefault(f["decl"], set()).add(f["grade"])
     if got != want:
         sys.exit(f"{audit}: got {got}\n  want {want}")
