@@ -611,12 +611,14 @@ def source_pdf(lib: "Library", doc: str, pdf_dir: str | None, fetch_cache: str |
                 return os.path.join(base, f)
     if not fetch_cache:
         return None
-    meta = {}
+    meta: Any = {}
     try:
         meta = json.load(open(os.path.join(d, "candidates.json"), encoding="utf-8")).get("provenance", {}).get("arxiv") or {}
     except (OSError, ValueError, AttributeError):
         pass
-    if not meta.get("id"):
+    if isinstance(meta, str):  # the id itself, a version suffix included
+        meta = {"id": meta.strip().removeprefix("arXiv:")}
+    if not isinstance(meta, dict) or not isinstance(meta.get("id"), str) or not meta["id"]:
         return None
     ident = meta["id"] + (f"v{meta['version']}" if meta.get("version") else "")
     out = os.path.join(fetch_cache, doc + ".pdf")
