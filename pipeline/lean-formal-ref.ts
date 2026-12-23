@@ -92,14 +92,14 @@ import {
   LEAN_REF_PATTERN,
   leanPackageByName,
   parseLeanRef,
-} from "@litlfred/cat-harness-tools/schemas/lean-packages.js";
+} from "../schemas/lean-packages.ts";
 
 // One import installs the layer. See the module docstring: declaring the
 // package list and installing the resolver are two halves of one act, and a
 // caller doing only the first gets `undefined` from every resolution with no
 // diagnostic.
-export { configureLeanPackages, leanPackagesConfigured } from "@litlfred/cat-harness-tools/schemas/lean-packages.js";
-export type { LeanPackage } from "@litlfred/cat-harness-tools/schemas/lean-packages.js";
+export { configureLeanPackages, leanPackagesConfigured } from "../schemas/lean-packages.ts";
+export type { LeanPackage } from "../schemas/lean-packages.ts";
 import { leanStatementHash } from "./lean-signature.js";
 
 // ── Canonical lean.ref resolution (single source of truth) ──────

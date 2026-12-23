@@ -23,7 +23,7 @@ import { folioDir, deferResolution} from "@litlfred/cat-harness-tools/schemas/kg
 import { readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { leanPackageByName } from "@litlfred/cat-harness-tools/schemas/lean-packages.ts";
+import { leanPackageByName } from "../schemas/lean-packages.ts";
 import { findContentRepoRoot } from "@litlfred/cat-harness-tools/pipeline/repo-root.ts";
 import { requirePaper } from "@litlfred/cat-harness-tools/pipeline/repo-root.ts";
 import { loadBlocksUnder, reportLoadFailures } from "@litlfred/cat-harness-tools/pipeline/block-module.ts";
