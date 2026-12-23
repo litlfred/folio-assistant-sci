@@ -8,11 +8,15 @@ Run: python3 scripts/cited-result-audit.test.py
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import sys
 import tempfile
+import types
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("cra", os.path.join(HERE, "cited-result-audit.py"))
@@ -180,6 +184,32 @@ def main() -> int:
         failures.append(f"the other ingestion statuses: {rows2}")
     if any("statement" in r or "excerpt" in r for r in ov2.get("results", [])):
         failures.append("an overview row quotes no statement text")
+    # An arXiv id stored as a string is read as the id; any other shape gives no PDF.
+    with tempfile.TemporaryDirectory() as lib_root, tempfile.TemporaryDirectory() as cache:
+        shapes = {"object": {"id": "math/0001057", "version": "1"}, "string": "math/0001057v1", "prefixed": "arXiv:math/0001057v1",
+                  "list": ["math/0001057"], "number": 57, "null": None}
+        asked: list[str] = []
+        real_open = urllib.request.urlopen
+
+        def refuse(req, timeout=None):
+            asked.append(req.full_url)
+            raise OSError("no network in a test")
+
+        for shape, arxiv in shapes.items():
+            write(f"{lib_root}/{shape}/candidates.json", {"provenance": {"arxiv": arxiv}})
+            asked.clear()
+            urllib.request.urlopen = refuse
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    pdf = CRA.source_pdf(types.SimpleNamespace(root=lib_root), shape, None, cache)
+            except Exception as e:  # noqa: BLE001 — the crash is what this checks for
+                failures.append(f"source_pdf stops on an arXiv id given as {shape}: {e!r}")
+                continue
+            finally:
+                urllib.request.urlopen = real_open
+            want = [u.format(id="math/0001057v1") for u in CRA.ARXIV_PDF] if shape in ("object", "string", "prefixed") else []
+            if pdf is not None or asked != want:
+                failures.append(f"source_pdf for an arXiv id given as {shape}: asked {asked}, wanted {want}")
     if failures:
         print("FAIL")
         for f in failures:
