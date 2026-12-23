@@ -90,8 +90,11 @@ import {
 import {
   LEAN_PACKAGES,
   LEAN_REF_PATTERN,
+  configureLeanPackages,
   leanPackageByName,
+  leanPackagesConfigured,
   parseLeanRef,
+  type LeanPackage,
 } from "../schemas/lean-packages.ts";
 
 // One import installs the layer. See the module docstring: declaring the
@@ -518,6 +521,10 @@ export const LEAN_FORMAL_REF_RESOLVER: FormalRefResolverAPI = {
   resolveCanonical: (ref: string, repoRoot: string, cache?: FormalTreeCache) =>
     resolveCanonicalLean(ref, repoRoot, cache),
   listSourceFiles: (repoRoot: string) => listPackageLeanFiles(repoRoot),
+  packages: {
+    configure: (list: readonly unknown[]) => configureLeanPackages(list as readonly LeanPackage[]),
+    configured: leanPackagesConfigured,
+  },
 };
 
 /**
