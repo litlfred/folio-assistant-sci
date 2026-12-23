@@ -37,7 +37,7 @@ import {
 import { findContentRepoRoot, findPapers, soleFolioPaper } from "@litlfred/cat-harness-tools/pipeline/repo-root.ts";
 import { mergeCitations } from "@litlfred/cat-harness-tools/pipeline/citations.ts";
 import { isWitnessed } from "@litlfred/cat-harness-tools/pipeline/witness-address.ts";
-import { leanPackageByName, parseLeanRef } from "@litlfred/cat-harness-tools/schemas/lean-packages.ts";
+import { leanPackageByName, parseLeanRef } from "../schemas/lean-packages.ts";
 
 // The FOLIO's root, not the platform's. `resolve(HARNESS_ROOT)`
 // lands in folio-assistant, which holds no papers — and the symlinked
