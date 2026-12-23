@@ -276,6 +276,10 @@ because of the file's own definitions: a proof by unfolding, a definition with a
 literal `0` factor, and a theorem named after outside mathematics that speaks
 only of its own file.
 
+Tool `lean-assertion-audits` lists and grades the candidates that assert too
+much or nothing: an axiom stated for a wider domain than its subject, a class
+with no content, and a claim that ranges over what was meant to be fixed.
+
 0. **Runnable scanner (preferred).** `bun run
    content/pipeline/lean-vacuity-axiom-audit.ts` walks every `.lean` (library
    trees + content-block siblings), strips comments/docstrings, and emits a
