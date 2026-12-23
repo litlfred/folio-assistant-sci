@@ -46,6 +46,7 @@ the next action; it is report-only and exits 0.
 | `not-extracted` | the entry holds no candidate with that number | add it to `candidates.json` by hand, in the same shape |
 | `extracted` | the claim node exists; no Lean is linked to it | **state it** (minimum) |
 | `stated` | a named hypothesis states it | **prove it** (the goal) |
+| `partial` | a theorem proves part of it and says so (`(part; missing: …)`) | **prove the rest**, then drop the mark |
 | `proved` | a sorry-free theorem states it | done |
 | `defect` | a `sorry` or an `axiom` carries it | restate it as a named hypothesis |
 
@@ -77,7 +78,7 @@ the cat-harness skill that states them for every content type):
 |---|---|---|
 | **L1** the source's own statement | a short excerpt, quoted to identify the result, with its section and pages | the candidate's `statement` |
 | **L2** the statement in words, beside the form | the declaration's doc comment | the `/-- … -/` above it, less its `Cited result:` line |
-| **L3** the executable form | the Lean declaration, its status (`proved`, `stated`, `defect`) and its page in the Lean render | the declaration the doc comment names |
+| **L3** the executable form | the Lean declaration, its status (`proved`, `partial`, `stated`, `defect`) and its page in the Lean render | the declaration the doc comment names |
 
 and each L3 form lists the folio blocks that **formalise** it (their `lean`
 field names it) or **cite** it, each linked to the block on the folio's page.
@@ -125,6 +126,19 @@ The rules:
 - **The doc comment carries `Cited result: <claim id>`.** That line is the
   link from the Lean declaration to the claim node, and it is what the audit
   reads. Keep the human citation beside it.
+- **A theorem that proves only part of the result says so on that line.** A
+  special case, one clause of several, or a proof that keeps one of the
+  source's inputs as a hypothesis is marked with what is not proved:
+
+  ```lean
+  /-- Ehrhart's theorem for the cuboctahedron.
+  Cited result: smith2024#theorem:3.8 (part; missing: general integral polytopes) -/
+  ```
+
+  The text after `missing:` holds no parentheses and may run over several
+  lines. The audit counts such a result as `partial`, never as `proved`,
+  unless another declaration proves it in full. Mark every theorem that
+  covers only part of it; when several together prove all of it, mark none.
 - **Never `sorry`, never `axiom`.** A `sorry` hides the gap inside a proof
   that looks finished, and an `axiom` adds it to every theorem downstream
   without saying so. A named hypothesis makes the dependency visible in every
