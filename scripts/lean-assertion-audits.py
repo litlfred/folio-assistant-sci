@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Three text audits for Lean declarations that assert too much, or nothing.
+"""Six text audits for Lean declarations that assert too much, or nothing.
 
 Each lists CANDIDATES for a reader, never verdicts, with a grade: `strong`,
 `medium`, or `weak`, which is counted but not printed unless `--weak` is given.
@@ -27,6 +27,24 @@ one-sided-binder
     proved theorems and constrained variables too, all weak: they are true, and
     may only be stated oddly.
 
+self-proved-field
+    A class or structure with fields `claim : Prop` and `h : claim`. An instance
+    chooses the claim and proves it, so `True` will do. Strong when some file
+    uses `.h`, because a proof then rests on it; weak when none does, where it
+    can be an honest open input. `claim` used inside the type of another field
+    is a parameter, and is not listed.
+
+structure-word
+    A theorem named for a structure that its statement does not have, such as
+    `..._bijection` with no equivalence in it (medium). `unique` and `injective`
+    are met by an equation, which is how Mathlib states them. A name can also
+    say that something is not the case: read it.
+
+uninhabited-class
+    A class that no instance, definition or theorem of the folio provides. What
+    assumes it shows clean axioms and is conditional on it. Always weak: a named
+    open input is the honest way to state one.
+
 Usage:
     python3 lean-assertion-audits.py [--root DIR] [--audit NAME ...] [--proved] [--weak] [--json]
 
@@ -35,12 +53,10 @@ no Lean file was read.
 """
 from __future__ import annotations
 
-import argparse
-import collections
-import json
-import pathlib
 import re
 import sys
+
+import lean_text
 
 HEAD = re.compile(r"^(axiom|class|structure)\s+([A-Za-z_][\w'.]*)", re.M)
 NEXT = re.compile(
@@ -57,32 +73,41 @@ FAMILY = re.compile(r"→|->|\b(?:List|Multiset|Finset|Array|Fin)\b")
 EXPLICIT_BINDER = re.compile(r"([(\[{])\s*([A-Za-z0-9_'’ ]+?)\s*:\s*[^)\]}]+?[)\]}]")
 BINDER_TYPE = re.compile(r"[(\[{][^:()\[\]{}]*:([^)\]}]*)[)\]}]")
 
+CLASS = re.compile(r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+)?class\s+([A-Za-z0-9_'.]+)", re.M)
+ANY_CARRIER = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+)?(?:class|structure)\s+([A-Za-z0-9_'.]+)", re.M)
+FIELD = re.compile(r"^[ \t]+([a-zA-Z_][A-Za-z0-9_']*)[ \t]*:[ \t]*([^\n]*)$", re.M)
+PROVIDER = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*"
+    r"(?:instance|def|theorem|abbrev)\b", re.M)
+NEW_DECL = re.compile(
+    r"\n(?:theorem|lemma|def|instance|abbrev|structure|class|inductive|end|namespace|open|section|variable|@\[)")
+IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_'.]*")
 
-def blank_comments(src: str) -> str:
-    """Replace comments with spaces, keeping every newline so line numbers hold."""
-    out, i, depth = [], 0, 0
-    while m := re.compile(r"/-|-/" if depth else r"--[^\n]*|/-").search(src, i):
-        before = src[i:m.start()]
-        out.append((re.sub(r"[^\n]", " ", before) if depth else before) + " " * len(m[0]))
-        depth += {"/-": 1, "-/": -1}.get(m[0], 0)
-        i = m.end()
-    return "".join(out) + (re.sub(r"[^\n]", " ", src[i:]) if depth else src[i:])
-
-
-def line_of(code: str, at: int) -> int:
-    return code.count("\n", 0, at) + 1
+# What a statement must have to earn each word in the name of the theorem.
+EQUATION = r"∃!|Unique|Subsingleton|=|↔|HEq|≃"
+WORDS = {word: re.compile(needs) for words, needs in {
+    "biject bijection": r"Equiv|Bijective|≃|Bijection",
+    "iff": r"↔|Iff",
+    "injective": rf"Injective|InjOn|{EQUATION}",
+    "surjective": r"Surjective|SurjOn|∃|Set\.range|Function\.range",
+    "unique": EQUATION,
+    "iso isomorphism": r"≅|Iso\b|Equiv|≃|=",
+    "continuous": r"Continuous",
+    "integrable": r"Integrable|IntegrableOn",
+}.items() for word in words.split()}
 
 
 def bodies(code: str):
     """(kind, name, line, text) of each axiom, class and structure."""
     for m in HEAD.finditer(code):
         end = NEXT.search(code, m.start() + 1)
-        yield m[1], m[2], line_of(code, m.start()), code[m.start():end.start() if end else len(code)]
+        yield m[1], m[2], lean_text.line_of(code, m.start()), code[m.start():end.start() if end else len(code)]
 
 
 def wide_axiom(files, proved):
-    declared = {m[1]: bool(re.search(r":\s*Prop\b", m[2])) for _, code in files for m in CARRIER.finditer(code)}
-    for path, code in files:
+    declared = {m[1]: bool(re.search(r":\s*Prop\b", m[2])) for f in files for m in CARRIER.finditer(f.code)}
+    for path, code in ((f.path, f.code) for f in files):
         for kind, name, line, text in bodies(code):
             if kind != "axiom":
                 continue
@@ -104,7 +129,7 @@ def wide_axiom(files, proved):
 
 
 def empty_carrier(files, proved):
-    for path, code in files:
+    for path, code in ((f.path, f.code) for f in files):
         for kind, name, line, text in bodies(code):
             if kind == "axiom":
                 continue
@@ -149,7 +174,7 @@ def quantified(statement: str):
 
 
 def one_sided_binder(files, proved):
-    for path, code in files:
+    for path, code in ((f.path, f.code) for f in files):
         for m in CLAIM.finditer(code):
             kind, name, rest = m.groups()
             unproved = kind == "axiom" or "sorry" in rest or not (":=" in rest or re.search(r"\bby\b", rest))
@@ -178,51 +203,81 @@ def one_sided_binder(files, proved):
                         grade, detail = ("medium" if on_right else "weak"), f"`{var}` is only on the {'right' if on_right else 'left'} of `=`"
                     else:
                         continue
-                    yield path, line_of(code, m.start()), name, grade if unproved and not constrained else "weak", detail
+                    yield path, lean_text.line_of(code, m.start()), name, grade if unproved and not constrained else "weak", detail
+
+
+def self_proved_field(files, proved):
+    projected = {name for f in files for name in re.findall(r"\.\s*([A-Za-z_][A-Za-z0-9_']*)", f.code)}
+    for path, code in ((f.path, f.code) for f in files):
+        carriers = list(ANY_CARRIER.finditer(code))
+        for m, after in zip(carriers, [*carriers[1:], None]):
+            fields = [(x[1], x[2].strip(), x.start())
+                      for x in FIELD.finditer(code, m.start(), after.start() if after else len(code))]
+            for claim, kind, at in fields:
+                if kind == "Prop" and (proofs := [name for name, t, _ in fields if t == claim]):
+                    used = projected & set(proofs)
+                    yield (path, lean_text.line_of(code, at), f"{m[1]}.{claim}", "strong" if used else "weak",
+                           f"proved by its own field {', '.join(proofs)}, which {'a proof uses' if used else 'nothing uses'}")
+
+
+def structure_word(files, proved):
+    for f in files:
+        for d in f.decls:
+            if d.kind in lean_text.PROVABLE:
+                name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", d.name.split(".")[-1]).lower()
+                for word in sorted(WORDS.keys() & set(name.split("_"))):
+                    if not WORDS[word].search(d.statement):
+                        yield f.path, d.line, d.name, "medium", f"`{word}`: {' '.join(d.statement.split())[:200]}"
+
+
+def result_type(code: str, at: int) -> str:
+    """The type a declaration gives, from its first `:` outside brackets to its body.
+
+    What stands before that colon is in brackets, and is assumed, not given.
+    """
+    depth, start = 0, None
+    for i in range(at, min(at + 4000, len(code))):
+        ch = code[i]
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if start is not None and depth == 0:
+                return code[start:i]
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            if code.startswith(":=", i) or (ch == "\n" and NEW_DECL.match(code, i)) or (
+                    start is not None and re.compile(r"where(?![A-Za-z0-9])").match(code, i)):
+                return code[start:i] if start is not None else ""
+            if ch == ":" and start is None:
+                start = i + 1
+    return code[start:at + 4000] if start is not None else ""
+
+
+def uninhabited_class(files, proved):
+    # A definition by cases has no `:=`, so its text answers would be read as part of its type.
+    codes = [re.sub(r'"(?:\\.|[^"\\])*"', '""', f.code) for f in files]
+    given = {name.split(".")[-1] for code in codes for m in PROVIDER.finditer(code)
+             for name in IDENT.findall(result_type(code, m.end()))}
+    for f in files:
+        for m in CLASS.finditer(f.code):
+            if m[1].split(".")[-1] not in given:
+                yield f.path, lean_text.line_of(f.code, m.start()), m[1], "weak", "no declaration provides it"
 
 
 AUDITS = {
     "wide-axiom": wide_axiom,
     "empty-carrier": empty_carrier,
     "one-sided-binder": one_sided_binder,
+    "self-proved-field": self_proved_field,
+    "structure-word": structure_word,
+    "uninhabited-class": uninhabited_class,
 }
 
 
-def run(root: pathlib.Path, names=tuple(AUDITS), proved=False):
-    """(number of files read, findings) for the chosen audits."""
-    files = [(str(p.relative_to(root)), blank_comments(p.read_text(encoding="utf-8", errors="replace")))
-             for p in sorted(root.rglob("*.lean")) if ".lake" not in p.parts and p.is_file()]
-    return len(files), [
-        {"audit": name, "file": path, "line": line, "decl": decl, "grade": grade, "detail": detail}
-        for name in names for path, line, decl, grade, detail in AUDITS[name](files, proved)]
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--root", default=".", help="directory to search (default: the working directory)")
-    ap.add_argument("--audit", action="append", choices=AUDITS, help="run only this audit; repeatable")
-    ap.add_argument("--proved", action="store_true", help="one-sided-binder: read proved theorems and constrained variables too")
-    ap.add_argument("--weak", action="store_true", help="also list the weak candidates")
-    ap.add_argument("--json", action="store_true", help="print the findings as JSON")
-    args = ap.parse_args()
-    names = args.audit or list(AUDITS)
-    read, findings = run(pathlib.Path(args.root), names, args.proved)
-    if not read:
-        print(f"no Lean file under {args.root}: nothing was audited", file=sys.stderr)
-        return 2
-    counts = {name: collections.Counter(f["grade"] for f in findings if f["audit"] == name) for name in names}
-    shown = [f for f in findings if args.weak or f["grade"] != "weak"]
-    if args.json:
-        print(json.dumps({"files": read, "counts": counts, "findings": shown}, ensure_ascii=False, indent=1))
-        return 0
-    print(f"{read} Lean files")
-    for name in names:
-        print(f"\n{name}: " + ", ".join(f"{counts[name][g]} {g}" for g in ("strong", "medium", "weak")))
-        for f in shown:
-            if f["audit"] == name:
-                print(f"  {f['grade']}  {f['decl']}  {f['file']}:{f['line']}\n      {f['detail']}")
-    return 0
+def run(root, names=None, proved=False):
+    return lean_text.run(AUDITS, root, names, proved=proved)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(lean_text.main(__doc__, AUDITS, graded=True, flags={
+        "proved": "one-sided-binder: read proved theorems and constrained variables too"}))

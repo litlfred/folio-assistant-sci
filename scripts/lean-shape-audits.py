@@ -33,11 +33,10 @@ no Lean file was read.
 """
 from __future__ import annotations
 
-import argparse
-import json
-import pathlib
 import re
 import sys
+
+import lean_text
 
 IDENT = r"[^\W\d][\w'₀-₉ₐ-ₜ!?]*"
 MODIFIER = r"(?:noncomputable\s+|private\s+|protected\s+)*"
@@ -53,7 +52,7 @@ CARRIER = re.compile(rf"^\s*(?:@\[[^\]]*\]\s*)?{MODIFIER}(?:class|structure)\s+(
 # The type may start on the next line, so nothing is required after the colon.
 FIELD = re.compile(r"^\s+([A-Za-z_][\w']*)\s*:\s*(.*)$", re.A)
 
-THEOREM = re.compile(rf"^\s*(?:private\s+|protected\s+|noncomputable\s+)?(?:theorem|lemma)\s+([A-Za-z_][\w.'!?]*)", re.A)
+THEOREM = re.compile(r"^\s*(?:private\s+|protected\s+|noncomputable\s+)?(?:theorem|lemma)\s+([A-Za-z_][\w.'!?]*)", re.A)
 BINDER = re.compile(r"\(\s*[A-Za-z_][\w'!?]*\s*:\s*([^()]+?)\s*\)", re.A)
 
 TACTIC_PROOF = re.compile(
@@ -68,25 +67,6 @@ TACTIC_WORDS = set(
     "norm_num positivity aesop sorry decide show change calc _ set let from id".split())
 
 
-def blank_comments(src: str) -> str:
-    """Replace comments with spaces, keeping every newline so line numbers hold."""
-    out, i, depth = [], 0, 0
-    while i < len(src):
-        if depth == 0 and src.startswith("--", i):
-            j = src.find("\n", i)
-            j = len(src) if j < 0 else j
-            out.append(" " * (j - i))
-            i = j
-        elif src.startswith("/-", i) or (depth and src.startswith("-/", i)):
-            depth += 1 if src.startswith("/-", i) else -1
-            out.append("  ")
-            i += 2
-        else:
-            out.append(src[i] if depth == 0 or src[i] == "\n" else " ")
-            i += 1
-    return "".join(out)
-
-
 def declaration(lines: list[str], start: int) -> str:
     end = start + 1
     while end < len(lines) and not NEXT_DECL.match(lines[end]):
@@ -96,7 +76,7 @@ def declaration(lines: list[str], start: int) -> str:
 
 def constant_def(files):
     defs, axioms = {}, []
-    for path, _, code in files:
+    for path, code in ((f.path, f.code) for f in files):
         lines = code.split("\n")
         for i, line in enumerate(lines):
             if m := DEF.match(line):
@@ -129,7 +109,7 @@ def carriers(code: str):
 
 
 def decoy_hypothesis(files):
-    for path, _, code in files:
+    for path, code in ((f.path, f.code) for f in files):
         for name, line, fields in carriers(code):
             types = {field: t.strip() for field, t in fields.items()}
             for prop in (field for field, t in types.items() if t == "Prop"):
@@ -146,7 +126,7 @@ def opens_proof(line: str) -> bool:
 
 
 def tautology(files):
-    for path, _, code in files:
+    for path, code in ((f.path, f.code) for f in files):
         lines = code.split("\n")
         for i, line in enumerate(lines):
             if not (m := THEOREM.match(line)):
@@ -168,7 +148,7 @@ def tautology(files):
 
 
 def tactic_projection(files):
-    for path, src, _ in files:
+    for path, src in ((f.path, f.src) for f in files):
         for m in TACTIC_PROOF.finditer(src):
             binders = INSTANCE_BINDER.findall(m["sig"])
             words = [w for w in re.findall(r"\b([A-Za-z_][A-Za-z0-9_'.]*)", m["body"]) if w not in TACTIC_WORDS]
@@ -188,40 +168,9 @@ AUDITS = {
 }
 
 
-def run(root: pathlib.Path, names=tuple(AUDITS)):
-    """(number of files read, findings) for the chosen audits."""
-    files = []
-    for path in sorted(root.rglob("*.lean")):
-        if ".lake" not in path.parts and path.is_file():
-            src = path.read_text(encoding="utf-8", errors="replace")
-            files.append((str(path.relative_to(root)), src, blank_comments(src)))
-    return len(files), [
-        {"audit": name, "file": path, "line": line, "decl": decl, "detail": detail}
-        for name in names for path, line, decl, detail in AUDITS[name](files)]
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--root", default=".", help="directory to search (default: the working directory)")
-    ap.add_argument("--audit", action="append", choices=AUDITS, help="run only this audit; repeatable")
-    ap.add_argument("--json", action="store_true", help="print the findings as JSON")
-    args = ap.parse_args()
-    names = args.audit or list(AUDITS)
-    read, findings = run(pathlib.Path(args.root), names)
-    if not read:
-        print(f"no Lean file under {args.root}: nothing was audited", file=sys.stderr)
-        return 2
-    if args.json:
-        print(json.dumps({"files": read, "audits": names, "findings": findings}, ensure_ascii=False, indent=1))
-        return 0
-    print(f"{read} Lean files")
-    for name in names:
-        rows = [f for f in findings if f["audit"] == name]
-        print(f"\n{name}: {len(rows)} candidate(s)")
-        for f in rows:
-            print(f"  {f['decl']}  {f['file']}:{f['line']}\n      {f['detail']}")
-    return 0
+def run(root, names=None):
+    return lean_text.run(AUDITS, root, names)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(lean_text.main(__doc__, AUDITS))

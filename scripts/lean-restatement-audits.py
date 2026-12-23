@@ -31,11 +31,11 @@ no Lean file was read.
 """
 from __future__ import annotations
 
-import argparse
-import json
 import pathlib
 import re
 import sys
+
+import lean_text
 
 OPEN, CLOSE = "([{⟨⦃", ")]}⟩⦄"
 # Lean names are Unicode: an ASCII class misses `hγ₁` and `κ`, and then reports nothing.
@@ -70,13 +70,6 @@ GENERIC = set(
 
 EXISTS_EQ = re.compile(
     r"^∃\s*\(?\s*(?P<var>[^\W\d][\w']*)\s*(?::\s*[^,)]+?)?\s*\)?\s*,\s*(?P=var)\s*=\s*(?P<rhs>.+)$", re.S)
-
-
-def blank_comments(src: str) -> str:
-    """Replace comments with spaces, keeping every newline so line numbers hold."""
-    def blank(m):
-        return re.sub(r"[^\n]", " ", m[0])
-    return re.sub(r"--[^\n]*", blank, re.sub(r"/-.*?-/", blank, src, flags=re.S))
 
 
 def norm(s: str) -> str:
@@ -303,7 +296,7 @@ def restated(proof: str, conclusion: str, binder_text: str, classes: dict):
 
 
 def self_assuming(files):
-    for path, code in files:
+    for path, code in ((f.path, f.code) for f in files):
         classes = carriers(code)
         for m in DECL.finditer(code):
             at = proof_starts(m["rest"]) if m["kind"] in ("theorem", "lemma") else []
@@ -314,7 +307,7 @@ def self_assuming(files):
             proof = re.sub(r"^by\s+exact\s+(⟨.*⟩)$", r"\1", proof)
             proof = re.sub(rf"^And\.intro\s+({NAME})\s+({NAME})$", r"⟨\1, \2⟩", proof)
             if hit := restated(proof, split[1], split[0], classes):
-                yield path, code[:m.start()].count("\n") + 1, m["name"], f"{hit[0]}: {hit[1]}  ⊢  {split[1]}"
+                yield path, lean_text.line_of(code, m.start()), m["name"], f"{hit[0]}: {hit[1]}  ⊢  {split[1]}"
 
 
 def rename(text: str, names: set[str]) -> str:
@@ -326,7 +319,7 @@ def rename(text: str, names: set[str]) -> str:
 
 def sibling_hypothesis(files):
     directories: dict[pathlib.PurePath, list] = {}
-    for path, code in files:
+    for path, code in ((f.path, f.code) for f in files):
         directory = pathlib.PurePath(path).parent
         if "lean" not in directory.parts:
             directories.setdefault(directory, []).append((path, code))
@@ -343,7 +336,7 @@ def sibling_hypothesis(files):
                 names = {name for _, group, _, _ in groups for name in group}
                 if split[1]:
                     concluded.setdefault(rename(split[1], names), []).append((path, m["name"]))
-                line = code[:m.start()].count("\n") + 1
+                line = lean_text.line_of(code, m.start())
                 assumed += [(path, line, m["name"], name, kind, rename(kind, names))
                             for _, group, kind, explicit in groups if explicit and not DATA_TYPE.fullmatch(kind)
                             for name in group]
@@ -355,7 +348,7 @@ def sibling_hypothesis(files):
 
 
 def vacuous_existential(files):
-    for path, code in files:
+    for path, code in ((f.path, f.code) for f in files):
         for m in DECL.finditer(code):
             at = m["rest"].rfind(":=")
             if at < 0 or not (split := signature(m["rest"][:at])):
@@ -366,7 +359,7 @@ def vacuous_existential(files):
             hit = EXISTS_EQ.match(statement)
             # A connective outside the equation may carry the content.
             if hit and len(split_top(hit["rhs"], "∧", "∨", "→", "↔")) == 1:
-                yield path, code[:m.start()].count("\n") + 1, m["name"], split[1]
+                yield path, lean_text.line_of(code, m.start()), m["name"], split[1]
 
 
 AUDITS = {
@@ -376,37 +369,9 @@ AUDITS = {
 }
 
 
-def run(root: pathlib.Path, names=tuple(AUDITS)):
-    """(number of files read, findings) for the chosen audits."""
-    files = [(str(p.relative_to(root)), blank_comments(p.read_text(encoding="utf-8", errors="replace")))
-             for p in sorted(root.rglob("*.lean")) if ".lake" not in p.parts and p.is_file()]
-    return len(files), [
-        {"audit": name, "file": path, "line": line, "decl": decl, "detail": detail}
-        for name in names for path, line, decl, detail in AUDITS[name](files)]
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--root", default=".", help="directory to search (default: the working directory)")
-    ap.add_argument("--audit", action="append", choices=AUDITS, help="run only this audit; repeatable")
-    ap.add_argument("--json", action="store_true", help="print the findings as JSON")
-    args = ap.parse_args()
-    names = args.audit or list(AUDITS)
-    read, findings = run(pathlib.Path(args.root), names)
-    if not read:
-        print(f"no Lean file under {args.root}: nothing was audited", file=sys.stderr)
-        return 2
-    if args.json:
-        print(json.dumps({"files": read, "audits": names, "findings": findings}, ensure_ascii=False, indent=1))
-        return 0
-    print(f"{read} Lean files")
-    for name in names:
-        rows = [f for f in findings if f["audit"] == name]
-        print(f"\n{name}: {len(rows)} candidate(s)")
-        for f in rows:
-            print(f"  {f['decl']}  {f['file']}:{f['line']}\n      {f['detail']}")
-    return 0
+def run(root, names=None):
+    return lean_text.run(AUDITS, root, names)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(lean_text.main(__doc__, AUDITS))

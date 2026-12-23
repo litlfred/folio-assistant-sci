@@ -33,26 +33,15 @@ found, 2 when no Lean file was read.
 """
 from __future__ import annotations
 
-import argparse
-import collections
-import json
-import pathlib
 import re
 import sys
 
-ATTRIBUTE = r"(?:@\[[^\]]*\]\s*)?"
-HEAD = re.compile(
-    rf"^\s*{ATTRIBUTE}(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*"
-    r"(theorem|lemma|example|def|abbrev|instance|structure|class|opaque|axiom)\s+([A-Za-z_][A-Za-z0-9_'.]*)?")
-PLAIN_DEF = re.compile(
-    rf"^\s*{ATTRIBUTE}(?:private\s+|protected\s+|noncomputable\s+)*(?:def|abbrev)\s+([A-Za-z_][A-Za-z0-9_'.]*)")
-# A line at column 0 that ends the declaration above it. `omit [Inst] in` belongs to the next one.
-ENDS = re.compile(
-    r"^(?:end|namespace|section|open|variable|variables|import|attribute|omit|include|macro|notation|syntax"
-    r"|set_option|deriving|local|@\[)\b|^\S.*\bin\s*$")
-IMPORT = re.compile(r"^[ \t]*import\s+\S+", re.M)
-PROVABLE = {"theorem", "lemma", "example"}
+import lean_text
+from lean_text import PROVABLE
 
+PLAIN_DEF = re.compile(
+    rf"^\s*{lean_text.ATTRIBUTE}(?:private\s+|protected\s+|noncomputable\s+)*(?:def|abbrev)\s+([A-Za-z_][A-Za-z0-9_'.]*)")
+IMPORT = re.compile(r"^[ \t]*import\s+\S+", re.M)
 BINDER = re.compile(r"([({⦃\[])\s*([^:()\[\]{}]*?)\s*:\s*([^)\]}⦄]*)")
 ASSUMES = re.compile(r"[=≠<≤>≥∈∉∣∀∃∧∨¬]|→|\bNe\b|\bNonempty\b")
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*")
@@ -93,42 +82,6 @@ RESTATES = re.compile(
     r"^(?:rfl|trivial|decide|native_decide|norm_num|simp|simp_all|unfold|delta|rw|show|intro|intros|exact|refine|"
     r"constructor|omega|ring|ring_nf|field_simp|dsimp|and_intro|split|rcases|obtain)\b")
 
-Decl = collections.namedtuple("Decl", "kind name line statement proof size")
-File = collections.namedtuple("File", "path lines code decls imports")
-
-
-def blank_comments(src: str) -> str:
-    """Replace comments with spaces, keeping every newline so line numbers hold."""
-    out, i, depth = [], 0, 0
-    while m := re.compile(r"/-|-/" if depth else r"--[^\n]*|/-").search(src, i):
-        before = src[i:m.start()]
-        out.append((re.sub(r"[^\n]", " ", before) if depth else before) + " " * len(m[0]))
-        depth += {"/-": 1, "-/": -1}.get(m[0], 0)
-        i = m.end()
-    return "".join(out) + (re.sub(r"[^\n]", " ", src[i:]) if depth else src[i:])
-
-
-def split_proof(text: str) -> tuple[str, str]:
-    """(statement, proof), split at the first `:=` outside brackets."""
-    depth = 0
-    for m in re.finditer(r"[(\[{⟨⦃]|[)\]}⟩⦄]|:=", text):
-        if m[0] != ":=":
-            depth += 1 if m[0] in "([{⟨⦃" else -1
-        elif depth <= 0:
-            return text[:m.start()], text[m.end():]
-    return text, ""
-
-
-def declarations(code: str) -> list[Decl]:
-    lines = code.split("\n")
-    heads = [(i, m) for i, line in enumerate(lines) if (m := HEAD.match(line))]
-    found = []
-    for (i, m), (limit, _) in zip(heads, [*heads[1:], (len(lines), None)]):
-        end = next((j for j in range(i + 1, limit) if ENDS.match(lines[j])), limit)
-        found.append(Decl(m[1], m[2] or "", i + 1, *split_proof("\n".join(lines[i:end])), end - i))
-    return found
-
-
 def docstring(lines: list[str], line: int) -> str:
     """The `/-- ... -/` above a declaration, past any `--` lines and blank lines between."""
     j = line - 2
@@ -142,7 +95,7 @@ def docstring(lines: list[str], line: int) -> str:
     return "\n".join(lines[k:j + 1]) if k >= 0 else ""
 
 
-def comments(lines: list[str], decl: Decl) -> str:
+def comments(lines: list[str], decl: lean_text.Decl) -> str:
     """The docstring, the `--` lines above, and those inside the declaration."""
     above, j = [], decl.line - 2
     while j >= 0 and (not lines[j].strip() or lines[j].lstrip().startswith("--")):
@@ -163,7 +116,7 @@ def binders(statement: str) -> list[tuple[str, bool]]:
             if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*", name)]
 
 
-def uses_assumption(decl: Decl, before: str) -> bool:
+def uses_assumption(decl: lean_text.Decl, before: str) -> bool:
     return any(re.search(rf"{before}{re.escape(name)}\.[A-Za-z_]", decl.proof)
                for name, assumes in binders(decl.statement) if assumes)
 
@@ -200,7 +153,7 @@ def definition_collapsed(files):
                 continue
             if not minus_itself and uses_assumption(d, r"\b"):
                 continue
-            strong = minus_itself or ADMITS_OPEN.search(comments(f.lines, d)) or (unfolded and not f.imports)
+            strong = minus_itself or ADMITS_OPEN.search(comments(f.lines, d)) or (unfolded and not IMPORT.search(f.code))
             yield f.path, d.line, d.name, "strong" if strong else "weak", why
 
 
@@ -227,7 +180,7 @@ def borrowed_name(files):
         for d in f.decls if own else ():
             if d.kind not in PROVABLE:
                 continue
-            if not f.imports:
+            if not IMPORT.search(f.code):
                 yield f.path, d.line, d.name, "strong", "the file imports nothing: " + one_line(d.statement)
                 continue
             doc = docstring(f.lines, d.line)
@@ -254,44 +207,9 @@ AUDITS = {
 }
 
 
-def run(root: pathlib.Path, names=tuple(AUDITS)):
-    """(number of files read, findings) for the chosen audits."""
-    files = []
-    for path in sorted(root.rglob("*.lean")):
-        if path.is_file() and not {".lake", "build"} & set(path.relative_to(root).parts):
-            src = path.read_text(encoding="utf-8", errors="replace")
-            code = blank_comments(src)
-            files.append(File(str(path.relative_to(root)), src.split("\n"), code, declarations(code), bool(IMPORT.search(code))))
-    return len(files), [
-        {"audit": name, "file": path, "line": line, "decl": decl, "grade": grade, "detail": detail}
-        for name in names for path, line, decl, grade, detail in AUDITS[name](files)]
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--root", default=".", help="directory to search (default: the working directory)")
-    ap.add_argument("--audit", action="append", choices=AUDITS, help="run only this audit; repeatable")
-    ap.add_argument("--weak", action="store_true", help="also list the weak candidates")
-    ap.add_argument("--json", action="store_true", help="print the findings as JSON")
-    args = ap.parse_args()
-    names = args.audit or list(AUDITS)
-    read, findings = run(pathlib.Path(args.root), names)
-    if not read:
-        print(f"no Lean file under {args.root}: nothing was audited", file=sys.stderr)
-        return 2
-    counts = {name: collections.Counter(f["grade"] for f in findings if f["audit"] == name) for name in names}
-    shown = [f for f in findings if args.weak or f["grade"] != "weak"]
-    if args.json:
-        print(json.dumps({"files": read, "counts": counts, "findings": shown}, ensure_ascii=False, indent=1))
-        return 0
-    print(f"{read} Lean files")
-    for name in names:
-        print(f"\n{name}: " + ", ".join(f"{counts[name][g]} {g}" for g in ("strong", "medium", "weak")))
-        for f in shown:
-            if f["audit"] == name:
-                print(f"  {f['grade']}  {f['decl']}  {f['file']}:{f['line']}\n      {f['detail']}")
-    return 0
+def run(root, names=None):
+    return lean_text.run(AUDITS, root, names)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(lean_text.main(__doc__, AUDITS, graded=True))

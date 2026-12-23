@@ -278,7 +278,9 @@ only of its own file.
 
 Tool `lean-assertion-audits` lists and grades the candidates that assert too
 much or nothing: an axiom stated for a wider domain than its subject, a class
-with no content, and a claim that ranges over what was meant to be fixed.
+with no content, a claim that ranges over what was meant to be fixed, a field
+that proves its own claim, a name that promises a structure the statement lacks,
+and a class that nothing provides.
 
 0. **Runnable scanner (preferred).** `bun run
    content/pipeline/lean-vacuity-axiom-audit.ts` walks every `.lean` (library
