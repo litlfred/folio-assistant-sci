@@ -105,6 +105,13 @@ chapter and section. A `sorry` without `-- Ref:` is always a review failure.
 
 ## 6. When you cannot close it, file the gap
 
+First, missing library support is not a gap. If the proof needs a helper lemma,
+a limit, a continuity result or a derivative bound that Mathlib lacks, write it,
+in the file or in the package's Mathlib-extension directory. Do not add the
+conclusion as a class field to get past it. File a gap only for an open
+conjecture, or for a proof that needs a new body of theory (as a guide, over 500
+lines).
+
 1. **Create a work item** (a bean, or whatever the folio uses) titled
    `GAP: <precise statement>`. Say what was attempted, why it failed, what
    candidates survive and what the next honest step is. Then stop and report

@@ -42,9 +42,9 @@ reason to say so, not a reason to file it under the nearest one.
 
 <!-- skills:index:begin -->
 
-_102 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_103 skills in 7 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
-**`skills/content/authoring-math/`** (26)
+**`skills/content/authoring-math/`** (27)
 
 | Skill | What it is for |
 |---|---|
@@ -59,6 +59,7 @@ _102 skills in 7 directories, generated from each skill's front matter. `bun run
 | [`formalize-first`](skills/content/authoring-math/formalize-first.md) | Start a new derivation with its Lean structure, not with a fitting script or prose, and before any wide or expensive numerical search find the invariant that prunes the hypothesis class first. |
 | [`knuth-mathematical-writing-standard`](skills/content/authoring-math/knuth-mathematical-writing-standard.md) | Audits and edits mathematical prose, definitions, theorem statements, and displays against the Knuth–Larrabee–Roberts mathematical writing standard (STAN-CS-88-1193). |
 | [`lamport-structured-proof-authoring`](skills/content/authoring-math/lamport-structured-proof-authoring.md) | Decomposes and audits non-trivial mathematical proofs using Herb Wilf's architecture-before-verification split and Leslie Lamport's hierarchical statement–reason proof trees (STAN-CS-88-1193 §27–29,… |
+| [`language-trap-agent-audit`](skills/content/authoring-math/language-trap-agent-audit.md) | Thorough per-block agentic audit of the ten language-trap categories — full-context judgement over every prose-bearing content block, agent reviewer entries in the QA sidecar, small fixes applied… |
 | [`latex-authoring`](skills/content/authoring-math/latex-authoring.md) | Get a paper folio through LaTeX to a PDF, and keep the TeX a folio's own rather than the platform's. |
 | [`lean-discipline`](skills/content/authoring-math/lean-discipline.md) | The honesty rules for any Lean a folio writes, in chat as well as in PRs: an axiom or conditional class is not a proof, sorry-free by default with every sorry cited, no trivial-True or tautological… |
 | [`lean-formalization`](skills/content/authoring-math/lean-formalization.md) | Take a block whose assertion is a formal mathematical claim and give it a `.lean` sibling that Lean 4 accepts. |
