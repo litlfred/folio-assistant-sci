@@ -36,8 +36,9 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { DocumentContentAdapter } from "../../../folio-assistant-core/adapters/document/index.js";
 import { registerLeanTools } from "./tools/lean.js";
 import { registerLatexRenderTools } from "./tools/render.js";
-import { registerPaperAuditTools } from "../../../folio-assistant-core/adapters/document/tools/audit.js";
-import { registerPaperQaTools } from "../../../folio-assistant-core/adapters/document/tools/qa.js";
+import { registerPaperAuditTools } from "./tools/audit.js";
+import { registerPaperQaTools } from "./tools/qa.js";
+import { addPipelineDir } from "../../../folio-assistant-core/adapters/document/tools/_pipeline.js";
 import { registerPaperBuildTools } from "../../../folio-assistant-core/adapters/document/tools/validate.js";
 
 /**
@@ -48,6 +49,9 @@ import { registerPaperBuildTools } from "../../../folio-assistant-core/adapters/
  * lower layer naming this instance's path (bean `4dj5`, #2117 P2).
  */
 export const PAPER_PREAMBLE_PATH: string = join(import.meta.dir, "latex", "paper-preamble.tex");
+
+/** Where this layer keeps the pipeline scripts its tools run. */
+const PIPELINE_DIR: string = join(import.meta.dir, "..", "..", "pipeline");
 
 export class PaperContentAdapter extends DocumentContentAdapter {
   static readonly preamblePath: string = PAPER_PREAMBLE_PATH;
@@ -65,6 +69,7 @@ export class PaperContentAdapter extends DocumentContentAdapter {
    * than publishing.
    */
   protected override registerContentTools(server: McpServer): void {
+    addPipelineDir(PIPELINE_DIR);
     super.registerContentTools(server);
     registerLatexRenderTools(server);
     registerPaperAuditTools(server);

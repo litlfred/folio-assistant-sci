@@ -1,5 +1,10 @@
 Feature: the paper render tools keep paths and TeX commands inside the folio
 
+  @test:scripts/tests/paper-render-path-containment.test.ts::Paper_render_tools_path_containment_(bean_folio-core-ho43)::proofStatusRefuses
+  Scenario: proof_status refuses ../ paper
+    When proof_status is given a ../ paper
+    Then it is refused
+
   @test:scripts/tests/paper-render-path-containment.test.ts::Paper_render_tools_path_containment_(bean_folio-core-ho43)::paperRenderRefuses
   Scenario: paper_render_pdf and paper_render_html refuse ../ target
     When paper_render_pdf and paper_render_html are given a ../ target
