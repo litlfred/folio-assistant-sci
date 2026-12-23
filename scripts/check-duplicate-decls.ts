@@ -47,6 +47,7 @@
  *   0  — under all gates, or `--warn-only`.
  *   2  — duplicated-FQN count exceeds `--max <N>`.
  *   3  — duplicated-FQN count exceeds `--baseline <N>` (growth gate).
+ *   64 — the folio declares no Lean package, or an argument is wrong.
  *
  * Usage
  * -----
@@ -67,10 +68,8 @@
  *
  *   - A declaration whose head wraps onto a second line before its name is
  *     missed.
- *   - `private` declarations are counted; they do not in fact collide across
- *     modules, so a private/private or private/public pair is a false
- *     positive. Rare enough here to report rather than filter, and filtering
- *     silently would be worse.
+ *   - `private` declarations are left out: Lean hides their names in their
+ *     module, so they collide with nothing.
  *   - Two declarations that Lean would consider distinct because one is inside
  *     a `namespace` opened with `open ... in` are miscounted. Also rare.
  *
@@ -82,8 +81,9 @@
 import { readdirSync, readFileSync, writeFileSync } from "fs";
 import { join, relative, resolve } from "path";
 
-import { LEAN_PACKAGES, type LeanPackage } from "@litlfred/cat-harness-tools/schemas/lean-packages.ts";
-import { findContentRepoRoot } from "../../cat-harness-tools/pipeline/repo-root.ts";
+import type { LeanPackage } from "../schemas/lean-packages.ts";
+import { folioLeanPackages } from "./folio-lean-packages.ts";
+import { findContentRepoRoot } from "@litlfred/cat-harness-tools/pipeline/repo-root.ts";
 
 // ── Scanning ─────────────────────────────────────────────────────
 
@@ -117,12 +117,15 @@ const MODIFIERS = "(?:private\\s+|protected\\s+|noncomputable\\s+|partial\\s+|un
  * latter two were `SurrealField.IsFinite.pow` and `SurrealField.finiteSubring`
  * and collided with nothing.
  */
-const IDENT = "[A-Za-z_][A-Za-z0-9_'!?]*(?:\\.[A-Za-z_][A-Za-z0-9_'!?]*)*";
+const IDENT = "[\\p{L}_][\\p{L}\\p{N}_'!?]*(?:\\.[\\p{L}_][\\p{L}\\p{N}_'!?]*)*";
 const DECL = new RegExp(
   `^\\s*(?:@\\[[^\\]]*\\]\\s*)?${MODIFIERS}(${KINDS.join("|")})\\s+(${IDENT})`,
+  "u",
 );
-const NAMESPACE = /^\s*namespace\s+([A-Za-z0-9_.'!?]+)/;
-const SECTION = /^\s*section(?:\s+([A-Za-z0-9_.'!?]+))?\s*$/;
+/** Its name is hidden in its module, so it meets no other. */
+const PRIVATE = /^\s*(?:@\[[^\]]*\]\s*)?(?:[a-z]+\s+)*?private\s/;
+const NAMESPACE = /^\s*namespace\s+([\p{L}\p{N}_.'!?]+)/u;
+const SECTION = /^\s*(?:noncomputable\s+)?section(?:\s+([A-Za-z0-9_.'!?]+))?\s*$/;
 const END = /^\s*end(?:\s+([A-Za-z0-9_.'!?]+))?\s*$/;
 
 /** One declaration, reduced to what a collision depends on. */
@@ -178,7 +181,7 @@ export function scanDecls(file: string, text: string): ScannedDecl[] {
     }
 
     const d = DECL.exec(raw);
-    if (!d) continue;
+    if (!d || PRIVATE.test(raw)) continue;
     const path = stack.filter((s) => s.isNamespace).map((s) => s.name).join(".");
     out.push({
       fqn: path ? `${path}.${d[2]}` : d[2],
@@ -257,7 +260,7 @@ function audit(repoRoot: string, packages: readonly LeanPackage[]): Report {
     for (const f of files) modules.add(f);
     for (let i = 0; i < files.length; i++) {
       for (let j = i + 1; j < files.length; j++) {
-        pairs.add(`${files[i]} ${files[j]}`);
+        pairs.add(`${files[i]}\n${files[j]}`);
       }
     }
     findings.push({
@@ -312,7 +315,7 @@ function writeTsv(r: Report, path: string): void {
 
 // ── Main ─────────────────────────────────────────────────────────
 
-function main(): void {
+async function main(): Promise<void> {
   const argv = process.argv.slice(2);
   let json = false;
   let warnOnly = false;
@@ -337,17 +340,7 @@ function main(): void {
     }
   }
 
-  const pkgs = packageName
-    ? LEAN_PACKAGES.filter((p) => p.name === packageName)
-    : LEAN_PACKAGES;
-  if (packageName && pkgs.length === 0) {
-    console.error(
-      `no configured Lean package named "${packageName}" — have: ${LEAN_PACKAGES.map((p) => p.name).join(", ") || "(none)"}`,
-    );
-    process.exit(64);
-  }
-
-  const report = audit(repoRoot, pkgs);
+  const report = audit(repoRoot, await folioLeanPackages(repoRoot, packageName));
   if (tsv) writeTsv(report, tsv);
   if (json) console.log(JSON.stringify(report, null, 2));
   else printSummary(report);
@@ -372,4 +365,9 @@ function main(): void {
 }
 
 // Guarded so the tests can import `scanDecls` without running the audit.
-if (import.meta.main) main();
+if (import.meta.main) {
+  main().catch((e: Error) => {
+    console.error(e.message);
+    process.exit(64);
+  });
+}

@@ -61,8 +61,9 @@
 import { readdirSync, readFileSync, statSync } from "fs";
 import { join, relative, resolve } from "path";
 
-import { LEAN_PACKAGES, type LeanPackage } from "../schemas/lean-packages.ts";
-import { findContentRepoRoot } from "../../cat-harness-tools/pipeline/repo-root.ts";
+import type { LeanPackage } from "../schemas/lean-packages.ts";
+import { folioLeanPackages } from "./folio-lean-packages.ts";
+import { findContentRepoRoot } from "@litlfred/cat-harness-tools/pipeline/repo-root.ts";
 
 /** A `class` declaration and whether it carries a claim. */
 interface ClassInfo {
@@ -373,9 +374,9 @@ function scanPackage(repoRoot: string, pkg: LeanPackage): Finding[] {
   return findings;
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const argv = process.argv.slice(2);
-  let packageName: string | null = null;
+  let packageName: string | undefined;
   let baseline: number | null = null;
   let warnOnly = false;
   let json = false;
@@ -390,9 +391,7 @@ function main(): void {
   }
 
   const repoRoot = findContentRepoRoot();
-  const pkgs = packageName
-    ? LEAN_PACKAGES.filter((p) => p.name === packageName)
-    : LEAN_PACKAGES;
+  const pkgs = await folioLeanPackages(repoRoot, packageName);
 
   const findings: Finding[] = [];
   for (const pkg of pkgs) findings.push(...scanPackage(repoRoot, pkg));
@@ -441,4 +440,9 @@ function main(): void {
   process.exit(0);
 }
 
-if (import.meta.main) main();
+if (import.meta.main) {
+  main().catch((e: Error) => {
+    console.error(e.message);
+    process.exit(64);
+  });
+}

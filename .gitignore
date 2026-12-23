@@ -14,3 +14,4 @@ node_modules/
 # local run writes them here and nothing commits them (bean folio-assistant-7mwa;
 # as cat-harness#857 and folio-assistant-core#482 did).
 /test/results/
+__pycache__/

@@ -38,6 +38,7 @@
  *   0  — under all gates, or `--warn-only`.
  *   2  — drifted-pair count exceeds `--max <N>`.
  *   3  — drifted-pair count exceeds `--baseline <N>` (growth gate).
+ *   64 — the folio declares no Lean package, or an argument is wrong.
  *
  * Usage
  * -----
@@ -70,7 +71,8 @@ import { folioDir } from "@litlfred/cat-harness-tools/schemas/kg/cat-harness.js"
 import { readdirSync, readFileSync, statSync, writeFileSync } from "fs";
 import { join, relative, resolve } from "path";
 
-import { LEAN_PACKAGES, type LeanPackage } from "../schemas/lean-packages.ts";
+import type { LeanPackage } from "../schemas/lean-packages.ts";
+import { folioLeanPackages } from "./folio-lean-packages.ts";
 import { findContentRepoRoot } from "@litlfred/cat-harness-tools/pipeline/repo-root.ts";
 import { ARCHIMEDEAN_TYPE_RE } from "@litlfred/cat-harness-tools/pipeline/qa-checkers-voice.ts";
 
@@ -628,19 +630,9 @@ function parseArgs(argv: string[]): Args {
   return a;
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const pkgs = args.packageName
-    ? LEAN_PACKAGES.filter((p) => p.name === args.packageName)
-    : LEAN_PACKAGES;
-  if (args.packageName && pkgs.length === 0) {
-    console.error(
-      `no configured Lean package named "${args.packageName}" — have: ${LEAN_PACKAGES.map((p) => p.name).join(", ") || "(none)"}`,
-    );
-    process.exit(64);
-  }
-
-  const report = audit(args.repoRoot, pkgs);
+  const report = audit(args.repoRoot, await folioLeanPackages(args.repoRoot, args.packageName));
 
   if (args.tsv) writeTsv(report, args.tsv);
   if (args.json) console.log(JSON.stringify(report, null, 2));
@@ -667,4 +659,9 @@ function main(): void {
 
 // Guarded so `scripts/tests/check-mirror-drift.test.ts` can import
 // `parseLeanDecls` without the audit running (and calling `process.exit`).
-if (import.meta.main) main();
+if (import.meta.main) {
+  main().catch((e: Error) => {
+    console.error(e.message);
+    process.exit(64);
+  });
+}

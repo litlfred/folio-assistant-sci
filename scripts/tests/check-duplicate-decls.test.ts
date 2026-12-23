@@ -112,11 +112,23 @@ end QOU
       fqns(`namespace QOU
 @[simp] theorem a : True := trivial
 noncomputable def b := 1
-private abbrev c := 1
+instance c : Inhabited ℕ := ⟨0⟩
 protected noncomputable def d := 1
 end QOU
 `),
     ).toEqual(["QOU.a", "QOU.b", "QOU.c", "QOU.d"]);
+  });
+
+  test("privateNamesDoNotCollide", () => {
+    expect(fqns("private def a := 1\n@[simp] private theorem b : True := trivial\ndef c := 1\n")).toEqual(["c"]);
+  });
+
+  test("noncomputableSectionKeepsNamespace", () => {
+    expect(fqns("namespace QOU\nnoncomputable section\nend\ndef a := 1\nend QOU\n")).toEqual(["QOU.a"]);
+  });
+
+  test("lettersAndSubscriptsKept", () => {
+    expect(fqns("namespace Tl\ndef σ₀ := 1\ndef e₁.trace := 1\nend Tl\n")).toEqual(["Tl.σ₀", "Tl.e₁.trace"]);
   });
 
   test("recordsLine", () => {

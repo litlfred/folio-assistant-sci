@@ -38,8 +38,23 @@ Feature: scanDecls — the declaration scanner behind the duplicate-declaration 
 
   @test:scripts/tests/check-duplicate-decls.test.ts::scanDecls::modifiersAttributesKeepDecl
   Scenario: modifiers and attributes do not hide a declaration
-    Given declarations with @[simp], noncomputable, private and protected noncomputable
+    Given declarations with @[simp], noncomputable, protected noncomputable and none
     Then the names are QOU.a, QOU.b, QOU.c and QOU.d
+
+  @test:scripts/tests/check-duplicate-decls.test.ts::scanDecls::privateNamesDoNotCollide
+  Scenario: a private declaration is left out, because Lean hides its name in its module
+    Given two private declarations and a public one
+    Then only the public one is reported
+
+  @test:scripts/tests/check-duplicate-decls.test.ts::scanDecls::noncomputableSectionKeepsNamespace
+  Scenario: the end of a noncomputable section does not close the namespace
+    Given namespace QOU with an empty noncomputable section and a after it
+    Then the name is QOU.a
+
+  @test:scripts/tests/check-duplicate-decls.test.ts::scanDecls::lettersAndSubscriptsKept
+  Scenario: Greek letters and subscripts are part of a name
+    Given σ₀ and e₁.trace in namespace Tl
+    Then the names are Tl.σ₀ and Tl.e₁.trace
 
   @test:scripts/tests/check-duplicate-decls.test.ts::scanDecls::recordsLine
   Scenario: records the line so a finding can be clicked to source
