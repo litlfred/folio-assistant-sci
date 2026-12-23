@@ -178,5 +178,6 @@ describe("the mathpaper vocabulary module", () => {
     expect(mathpaper.TheoremSchema.parse({ kind: "theorem", label: "thm:p", provedIn: { cite: "k" } }).provedIn).toEqual({ cite: "k" });
     expect(() => mathpaper.TheoremSchema.parse({ kind: "theorem", label: "thm:p", provedIn: { cite: "" } })).toThrow();
     expect(mathpaper.ConjectureSchema.parse({ kind: "conjecture", label: "conj:t", tracking: ["qou-abcd"] }).tracking).toEqual(["qou-abcd"]);
+    expect(mathpaper.ConjectureSchema.parse({ kind: "conjecture", label: "conj:t", proofs: ["prf:t-sketch"] }).proofs).toEqual(["prf:t-sketch"]);
   });
 });

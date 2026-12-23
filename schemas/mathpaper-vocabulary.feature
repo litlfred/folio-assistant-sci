@@ -64,4 +64,4 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     And a conjecture with neither gets a warning
     And a proposition that only cites a paper, with no proof and no Lean, is warned with what it lacks
     And a corollary with an empty statement is warned
-    And the schemas accept provedIn and tracking and refuse an empty provedIn cite
+    And the schemas accept provedIn, tracking and a conjecture's proofs and refuse an empty provedIn cite

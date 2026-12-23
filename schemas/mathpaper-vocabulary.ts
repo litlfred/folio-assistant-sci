@@ -114,6 +114,8 @@ export interface ConjectureBlock extends BlockBase {
    * or settling this conjecture: case (b) of `result-trichotomy`.
    */
   tracking?: string[];
+  /** Labels of proof blocks that sketch an argument toward the conjecture. */
+  proofs?: string[];
 }
 
 /**
@@ -218,6 +220,7 @@ export const ConjectureSchema = BlockBaseSchema.extend({
   conjectureKind: ConjectureClaimKindSchema.optional(),
   formality: ConjectureClaimKindSchema.optional(),
   tracking: z.array(z.string().min(1)).optional(),
+  proofs: z.array(z.string()).optional(),
 });
 
 export const IdentificationSchema = BlockBaseSchema.extend({
