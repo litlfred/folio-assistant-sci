@@ -190,7 +190,7 @@ content/<paper>/lean/
 
 Other papers follow the same pattern under `content/<paper>/lean/`. The
 package-name → directory registry lives in
-`folio-assistant/schemas/lean-packages.ts`. Build from the repo root:
+`folio-assistant-sci/schemas/lean-packages.ts`. Build from the repo root:
 
 ```bash
 lake build           # build every paper
@@ -312,7 +312,7 @@ after edits.
 
 The `lean.ref` field in the `.ts` manifest is the canonical mapping.
 Parse with `parseLeanRef()` from
-`folio-assistant/schemas/lean-packages.ts` to get
+`folio-assistant-sci/schemas/lean-packages.ts` to get
 `{ package, decl, module, name }`.
 
 ## Checklist

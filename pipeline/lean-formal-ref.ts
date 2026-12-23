@@ -516,8 +516,7 @@ export const LEAN_FORMAL_REF_RESOLVER: FormalRefResolverAPI = {
   refPattern: LEAN_REF_PATTERN,
   refPatternMessage:
     'Lean ref must be "<package>:<Decl.Path>" (e.g. "qou:QOU.Foo"). ' +
-    "If this branch still uses the legacy { decl, file } shape, " +
-    "run `cd content && bun run migrate-lean-refs` to convert it.",
+    "The older { decl, file } shape is no longer read: write its `decl` after the package name.",
   resolveCanonical: (ref: string, repoRoot: string, cache?: FormalTreeCache) =>
     resolveCanonicalLean(ref, repoRoot, cache),
   listSourceFiles: (repoRoot: string) => listPackageLeanFiles(repoRoot),

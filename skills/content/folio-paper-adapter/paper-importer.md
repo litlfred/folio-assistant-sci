@@ -164,7 +164,7 @@ hypothesis linked to the claim node first, a proof as the goal.
    ```
 
 2. Update the `.ts` manifest (use the package-qualified `ref` URI; see
-   `cat-harness-tools/schemas/lean-packages.ts` for package names):
+   `folio-assistant-sci/schemas/lean-packages.ts` for package names):
    ```typescript
    lean: { ref: "<paper-pkg>:<Paper>.Imported.Smith2024.SmithMainHypothesis" },
    status: "stated"
