@@ -271,6 +271,11 @@ given: a proof that hands back a hypothesis, a carrier field, or a tuple or
 rewrite of them; a hypothesis that another file of the same directory proves;
 and a conclusion `∃ x, x = e`.
 
+Tool `lean-local-definition-audits` lists and grades the candidates that hold
+because of the file's own definitions: a proof by unfolding, a definition with a
+literal `0` factor, and a theorem named after outside mathematics that speaks
+only of its own file.
+
 0. **Runnable scanner (preferred).** `bun run
    content/pipeline/lean-vacuity-axiom-audit.ts` walks every `.lean` (library
    trees + content-block siblings), strips comments/docstrings, and emits a
