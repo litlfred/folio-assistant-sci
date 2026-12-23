@@ -1,9 +1,10 @@
 /**
- * Path-containment tests for the paper adapter's LaTeX render tools (bean `folio-core-ho43`):
- * a `../` target, a `../` package name and the file and shell TeX primitives are refused.
+ * Path-containment tests for the paper adapter's LaTeX render and QA tools (bean `folio-core-ho43`):
+ * a `../` paper or target, a `../` package name and the file and shell TeX primitives are refused.
  */
 import { describe, expect, test } from "bun:test";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { registerPaperQaTools } from "../../adapters/paper/tools/qa.js";
 import { registerLatexRenderTools } from "../../adapters/paper/tools/render.js";
 
 type ToolResult = {
@@ -32,7 +33,11 @@ function expectRefused(res: ToolResult): void {
 }
 
 describe("Paper render tools path containment (bean folio-core-ho43)", () => {
-  const handlers = collectHandlers(registerLatexRenderTools);
+  const handlers = collectHandlers(registerLatexRenderTools, registerPaperQaTools);
+
+  test("proofStatusRefuses", async () => {
+    expectRefused(await handlers["proof_status"]({ paper: "../escaped" }));
+  });
 
   test("paperRenderRefuses", async () => {
     const pdfRes = await handlers["paper_render_pdf"]({
