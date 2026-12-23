@@ -7,14 +7,6 @@
   "source": "BPMN activities of folio-assistant-sci",
   "terms": [
     {
-      "id": "process_atomicmassdrift.call_drift",
-      "prefLabel": "Check AtomicMass.lean is in sync",
-      "definition": "Run gen_atomic_mass.py --check: regenerate AtomicMass.lean from the data table and diff it against the committed file. Any divergence exits 1 with a unified diff and fails the PR — a Lean file that compiles must not carry numbers the table no longer produces.",
-      "notation": "Call_Drift",
-      "source": "folio-assistant-sci/processes/content/atomic-mass-drift-check.bpmn#Call_Drift",
-      "status": "candidate"
-    },
-    {
       "id": "process_estimatewitherror.call_adjudication",
       "prefLabel": "Adjudicate the dispute",
       "definition": "Process_Adjudication (cat-harness): the finding and the record's facts go to an adjudicator who sees the basis and the computation, not the prose. A ruling changes the record's facts (a selection, a hypothesis, a basis), and the status is computed again.",
