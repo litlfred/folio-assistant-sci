@@ -43,7 +43,7 @@ the next action; it is report-only and exits 0.
 | `unknown-reference` | the citation key has no reference record | add the record, or fix the key |
 | `not-held` | the cited work has no library entry | ingest it ([§ For an ingest agent](#for-an-ingest-agent)) |
 | `paper-only` | the citation names the work, not a result | cite the result: `Theorem 3.2`, not the paper |
-| `not-extracted` | the entry holds no candidate with that number | add it to `candidates.json` by hand, in the same shape |
+| `not-extracted` | the entry holds no candidate with that kind and number ("Theorem 14" is not Remark 14; "Theorem 3.2" is Proposition 3.2 only where the source numbers its results in one sequence) | add it to `candidates.json` by hand, in the same shape |
 | `extracted` | the claim node exists; no Lean is linked to it | **state it** (minimum) |
 | `stated` | a named hypothesis states it | **prove it** (the goal) |
 | `partial` | a theorem proves part of it and says so (`(part; missing: …)`) | **prove the rest**, then drop the mark |

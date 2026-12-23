@@ -78,6 +78,8 @@ KINDS = {
     "claim": "proposition", "remark": "remark", "rem": "remark",
     "example": "example",
 }
+# The kinds a source may number in one sequence, and an author may name for one another.
+PROVED_KINDS = {"theorem", "proposition", "lemma", "corollary"}
 # A result's number: arabic and dotted (`3.2`), a Roman numeral (Kirillov's
 # `Theorem I`), or a capital letter, optionally dotted (`Theorem A`, `A.1`).
 # Uppercase only, so a word after the kind ("Theorem In") is never a number.
@@ -171,12 +173,33 @@ class Library:
     def held(self, doc: str) -> bool:
         return os.path.isdir(os.path.join(self.root, doc))
 
+    @staticmethod
+    def kinds(cand: dict[str, Any]) -> set[str]:
+        return {cand.get("kind") or "", norm_kind(cand.get("source_kind") or "")}
+
+    def _one_counter(self, cands: list[dict[str, Any]], kind: str, hits: list[dict[str, Any]]) -> bool:
+        """May `hits`, of another kind, be the result cited as `kind`?
+
+        "Theorem 3.20" for the source's Proposition 3.20 is a common slip, and
+        harmless when the source numbers its results in one sequence. "Theorem
+        14" is never Remark 14, and in a source that has both a Theorem 2 and a
+        Lemma 2 the kind is part of the number.
+        """
+        if kind not in PROVED_KINDS or not all(self.kinds(c) & PROVED_KINDS for c in hits):
+            return False
+        seen: dict[str, str] = {}
+        for c in cands:
+            k = min(self.kinds(c) & PROVED_KINDS, default=None)
+            if k and c.get("number") and seen.setdefault(c["number"], k) != k:
+                return False
+        return True
+
     def find(self, doc: str, kind: str | None, num: str) -> dict[str, Any] | None:
         cands = self.candidates(doc) or []
         hits = [c for c in cands if c.get("number") == num]
         if kind:
-            exact = [c for c in hits if c.get("kind") == kind or norm_kind(c.get("source_kind") or "") == kind]
-            hits = exact or hits
+            exact = [c for c in hits if self.kinds(c) & {kind}]
+            hits = exact or (hits if self._one_counter(cands, kind, hits) else [])
         return hits[0] if hits else None
 
 
