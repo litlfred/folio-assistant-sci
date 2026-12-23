@@ -18,7 +18,7 @@ import sys
 ATTRIBUTE = r"(?:@\[[^\]]*\]\s*)?"
 HEAD = re.compile(
     rf"^\s*{ATTRIBUTE}(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*"
-    r"(theorem|lemma|example|def|abbrev|instance|structure|class|opaque|axiom)\s+([A-Za-z_][A-Za-z0-9_'.]*)?")
+    r"(theorem|lemma|example|def|abbrev|instance|structure|class|inductive|opaque|axiom)\b(?:\s+([^\W\d][\w'.!?]*))?")
 # A line at column 0 that ends the declaration above it. `omit [Inst] in` belongs to the next one.
 ENDS = re.compile(
     r"^(?:end|namespace|section|open|variable|variables|import|attribute|omit|include|macro|notation|syntax"
@@ -68,8 +68,9 @@ def declarations(code: str) -> list[Decl]:
 class Source:
     """One Lean file: its path under the root, its text, and its text without comments."""
 
-    def __init__(self, path: str, src: str):
-        self.path, self.src, self.code = path, src, blank_comments(src)
+    def __init__(self, path: str, src: str, in_block: bool = False):
+        # `in_block`: the file sits beside the `.ts` of a content block of the same name.
+        self.path, self.src, self.code, self.in_block = path, src, blank_comments(src), in_block
 
     @functools.cached_property
     def lines(self) -> list[str]:
@@ -82,7 +83,7 @@ class Source:
 
 def run(audits: dict, root: pathlib.Path, names=None, **options):
     """(number of files read, findings) for the chosen audits, or for all of them."""
-    files = [Source(str(p.relative_to(root)), p.read_text(encoding="utf-8", errors="replace"))
+    files = [Source(str(p.relative_to(root)), p.read_text(encoding="utf-8", errors="replace"), p.with_suffix(".ts").exists())
              for p in sorted(root.rglob("*.lean"))
              if p.is_file() and not {".lake", "build"} & set(p.relative_to(root).parts)]
     findings = []

@@ -282,6 +282,10 @@ with no content, a claim that ranges over what was meant to be fixed, a field
 that proves its own claim, a name that promises a structure the statement lacks,
 and a class that nothing provides.
 
+Tool `lean-name-audits` lists and grades the names that a block's Lean file
+declares and the library declares too. When only one of the two is an axiom, the
+other shows a proof that the folio does not have, or hides one that it has.
+
 0. **Runnable scanner (preferred).** `bun run
    content/pipeline/lean-vacuity-axiom-audit.ts` walks every `.lean` (library
    trees + content-block siblings), strips comments/docstrings, and emits a
