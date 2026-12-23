@@ -39,7 +39,7 @@ import { registerLatexRenderTools } from "./tools/render.js";
 import { registerPaperAuditTools } from "./tools/audit.js";
 import { registerPaperQaTools } from "./tools/qa.js";
 import { addPipelineDir } from "../../../folio-assistant-core/adapters/document/tools/_pipeline.js";
-import { registerPaperBuildTools } from "../../../folio-assistant-core/adapters/document/tools/validate.js";
+import { registerPaperBuildTools } from "./tools/build.js";
 
 /**
  * The generic LaTeX print preamble template for a paper folio

@@ -157,17 +157,35 @@ function resolveLeanFile(
     const cand = join(leanRoot, ...parts.slice(0, cut)) + ".lean";
     if (existsSync(cand) && declRe.test(readFileSync(cand, "utf-8"))) return cand;
   }
-  // grep fallback: find the declaration definition anywhere in the tree
-  const declDefRe = new RegExp(
-    `^\\s*(?:noncomputable\\s+)?(?:theorem|lemma|def|abbrev|structure|class|instance)\\s+` +
-    `${decl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
-    "m",
-  );
-  if (!existsSync(leanRoot)) return null;
+  // fallback: the file that defines the declaration, anywhere in the tree
+  return leanDeclFiles(leanRoot).get(decl) ?? null;
+}
+
+const declFilesByRoot = new Map<string, Map<string, string>>();
+
+/**
+ * For each name defined under `leanRoot`, the first file (in walk order) with a
+ * line that defines it. A name is looked up by its first segment and up to a
+ * word boundary, so `theorem foo.bar` and `theorem foo'` both define `foo`.
+ * The tree is read once per process: one search per block read it thousands of times.
+ */
+function leanDeclFiles(leanRoot: string): Map<string, string> {
+  const known = declFilesByRoot.get(leanRoot);
+  if (known) return known;
+  const files = new Map<string, string>();
+  declFilesByRoot.set(leanRoot, files);
+  if (!existsSync(leanRoot)) return files;
+  const declDefRe =
+    /^(?=\s*(?:noncomputable\s+)?(?:theorem|lemma|def|abbrev|structure|class|instance)\s+(\S+))/gm;
   for (const f of walkLean(leanRoot)) {
-    if (declDefRe.test(readFileSync(f, "utf-8"))) return f;
+    for (const [, name] of readFileSync(f, "utf-8").matchAll(declDefRe)) {
+      for (const { index } of name.matchAll(/\b/g)) {
+        const prefix = name.slice(0, index);
+        if (prefix && !files.has(prefix)) files.set(prefix, f);
+      }
+    }
   }
-  return null;
+  return files;
 }
 
 function* walkLean(dir: string): Generator<string> {

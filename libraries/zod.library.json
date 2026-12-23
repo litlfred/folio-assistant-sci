@@ -16,6 +16,7 @@
   "licenceSource": "the installed package's own package.json (`license`)",
   "usedBy": [
     "adapters/paper/tools/audit.ts",
+    "adapters/paper/tools/build.ts",
     "adapters/paper/tools/check-deps.ts",
     "adapters/paper/tools/lean.ts",
     "adapters/paper/tools/preferences.ts",

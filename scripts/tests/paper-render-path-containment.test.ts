@@ -4,6 +4,7 @@
  */
 import { describe, expect, test } from "bun:test";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { registerPaperBuildTools } from "../../adapters/paper/tools/build.js";
 import { registerPaperQaTools } from "../../adapters/paper/tools/qa.js";
 import { registerLatexRenderTools } from "../../adapters/paper/tools/render.js";
 
@@ -33,10 +34,16 @@ function expectRefused(res: ToolResult): void {
 }
 
 describe("Paper render tools path containment (bean folio-core-ho43)", () => {
-  const handlers = collectHandlers(registerLatexRenderTools, registerPaperQaTools);
+  const handlers = collectHandlers(registerPaperBuildTools, registerLatexRenderTools, registerPaperQaTools);
 
   test("proofStatusRefuses", async () => {
     expectRefused(await handlers["proof_status"]({ paper: "../escaped" }));
+  });
+
+  test("contentBuildRefuses", async () => {
+    expectRefused(await handlers["content_build"]({ output_dir: "../../escaped-chapters" }));
+    expectRefused(await handlers["content_build"]({ paper: "../escaped" }));
+    expectRefused(await handlers["content_build"]({ paper: "no-such-paper" }));
   });
 
   test("paperRenderRefuses", async () => {
