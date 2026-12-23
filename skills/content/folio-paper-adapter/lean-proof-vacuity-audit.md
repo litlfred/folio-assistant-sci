@@ -266,6 +266,11 @@ Tool `lean-shape-audits` lists the candidates of four more shapes: a constant
 `def` under an axiom, a decoy hypothesis (`P : Prop`, `p : P`, `f : P → C` in one
 class), a stated `t = t`, and a tactic proof that only projects its own context.
 
+Tool `lean-restatement-audits` lists the candidates that restate what they are
+given: a proof that hands back a hypothesis, a carrier field, or a tuple or
+rewrite of them; a hypothesis that another file of the same directory proves;
+and a conclusion `∃ x, x = e`.
+
 0. **Runnable scanner (preferred).** `bun run
    content/pipeline/lean-vacuity-axiom-audit.ts` walks every `.lean` (library
    trees + content-block siblings), strips comments/docstrings, and emits a
