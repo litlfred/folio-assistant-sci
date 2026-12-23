@@ -63,6 +63,26 @@ whole paper — *"a (possibly redundant) list"* — which qualifies a mathematic
 fact rather than the author's confidence. Median sentence **17 words**, 90th
 percentile 29, longest 52.
 
+### Three exemplars: Milnor, Hatcher, Vakil (owner, 2026-12-19)
+
+The exposition audit reads every block against three authors, not one. Owner,
+verbatim: *"milnor audit = milnor + hatcher + the third person"*, the third
+being Vakil. Milnor stays the source of the rubric and of every cited rule;
+Hatcher and Vakil sharpen the hallmarks where Milnor's paper is weakest as a
+model, the opening of a section and the motivation of a new object.
+
+| Exemplar | What a block takes from it | Hallmarks it sharpens |
+|---|---|---|
+| **Milnor** (*Link Groups*; *Morse Theory*, *Characteristic Classes*) | Economy: short declarative sentences, no wasted words, heavy tools framed as the exact tool. | H1, H4, H6, H7 |
+| **Hatcher** (*Algebraic Topology*, Ch. 1 opening) | The problem first, in one sentence, then one guiding image or example before the formal definition ("let us look at a few preliminary examples before giving the formal definitions"). | H2, H3 |
+| **Vakil** (*The Rising Sea*, §1.1) | Motivation that names the bottleneck the new object removes, built from things the reader already knows; a forward reference states a logical dependency, never a table of contents. | H3, H5, H8 |
+
+A block passes the audit when it reads as economical as Milnor, opens on its
+problem and a concrete anchor as Hatcher does, and motivates each new object by
+the obstacle it clears as Vakil does. Only `milnorlink` is held in this layer's
+library; Hatcher and Vakil are not ingested here, so quote them briefly and
+with attribution, and cite the rule to Milnor's page wherever one exists.
+
 ### The eight hallmarks, and what 0 / 1 / 2 looks like
 
 Each scores **0, 1 or 2**. Sixteen is the only passing total, so a 1 is a
@@ -94,6 +114,10 @@ reader knows the destination before the first step, so no step is a surprise
    argument.
 2. **Score H1–H8 and write the evidence for every score below 2** — the line, and
    what the 2 would have been. A bare number is not a finding.
+   Name the exemplar the 2 would follow: Milnor for economy, notation, strategy
+   and tool framing (H1, H4, H6, H7); Hatcher for problem-first openings and one
+   guiding image before the definition (H2, H3); Vakil for motivation by the
+   bottleneck removed, linear dependencies and plain judgement (H3, H5, H8).
 3. **`milnor-brevity` is the companion and its resolve discipline is STRICTER.**
    A repeat may be deleted only where the two occurrences are semantically
    identical. Where the content differs you may not delete, and you never delete
