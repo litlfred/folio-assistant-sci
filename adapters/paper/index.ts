@@ -39,7 +39,6 @@ import { registerLatexRenderTools } from "../../../folio-assistant-core/adapters
 import { registerPaperAuditTools } from "../../../folio-assistant-core/adapters/document/tools/audit.js";
 import { registerPaperQaTools } from "../../../folio-assistant-core/adapters/document/tools/qa.js";
 import { registerPaperBuildTools } from "../../../folio-assistant-core/adapters/document/tools/validate.js";
-import { registerPaperTransformTools } from "../../../folio-assistant-core/adapters/document/tools/transform.js";
 
 /**
  * The generic LaTeX print preamble template for a paper folio
@@ -71,7 +70,6 @@ export class PaperContentAdapter extends DocumentContentAdapter {
     registerPaperAuditTools(server);
     registerPaperQaTools(server);
     registerPaperBuildTools(server);
-    registerPaperTransformTools(server);
     registerLeanTools(server);
   }
 }

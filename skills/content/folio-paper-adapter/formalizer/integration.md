@@ -123,7 +123,7 @@ Per-paper `cd content/<paper>/lean && lake build` still works as a
 standalone build path, but CI, the MCP `lean_build` tool, and the
 skills here all prefer the root workspace.  The registry mapping
 short-form package names to paper directories lives in
-`cat-harness-tools/schemas/lean-packages.ts`.
+`folio-assistant-sci/schemas/lean-packages.ts`.
 
 ## Blueprint Synchronization
 
@@ -161,7 +161,7 @@ content/<paper>/<chapter>/
 ### Workflow with content objects
 
 1. **Read the `.ts` manifest** to get `lean.ref` (parse with
-   `parseLeanRef()` from `cat-harness-tools/schemas/lean-packages.ts`
+   `parseLeanRef()` from `folio-assistant-sci/schemas/lean-packages.ts`
    to extract `{ package, decl, module, name }`) and `uses[]`
 2. **Check `uses[]`** to understand upstream dependencies — ensure they're
    formalized first (dependency DAG ordering)

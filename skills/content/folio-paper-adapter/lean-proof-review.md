@@ -199,7 +199,7 @@ Reviews must cross-check all three.
 **Manifest–Lean consistency.** Verify that:
 - The `lean.ref` URI in the `.ts` manifest (form `"<pkg>:<Decl>"`) names
   the actual Lean declaration in the `.lean` file. Parse with
-  `parseLeanRef()` from `cat-harness-tools/schemas/lean-packages.ts`.
+  `parseLeanRef()` from `folio-assistant-sci/schemas/lean-packages.ts`.
 - The block `kind` matches the Lean content: `definition` blocks should
   contain `def` or `structure`; `theorem`/`lemma` blocks should contain
   `theorem` or `lemma`.

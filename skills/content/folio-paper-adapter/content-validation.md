@@ -144,22 +144,6 @@ bun run folio-assistant-core/scripts/build-glossary.ts content/<paper>
 bun run folio-assistant-core/scripts/build-glossary.ts content/<paper> --check
 ```
 
-## Post-rebase / merge: run the lean-ref migration first
-
-**Before** running validation after a rebase, merge, or cherry-pick
-from upstream, **always run** the idempotent `lean.ref` migration:
-
-```bash
-cd content && bun run migrate-lean-refs
-```
-
-It converts the legacy `lean: { decl: "...", file? }` shape to the
-`lean: { ref: "<pkg>:<Decl>" }` form the Zod schema requires; without it
-validation fails with `Lean ref must be "<package>:<Decl.Path>"`.
-
-When the schema's Zod error message names this script in its
-output, **do not hand-edit the failing block** — run the script.
-
 ## When to validate
 
 1. **Before commit**: Run validation on changed content objects
@@ -171,9 +155,8 @@ output, **do not hand-edit the failing block** — run the script.
    MUST run `validate-tex.ts --file <path>` before considering the task complete
 6. **After Lean changes**: Run `bun run scripts/lean-audit.ts` for sorry/trivial/witness audit
 7. **After computation changes**: Run `bun run scripts/witness-audit.ts` for staleness check
-8. **After rebase / merge from upstream**: **first** run
-   `bun run migrate-lean-refs` (see top of this section), then run
-   `bun run validate` to confirm the schema is clean
+8. **After rebase / merge from upstream**: run `bun run validate` to confirm
+   the schema is clean
 
 ## Adding custom constraints
 

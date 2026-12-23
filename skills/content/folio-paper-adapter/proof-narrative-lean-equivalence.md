@@ -157,7 +157,7 @@ From `.lean`:
 
 - Identify the top-level `theorem` / `lemma` / `def` / `structure`
   matching the `lean.ref` URI in the `.ts` manifest (parse with
-  `parseLeanRef()` from `cat-harness-tools/schemas/lean-packages.ts`)
+  `parseLeanRef()` from `folio-assistant-sci/schemas/lean-packages.ts`)
 - Record: name, type signature, hypotheses, conclusion,
   proof-term-or-tactic-body
 

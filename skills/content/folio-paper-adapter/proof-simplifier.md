@@ -167,7 +167,7 @@ stays consistent.
 **Post-simplification validation.** Run content object validation
 (`content_validate`) after changes to verify:
 - The `.ts` manifest's `lean.ref` (URI form `pkg:Decl`, parsed via
-  `parseLeanRef()` from `folio-assistant/schemas/lean-packages.ts`) still
+  `parseLeanRef()` from `folio-assistant-sci/schemas/lean-packages.ts`) still
   matches the (possibly renamed) Lean declaration.
 - The `uses[]` dependencies are still correct — if a shared lemma was
   extracted or a dependency removed, update `uses[]` accordingly.
