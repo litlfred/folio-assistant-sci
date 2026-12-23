@@ -14,7 +14,7 @@ An erratum found while a paper is ingested into Lean becomes a PAIR linked by it
 
 ### 1. State it as printed, with sorry (`Task_Printed`)
 
-- Who: the `Ingesting agent` lane (role `ingesting-agent`).
+- Who: the `Ingesting agent` lane (role `lean-authoring-agent`).
 - Skill: `paper-importer`, `lean-discipline`.
 - What: Write the paper's statement in Lean unchanged in meaning, in the paper's setting, and close it with sorry, a `-- Ref:` line citing where the paper states it and an `-- Erratum: <id>` line.
 - Record it: `workflow_complete` with `node: "Task_Printed"`.
@@ -22,7 +22,7 @@ An erratum found while a paper is ingested into Lean becomes a PAIR linked by it
 
 ### 2. Test the printed statement (`Task_Test`)
 
-- Who: the `Ingesting agent` lane (role `ingesting-agent`).
+- Who: the `Ingesting agent` lane (role `lean-authoring-agent`).
 - Skill: `paper-importer`, `formalize-first`.
 - What: Try to prove it; then try to refute it.
 - Record it: `workflow_complete` with `node: "Task_Test"`.
@@ -41,7 +41,7 @@ An erratum found while a paper is ingested into Lean becomes a PAIR linked by it
 
 ### 3. State and prove the correction (`Task_Correct`)
 
-- Who: the `Ingesting agent` lane (role `ingesting-agent`).
+- Who: the `Ingesting agent` lane (role `lean-authoring-agent`).
 - Skill: `paper-importer`, `lean-discipline`.
 - What: State what this edition asserts instead, the least change that holds (a sign, a constant, a hypothesis, or the negation when the statement is withdrawn), and prove it with no sorry.
 - Record it: `workflow_complete` with `node: "Task_Correct"`.
@@ -49,7 +49,7 @@ An erratum found while a paper is ingested into Lean becomes a PAIR linked by it
 
 ### 4. Record the erratum in the paper (`Task_Paper`)
 
-- Who: the `Ingesting agent` lane (role `ingesting-agent`).
+- Who: the `Ingesting agent` lane (role `lean-authoring-agent`).
 - Skill: `paper-importer`, `math-md-authoring`.
 - What: In the block: the printed text stays, then an `Erratum <id>` blockquote, then a `Corrected ...
 - Record it: `workflow_complete` with `node: "Task_Paper"`.
@@ -57,7 +57,7 @@ An erratum found while a paper is ingested into Lean becomes a PAIR linked by it
 
 ### 5. Run the mechanical checks (`Task_Checks`)
 
-- Who: the `Ingesting agent` lane (role `ingesting-agent`).
+- Who: the `Ingesting agent` lane (role `lean-authoring-agent`).
 - Skill: `lean-discipline`, `paper-importer`.
 - What: Before adjudication, and again at merge: erratum-pairs (every erratum a pair; the printed one sorry with Ref and Erratum lines; the corrected one sorry-free), lean-direct on every changed file with -DautoImplicit=false, `#print axioms` on the corrected and refuting declarations (no sorryAx), and the
 - Record it: `workflow_complete` with `node: "Task_Checks"`.
@@ -81,7 +81,7 @@ An erratum found while a paper is ingested into Lean becomes a PAIR linked by it
 
 ### 8. Record the ruling (`Task_Record`)
 
-- Who: the `Ingesting agent` lane (role `ingesting-agent`).
+- Who: the `Ingesting agent` lane (role `lean-authoring-agent`).
 - Skill: `paper-importer`.
 - What: Mark the errata entry settled with the date and the ruling; put the ruling in the as-printed doc comment and in the owner rulings; close or answer the issue.
 - Record it: `workflow_complete` with `node: "Task_Record"`.
