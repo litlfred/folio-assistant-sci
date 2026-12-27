@@ -53,6 +53,7 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     And a proof with no sketch flag gets no proof-sketch warning
     And proof-sketch-candidate flags "Straightforward." and a proof that says "sketch"
     And it does not flag a written-out argument, nor a proof whose sketch flag is already decided
+    And proof({citedSteps}) keeps the external works its steps rest on and refuses an empty cite
     And isLeanVerified holds for validation "leanok" and for sorryFree true
     And it fails for validated, axioms_only, stub, not_checked and a missing Lean ref
 
