@@ -1,0 +1,517 @@
+{
+  "$schema": "kg-qa/v1",
+  "subject": {
+    "kind": "process",
+    "id": "Process_LeanStrangler",
+    "path": "processes/content/lean-strangler.bpmn"
+  },
+  "source_hash": "sha256:f93fa56916a151d13626e0381ca5986c672f0863af8ba66da713318cbb500b1f",
+  "criteria": {
+    "raci-role-resolves": {
+      "result": "n/a",
+      "findings": []
+    },
+    "raci-single-accountable": {
+      "result": "n/a",
+      "findings": []
+    },
+    "raci-accountable-not-consulted": {
+      "result": "n/a",
+      "findings": []
+    },
+    "convention-ref-resolves": {
+      "result": "n/a",
+      "findings": []
+    },
+    "skill-ref-resolves": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "T_Diff",
+          "detail": "names skill \"code-strangulation\", which resolves to no skill in this instance or anything it `needs`."
+        }
+      ]
+    },
+    "skill-servable": {
+      "result": "pass",
+      "findings": []
+    },
+    "activity-skill-has-tool": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "T_Census",
+          "detail": "names skill \"lean-strangler\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "T_Rank",
+          "detail": "names skill \"graph-detanglement\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_TranscendentalBoundary",
+          "detail": "names skill \"lean-strangler-transcendental-boundary\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_TranscendentalPerTheorem",
+          "detail": "names skill \"lean-strangler-transcendental-per-theorem\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_CoevRouting",
+          "detail": "names skill \"lean-strangler-coev-routing\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_DividedPowers",
+          "detail": "names skill \"lean-strangler-divided-powers\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_BaseRing",
+          "detail": "names skill \"lean-strangler-base-ring\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_NamespaceHygiene",
+          "detail": "names skill \"lean-strangler-namespace-hygiene\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_PreTranscription",
+          "detail": "names skill \"lean-strangler-pre-transcription\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_MatrixToEnd",
+          "detail": "names skill \"lean-strangler-matrix-to-end\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_LocalClassical",
+          "detail": "names skill \"lean-strangler-local-classical\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        },
+        {
+          "where": "SubProcess_AxiomStrata",
+          "detail": "names skill \"lean-strangler-axiom-strata\", which no Tool declares `satisfies` for — the step's mechanism is still prose."
+        }
+      ]
+    },
+    "decision-ref-resolves": {
+      "result": "n/a",
+      "findings": []
+    },
+    "role-ref-resolves": {
+      "result": "pass",
+      "findings": []
+    },
+    "activity-in-lane": {
+      "result": "pass",
+      "findings": []
+    },
+    "lane-binds-role": {
+      "result": "pass",
+      "findings": []
+    },
+    "variable-performer-declared-alone": {
+      "result": "n/a",
+      "findings": []
+    },
+    "role-carries-activity-skill": {
+      "result": "pass",
+      "findings": []
+    },
+    "lane-role-legacy-binding": {
+      "result": "pass",
+      "findings": []
+    },
+    "task-skill-outside-lane-role": {
+      "result": "pass",
+      "findings": []
+    },
+    "activity-names-skill": {
+      "result": "pass",
+      "findings": []
+    },
+    "activity-fulfilment-kind": {
+      "result": "n/a",
+      "findings": []
+    },
+    "call-activity-resolves": {
+      "result": "pass",
+      "findings": [
+        {
+          "where": "C_Merge",
+          "detail": "calls \"Process_MergeBase\", hosted by instance \"cat-harness\"."
+        }
+      ]
+    },
+    "process-diagram-published": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "Process_LeanStrangler",
+          "detail": "no rendered diagram at lean-strangler.svg — run `bun run cat render:bpmn`."
+        }
+      ]
+    },
+    "activity-documented": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "C_Merge",
+          "detail": "\"Merge by the merge steward\" carries no <bpmn:documentation>, so its page shows a name and nothing more."
+        }
+      ]
+    },
+    "activity-calls-skill-process": {
+      "result": "pass",
+      "findings": []
+    },
+    "gateway-documented": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "X_Pick",
+          "detail": "\"Which strangler owns the shard?\" carries no <bpmn:documentation>, so its page shows the question and not what answers it — who decides, from what evidence, and what each branch commits the process to."
+        },
+        {
+          "where": "X_Done",
+          "detail": "\"Baseline empty?\" carries no <bpmn:documentation>, so its page shows the question and not what answers it — who decides, from what evidence, and what each branch commits the process to."
+        }
+      ]
+    },
+    "gateway-branches-named": {
+      "result": "pass",
+      "findings": []
+    },
+    "node-reachable": {
+      "result": "pass",
+      "findings": []
+    },
+    "node-has-exit": {
+      "result": "pass",
+      "findings": []
+    },
+    "activity-implicit-split": {
+      "result": "pass",
+      "findings": []
+    },
+    "gateway-mixed": {
+      "result": "pass",
+      "findings": []
+    },
+    "process-size": {
+      "result": "pass",
+      "findings": []
+    },
+    "process-decompose": {
+      "result": "pass",
+      "findings": []
+    },
+    "process-single-start": {
+      "result": "pass",
+      "findings": []
+    },
+    "decision-label-question": {
+      "result": "pass",
+      "findings": []
+    },
+    "activity-label-verb-first": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "SubProcess_PreTranscription",
+          "detail": "\"Pre-transcription stages T0 to T5\" starts with \"pre-transcription\", which reads as a noun or gerund. Start with an imperative verb, then its object (verb-object)."
+        }
+      ]
+    },
+    "edge-rectilinear": {
+      "result": "pass",
+      "findings": []
+    },
+    "edge-crossing": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "Flow_4×Flow_25",
+          "detail": "flows Flow_4 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_5×Flow_25",
+          "detail": "flows Flow_5 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_7×Flow_11",
+          "detail": "flows Flow_7 and Flow_11 cross."
+        },
+        {
+          "where": "Flow_7×Flow_25",
+          "detail": "flows Flow_7 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_8×Flow_25",
+          "detail": "flows Flow_8 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_10×Flow_25",
+          "detail": "flows Flow_10 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_11×Flow_14",
+          "detail": "flows Flow_11 and Flow_14 cross."
+        },
+        {
+          "where": "Flow_11×Flow_25",
+          "detail": "flows Flow_11 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_14×Flow_25",
+          "detail": "flows Flow_14 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_15×Flow_17",
+          "detail": "flows Flow_15 and Flow_17 cross."
+        },
+        {
+          "where": "Flow_15×Flow_25",
+          "detail": "flows Flow_15 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_17×Flow_25",
+          "detail": "flows Flow_17 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_18×Flow_20",
+          "detail": "flows Flow_18 and Flow_20 cross."
+        },
+        {
+          "where": "Flow_18×Flow_25",
+          "detail": "flows Flow_18 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_20×Flow_25",
+          "detail": "flows Flow_20 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_21×Flow_25",
+          "detail": "flows Flow_21 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_23×Flow_25",
+          "detail": "flows Flow_23 and Flow_25 cross."
+        },
+        {
+          "where": "Flow_24×Flow_25",
+          "detail": "flows Flow_24 and Flow_25 cross."
+        }
+      ]
+    },
+    "edge-through-node": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "Flow_6",
+          "detail": "flow X_Pick → SubProcess_DividedPowers runs over \"Transcendental boundary\", which it does not connect."
+        },
+        {
+          "where": "Flow_7",
+          "detail": "flow X_Pick → SubProcess_BaseRing runs over \"Transcendental boundary\", which it does not connect."
+        },
+        {
+          "where": "Flow_7",
+          "detail": "flow X_Pick → SubProcess_BaseRing runs over \"Per-theorem transcendental strangler\", which it does not connect."
+        },
+        {
+          "where": "Flow_8",
+          "detail": "flow X_Pick → SubProcess_NamespaceHygiene runs over \"Transcendental boundary\", which it does not connect."
+        },
+        {
+          "where": "Flow_8",
+          "detail": "flow X_Pick → SubProcess_NamespaceHygiene runs over \"Per-theorem transcendental strangler\", which it does not connect."
+        },
+        {
+          "where": "Flow_8",
+          "detail": "flow X_Pick → SubProcess_NamespaceHygiene runs over \"Coev routing\", which it does not connect."
+        },
+        {
+          "where": "Flow_9",
+          "detail": "flow X_Pick → SubProcess_PreTranscription runs over \"Transcendental boundary\", which it does not connect."
+        },
+        {
+          "where": "Flow_9",
+          "detail": "flow X_Pick → SubProcess_PreTranscription runs over \"Divided powers (no fractions)\", which it does not connect."
+        },
+        {
+          "where": "Flow_10",
+          "detail": "flow X_Pick → SubProcess_MatrixToEnd runs over \"Transcendental boundary\", which it does not connect."
+        },
+        {
+          "where": "Flow_10",
+          "detail": "flow X_Pick → SubProcess_MatrixToEnd runs over \"Generic base ring\", which it does not connect."
+        },
+        {
+          "where": "Flow_11",
+          "detail": "flow X_Pick → SubProcess_LocalClassical runs over \"Transcendental boundary\", which it does not connect."
+        },
+        {
+          "where": "Flow_11",
+          "detail": "flow X_Pick → SubProcess_LocalClassical runs over \"Mathlib-contrib namespace hygiene\", which it does not connect."
+        },
+        {
+          "where": "Flow_12",
+          "detail": "flow X_Pick → SubProcess_AxiomStrata runs over \"Transcendental boundary\", which it does not connect."
+        },
+        {
+          "where": "Flow_12",
+          "detail": "flow X_Pick → SubProcess_AxiomStrata runs over \"Divided powers (no fractions)\", which it does not connect."
+        },
+        {
+          "where": "Flow_12",
+          "detail": "flow X_Pick → SubProcess_AxiomStrata runs over \"Pre-transcription stages T0 to T5\", which it does not connect."
+        },
+        {
+          "where": "Flow_13",
+          "detail": "flow SubProcess_TranscendentalBoundary → T_Diff runs over \"Divided powers (no fractions)\", which it does not connect."
+        },
+        {
+          "where": "Flow_13",
+          "detail": "flow SubProcess_TranscendentalBoundary → T_Diff runs over \"Pre-transcription stages T0 to T5\", which it does not connect."
+        },
+        {
+          "where": "Flow_13",
+          "detail": "flow SubProcess_TranscendentalBoundary → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        },
+        {
+          "where": "Flow_14",
+          "detail": "flow SubProcess_TranscendentalPerTheorem → T_Diff runs over \"Generic base ring\", which it does not connect."
+        },
+        {
+          "where": "Flow_14",
+          "detail": "flow SubProcess_TranscendentalPerTheorem → T_Diff runs over \"Pre-transcription stages T0 to T5\", which it does not connect."
+        },
+        {
+          "where": "Flow_14",
+          "detail": "flow SubProcess_TranscendentalPerTheorem → T_Diff runs over \"Matrix to End\", which it does not connect."
+        },
+        {
+          "where": "Flow_14",
+          "detail": "flow SubProcess_TranscendentalPerTheorem → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        },
+        {
+          "where": "Flow_15",
+          "detail": "flow SubProcess_CoevRouting → T_Diff runs over \"Mathlib-contrib namespace hygiene\", which it does not connect."
+        },
+        {
+          "where": "Flow_15",
+          "detail": "flow SubProcess_CoevRouting → T_Diff runs over \"Pre-transcription stages T0 to T5\", which it does not connect."
+        },
+        {
+          "where": "Flow_15",
+          "detail": "flow SubProcess_CoevRouting → T_Diff runs over \"Matrix to End\", which it does not connect."
+        },
+        {
+          "where": "Flow_15",
+          "detail": "flow SubProcess_CoevRouting → T_Diff runs over \"Local classical use\", which it does not connect."
+        },
+        {
+          "where": "Flow_15",
+          "detail": "flow SubProcess_CoevRouting → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        },
+        {
+          "where": "Flow_16",
+          "detail": "flow SubProcess_DividedPowers → T_Diff runs over \"Pre-transcription stages T0 to T5\", which it does not connect."
+        },
+        {
+          "where": "Flow_16",
+          "detail": "flow SubProcess_DividedPowers → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        },
+        {
+          "where": "Flow_17",
+          "detail": "flow SubProcess_BaseRing → T_Diff runs over \"Matrix to End\", which it does not connect."
+        },
+        {
+          "where": "Flow_17",
+          "detail": "flow SubProcess_BaseRing → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        },
+        {
+          "where": "Flow_18",
+          "detail": "flow SubProcess_NamespaceHygiene → T_Diff runs over \"Local classical use\", which it does not connect."
+        },
+        {
+          "where": "Flow_18",
+          "detail": "flow SubProcess_NamespaceHygiene → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        },
+        {
+          "where": "Flow_19",
+          "detail": "flow SubProcess_PreTranscription → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        },
+        {
+          "where": "Flow_20",
+          "detail": "flow SubProcess_MatrixToEnd → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        },
+        {
+          "where": "Flow_21",
+          "detail": "flow SubProcess_LocalClassical → T_Diff runs over \"Axiom strata (constructive stratification)\", which it does not connect."
+        }
+      ]
+    },
+    "diagram-too-wide": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "diagram",
+          "detail": "2430 wide, budget 1400: text shows at 7.9px in a 1200px band. Close the gaps between columns, stack steps of different lanes in one column, or split by phase."
+        }
+      ]
+    },
+    "diagram-too-tall": {
+      "result": "pass",
+      "findings": []
+    },
+    "label-overlap": {
+      "result": "pass",
+      "findings": []
+    },
+    "label-on-edge": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "X_Pick/Flow_25",
+          "detail": "label \"Which strangler&#10;owns the shard?\" sits on flow Flow_25. Move the label off the line (`bpmn:detangle --write` does it)."
+        },
+        {
+          "where": "X_Done/Flow_25",
+          "detail": "label \"Baseline empty?\" sits on flow Flow_25. Move the label off the line (`bpmn:detangle --write` does it)."
+        }
+      ]
+    },
+    "label-on-shape": {
+      "result": "pass",
+      "findings": []
+    },
+    "label-on-lane-line": {
+      "result": "pass",
+      "findings": []
+    },
+    "shape-overlap": {
+      "result": "pass",
+      "findings": []
+    },
+    "lane-order": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "lanes",
+          "detail": "flows cross 24 lane boundaries; ordering the lanes Authoring agent (2) / Authoring agent / Authoring agent (3) / Merge steward makes it 16. Run `bun run cat bpmn:detangle <file> --write`."
+        }
+      ]
+    },
+    "prose-reviewed-since-code-changed": {
+      "result": "n/a",
+      "findings": []
+    },
+    "prose-claims-resolve": {
+      "result": "n/a",
+      "findings": []
+    }
+  },
+  "totals": {
+    "pass": 25,
+    "fail": 11,
+    "n/a": 9,
+    "unknown": 0
+  }
+}
