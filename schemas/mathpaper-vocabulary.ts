@@ -102,6 +102,12 @@ export interface ConjectureBlock extends BlockBase {
   /** Optional Lean stub for the conjecture statement. */
   lean?: LeanRef;
   /**
+   * Label of the result this conjecture refines or interprets (parallel to
+   * `RemarkBlock.interprets` / `ExampleBlock.interprets`), e.g. a conjecture
+   * about the coefficients of a proved normal form.
+   */
+  interprets?: string;
+  /**
    * Distinguishes a formal mathematical conjecture (`"formal"`) from an
    * identification (`"identification"`, a numerical or structural match
    * awaiting proof). Bean `folio-assistant-ckej`.
@@ -217,6 +223,7 @@ export const ConjectureSchema = BlockBaseSchema.extend({
   kind: z.literal("conjecture"),
   label: labelForKind("conjecture"),
   lean: LeanRefSchema.optional(),
+  interprets: z.string().min(1).optional(),
   conjectureKind: ConjectureClaimKindSchema.optional(),
   formality: ConjectureClaimKindSchema.optional(),
   tracking: z.array(z.string().min(1)).optional(),
