@@ -23,7 +23,10 @@
  * - `tabular.jsonld` — `folio-tabular-records/v1`, source identity is the
  *   extract (sha256 over its rows), with `primaryUrl`, `obtainedFrom`, `retrievedAt`
  * - `licence.json` — copied from the extract, in `check-source-licence`'s shape
- * - `manifest.jsonld`, `blocks/table-001.jsonld` — the KG source node and its table
+ * - The KG nodes (`manifest.jsonld`, `blocks/table-001.jsonld`) are NOT written
+ *   here: cat-harness-tools' `gen-library-jsonld` derives them from the tabular
+ *   record, reading this extract's `title` and `use`, so one writer owns them and
+ *   `gen:jsonld:check` stays green.
  *
  * ## Rules (skill `reference-dataset-ingestion` §Extracts)
  *
@@ -81,10 +84,6 @@ export interface Extract {
 const DECIMAL = /^[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?$/;
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const json = (o: unknown) => JSON.stringify(o, null, 2) + "\n";
-const CONTEXT = [
-  "https://litlfred.github.io/folio-assistant-sci/ns/context/v1.jsonld",
-  { "@base": "https://litlfred.github.io/folio/" },
-];
 
 /** Problems with an extract, empty when it is well formed. */
 export function validateExtract(x: Extract, entry: string): string[] {
@@ -136,7 +135,6 @@ export function buildExtractEntry(entry: string, x: Extract): Record<string, str
     ]),
   );
   const headers = ["Slug", "Quantity", "Species", "Value", "Uncertainty", "Unit", "Locator"];
-  const manId = `https://litlfred.github.io/folio-assistant/assets/library/jsonld/folio-assistant-sci/source/${entry}`;
   const tabular = {
     $schema: "folio-tabular-records/v1",
     "@id": `library/${entry}/tabular`,
@@ -174,33 +172,10 @@ export function buildExtractEntry(entry: string, x: Extract): Record<string, str
     header_vocabulary: headers,
     narrative: { text: null, state: "not-authored" },
   };
-  const manifest = {
-    "@context": CONTEXT,
-    "@id": manId,
-    "@type": ["cat-harness:SourceDocument"],
-    title: x.title,
-    contains: [`library/${entry}/blocks/table-001`],
-    provenance: "ingested",
-    licenceRecord: x.licence,
-    meta: { title_source: "extract", tabular_record: "folio-tabular-records/v1", tabular_depth: "table", use: x.use },
-  };
-  const block = {
-    "@context": CONTEXT,
-    "@id": `library/${entry}/blocks/table-001`,
-    "@type": ["cat-harness:Block", "doco:Table"],
-    kind: "table",
-    label: x.title,
-    headers,
-    derivedFrom: manId,
-    sourceDocument: manId,
-    provenance: "ingested",
-  };
   return {
     "values.json": json(values),
     "tabular.jsonld": json(tabular),
     "licence.json": json(x.licence),
-    "manifest.jsonld": json(manifest),
-    "blocks/table-001.jsonld": json(block),
   };
 }
 

@@ -111,8 +111,10 @@ ingested is [`library/benchmark-sources.json`](../../library/benchmark-sources.j
 2. Run `bun run pipeline/reference-extract-ingest.ts --all`. It refuses a
    value that is not a plain decimal, a duplicate slug, an entry name with a
    dot, and a row without a locator, then writes `values.json`,
-   `tabular.jsonld`, `licence.json`, `manifest.jsonld` and the table block.
-   `--check` fails when any of them is stale.
+   `tabular.jsonld` and `licence.json`. `--check` fails when any of them is
+   stale. The KG nodes (`manifest.jsonld` and the table block) come from
+   `bun run cat-harness-tools/pipeline/gen-library-jsonld.ts --doc <entry>`,
+   which reads the extract's `title` and `use`; one writer owns them.
 3. Every row carries `use: "comparison-target"`. A measured value is a
    comparison target and never enters a derivation or a formal proof.
 4. Read each value from the publisher, and read it twice where the tool lets

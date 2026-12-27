@@ -2,7 +2,7 @@
   "@context": [
     "https://litlfred.github.io/folio-assistant-sci/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/"
+      "@base": "https://litlfred.github.io/folio-assistant-sci/v0/"
     }
   ],
   "@id": "library/nist-cccbdb-r22/blocks/table-001",
