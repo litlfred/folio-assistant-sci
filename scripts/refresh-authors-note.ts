@@ -149,7 +149,7 @@ function main(): number {
   if (after !== before) console.log(`  wrote ${note}`);
   if (witnessRel) {
     // Timestamp-free, so the snapshot is stable for CI diffing.
-    const { generated_at, ...stable } = stats;
+    const { generated_at: _generatedAt, ...stable } = stats;
     const witness = join(paperDir, witnessRel);
     writeFileSync(witness, JSON.stringify(stable, null, 2) + "\n");
     console.log(`  wrote ${witness}`);
