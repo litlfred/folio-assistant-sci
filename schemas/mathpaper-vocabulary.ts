@@ -147,6 +147,15 @@ export interface ProofBlock extends BlockBase {
    * ... write Proof(sketch)".
    */
   sketch?: boolean;
+  /**
+   * The steps of this proof that rest on an external work instead of being
+   * proved in the document: a theorem, a formula or a value taken from it.
+   * Rendered "Proof (cited)". A work cited for background or credit, or for a
+   * step this document proves elsewhere, stays in `cites[]` alone. Owner,
+   * litlfred/qou, 2026-12-27: "if a proof has an external citation then needs
+   * appropriate tagging like Proof (cited)".
+   */
+  citedSteps?: ProvedIn[];
 }
 
 /**
@@ -239,6 +248,7 @@ export const ProofSchema = BlockBaseSchema.extend({
   lean: LeanRefSchema.optional(),
   computation: ComputationSchema.optional(),
   sketch: z.boolean().optional(),
+  citedSteps: z.array(ProvedInSchema).optional(),
 });
 
 /** The vocabulary's schemas, one per kind: what `vocabulary-modules.ts` reads. */

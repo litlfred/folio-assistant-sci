@@ -149,6 +149,9 @@ describe("the mathpaper vocabulary module", () => {
     expect(cand.check(full as never, ctx("**Proof sketch.** We outline the argument. " + "x ".repeat(100)))).toContain('says "sketch"');
     const long = "Write $a = 2k$ and $b = 2l$. Then $a + b = 2(k + l)$, which is even because $k + l$ is an integer, and the sum of two even numbers is therefore even as claimed. ";
     expect(cand.check(full as never, ctx(long))).toBeNull();
+    const cited = mathpaper.proof({ label: "prf:c", of: "thm:c", citedSteps: [{ cite: "rosen2002", locator: "Thm 5.4" }] });
+    expect(cited.citedSteps).toEqual([{ cite: "rosen2002", locator: "Thm 5.4" }]);
+    expect(() => mathpaper.proof({ label: "prf:c", of: "thm:c", citedSteps: [{ cite: "" }] })).toThrow();
     const decided = mathpaper.proof({ label: "prf:z", of: "thm:z", sketch: false });
     expect(cand.check(decided as never, ctx("Straightforward."))).toBeNull();
     expect(mathpaper.isLeanVerified({ validation: "leanok" })).toBe(true);
