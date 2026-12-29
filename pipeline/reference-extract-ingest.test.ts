@@ -33,8 +33,8 @@ describe("reference-extract-ingest", () => {
   });
   test("every committed extract entry is current", () => {
     for (const dir of extractEntries(lib)) {
-      const x = JSON.parse(readFileSync(join(dir, "extract.json"), "utf-8"));
-      const files = buildExtractEntry(dir.split("/").pop()!, x);
+      const raw = readFileSync(join(dir, "extract.json"), "utf-8");
+      const files = buildExtractEntry(dir.split("/").pop()!, JSON.parse(raw), raw);
       for (const [f, t] of Object.entries(files)) expect(readFileSync(join(dir, f), "utf-8")).toBe(t);
     }
   });

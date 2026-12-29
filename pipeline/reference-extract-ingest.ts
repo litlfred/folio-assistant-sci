@@ -21,7 +21,11 @@
  *
  * - `values.json` — `{ "<slug>": { quantity, value, uncertainty, unit, exact, … } }`
  * - `tabular.jsonld` — `folio-tabular-records/v1`, source identity is the
- *   extract (sha256 over its rows), with `primaryUrl`, `obtainedFrom`, `retrievedAt`
+ *   extract FILE: `source.sha256` and `source.bytes` are those of `extract.json`
+ *   as committed, with `primaryUrl`, `obtainedFrom`, `retrievedAt`. The file's
+ *   own hash, not one over its rows, because that is what `source.sha256` means
+ *   in every other tabular record, and it is how `check-l1-complete` recognises
+ *   `extract.json` as the entry's held source rather than a stray child.
  * - `licence.json` — copied from the extract, in `check-source-licence`'s shape
  * - The KG nodes (`manifest.jsonld`, `blocks/table-001.jsonld`) are NOT written
  *   here: cat-harness-tools' `gen-library-jsonld` derives them from the tabular
@@ -111,13 +115,17 @@ export function validateExtract(x: Extract, entry: string): string[] {
   return bad;
 }
 
-/** The entry's generated files, as text. */
-export function buildExtractEntry(entry: string, x: Extract): Record<string, string> {
+/**
+ * The entry's generated files, as text. `raw` is `extract.json` exactly as it
+ * is on disk; the source identity is taken from it. Without it (a test building
+ * an extract in memory) the identity is that of `x` serialised as this script
+ * would write it.
+ */
+export function buildExtractEntry(entry: string, x: Extract, raw: string = json(x)): Record<string, string> {
   const bad = validateExtract(x, entry);
   if (bad.length) throw new Error(bad.join("\n"));
   const rows = [...x.rows].sort((a, b) => a.slug.localeCompare(b.slug));
-  const canonical = json(rows);
-  const sha256 = createHash("sha256").update(canonical).digest("hex");
+  const sha256 = createHash("sha256").update(raw).digest("hex");
   const values = Object.fromEntries(
     rows.map((r) => [
       r.slug,
@@ -142,7 +150,7 @@ export function buildExtractEntry(entry: string, x: Extract): Record<string, str
     source: {
       file: "extract.json",
       sha256,
-      bytes: Buffer.byteLength(canonical, "utf-8"),
+      bytes: Buffer.byteLength(raw, "utf-8"),
       mtime: `${x.source.retrievedAt}T00:00:00Z`,
       mimetype_sniffed: null,
       mimetype_source: "unrecognised",
@@ -189,8 +197,9 @@ export function extractEntries(library: string): string[] {
 
 function run(dir: string, check: boolean): string[] {
   const entry = basename(dir);
-  const x = JSON.parse(readFileSync(join(dir, "extract.json"), "utf-8")) as Extract;
-  const files = buildExtractEntry(entry, x);
+  const raw = readFileSync(join(dir, "extract.json"), "utf-8");
+  const x = JSON.parse(raw) as Extract;
+  const files = buildExtractEntry(entry, x, raw);
   const stale: string[] = [];
   for (const [f, t] of Object.entries(files)) {
     const p = join(dir, f);
