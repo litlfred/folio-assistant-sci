@@ -14,6 +14,7 @@ Feature: paper-preamble.tex — defines every macro the paper renderer emits, an
       | refterm           |
       | uses              |
       | proofstatuslegend |
+      | volumepart        |
 
   @test:adapters/paper/latex/paper-preamble.test.ts::paper-preamble.tex::fullPreambleNoBeginDocument
   Scenario: is a full preamble: a document class and no \begin{document}

@@ -26,6 +26,7 @@
     "adapters/paper/tools/render.ts",
     "pipeline/formal-edges-mcp.ts",
     "scripts/tests/paper-audit-tools.test.ts",
+    "scripts/tests/paper-composite-build.test.ts",
     "scripts/tests/paper-render-path-containment.test.ts"
   ]
 }
