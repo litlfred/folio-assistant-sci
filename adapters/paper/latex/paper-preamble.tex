@@ -246,7 +246,30 @@
 \renewcommand{\HyPsd@Warning}[1]{}
 \makeatother
 
-% ── Book-style chapter / section formatting ────────────────────────────────
+% ── Book-style part / chapter / section formatting ─────────────────────────
+% Multi-volume / multi-part dividers: `\part{Title}` for standard Roman-numbered
+% Parts, and `\volumepart{Volume N}{Title}` (or `\volumepart{}{Annexes}`) for
+% explicit 0-indexed or custom-labelled Volumes in a CompositePublication
+% (`cat-harness-tools/pipeline/build-composite.ts`). Single-volume papers that
+% declare no Parts never invoke either command and render identically.
+\titleformat{\part}[display]%
+  {\normalfont\LARGE\bfseries\raggedright}%
+  {\partname\ \thepart}%
+  {0.6em}%
+  {\Huge\bfseries\raggedright}%
+\titlespacing*{\part}{0pt}{2em}{2em}
+
+\newcommand{\volumepart}[2]{%
+  \clearpage\phantomsection%
+  \ifx\relax#1\relax
+    \addcontentsline{toc}{part}{#2}%
+    \vspace*{2em}{\noindent\Huge\bfseries\raggedright #2\par}\vspace{2em}%
+  \else
+    \addcontentsline{toc}{part}{#1: #2}%
+    \vspace*{2em}{\noindent\LARGE\bfseries\raggedright #1\par\vspace{0.6em}\Huge\bfseries\raggedright #2\par}\vspace{2em}%
+  \fi
+}
+
 % Chapter page breaks are handled by the renderer (it prepends \clearpage
 % to every \input chapter — see cat-harness-tools/pipeline/render-latex.ts
 % renderChapter). The chapter numeral here is rendered very large,

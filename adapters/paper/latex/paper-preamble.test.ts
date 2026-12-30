@@ -26,8 +26,8 @@ function defines(name: string): boolean {
 }
 
 describe("paper-preamble.tex", () => {
-  // Emitted by render-latex.ts / generate-block-tex.ts / generate-main-tex.ts.
-  for (const m of ["blockannot", "sectionannot", "chapterannot", "defterm", "refterm", "uses", "proofstatuslegend"]) {
+  // Emitted by render-latex.ts / generate-block-tex.ts / generate-main-tex.ts / build-composite.ts.
+  for (const m of ["blockannot", "sectionannot", "chapterannot", "defterm", "refterm", "uses", "proofstatuslegend", "volumepart"]) {
     it(`definesEmittedMacro[${m}]`, () => {
       expect(defines(m)).toBe(true);
     });
