@@ -183,4 +183,25 @@ describe("the mathpaper vocabulary module", () => {
     expect(mathpaper.ConjectureSchema.parse({ kind: "conjecture", label: "conj:t", tracking: ["qou-abcd"] }).tracking).toEqual(["qou-abcd"]);
     expect(mathpaper.ConjectureSchema.parse({ kind: "conjecture", label: "conj:t", proofs: ["prf:t-sketch"] }).proofs).toEqual(["prf:t-sketch"]);
   });
+
+  test("conjectureAcceptsInterpretsRefusesEmpty", () => {
+    const parsed = mathpaper.ConjectureSchema.parse({
+      kind: "conjecture",
+      label: "conj:coeff-reading",
+      interprets: "thm:normal-form",
+    });
+    expect(parsed.interprets).toBe("thm:normal-form");
+    const built = mathpaper.conjecture({
+      label: "conj:coeff-reading",
+      interprets: "thm:normal-form",
+    });
+    expect(built.interprets).toBe("thm:normal-form");
+    expect(() =>
+      mathpaper.ConjectureSchema.parse({
+        kind: "conjecture",
+        label: "conj:empty-interprets",
+        interprets: "",
+      }),
+    ).toThrow();
+  });
 });

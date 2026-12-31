@@ -66,3 +66,8 @@ Feature: the mathpaper vocabulary module keeps the harness's vocabulary contract
     And a proposition that only cites a paper, with no proof and no Lean, is warned with what it lacks
     And a corollary with an empty statement is warned
     And the schemas accept provedIn, tracking and a conjecture's proofs and refuse an empty provedIn cite
+
+  @test:schemas/mathpaper-vocabulary.test.ts::the_mathpaper_vocabulary_module::conjectureAcceptsInterpretsRefusesEmpty
+  Scenario: conjecture blocks accept an interprets target and refuse an empty string
+    Then ConjectureSchema and conjecture() keep an interprets label
+    And an empty interprets string throws

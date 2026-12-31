@@ -11,6 +11,7 @@ export default toolFactory((t) =>
     invoke: { shell: "bun run folio-assistant-sci/scripts/lean-audit.ts" },
     io: {
       inputs: [
+        { name: "paper", schema: t("Slug"), required: false, arg: { flag: "--paper" }, description: "The paper to audit, by its directory under folio/. Needed when the folio holds more than one paper." },
         { name: "chapter", schema: t("Slug"), required: false, arg: { flag: "--chapter" }, description: "One chapter instead of the whole corpus." },
         { name: "strict", schema: t("Flag"), required: false, arg: { flag: "--strict" } },
         { name: "checkAxioms", schema: t("Flag"), required: false, arg: { flag: "--check-axioms" }, description: "Axiom-cleanliness is a separate question from vacuity: a proof can be axiom-clean and still assume its conclusion." },

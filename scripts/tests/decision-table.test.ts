@@ -55,10 +55,16 @@ describe("computed gateways in a running process", () => {
     complete(model, state, "Open_Exists", { outcome: "no" });
     complete(model, state, "Open_Create");
     complete(model, state, "Open_Claim");
+    // Since cat-harness#1437 a claim pushes its branch before the caller works it.
+    complete(model, state, "Open_PushBranch");
     complete(model, state, "GW_BeanYours", { outcome: "claimed" });
-    for (const n of ["Task_SeedPlan", "Task_Scaffold", "Task_AuthorBlocks", "Task_Formalize"]) {
+    for (const n of ["Task_SeedPlan", "Task_Scaffold", "Task_AuthorBlocks"]) {
       complete(model, state, n);
     }
+    // Since 028f37f a paper asks whether it needs a visual before Lean; this
+    // one does not.
+    complete(model, state, "GW_NeedsVisual", { outcome: "no" });
+    complete(model, state, "Task_Formalize");
     return { model, state };
   };
 
@@ -76,7 +82,9 @@ describe("computed gateways in a running process", () => {
     const { model, state } = await upToLeanGate();
     complete(model, state, "Gateway_LeanGreen", { facts: { buildOk: true, deferredSorries: 0 } });
 
-    expect(enabled(model, state).map((e) => e.node)).toEqual(["Task_Validate"]);
+    // `green` enters Call_Validate (Process_PaperValidation), whose first leaf
+    // step is Task_Layer1Structural.
+    expect(enabled(model, state).map((e) => e.node)).toEqual(["Task_Layer1Structural"]);
     const entry = state.history.find((h) => h.node === "Gateway_LeanGreen")!;
     expect(entry.outcome).toBe("green");
     // The audit trail says which table decided and on which rule.

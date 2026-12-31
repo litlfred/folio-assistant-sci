@@ -13,6 +13,7 @@
  *   bun run folio-assistant-sci/scripts/lean-audit.ts                    # full audit, console output
  *   bun run folio-assistant-sci/scripts/lean-audit.ts --json             # JSON output
  *   bun run folio-assistant-sci/scripts/lean-audit.ts --chapter ch5      # filter to one chapter
+ *   bun run folio-assistant-sci/scripts/lean-audit.ts --paper <name>     # name the paper (a folio with several)
  *   bun run folio-assistant-sci/scripts/lean-audit.ts --strict           # exit 1 on uncited sorries
  *   bun run folio-assistant-sci/scripts/lean-audit.ts --strict --check-axioms  # also fail on axioms
  *
@@ -574,6 +575,7 @@ Usage: bun run folio-assistant-sci/scripts/lean-audit.ts [options]
 Options:
   --json              Emit the audit report as JSON instead of pretty text.
   --chapter <id>      Filter to a single chapter (e.g. "ch5", "core").
+  --paper <name>      The paper to audit. Needed when the folio holds more than one.
   --strict            Exit with status 1 if any uncited sorry is found.
                       Implies --check-axioms unless --no-axioms is given.
   --check-axioms      In --strict mode, also fail on any non-zero axiom
@@ -585,7 +587,7 @@ Options:
 Exit codes:
   0  audit clean (or --strict not given)
   1  --strict: at least one uncited sorry (and/or axiom) was found
-  2  CLI usage error (e.g. --chapter without a value)
+  2  CLI usage error (e.g. --chapter or --paper without a value)
 `.trim();
 
 if (import.meta.main) {
@@ -614,7 +616,14 @@ if (import.meta.main) {
   const chapterFilter =
     chapterIdx >= 0 ? args[chapterIdx + 1] : undefined;
 
-  const report = runAudit(requirePaper(), chapterFilter);
+  const paperIdx = args.indexOf("--paper");
+  if (paperIdx >= 0 && (paperIdx + 1 >= args.length || args[paperIdx + 1].startsWith("--"))) {
+    console.error("Error: --paper requires a paper name (a directory under folio/).");
+    process.exit(2);
+  }
+  const paper = paperIdx >= 0 ? args[paperIdx + 1] : undefined;
+
+  const report = runAudit(requirePaper(paper), chapterFilter);
 
   if (jsonMode) {
     console.log(JSON.stringify(report, null, 2));
