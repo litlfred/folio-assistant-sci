@@ -50,13 +50,13 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
         <bpmn:flowNodeRef>Call_VisualDevelopment</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Lean" name="Lean toolchain (lean-mcp)" partitionElementRef="lean-toolchain">
-        <bpmn:documentation>Owns its own loop: Gateway_LeanGreen, computed by decisions/lean-build-gate.dmn from the build result, sends 'not yet' back to Task_Formalize. The paper reaches Task_Validate only when it says green.</bpmn:documentation>
+        <bpmn:documentation>Owns its own loop: Gateway_LeanGreen, computed by decisions/lean-build-gate.dmn from the build result, sends 'not yet' back to Task_Formalize. The paper reaches Call_Validate only when it says green.</bpmn:documentation>
         <bpmn:flowNodeRef>Task_Formalize</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_LeanGreen</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Build" name="Build pipeline" partitionElementRef="build-pipeline">
         <bpmn:documentation>Validates and renders the Lean-green manuscript, calls the shared review-and-publish process (Call_ReviewPublish), and closes the bean once GW_Published says yes. It decides nothing itself.</bpmn:documentation>
-        <bpmn:flowNodeRef>Task_Validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Validate</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Call_PublishStatements</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Render</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Call_ReviewPublish</bpmn:flowNodeRef>
@@ -159,16 +159,18 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:outgoing>A10</bpmn:outgoing>
       <bpmn:outgoing>A11</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="Task_Validate" name="Validate">
-      <bpmn:documentation>Run content validation over the folio: schemas, the content profile (formal kinds only in a paper), cross-block consistency and that the Lean builds. Loop back rather than rendering over a failure.</bpmn:documentation>
+    <bpmn:callActivity id="Call_Validate" name="Validate" calledElement="Process_PaperValidation">
+      <bpmn:documentation>Process_PaperValidation: run all six validation and QA layers over the Lean-green folio — (1) schema, cross-ref, TeX AST &amp; classification, (2) Lean kernel, `#print axioms`, zero `sorry`, vacuity &amp; strangler hygiene, (3) literature escalation &amp; W3C PROV `±2`-paragraph fair-use PDF snippets, (4) computational witnesses &amp; precision provenance, (5) independent blind `RT1`/`RT2` semantic equivalence &amp; adversarial review (`Process_FormalizedPublicationAuthoring`), and (6) Knowledge Graph, per-paper Lean API UML, bibliography rollup &amp; translation QA.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="content-validate"/>
         <bootstrap.processes:skill ref="lean-proof-vacuity-audit"/>
+        <bootstrap.processes:skill ref="cited-result-escalation"/>
+        <bootstrap.processes:skill ref="witnessed-values"/>
         <bootstrap.processes:skill ref="proof-narrative-lean-equivalence"/>
       </bpmn:extensionElements>
       <bpmn:incoming>A11</bpmn:incoming>
       <bpmn:outgoing>A12</bpmn:outgoing>
-    </bpmn:serviceTask>
+    </bpmn:callActivity>
     <bpmn:callActivity id="Call_PublishStatements" name="Publish extracted statements" calledElement="Process_PublishExtractedStatements">
       <bpmn:documentation>The paper draws on library sources; every statement quoted or extracted from them is published in an appendix page of the paper and in the shared extraction viewer, each linked to its library entry and section, before the paper is rendered. These pages are EXPOSITION about sources, never part of a proof: nothing published here enters a formal statement or its Lean sibling. The sub-process is core's, the same for every content type; the paper supplies only the page look.</bpmn:documentation>
       <bpmn:extensionElements>
@@ -224,8 +226,8 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
     <bpmn:sequenceFlow id="A08d" sourceRef="Call_VisualDevelopment" targetRef="Task_Formalize"/>
     <bpmn:sequenceFlow id="A09" sourceRef="Task_Formalize" targetRef="Gateway_LeanGreen"/>
     <bpmn:sequenceFlow id="A10" sourceRef="Gateway_LeanGreen" targetRef="Task_Formalize" name="not yet"/>
-    <bpmn:sequenceFlow id="A11" sourceRef="Gateway_LeanGreen" targetRef="Task_Validate" name="green"/>
-    <bpmn:sequenceFlow id="A12" sourceRef="Task_Validate" targetRef="Call_PublishStatements"/>
+    <bpmn:sequenceFlow id="A11" sourceRef="Gateway_LeanGreen" targetRef="Call_Validate" name="green"/>
+    <bpmn:sequenceFlow id="A12" sourceRef="Call_Validate" targetRef="Call_PublishStatements"/>
     <bpmn:sequenceFlow id="A12b" sourceRef="Call_PublishStatements" targetRef="Task_Render"/>
     <bpmn:sequenceFlow id="A13" sourceRef="Task_Render" targetRef="Call_ReviewPublish"/>
     <bpmn:sequenceFlow id="A14" sourceRef="Call_ReviewPublish" targetRef="GW_Published"/>
@@ -287,7 +289,7 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
         <dc:Bounds x="830" y="560" width="50" height="50"/>
         <bpmndi:BPMNLabel><dc:Bounds x="795" y="521" width="120" height="35" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Task_Validate" bpmnElement="Task_Validate">
+      <bpmndi:BPMNShape id="Shape_Call_Validate" bpmnElement="Call_Validate">
         <dc:Bounds x="925" y="675" width="120" height="120"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Call_PublishStatements" bpmnElement="Call_PublishStatements">

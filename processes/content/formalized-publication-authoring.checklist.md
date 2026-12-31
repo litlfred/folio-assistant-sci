@@ -59,7 +59,7 @@ One mathematical result, from the author's intent to a merged change set.
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
 - Skill: `content-validate`, `lean-proof-vacuity-audit`, `witnessed-values`.
-- What: Schema validation, reference and citation resolution, math render, vacuity audit (no `True` conclusions, no empty conjecture classes, no uncited `sorry`), and witness staleness for every quoted number.
+- What: Schema validation, reference and citation resolution, math render, vacuity audit (no `True` conclusions, no empty conjecture classes, no uncited `sorry`), W3C PROV `±2`-paragraph fair-use PDF snippet verification for cited external papers (`cited-result-audit.py --realisations ...
 - Record it: `workflow_complete` with `node: "Task_Mechanical"`.
 - next: → `GW_MechanicalGreen` (Mechanical checks green?)
 

@@ -274,6 +274,26 @@
       (state.index.notBuilt ?? []).length ? el("p", { class: "lkg-note lkg-broken-note" }, [brokenBadge({ reason: "failed" }), ` ${state.index.notBuilt.length} module(s) did not build, so their declarations are missing here; they are listed under "Does not build".`]) : null,
       el("h2", { text: "Libraries" }),
       el("ul", {}, [...libs].sort((a, b) => a[0].localeCompare(b[0])).map(([r, e]) => el("li", {}, [state.index.modules.some((m) => m.name === r) ? el("a", { href: modulePage(r), text: r }) : el("span", { text: r }), ` — ${e.modules} modules, ${e.decls} declarations`]))),
+      state.index.uml ? el("div", { class: "lkg-uml" }, [
+        el("h2", { text: "API UML" }),
+        el("p", {}, [
+          el("a", { href: `${ROOT}${state.index.uml.page}`, text: "Package Lean API UML" }),
+          " (",
+          el("a", { href: `${ROOT}${state.index.uml.mermaid}`, text: "Mermaid .mmd" }),
+          " · ",
+          el("a", { href: `${ROOT}${state.index.uml.dot}`, text: "Graphviz .dot" }),
+          ")",
+        ]),
+        ...(state.index.uml.papers?.length
+          ? [el("ul", {}, state.index.uml.papers.map((p) => el("li", {}, [
+              el("strong", { text: p.paper }),
+              ` (${p.modules} module(s)): `,
+              el("a", { href: `${ROOT}${p.mermaid}`, text: "Mermaid .mmd" }),
+              " · ",
+              el("a", { href: `${ROOT}${p.dot}`, text: "Graphviz .dot" }),
+            ])))]
+          : []),
+      ]) : null,
       blocks ? el("p", { text: `${blocks} module(s) are a content block's own Lean file; they are listed under "Formalized blocks" and each declaration links back to its block in the paper.` }) : null,
       empty ? el("p", { class: "lkg-note", text: `${empty} module(s) with no declarations are hidden from the list.` }) : null,
     ].filter(Boolean));

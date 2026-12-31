@@ -39,6 +39,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { escHtml, nodeAttrs, thinPageHtml, type Prefixes } from "@litlfred/cat-harness-tools/scripts/thin-page.ts";
 import { readSigChunk, type IndexFile, type NotBuilt } from "./lean-kg-ingest.ts";
+import { writeLeanApiUml } from "./lean-api-uml.ts";
 
 /** folio-assistant-sci's namespace (`instanceNamespaceOf` over its declaration): where LeanModule and LeanDeclaration are named. */
 export const LEAN_NS = "https://litlfred.github.io/folio-assistant-sci/v0/ns/";
@@ -326,5 +327,14 @@ export function writePages(o: PagesOptions): PagesReport {
   writeFileSync(join(data, "index.json"), JSON.stringify(index));
   writeFileSync(join(data, "names.json"), JSON.stringify(names));
   if (o.axioms) writeFileSync(join(data, "axioms.json"), JSON.stringify(o.axioms));
+  const uml = writeLeanApiUml(o.dest);
+  (index as { uml?: unknown }).uml = {
+    schema: uml.schema,
+    mermaid: uml.mermaid,
+    dot: uml.dot,
+    page: uml.page,
+    papers: uml.papers,
+  };
+  writeFileSync(join(data, "index.json"), JSON.stringify(index));
   return report;
 }

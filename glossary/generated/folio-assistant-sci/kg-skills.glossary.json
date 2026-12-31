@@ -7,6 +7,14 @@
   "source": "Skills of folio-assistant-sci",
   "terms": [
     {
+      "id": "algorithm-and-literate-exposition",
+      "prefLabel": "algorithm-and-literate-exposition",
+      "definition": "Structures mathematical algorithms, exact-arithmetic probes, and multi-module constructions using Knuth's invariant-annotated step format, psychological exposition order, and real running test data (STAN-CS-88-1193 §10–12, §18–19, §38). Use when authoring `algorithm` blocks, documenting computational witness pipelines, or organizing multi-block formal constructions.",
+      "notation": "algorithm-and-literate-exposition",
+      "source": "folio-assistant-sci/skills/content/authoring-math/algorithm-and-literate-exposition.md",
+      "status": "candidate"
+    },
+    {
       "id": "build-docs",
       "prefLabel": "build-docs",
       "definition": "Builds the Lean HTML documentation (doc-gen4) locally in the workspace, for any paper folio's Lean package.",
@@ -222,6 +230,30 @@
       "status": "candidate"
     },
     {
+      "id": "knuth-mathematical-writing-standard",
+      "prefLabel": "knuth-mathematical-writing-standard",
+      "definition": "Audits and edits mathematical prose, definitions, theorem statements, and displays against the Knuth–Larrabee–Roberts mathematical writing standard (STAN-CS-88-1193). Use when drafting or reviewing paper folio `.md` blocks for left-to-right formula-prose parsing, the 'blah' formula-skimming test, dual complementary definitions, self-contained theorem statements, and automated `qa-checkers-knuth` hygiene.",
+      "notation": "knuth-mathematical-writing-standard",
+      "source": "folio-assistant-sci/skills/content/authoring-math/knuth-mathematical-writing-standard.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lamport-structured-proof-authoring",
+      "prefLabel": "lamport-structured-proof-authoring",
+      "definition": "Decomposes and audits non-trivial mathematical proofs using Herb Wilf's architecture-before-verification split and Leslie Lamport's hierarchical statement–reason proof trees (STAN-CS-88-1193 §27–29, §31–33, §38). Use when drafting complex multi-case narrative proofs, aligning `.md` proof prose with a Lean 4 `have`/`calc` tree, or repairing proof-completeness gaps.",
+      "notation": "lamport-structured-proof-authoring",
+      "source": "folio-assistant-sci/skills/content/authoring-math/lamport-structured-proof-authoring.md",
+      "status": "candidate"
+    },
+    {
+      "id": "language-trap-agent-audit",
+      "prefLabel": "language-trap-agent-audit",
+      "definition": "Thorough per-block agentic audit of the ten language-trap categories — full-context judgement over every prose-bearing content block, agent reviewer entries in the QA sidecar, small fixes applied inline, structural fixes flagged.",
+      "notation": "language-trap-agent-audit",
+      "source": "folio-assistant-sci/skills/content/authoring-math/language-trap-agent-audit.md",
+      "status": "candidate"
+    },
+    {
       "id": "latex-authoring",
       "prefLabel": "latex-authoring",
       "notation": "latex-authoring",
@@ -341,7 +373,7 @@
     {
       "id": "lean-library-ingestion",
       "prefLabel": "lean-library-ingestion",
-      "definition": "Ingest a Lean 4 library (a mathlib top-level library, or any Lake package) as the knowledge graph it already is, and linearise it into a textbook paper under folio/: one paper per library, chapters and sections in an order the import graph allows, each section citing the module it narrates. Use when a folio is given Lean content rather than prose, when asked to \"harness\" a Lean repository as a KG, or to write the narrative of a formal library.",
+      "definition": "Ingest a Lean 4 library (a mathlib top-level library, or any Lake package) as the knowledge graph it already is, and linearise it into a textbook paper under folio/: one paper per library, chapters and sections in an order the import graph allows, each section citing the module it narrates. Each library becomes a volume whose structure is chosen from author and editor guidance, Bourbaki and open-access textbooks, and whose results are drafted from their docstrings and cited literature. Use when a folio is given Lean content rather than prose, when asked to \"harness\" a Lean repository as a KG, or to write the narrative of a formal library.",
       "notation": "lean-library-ingestion",
       "source": "folio-assistant-sci/skills/lean/lean-library-ingestion.md",
       "status": "candidate"
@@ -368,6 +400,94 @@
       "definition": "Detect and fix Lean \"vacuous proof\" anti-patterns — declarations that type-check, are sorry-free and axiom-clean, and whose statement matches the .md, yet carry NO mathematical content (they assume what they claim, conclude something trivially true, or rest on a false premise). These slip past `proof-statement-integrity` (which only checks signature-stability + an axiom sweep), so detection is semantic and agent-checked. Use when auditing Lean for circular / vacuous / trivially-true proofs, after a batch proof-statement-integrity normalization (the batch \"wrap the conclusion in a structure field and project it\" fix produces these), or when a \"theorem\" looks too easy. Emits per-block QA sidecar params under the `proof-no-*` criteria.",
       "notation": "lean-proof-vacuity-audit",
       "source": "folio-assistant-sci/skills/content/folio-paper-adapter/lean-proof-vacuity-audit.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler",
+      "prefLabel": "lean-strangler",
+      "definition": "The Lean strangler process: how a Lean folio moves its backlog across the lines that only drain (analysis, choice, fields, matrices, fractions, stage boundaries). A specialisation of the general code-strangulation process in which every strangler is a sub-process with its own technique skill. Use when starting, ranking, working or closing any Lean strangler.",
+      "notation": "lean-strangler",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-axiom-strata",
+      "prefLabel": "lean-strangler-axiom-strata",
+      "definition": "Axiom strata (constructive stratification): Every declaration is placed in a stratum by the axioms its own term and its dependencies reach (constructive, choice only in proofs, Zorn, noncomputable data, project axioms), and each stratum count only falls.",
+      "notation": "lean-strangler-axiom-strata",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-axiom-strata.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-base-ring",
+      "prefLabel": "lean-strangler-base-ring",
+      "definition": "Generic base ring: Algebraic-side Lean is stated over `[CommRing R]` (units where one divided), not over ℝ, ℂ or a field, unless an archimedean or order construct is genuinely used.",
+      "notation": "lean-strangler-base-ring",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-base-ring.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-coev-routing",
+      "prefLabel": "lean-strangler-coev-routing",
+      "definition": "Coev routing: Non-constructive content inside the boundary goes through a rate, a resolution, a located cut or one named conjecture class, never an ad hoc choice.",
+      "notation": "lean-strangler-coev-routing",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-coev-routing.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-divided-powers",
+      "prefLabel": "lean-strangler-divided-powers",
+      "definition": "Divided powers (no fractions): No factorial or rational constant is inverted until the archimedean layer: no `⅟n`, `Invertible n` or `Ring.inverse n` in a ring statement.",
+      "notation": "lean-strangler-divided-powers",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-divided-powers.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-local-classical",
+      "prefLabel": "lean-strangler-local-classical",
+      "definition": "Local classical use: Proofs do not use the `classical` tactic, `open Classical`, `Classical.*` constants or `Exists.choose` when a decidability hypothesis or an explicit witness will do.",
+      "notation": "lean-strangler-local-classical",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-local-classical.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-matrix-to-end",
+      "prefLabel": "lean-strangler-matrix-to-end",
+      "definition": "Matrix to End: Structural statements about matrices are restated about endomorphisms, `Module.End R M`, so that they hold over any commutative ring and any module, with freeness assumed only where a trace or determinant needs it.",
+      "notation": "lean-strangler-matrix-to-end",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-matrix-to-end.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-namespace-hygiene",
+      "prefLabel": "lean-strangler-namespace-hygiene",
+      "definition": "Mathlib-contrib namespace hygiene: Files in the Mathlib-contribution extension directory carry no folio namespace, so they can be lifted into Mathlib unchanged.",
+      "notation": "lean-strangler-namespace-hygiene",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-namespace-hygiene.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-pre-transcription",
+      "prefLabel": "lean-strangler-pre-transcription",
+      "definition": "Pre-transcription stages T0 to T5: Lean modules sit in functor-boundary stages (Bruguières–Bressler): the fewer the structures assumed, the lower the stage, and a tracked module never regresses to a higher one.",
+      "notation": "lean-strangler-pre-transcription",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-pre-transcription.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-transcendental-boundary",
+      "prefLabel": "lean-strangler-transcendental-boundary",
+      "definition": "Transcendental boundary: Real and complex analysis (real powers, derivatives, integrals, limits, `Real.*`) appears only inside one boundary directory of the Lean package.",
+      "notation": "lean-strangler-transcendental-boundary",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-transcendental-boundary.md",
+      "status": "candidate"
+    },
+    {
+      "id": "lean-strangler-transcendental-per-theorem",
+      "prefLabel": "lean-strangler-transcendental-per-theorem",
+      "definition": "Per-theorem transcendental strangler: Each module inside the boundary reduces to ONE archimedean statement; everything algebraic in it lives in Core over a commutative ring.",
+      "notation": "lean-strangler-transcendental-per-theorem",
+      "source": "folio-assistant-sci/skills/lean/lean-strangler-transcendental-per-theorem.md",
       "status": "candidate"
     },
     {
@@ -435,11 +555,27 @@
       "status": "candidate"
     },
     {
+      "id": "mathematical-refereeing-audit",
+      "prefLabel": "mathematical-refereeing-audit",
+      "definition": "Executes a cooperative adversarial refereeing and exposition QA audit over mathematical chapters or blocks using Knuth's refereeing checklist, Pólya's facile-generalization filter, lexical-coincidence traps, and Halmos's four S's (STAN-CS-88-1193 §15–17, §38, §42–43). Use when reviewing new mathematical claims, auditing proof and exposition quality prior to merge, or triaging reader misunderstandings.",
+      "notation": "mathematical-refereeing-audit",
+      "source": "folio-assistant-sci/skills/content/authoring-math/mathematical-refereeing-audit.md",
+      "status": "candidate"
+    },
+    {
       "id": "milnor-exposition-standard",
       "prefLabel": "milnor-exposition-standard",
-      "definition": "The eight hallmarks of mathematical exposition, scored 0-2 with sixteen the only passing total, derived from John Milnor's \"Link Groups\" (1954) and read against three exemplars (Milnor, Hatcher, Vakil). The author-facing half of the `expo-milnor-clarity` strict gate; three of its findings contradict the general house voice and say so.",
+      "definition": "The eight hallmarks of mathematical exposition, scored 0-2 with sixteen the only passing total, derived from John Milnor's \"Link Groups\" (1954). The author-facing half of the `expo-milnor-clarity` strict gate; three of its findings contradict the general house voice and say so.",
       "notation": "milnor-exposition-standard",
       "source": "folio-assistant-sci/skills/content/authoring-math/milnor-exposition-standard.md",
+      "status": "candidate"
+    },
+    {
+      "id": "misstatement-audit-folio-assistant-sci",
+      "prefLabel": "misstatement-audit-folio-assistant-sci",
+      "definition": "The mathematics and physics overlay of core's `misstatement-audit`: which authority answers each kind of factual assertion in a paper folio (knot and link names, braid closures, invariants, integer sequences, number fields, physical constants, fits and comparisons with measurement), how to query it, and the patterns that mark such an assertion in prose. Use with `misstatement-audit` when auditing a paper folio's nodes for QA criterion `misstatement`.",
+      "notation": "misstatement-audit-folio-assistant-sci",
+      "source": "folio-assistant-sci/skills/content/authoring-math/misstatement-audit-folio-assistant-sci.md",
       "status": "candidate"
     },
     {
@@ -448,6 +584,14 @@
       "definition": "Set a value a model computes beside a measured value, with error: record the observation with its standard uncertainty and provenance, propagate the inputs' uncertainty into the estimate, compare, and give the estimate a status on two axes (how it was made, how well it agrees) computed by estimate-status.dmn. Use for an accuracy table, a scorecard, a \"the model gives X against a measured Y\" sentence, or any prediction a science folio quotes.",
       "notation": "model-estimates-with-error",
       "source": "folio-assistant-sci/skills/data/model-estimates-with-error.md",
+      "status": "candidate"
+    },
+    {
+      "id": "notation-and-subscript-economy",
+      "prefLabel": "notation-and-subscript-economy",
+      "definition": "Refactors mathematical notation to eliminate premature set indexing, double subscripts, subscripted superscripts, index-domain drift, and stacked inline fractions following the Knuth–Sierpiński–Gillman protocol (STAN-CS-88-1193 §1.14–15, §20–21, §43). Use before formalizing definitions or theorems in Lean 4, or when `knuth-subscript-depth-budget` flags nested indices.",
+      "notation": "notation-and-subscript-economy",
+      "source": "folio-assistant-sci/skills/content/authoring-math/notation-and-subscript-economy.md",
       "status": "candidate"
     },
     {
@@ -591,6 +735,14 @@
       "definition": "Audit remarks for provable content. Every remark must interpret a mathematical statement that can be formalized in Lean. Detects dangling remarks (no `interprets` link), ambiguous domain terms, and missing formalization.",
       "notation": "remark-audit",
       "source": "folio-assistant-sci/skills/content/folio-paper-adapter/remark-audit.md",
+      "status": "candidate"
+    },
+    {
+      "id": "remote-data-access",
+      "prefLabel": "remote-data-access",
+      "definition": "Fetch data from a remote authority and bring it into the knowledge graph as a checked record: record where it came from, by what route and when, take a hash, check the terms, declare the source format, select rows with a stated query, transform to a tabular record, and validate before anything is adjudicated. The general process behind reference-dataset-ingestion (CODATA, AME, PDG) and any other published table, database or API extract. Use whenever bytes come from outside the repository and a number or a table built from them will be quoted.",
+      "notation": "remote-data-access",
+      "source": "folio-assistant-sci/skills/data/remote-data-access.md",
       "status": "candidate"
     },
     {

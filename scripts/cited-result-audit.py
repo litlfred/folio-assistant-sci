@@ -666,9 +666,9 @@ def source_pdf(lib: "Library", doc: str, pdf_dir: str | None, fetch_cache: str |
 
 def add_snapshots(docs: dict[str, dict[str, Any]], lib: "Library", out_dir: str, route: str,
                   pdf_dir: str | None = None, fetch_cache: str | None = None) -> int:
-    """Crop each statement's snapshot (L1, as printed) beside its excerpt. Only a
-    statement the file already quotes gets one: an entry whose text is withheld
-    has no excerpt, and so no snapshot."""
+    """Crop each statement's snapshot (L1, as printed, with ±2 surrounding paragraphs)
+    beside its excerpt. Only a statement the file already quotes gets one: an entry
+    whose text is withheld has no excerpt, and so no snapshot."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("statement_snapshot", os.path.join(os.path.dirname(os.path.abspath(__file__)), "statement_snapshot.py"))
     snap = importlib.util.module_from_spec(spec)
@@ -689,15 +689,327 @@ def add_snapshots(docs: dict[str, dict[str, Any]], lib: "Library", out_dir: str,
             rel = f"snapshots/{doc}/{slug}.png"
             got = snap.snapshot(pdf, text, os.path.join(out_dir, rel))
             if got:
-                s["snapshot"] = {"layer": "L1", "href": f"{route.rstrip('/')}/{rel}", "page": got["page"],
-                                 "width": got["width"], "height": got["height"], "truncated": got["cut"],
-                                 "context": got["context"], "marked": got["marked"]}
+                prov_route = f"{route.rstrip('/')}/prov/{doc}.prov.jsonld"
+                s["snapshot"] = {
+                    "layer": "L1",
+                    "href": f"{route.rstrip('/')}/{rel}",
+                    "page": got["page"],
+                    "pageRange": got.get("pageRange", [got["page"], got["page"]]),
+                    "width": got["width"],
+                    "height": got["height"],
+                    "truncated": got["cut"],
+                    "context": got["context"],
+                    "contextParagraphs": got.get("contextParagraphs", [snap.CONTEXT_PARAGRAPHS, snap.CONTEXT_PARAGRAPHS]),
+                    "marked": got["marked"],
+                    **({"sha256": got["sha256"]} if got.get("sha256") else {}),
+                    "provNode": f"{prov_route}#snippet-{slug}",
+                }
                 n += 1
     return n
 
 
-def write_realisations(docs: dict[str, dict[str, Any]], out_dir: str) -> list[str]:
+INDEX_SCHEMA = "library-realisations-index/v1"
+PROV_CONTEXT = {
+    "@base": "https://litlfred.github.io/folio-assistant-sci/v0/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "cat-harness": "https://litlfred.github.io/cat-harness/v0/ns/",
+    "sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/",
+}
+
+
+def _lean_route_for_package(lean_page: str, pkg: str) -> str:
+    """Derive the package-root Lean viewer route (e.g. `en/lean/<pkg>/`) from `lean_page`."""
+    prefix = lean_page.split("#", 1)[0]
+    if "{package}" in prefix:
+        rendered = prefix.replace("{package}", pkg)
+    else:
+        rendered = f"{prefix.rstrip('/')}/{pkg}/"
+    return rendered.rstrip("/") + "/"
+
+
+def _snapshot_slug(claim: str) -> str:
+    part = claim.split("#", 1)[1] if "#" in claim else claim
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", part)
+
+
+def _file_sha256(path: str) -> str | None:
+    if not os.path.isfile(path):
+        return None
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _entry_tally(d: dict[str, Any]) -> dict[str, int]:
+    """Always return all 6 OVERVIEW_STATUSES keys with integer counts."""
+    counts = {k: 0 for k in OVERVIEW_STATUSES}
+    ov = d.get("overview")
+    if isinstance(ov, dict) and isinstance(ov.get("tally"), dict):
+        for k in OVERVIEW_STATUSES:
+            counts[k] = int(ov["tally"].get(k, 0))
+        return counts
+    for st in d.get("statements", []):
+        rung = overview_status(st.get("rung"), None)
+        if rung in counts:
+            counts[rung] += 1
+    return counts
+
+
+def _entry_lean_summary(d: dict[str, Any], lean_page: str = LEAN_PAGE) -> dict[str, Any]:
+    """Collect primary Lean package, viewer route, API UML href, block UML href, and top L3 declarations."""
+    pkg_counts: collections.Counter[str] = collections.Counter()
+    doc_counts: collections.Counter[str] = collections.Counter()
+    decls: list[dict[str, Any]] = []
+    seen_decls: set[str] = set()
+    for st in d.get("statements", []):
+        claim = st.get("claim", "")
+        for form in st.get("realisations", []):
+            pkg = form.get("package")
+            if pkg:
+                pkg_counts[pkg] += 1
+            for u in form.get("usedBy", []):
+                if u.get("document"):
+                    doc_counts[u["document"]] += 1
+            name = form.get("name")
+            if name and name not in seen_decls:
+                seen_decls.add(name)
+                entry_decl: dict[str, Any] = {
+                    "name": name,
+                    "status": form.get("status", "stated"),
+                    "claim": claim,
+                }
+                if form.get("module"):
+                    entry_decl["module"] = form["module"]
+                if form.get("href"):
+                    entry_decl["href"] = form["href"]
+                decls.append(entry_decl)
+
+    own_pkg = d.get("ownPackage") if isinstance(d.get("ownPackage"), str) and d.get("ownPackage") else None
+    lean_pkg = pkg_counts.most_common(1)[0][0] if pkg_counts else own_pkg
+    lean_route = _lean_route_for_package(lean_page, lean_pkg) if lean_pkg else None
+    lean_uml = f"{lean_route}uml/api.mmd" if lean_route else None
+    primary_doc = doc_counts.most_common(1)[0][0] if doc_counts else None
+    block_uml = f"en/{primary_doc}/uml/content-graph.svg" if primary_doc else None
+    tally = _entry_tally(d)
+    has_lean = bool(decls or tally["proved"] or tally["stated"] or tally["defect"] or tally["ingest-linked"])
+    return {
+        "hasLean": has_lean,
+        "ownPackage": own_pkg,
+        "leanPackage": lean_pkg,
+        "leanRoute": lean_route,
+        "leanUmlHref": lean_uml,
+        "blockUmlHref": block_uml,
+        "topDeclarations": decls[:5],
+    }
+
+
+def write_prov_snippets(docs: dict[str, dict[str, Any]], out_dir: str,
+                        route: str = REALISATION_ROUTE) -> list[str]:
+    """Emit W3C PROV-O JSON-LD files (`<out_dir>/prov/<doc>.prov.jsonld`) for every
+    entry that carries cropped L1 fair-use statement snippets, and attach `provGraph`
+    and `provSnippets` directly to each entry document for paper-reader RHS popups."""
+    prov_dir = os.path.join(out_dir, "prov")
+    written: list[str] = []
+    route_clean = route.rstrip("/")
+    for doc, d in sorted(docs.items()):
+        snaps: list[tuple[dict[str, Any], dict[str, Any]]] = [
+            (st, st["snapshot"]) for st in d.get("statements", []) if isinstance(st.get("snapshot"), dict)
+        ]
+        if not snaps:
+            continue
+        os.makedirs(prov_dir, exist_ok=True)
+        prov_rel = f"prov/{doc}.prov.jsonld"
+        prov_href = f"{route_clean}/{prov_rel}"
+        src = d.get("source") if isinstance(d.get("source"), dict) else {}
+        primary_iri = src.get("url") or f"library/{doc}"
+        graph: list[dict[str, Any]] = [
+            {
+                "@id": primary_iri,
+                "@type": "prov:Entity",
+                **({"dcterms:title": src["title"]} if src.get("title") else {}),
+                **({"dcterms:creator": src["authors"]} if src.get("authors") else {}),
+                **({"dcterms:issued": src["issued"]} if src.get("issued") else {}),
+                **({"dcterms:isPartOf": src["container"]} if src.get("container") else {}),
+                **({"dcat:landingPage": src["url"]} if src.get("url") else {}),
+            }
+        ]
+        prov_snippets: list[dict[str, Any]] = []
+        for st, snap in snaps:
+            claim = st.get("claim", "")
+            slug = _snapshot_slug(claim)
+            node_id = snap.get("provNode") or f"{prov_href}#snippet-{slug}"
+            snap["provNode"] = node_id
+            page = snap.get("page")
+            page_range = snap.get("pageRange") or ([page, page] if page is not None else None)
+            ctx_paras = snap.get("contextParagraphs") or [2, 2]
+            href = snap.get("href", "")
+            sha = snap.get("sha256")
+            if not sha and href.startswith(route_clean + "/"):
+                local_rel = href[len(route_clean) + 1:]
+                sha = _file_sha256(os.path.join(out_dir, local_rel))
+                if sha:
+                    snap["sha256"] = sha
+            excerpt_text = (st.get("excerpt") or {}).get("text") if isinstance(st.get("excerpt"), dict) else None
+            snippet_meta: dict[str, Any] = {
+                "href": href,
+                "mediaType": "image/png",
+                **({"sha256": sha} if sha else {}),
+                **({"page": page} if page is not None else {}),
+                **({"pageRange": page_range} if page_range is not None else {}),
+                "contextParagraphs": ctx_paras,
+                **({"contextLines": snap["context"]} if snap.get("context") is not None else {}),
+                "marked": bool(snap.get("marked", True)),
+                "fairUse": True,
+                **({"excerpt": excerpt_text} if excerpt_text else {}),
+            }
+            loc: dict[str, Any] = {}
+            if page is not None:
+                loc["page"] = page
+            if page_range is not None:
+                loc["pageRange"] = page_range
+            if st.get("section"):
+                loc["section"] = st["section"]
+            entity: dict[str, Any] = {
+                "@id": node_id,
+                "@type": ["prov:Entity", "sci:FairUseStatementSnippet"],
+                "dcterms:identifier": claim,
+                "prov:wasQuotedFrom": {"@id": primary_iri},
+                "prov:hadPrimarySource": {"@id": primary_iri},
+                **({"prov:atLocation": loc} if loc else {}),
+                **({
+                    "spdx:checksum": {
+                        "@type": "spdx:Checksum",
+                        "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+                        "spdx:checksumValue": sha,
+                    }
+                } if sha else {}),
+                "sci:snippet": snippet_meta,
+            }
+            graph.append(entity)
+            prov_snippets.append({
+                "claim": claim,
+                "provNode": node_id,
+                "href": href,
+                "mediaType": "image/png",
+                **({"sha256": sha} if sha else {}),
+                **({"page": page} if page is not None else {}),
+                **({"pageRange": page_range} if page_range is not None else {}),
+                "contextParagraphs": ctx_paras,
+                "marked": bool(snap.get("marked", True)),
+                "fairUse": True,
+                **({"section": st["section"]} if st.get("section") else {}),
+                **({"excerpt": excerpt_text} if excerpt_text else {}),
+            })
+        prov_doc = {
+            "@context": PROV_CONTEXT,
+            "dcterms:description": (
+                f"W3C PROV-O fair-use statement snippets (±2 surrounding paragraphs) for library entry {doc}."
+            ),
+            "@graph": graph,
+        }
+        out_path = os.path.join(prov_dir, f"{doc}.prov.jsonld")
+        with open(out_path, "w", encoding="utf-8") as fh:
+            json.dump(prov_doc, fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+        d["provGraph"] = prov_href
+        d["provSnippets"] = prov_snippets
+        written.append(out_path)
+    return written
+
+
+def build_realisations_index(docs: dict[str, dict[str, Any]],
+                             lean_page: str = LEAN_PAGE) -> dict[str, Any]:
+    """Build `<out_dir>/index.json` (`library-realisations-index/v1`): lightweight
+    rollup enabling instant client-side Bibliography filtering, PROV snippet gallery,
+    and paper-reader RHS citation popups (snippet + Lean + UML) without 900+ fetches."""
+    entries: list[dict[str, Any]] = []
+    by_reference: dict[str, str] = {}
+    total_tally = {k: 0 for k in OVERVIEW_STATUSES}
+    total_snapshots = 0
+
+    for doc_id, d in sorted(docs.items()):
+        tally = _entry_tally(d)
+        for k in OVERVIEW_STATUSES:
+            total_tally[k] += tally[k]
+        lean_info = _entry_lean_summary(d, lean_page=lean_page)
+        src = d.get("source") if isinstance(d.get("source"), dict) else {}
+        ref_key = src.get("reference")
+        if isinstance(ref_key, str) and ref_key:
+            by_reference[ref_key] = doc_id
+
+        # Attach consolidated lean summary onto the per-entry file too for RHS popups.
+        if lean_info["hasLean"] or lean_info["leanPackage"]:
+            d["lean"] = {
+                "package": lean_info["leanPackage"],
+                "route": lean_info["leanRoute"],
+                "umlHref": lean_info["leanUmlHref"],
+                **({"blockUmlHref": lean_info["blockUmlHref"]} if lean_info["blockUmlHref"] else {}),
+                "declarations": lean_info["topDeclarations"],
+            }
+
+        snapshots_preview: list[dict[str, Any]] = []
+        for st in d.get("statements", []):
+            snap = st.get("snapshot")
+            if not isinstance(snap, dict):
+                continue
+            excerpt_text = (st.get("excerpt") or {}).get("text") if isinstance(st.get("excerpt"), dict) else ""
+            snapshots_preview.append({
+                "claim": st.get("claim", ""),
+                "href": snap.get("href", ""),
+                "page": snap.get("page"),
+                "pageRange": snap.get("pageRange") or ([snap["page"], snap["page"]] if snap.get("page") is not None else None),
+                "contextParagraphs": snap.get("contextParagraphs", [2, 2]),
+                **({"provNode": snap["provNode"]} if snap.get("provNode") else {}),
+                "excerpt": excerpt_text,
+            })
+        total_snapshots += len(snapshots_preview)
+        is_external = bool(d.get("isExternal", lean_info["ownPackage"] is None))
+
+        entries.append({
+            "id": doc_id,
+            **({"reference": ref_key} if ref_key else {}),
+            "isExternal": is_external,
+            "hasLean": lean_info["hasLean"],
+            "ownPackage": lean_info["ownPackage"],
+            "leanPackage": lean_info["leanPackage"],
+            "leanRoute": lean_info["leanRoute"],
+            "leanUmlHref": lean_info["leanUmlHref"],
+            **({"blockUmlHref": lean_info["blockUmlHref"]} if lean_info["blockUmlHref"] else {}),
+            "topDeclarations": lean_info["topDeclarations"],
+            "hasProvSnapshot": len(snapshots_preview) > 0,
+            **({"provGraph": d["provGraph"]} if d.get("provGraph") else {}),
+            "snapshotCount": len(snapshots_preview),
+            "snapshots": snapshots_preview,
+            "tally": tally,
+        })
+
+    return {
+        "$schema": INDEX_SCHEMA,
+        "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+        "totals": {
+            "entries": len(entries),
+            "external": sum(1 for e in entries if e["isExternal"]),
+            "withLean": sum(1 for e in entries if e["hasLean"]),
+            "withProvSnapshots": sum(1 for e in entries if e["hasProvSnapshot"]),
+            "snapshots": total_snapshots,
+            "tally": total_tally,
+        },
+        "byReference": by_reference,
+        "entries": entries,
+    }
+
+
+def write_realisations(docs: dict[str, dict[str, Any]], out_dir: str,
+                       route: str = REALISATION_ROUTE, lean_page: str = LEAN_PAGE) -> list[str]:
     os.makedirs(out_dir, exist_ok=True)
+    write_prov_snippets(docs, out_dir, route=route)
+    index_doc = build_realisations_index(docs, lean_page=lean_page)
     written = []
     for doc, d in sorted(docs.items()):
         p = os.path.join(out_dir, f"{doc}.json")
@@ -705,6 +1017,10 @@ def write_realisations(docs: dict[str, dict[str, Any]], out_dir: str) -> list[st
             json.dump(d, fh, indent=1, ensure_ascii=False)
             fh.write("\n")
         written.append(p)
+    idx_path = os.path.join(out_dir, "index.json")
+    with open(idx_path, "w", encoding="utf-8") as fh:
+        json.dump(index_doc, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
     return written
 
 
@@ -718,13 +1034,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--queue", default=None, help="write the actions as JSON to this file")
     ap.add_argument("--limit", type=int, default=40)
     ap.add_argument("--realisations", default=None, metavar="DIR",
-                    help="write one library-realisation/v1 file per library entry, <DIR>/<doc-id>.json "
+                    help="write one library-realisation/v1 file per library entry (<DIR>/<doc-id>.json), "
+                         "W3C PROV snippet graphs (<DIR>/prov/<doc-id>.prov.jsonld), and rollup <DIR>/index.json "
                          "(a site build passes <site>/assets/library/realisations)")
     ap.add_argument("--block-page", default=BLOCK_PAGE, help=f"site-root route of a block (default {BLOCK_PAGE})")
     ap.add_argument("--lean-page", default=LEAN_PAGE, help=f"site-root route of a Lean declaration (default {LEAN_PAGE})")
     ap.add_argument("--snapshots", action="store_true",
-                    help="with --realisations: crop each quoted statement from its source PDF as a PNG "
-                         "(<DIR>/snapshots/<doc-id>/<claim>.png), the L1 layer as printed")
+                    help="with --realisations: crop each quoted statement with ±2 surrounding paragraphs from its source PDF as a PNG "
+                         "(<DIR>/snapshots/<doc-id>/<claim>.png), the L1 layer as printed, and register it in W3C PROV")
     ap.add_argument("--pdf-dir", default=None, help="PDFs to crop from, <DIR>/<doc-id>.pdf (default: those the library holds)")
     ap.add_argument("--fetch-open", default=None, metavar="CACHE",
                     help="fetch an entry's open arXiv copy into CACHE when no PDF is held (arxiv.org, then export.arxiv.org)")
@@ -753,8 +1070,8 @@ def main(argv: list[str]) -> int:
             k = add_overviews(docs, res, Library(a.library or os.path.join(root, "library")), root, a.lean_page, a.source_base)
             print(f"overview: {k} library entr(ies) with an overview", file=sys.stderr)
         attach_sources(docs, load_references(a.references or os.path.join(root, "folio", "references")))
-        n = write_realisations(docs, a.realisations)
-        print(f"realisations: {len(n)} library entr(ies) -> {a.realisations}", file=sys.stderr)
+        n = write_realisations(docs, a.realisations, route=a.realisations_route, lean_page=a.lean_page)
+        print(f"realisations: {len(n)} library entr(ies) + index.json -> {a.realisations}", file=sys.stderr)
     if a.queue:
         with open(a.queue, "w", encoding="utf-8") as fh:
             json.dump({"_schema": SCHEMA + "#queue",

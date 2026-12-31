@@ -31,7 +31,7 @@ Build a folio's Lean render — the doc-gen4 HTML of the Lake packages the folio
 
 - Who: the `Lean toolchain` lane (role `lean-toolchain`).
 - Skill: `lean-html-docs`.
-- What: Tool `lean-kg-publish` (`adapters/paper/lean/lean-kg-publish.ts --doc-data <pkg>/.lake/build/doc-data --site <checkout> --route <store path> --no-rail`) writes the viewer page and its `data/` shards into the mounted store's path (the folio's declared `lean` graph, e.g.
+- What: Tool `lean-kg-publish` (`adapters/paper/lean/lean-kg-publish.ts --doc-data <pkg>/.lake/build/doc-data --site <checkout> --route <store path> --no-rail`) writes the viewer page, its `data/` shards, and consolidated per-package and per-paper Lean API UML (`uml/api.mmd`, `uml/api.dot`, `uml/papers/<pap
 - Record it: `workflow_complete` with `node: "Task_Store"`.
 - next: → `GW_Stored` (Did the store take it?)
 

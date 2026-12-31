@@ -225,12 +225,86 @@ def main() -> int:
             want = [u.format(id="math/0001057v1") for u in CRA.ARXIV_PDF] if shape in ("object", "string", "prefixed") else []
             if pdf is not None or asked != want:
                 failures.append(f"source_pdf for an arXiv id given as {shape}: asked {asked}, wanted {want}")
+
+    # Verify write_realisations writes <OUT>/index.json rollup + <OUT>/prov/<doc>.prov.jsonld W3C PROV snippets
+    with tempfile.TemporaryDirectory() as out_dir:
+        # Attach a synthetic ±2-paragraph cropped PNG snapshot to doc1#theorem:I
+        snap_png = os.path.join(out_dir, "snapshots", "doc1", "theorem-I.png")
+        os.makedirs(os.path.dirname(snap_png), exist_ok=True)
+        with open(snap_png, "wb") as fh:
+            fh.write(b"\x89PNG\r\n\x1a\nFAKEPNGDATA")
+        pent["snapshot"] = {
+            "layer": "L1",
+            "href": "assets/library/realisations/snapshots/doc1/theorem-I.png",
+            "page": 7,
+            "pageRange": [7, 7],
+            "width": 400,
+            "height": 220,
+            "truncated": False,
+            "context": [4, 4],
+            "contextParagraphs": [2, 2],
+            "marked": True,
+        }
+        written = CRA.write_realisations(real, out_dir)
+        if len(written) != 2:
+            failures.append(f"write_realisations wrote {len(written)} entry files, wanted 2")
+        idx_path = os.path.join(out_dir, "index.json")
+        prov_path = os.path.join(out_dir, "prov", "doc1.prov.jsonld")
+        if not os.path.isfile(idx_path):
+            failures.append("write_realisations must emit index.json rollup")
+        else:
+            idx = json.load(open(idx_path, encoding="utf-8"))
+            if idx.get("$schema") != "library-realisations-index/v1":
+                failures.append(f"index.json schema mismatch: {idx.get('$schema')}")
+            if idx.get("byReference") != {"held": "doc1"}:
+                failures.append(f"index.json byReference map: {idx.get('byReference')}")
+            by_id = {e["id"]: e for e in idx.get("entries", [])}
+            e1 = by_id.get("doc1", {})
+            e2 = by_id.get("doc2", {})
+            if not e1.get("isExternal") or not e1.get("hasLean") or e1.get("ownPackage") is not None:
+                failures.append(f"doc1 rollup flags wrong: {e1}")
+            if e1.get("leanPackage") != "pkg" or e1.get("leanRoute") != "en/lean/pkg/" or e1.get("leanUmlHref") != "en/lean/pkg/uml/api.mmd":
+                failures.append(f"doc1 Lean package/route/UML hrefs wrong: {e1}")
+            if e1.get("blockUmlHref") != "en/paper/uml/content-graph.svg":
+                failures.append(f"doc1 blockUmlHref wrong: {e1}")
+            if not e1.get("hasProvSnapshot") or e1.get("snapshotCount") != 1:
+                failures.append(f"doc1 PROV snapshot flags wrong: {e1}")
+            if e1.get("tally") != {"proved": 2, "stated": 1, "defect": 1, "ingest-linked": 0, "paper-cited": 0, "none": 1}:
+                failures.append(f"doc1 rollup 6-key tally wrong: {e1.get('tally')}")
+            if e2.get("hasProvSnapshot") or e2.get("snapshotCount") != 0 or e2.get("tally") != {
+                "proved": 0, "stated": 0, "defect": 0, "ingest-linked": 1, "paper-cited": 1, "none": 1
+            }:
+                failures.append(f"doc2 rollup wrong: {e2}")
+            snaps = e1.get("snapshots") or []
+            if len(snaps) != 1 or snaps[0].get("contextParagraphs") != [2, 2] or snaps[0].get("page") != 7 or not snaps[0].get("provNode"):
+                failures.append(f"doc1 snapshot preview wrong: {snaps}")
+            if idx.get("totals", {}).get("withProvSnapshots") != 1 or idx.get("totals", {}).get("snapshots") != 1:
+                failures.append(f"index.json totals wrong: {idx.get('totals')}")
+        if not os.path.isfile(prov_path):
+            failures.append("write_realisations must emit prov/doc1.prov.jsonld W3C PROV graph")
+        else:
+            prov = json.load(open(prov_path, encoding="utf-8"))
+            ctx = prov.get("@context") or {}
+            graph = prov.get("@graph") or []
+            snip_nodes = [n for n in graph if isinstance(n.get("@type"), list) and "prov:Entity" in n["@type"]]
+            if ctx.get("prov") != "http://www.w3.org/ns/prov#" or len(snip_nodes) != 1:
+                failures.append(f"prov JSON-LD structure wrong: {prov}")
+            else:
+                sn = snip_nodes[0]
+                if sn.get("prov:wasQuotedFrom") != {"@id": "https://arxiv.org/abs/2401.01234"}:
+                    failures.append(f"prov:wasQuotedFrom wrong: {sn}")
+                if (sn.get("sci:snippet") or {}).get("contextParagraphs") != [2, 2] or not (sn.get("spdx:checksum") or {}).get("spdx:checksumValue"):
+                    failures.append(f"prov snippet metadata/sha256 missing: {sn}")
+        doc1_written = json.load(open(os.path.join(out_dir, "doc1.json"), encoding="utf-8"))
+        if not doc1_written.get("provGraph") or len(doc1_written.get("provSnippets") or []) != 1 or (doc1_written.get("lean") or {}).get("umlHref") != "en/lean/pkg/uml/api.mmd":
+            failures.append(f"doc1.json RHS popup fields missing: {doc1_written.get('provGraph')} {doc1_written.get('lean')}")
+
     if failures:
         print("FAIL")
         for f in failures:
             print("  -", f)
         return 1
-    print(f"ok — {len(res['results'])} cited results, one per rung; realisations for {len(real)} entr(ies)")
+    print(f"ok — {len(res['results'])} cited results, one per rung; realisations, index.json rollup & W3C PROV snippets for {len(real)} entr(ies)")
     return 0
 
 
