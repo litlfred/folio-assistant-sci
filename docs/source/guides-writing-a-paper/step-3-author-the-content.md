@@ -1,26 +1,29 @@
-Now prompt the coding / Lean formalization agent in Claude Web or Google
-Antigravity to author both the narrative mathematics (`.md`) and the Lean 4
-formalization (`.lean`) — **giving the agent a concise proof sketch** of the
-mathematical argument you want it to formalize:
+Now direct the agent in plain mathematical English to draft the section and
+formalize it in Lean 4 — supplying a concise **proof sketch** of the argument
+you want. You do **not** need to name internal files, block labels, or Lean
+namespaces; the agent handles those conventions for you:
 
-> **You:** Write the `.md` companions for our `parity` blocks and formalize
-> `IsEven` and `sum_of_evens` in Lean 4 (`0 sorry`). For `prop:sum-of-evens`,
-> write both the narrative `proof` block (`sum-of-evens-proof.md`) and the Lean
-> 4 proof (`EvenIntegers.sum_of_evens` in
-> `folio/even-integers/lean/EvenIntegers/Parity.lean`) following this **proof
-> sketch**:
-> 1. Unfold `def:even-integer` on the hypotheses that $m$ and $n$ are even to
->    obtain integer witnesses $k, \ell \in \mathbb{Z}$ with $m = 2k$ and
->    $n = 2\ell$.
+> **You:** Draft the parity section and formalize the definition and
+> proposition in Lean 4 with zero sorries. For the proposition that the sum of
+> two even integers is even, follow this **proof sketch**:
+> 1. Unfold the definition of even integer on $m$ and $n$ to get integer
+>    witnesses $k, \ell \in \mathbb{Z}$ with $m = 2k$ and $n = 2\ell$.
 > 2. Add the two equalities and factor out $2$: $m + n = 2k + 2\ell = 2(k + \ell)$.
-> 3. Supply $k + \ell \in \mathbb{Z}$ as the existential witness showing $m + n$
->    satisfies `def:even-integer`.
-> Explain how each step of my sketch maps to both the narrative proof block and
-> the Lean 4 tactics.
+> 3. Supply $k + \ell \in \mathbb{Z}$ as the witness showing $m + n$ is even.
+> Also include the concrete example $6 + 10 = 16$, and explain how each step of
+> my sketch maps to the narrative proof and the Lean 4 tactics.
+
+**What you review:** read the prose the agent drafts back to you — check that
+the definition says what you intended, the statement matches your hypotheses
+($m, n \in \mathbb{Z}$, not $\mathbb{N}$), and the narrative proof reads cleanly.
+If a phrase feels awkward or an assumption is missing, just tell the agent in
+chat to revise it.
+
+<details markdown="1"><summary><strong>Do it yourself — inspect or write the block files manually</strong></summary>
 
 Following [`content-author`]({{ '/en/cat-harness/processes/skills/content-author.html' | relative_url }})
 and [`math-md-authoring`]({{ '/en/cat-harness/processes/skills/math-md-authoring.html' | relative_url }}),
-the agent writes each block's `.md` companion using real `#label` cross-reference
+the agent writes each block's `.md` file using real `#label` cross-reference
 links (checked by the `md-crossref-resolve` rule and turned into `\hyperref` /
 HTML anchor links by the renderer). First, the opening prose (`intro.md`) and
 definition (`even-integer.md`):
@@ -41,8 +44,8 @@ n = 2k.
 $$
 ```
 
-Next, notice how **the proposition statement (`sum-of-evens.md`) and its
-narrative proof (`sum-of-evens-proof.md`) are separate `.md` files**:
+Notice how **the proposition statement (`sum-of-evens.md`) and its narrative
+proof (`sum-of-evens-proof.md`) are kept as separate `.md` files**:
 
 - `sum-of-evens.md` contains **only the mathematical claim** (typeset inside
   `\begin{proposition}[Sum of two even integers is even] ... \end{proposition}`
@@ -81,3 +84,5 @@ Take $m = 6 = 2 \cdot 3$ and $n = 10 = 2 \cdot 5$. Both satisfy
 [Proposition 1](#prop:sum-of-evens) supplies the additive witness
 $k + \ell = 8$ for their sum: $6 + 10 = 16 = 2 \cdot 8$.
 ```
+
+</details>

@@ -1,8 +1,17 @@
-The agent scaffolds the repository layout: `index.config.json`, the paper and
-chapter `.ts` manifests under `folio/even-integers/`, the `.ts` + `.md` block
-pairs (including the separate `sum-of-evens-proof.{ts,md}` narrative proof
-block), the generated `.jsonld` knowledge-graph node beside each manifest, and
-the paper's Lean 4 Lake package under `folio/even-integers/lean/`:
+You do **not** write these repository or manifest files by hand. After you
+approve the plan in Step 1, **the agent** creates the entire repository layout
+for you: `index.config.json`, the paper and chapter manifests, the typed block
+scaffolds (including a separate `proof` block linked to the proposition), the
+generated `.jsonld` knowledge-graph nodes, the GitHub Pages workflow, and the
+Lean 4 Lake package under `folio/even-integers/lean/`.
+
+**What you check:** skim the agent's summary of the created structure (chapter
+and section titles, reading order, and which claims are marked formal) and tell
+the agent if you want anything renamed, split, or reordered before drafting.
+
+<details markdown="1"><summary><strong>Do it yourself — scaffold the repository manually</strong></summary>
+
+The agent creates the following directory tree:
 
 ```text
 even-integers-note/
@@ -41,13 +50,13 @@ even-integers-note/
             └── six-plus-ten.jsonld
 ```
 
-Every `.ts` manifest is validated at runtime by Zod against `PaperSchema`,
-`ChapterSchema`, `SectionSchema`, and the
+Every `.ts` manifest the agent writes is validated at runtime by Zod against
+`PaperSchema`, `ChapterSchema`, `SectionSchema`, and the
 [block-kinds vocabulary]({{ '/en/cat-harness/block-kinds/' | relative_url }}).
 First, the paper and chapter manifests declare the exact reading order — **a
 block renders on the website and in the LaTeX PDF if and only if a section's
-`blocks[]` array lists its file stem** (note that chapters and sections carry
-typed `label: "chap:..."` and `label: "sec:..."` identifiers, never `id:`):
+`blocks[]` array lists its file stem** (chapters and sections carry typed
+`label: "chap:..."` and `label: "sec:..."` identifiers, never `id:`):
 
 ```ts
 // folio/even-integers/even-integers.ts
@@ -168,3 +177,5 @@ export default example({
   uses: ["def:even-integer", "prop:sum-of-evens"],
 });
 ```
+
+</details>

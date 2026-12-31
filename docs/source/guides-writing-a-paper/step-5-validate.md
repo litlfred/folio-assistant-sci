@@ -1,7 +1,20 @@
 A compiling `.lean` file alone only proves that *some* formal theorem holds —
 it does not yet guarantee that the formal statement and proof skeleton match
-your English claim and proof block! In `folio-assistant-sci`, validation runs
-**two complementary layers** on every formal result (modeled in
+your English claim and proof block! Ask the agent to run the full validation
+suite and report any findings back to you:
+
+> **You:** Run all mechanical checks and blind narrative-to-Lean equivalence
+> checks on our parity blocks, and summarize anything I need to decide or fix.
+
+**Your role here:** review the agent's QA report. Mechanical failures (a broken
+link, a missing schema field, a LaTeX typo) are fixed automatically by the
+agent; if a blind equivalence check flags a genuine mathematical discrepancy
+between your English claim and the Lean statement, **you** decide which side
+reflects your intended mathematics and tell the agent how to resolve it.
+
+<details markdown="1"><summary><strong>Do it yourself — run the validation gates manually</strong></summary>
+
+Validation runs **two complementary layers** on every formal result (modeled in
 [`Process_FormalizedPublicationAuthoring`]({{ '/en/cat-harness/processes/formalized-publication-authoring.html' | relative_url }})):
 
 1. **Mechanical checks (deterministic programs, run on every edit):**
@@ -36,3 +49,5 @@ your English claim and proof block! In `folio-assistant-sci`, validation runs
 
 ![The compliant proposition and proof .ts + .md block pairs for prop:sum-of-evens and prf:sum-of-evens plus EvenIntegers/Parity.lean alongside folio-assistant-sci's green mechanical and blind narrative-Lean RT1/RT2 equivalence QA checklist]({{ '/folio-assistant-sci/assets/img/tutorial/04-block-triple-and-qa.png' | relative_url }})
 *Figure 4 — The schema-compliant `proposition` (`sum-of-evens.{ts,md}`) + first-class `proof` (`sum-of-evens-proof.{ts,md}`) block pair and `EvenIntegers/Parity.lean` beside `folio-assistant-sci`'s green mechanical + blind narrative-↔-Lean (`RT1`/`RT2`) QA verdicts.*
+
+</details>

@@ -1,39 +1,46 @@
-Ask the agent to plan the structure of your paper before writing files. Behind
-the scenes, the agent loads [`content-plan`]({{ '/en/cat-harness/processes/skills/content-plan.html' | relative_url }})
-and proposes a schema-compliant hierarchy of `paper(...)`, `chapter(...)`,
-`section(...)`, and typed blocks — separating each provable claim
-(`proposition`, `theorem`, `lemma`, `corollary`) from its first-class narrative
-`proof` block:
+Start by telling the agent **what your paper is about** — its topic, audience,
+and main mathematical claims — in plain English. Your job here is to review and
+steer the outline (add a section, drop a detour, clarify which results should
+be formalized in Lean 4); the agent translates your intent into a structured
+knowledge graph and records the agreed plan as
+[work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem).
 
-> **You:** I'm on Day 1 of my proofs class and want to write a short paper,
+> **You:** I'm on Day 1 of my proofs class and want a short paper,
 > *"A First Note on Even Integers"*. It should introduce parity, define an even
 > integer $n = 2k$ ($k \in \mathbb{Z}$), state and prove that the sum of two
-> even integers is even, and include one concrete arithmetic example ($6 + 10 = 16$).
-> Plan the blocks.
+> even integers is even, and include a concrete example ($6 + 10 = 16$).
+> Propose a structure and work plan before writing files.
 >
 > **Assistant:** *(loads [`content-plan`]({{ '/en/cat-harness/processes/skills/content-plan.html' | relative_url }}))*
-> Here is a 5-block structure under Chapter 1 (`label: "chap:parity"`, lead
-> section `label: "sec:closure-under-addition"`):
+> Here is a 5-block plan under Chapter 1 (*Parity of Integers* → *Closure under
+> addition*), separating the proposition statement from its dedicated narrative
+> proof block:
 >
-> 1. **`prose`** `intro-parity` (`intro.{ts,md}`) — Opening motivation for parity closure on $\mathbb{Z}$ (`meta: { position: "opening" }`)
-> 2. **`definition`** `def:even-integer` (`even-integer.{ts,md}`) — Even integer ($n = 2k$ for some $k \in \mathbb{Z}$), declaring `defines: ["even-integer"]` and `lean.ref: "even-integers:EvenIntegers.IsEven"`
-> 3. **`proposition`** `prop:sum-of-evens` (`sum-of-evens.{ts,md}`) — Clean statement only, declaring `uses: ["def:even-integer"]`, `proofs: ["prf:sum-of-evens"]`, `examples: ["ex:six-plus-ten"]`, and `lean.ref: "even-integers:EvenIntegers.sum_of_evens"`
-> 4. **`proof`** `prf:sum-of-evens` (`sum-of-evens-proof.{ts,md}`) — First-class narrative proof block (`of: "prop:sum-of-evens"`, `uses: ["prop:sum-of-evens", "def:even-integer"]`), paired with `EvenIntegers.sum_of_evens`
-> 5. **`example`** `ex:six-plus-ten` (`six-plus-ten.{ts,md}`) — Concrete witness check on $6 + 10 = 16$ (`interprets: "prop:sum-of-evens"`, `uses: ["def:even-integer", "prop:sum-of-evens"]`)
+> 1. **Opening prose** (`intro-parity`) — Motivation for parity closure on $\mathbb{Z}$
+> 2. **Definition** (`def:even-integer`) — Even integer ($n = 2k$ for some $k \in \mathbb{Z}$), formalized as `EvenIntegers.IsEven`
+> 3. **Proposition** (`prop:sum-of-evens`) — Statement that the sum of two even integers is even, formalized as `EvenIntegers.sum_of_evens`
+> 4. **Narrative proof** (`prf:sum-of-evens`) — Dedicated `proof` block proving `prop:sum-of-evens` and paired with `EvenIntegers.sum_of_evens`
+> 5. **Example** (`ex:six-plus-ten`) — Concrete arithmetic check on $6 + 10 = 16$
 >
-> Both `EvenIntegers.IsEven` and `EvenIntegers.sum_of_evens` will live in the
-> paper's Lake package `folio/even-integers/lean/EvenIntegers/Parity.lean` with
-> `0 sorry`, and each block gets a generated `<stem>.jsonld` knowledge-graph
-> node. Shall I claim a work-plan bean and scaffold these files?
+> Both formal declarations will live in a self-contained Lean 4 Lake package
+> with `0 sorry`, and each block gets a generated knowledge-graph node. Shall I
+> open a work item for this plan and scaffold the repository?
 >
-> **You:** Yes, go ahead.
+> **You:** Yes, looks right — go ahead.
 
-Following [`bean-coordination`]({{ '/en/cat-harness/processes/skills/bean-coordination.html' | relative_url }})
-and [`todo-manager`]({{ '/en/cat-harness/processes/skills/todo-manager.html' | relative_url }}),
-the agent records the plan in `beans/` so resumed sessions or collaborators can
-track progress:
+<details markdown="1"><summary><strong>Do it yourself — create and track the work item manually</strong></summary>
+
+Once you approve the plan, the agent follows
+[`bean-coordination`]({{ '/en/cat-harness/processes/skills/bean-coordination.html' | relative_url }})
+and [`todo-manager`]({{ '/en/cat-harness/processes/skills/todo-manager.html' | relative_url }})
+to record it as a [work item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem)
+in the repository's work-item store (`beans/`) so any resumed session or
+collaborator can see what is in progress (you never have to run these commands
+yourself, though you can run them manually to inspect the work plan):
 
 ```sh
 beans create "Draft even-integers paper: definition, sum-of-evens proposition + proof block + Lean 4 proofs"
 beans <id> --status in-progress
 ```
+
+</details>

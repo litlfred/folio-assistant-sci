@@ -26,28 +26,29 @@ _This page is generated from [`docs/source/guides-writing-a-paper/`](https://git
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/overview.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/overview.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/overview.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="overview.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/overview.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="overview.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/overview.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-> **Scope — This is a `folio-assistant-sci` tutorial, not a Lean 4 tutorial.**
-> In `folio-assistant-sci`, you author formalized mathematics by conversing with
-> an AI coding agent (**Claude Web** at [`claude.ai/code`](https://claude.ai/code)
-> or **Google Antigravity**) connected to **GitHub**: you state definitions,
-> propositions, and **proof sketches** in plain mathematical English, and the
-> agent authors schema-validated `.ts` manifests, narrative `.md` statement and
-> `proof` blocks, `.jsonld` knowledge-graph nodes, and Lake-managed Lean 4
-> modules, runs mechanical + blind semantic-equivalence QA checks, and opens a
-> GitHub Pull Request for you to review and merge.
+> **How this workflow works — you direct the mathematics; the agent builds the paper.**
+> You do **not** hand-author `.ts` manifests, JSON-LD nodes, LaTeX boilerplate,
+> or Lean 4 syntax. You connect an AI coding agent (**Claude Web** at
+> [`claude.ai/code`](https://claude.ai/code) or **Google Antigravity**) to a
+> GitHub repository and talk to it in plain English — starting with *"I want a
+> paper on topic X"*. You steer the thesis, definitions, claims, and proof
+> sketches, review rendered drafts and QA verdicts, and approve the Pull
+> Request; **the agent** plans the [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem),
+> scaffolds the repository, writes the narrative blocks and Lean 4 modules,
+> runs mechanical + blind semantic-equivalence checks, renders the web site and
+> PDF, and opens the Pull Request for your review.
 
 This tutorial is designed for **Day 1 of an introduction-to-proofs or
-formalized-mathematics course** (or a researcher starting their first verified
-paper). You need zero prior Lean syntax and zero local installation if you use
-Claude Web in your browser.
+formalized-mathematics course** — or any researcher starting a verified paper
+with an AI coding agent. It teaches the **`folio-assistant-sci` human-with-agent
+workflow**, not the Lean 4 language from first principles. You need zero prior
+Lean syntax and zero local installation if you use Claude Web in your browser.
 
 We walk from an empty GitHub repository to a live, machine-checked paper,
-*"A First Note on Even Integers"*, giving the agent a concise three-step proof
-sketch that the sum of two even integers is even ($m = 2k, n = 2\ell \implies
-m + n = 2(k + \ell)$) which it turns into both a dedicated narrative `proof`
-block (`prf:sum-of-evens`) and a `0 sorry` Lean 4 proof
-(`EvenIntegers.sum_of_evens`), responding to a reviewer comment on a Pull
-Request, and publishing an interactive website and typeset PDF on GitHub Pages.
+*"A First Note on Even Integers"*. At each step, you see **what to ask the
+agent and what to check**, with the detailed files and CLI commands tucked into a consistent
+collapsible **Do it yourself** panel so the main walkthrough stays focused on
+steering the agent (while letting you inspect or run any step yourself).
 
 ## Getting started with Lean 4 — outside tutorials, textbooks & videos
 {: #learning-lean-resources data-fa-label="sec:guides-writing-a-paper-learning-lean-resources" }
@@ -92,9 +93,8 @@ yourself — they are ideal companions for Day 1 of a university proofs course:
 
 <div class="bpmn-figure" id="figure-the-end-to-end-workflow">
   <img src="{{ '/assets/img/workflows/authoring-a-paper.svg' | relative_url }}" loading="lazy" decoding="async"
-       alt="BPMN swimlane diagram: the author plans, the plan is seeded as beans, the authoring agent scaffolds the repo and drafts blocks, Lean formalisation loops until the build is green with no sorries, the build pipeline validates and renders, a reviewer either sends it back to authoring or approves it for publication.">
+       alt="BPMN swimlane diagram: the author plans, the plan is seeded as work items, the authoring agent scaffolds the repo and drafts blocks, Lean formalisation loops until the build is green with no sorries, the build pipeline validates and renders, a reviewer either sends it back to authoring or approves it for publication.">
 </div>
-<p class="bpmn-actors"><span class="bpmn-actors-label">Actors:</span> <span title="author">Author (person)</span> · <span title="work-plan">Work plan (beans)</span> · <span title="authoring-agent">Authoring agent (system)</span> · <span title="lean-toolchain">Lean toolchain (lean-mcp)</span> · <span title="build-pipeline">Build pipeline</span></p>
 
 [Interactive process in Knowledge Graph]({{ '/en/cat-harness/processes/authoring-a-paper.html' | relative_url }}) · [Per-result verification process]({{ '/en/cat-harness/processes/formalized-publication-authoring.html' | relative_url }}) · [BPMN 2.0 source](https://github.com/litlfred/folio-assistant-sci/blob/main/collab/processes/content/authoring-a-paper.bpmn) · [full-size SVG]({{ '/assets/img/workflows/authoring-a-paper.svg' | relative_url }})
 {: .bpmn-source }
@@ -105,17 +105,27 @@ click **`ⓘ`** on any activity box in the diagram to inspect its bound lane rol
 incoming/outgoing sequence flows, and required skills, or click **`[+]`** on any
 call activity to drill into the subprocess it invokes.
 
-Every step in [`Process_PaperAuthoring`]({{ '/en/cat-harness/processes/authoring-a-paper.html' | relative_url }})
+In [`Process_PaperAuthoring`]({{ '/en/cat-harness/processes/authoring-a-paper.html' | relative_url }})
 (and its per-result verification companion
-[`Process_FormalizedPublicationAuthoring`]({{ '/en/cat-harness/processes/formalized-publication-authoring.html' | relative_url }}))
-is executed *with you in the loop* by an AI coding agent governed by explicit
-Knowledge-Graph processes, DMN decision tables, and skills:
+[`Process_FormalizedPublicationAuthoring`]({{ '/en/cat-harness/processes/formalized-publication-authoring.html' | relative_url }})),
+the split of responsibility stays clear from start to finish:
+
+- **Your role (Author):** state the topic, audience, definitions, claims, and
+  proof sketches in plain English; approve the proposed work plan; adjudicate
+  mathematical or QA questions; review the rendered paper and Pull Request; and
+  merge when satisfied.
+- **The agent's & pipeline's role:** record the agreed plan as
+  [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem), scaffold
+  the repository, draft typed narrative blocks, formalize and compile proofs in
+  Lean 4, run mechanical and blind round-trip QA checks, render the HTML site
+  and LaTeX PDF, open the Pull Request, and close out the work items once you
+  merge.
 
 | Swimlane (Role) | BPMN Activity / DMN Gateway | Called Process / DMN Table | Governed Skills in the Knowledge Graph |
 |---|---|---|---|
 | **Author (person)** (`author`) | [`Plan the paper`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Task_Plan' | relative_url }}) (`Task_Plan`) | — | [`content-plan`]({{ '/en/cat-harness/processes/skills/content-plan.html' | relative_url }}) |
-| **Work plan (beans)** (`work-plan`) | [`Open the bean`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Call_BeanOpen' | relative_url }}) (`Call_BeanOpen`) → `GW_BeanYours` | [`Process_BeanOpen`]({{ '/en/cat-harness/processes/bean-open.html' | relative_url }}) | [`bean-coordination`]({{ '/en/cat-harness/processes/skills/bean-coordination.html' | relative_url }}) |
-| **Work plan (beans)** (`work-plan`) | [`Seed the work plan`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Task_SeedPlan' | relative_url }}) (`Task_SeedPlan`) | — | [`todo-manager`]({{ '/en/cat-harness/processes/skills/todo-manager.html' | relative_url }}) |
+| **Work plan ([work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem))** (`work-plan`) | [`Open the work item`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Call_BeanOpen' | relative_url }}) (`Call_BeanOpen`) → `GW_BeanYours` | [`Process_BeanOpen`]({{ '/en/cat-harness/processes/bean-open.html' | relative_url }}) | [`bean-coordination`]({{ '/en/cat-harness/processes/skills/bean-coordination.html' | relative_url }}) |
+| **Work plan ([work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem))** (`work-plan`) | [`Seed the work plan`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Task_SeedPlan' | relative_url }}) (`Task_SeedPlan`) | — | [`todo-manager`]({{ '/en/cat-harness/processes/skills/todo-manager.html' | relative_url }}) |
 | **Authoring agent** (`authoring-agent`) | [`Scaffold the folio repo`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Task_Scaffold' | relative_url }}) (`Task_Scaffold`) | — | [`content-plan`]({{ '/en/cat-harness/processes/skills/content-plan.html' | relative_url }}) |
 | **Authoring agent** (`authoring-agent`) | [`Author blocks`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Task_AuthorBlocks' | relative_url }}) (`Task_AuthorBlocks`) | — | [`content-author`]({{ '/en/cat-harness/processes/skills/content-author.html' | relative_url }}), [`math-md-authoring`]({{ '/en/cat-harness/processes/skills/math-md-authoring.html' | relative_url }}), [`milnor-exposition-standard`]({{ '/en/cat-harness/processes/skills/milnor-exposition-standard.html' | relative_url }}) |
 | **Authoring agent** (`authoring-agent`) | `GW_NeedsVisual` → [`Develop the visual`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Call_VisualDevelopment' | relative_url }}) (`Call_VisualDevelopment`) | [`Process_VisualDevelopment`]({{ '/en/cat-harness/processes/visual-development.html' | relative_url }}) | [`visual-development`]({{ '/en/cat-harness/processes/skills/visual-development.html' | relative_url }}), [`mathematical-illustration`]({{ '/en/cat-harness/processes/skills/mathematical-illustration.html' | relative_url }}) |
@@ -125,7 +135,7 @@ Knowledge-Graph processes, DMN decision tables, and skills:
 | **Build pipeline** (`build-pipeline`) | [`Publish extracted statements`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Call_PublishStatements' | relative_url }}) (`Call_PublishStatements`) | [`Process_PublishExtractedStatements`]({{ '/en/cat-harness/processes/publish-extracted-statements.html' | relative_url }}) | [`publish-extracted-statements`]({{ '/en/cat-harness/processes/skills/publish-extracted-statements.html' | relative_url }}) |
 | **Build pipeline** (`build-pipeline`) | [`Render PDF and HTML`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Task_Render' | relative_url }}) (`Task_Render`) | — | [`latex-authoring`]({{ '/en/cat-harness/processes/skills/latex-authoring.html' | relative_url }}), [`build-pdf`]({{ '/en/cat-harness/processes/skills/build-pdf.html' | relative_url }}) |
 | **Build pipeline** (`build-pipeline`) | [`Review and publish`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Call_ReviewPublish' | relative_url }}) (`Call_ReviewPublish`) → `GW_Published` | [`Process_FolioReviewPublish`]({{ '/en/cat-harness/processes/folio-review-publish.html' | relative_url }}) | [`content-review`]({{ '/en/cat-harness/processes/skills/content-review.html' | relative_url }}) |
-| **Build pipeline** (`build-pipeline`) | [`Close the bean`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Call_BeanClose' | relative_url }}) (`Call_BeanClose`) | [`Process_BeanClose`]({{ '/en/cat-harness/processes/bean-close.html' | relative_url }}) | [`todo-manager`]({{ '/en/cat-harness/processes/skills/todo-manager.html' | relative_url }}) |
+| **Build pipeline** (`build-pipeline`) | [`Close the work item`]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Call_BeanClose' | relative_url }}) (`Call_BeanClose`) | [`Process_BeanClose`]({{ '/en/cat-harness/processes/bean-close.html' | relative_url }}) | [`todo-manager`]({{ '/en/cat-harness/processes/skills/todo-manager.html' | relative_url }}) |
 
 Every change lands on a **GitHub Pull Request** so you (and your instructor,
 classmates, or co-authors) can inspect the diff, check CI, and merge to publish.
@@ -141,7 +151,7 @@ You only need a free **GitHub** account and **one** of two AI agent workspaces:
 **Claude Web** (100% browser-based, zero local installation) or **Google
 Antigravity** (Antigravity 2.0 desktop app or Antigravity IDE).
 
-### 1. Create your paper repository on GitHub from scratch
+### 1. Create your empty paper repository on GitHub
 
 1. Open [`https://github.com/new`](https://github.com/new) and create a new
    repository named `even-integers-note` (Public makes GitHub Pages available on
@@ -212,13 +222,27 @@ If you prefer a rich local desktop agent workspace or an AI-first editor:
 
 ---
 
-### 3. Bootstrap `index.config.json` from scratch
+### 3. Give the agent your opening prompt
 
-Modern `folio-assistant-sci` repositories configure everything in a single root
-`index.config.json` (`"$schema": "folio-index-config/v1"`) — legacy
-`<name>.config.json` files are retired. Your paper's `index.config.json`
-declares your local paper folio (`"contentType": "paper"`) alongside the
-`folio-assistant-sci` science layer and platform harness:
+You do **not** need to memorize configuration schemas or type boilerplate files
+by hand. Start your conversation with **Claude Web** or **Google Antigravity**
+the same way you would brief a research assistant — say what paper you want to
+write and ask the agent to initialize the repository with `folio-assistant-sci`:
+
+> **Copy-paste first prompt:**
+> *"I want to write a short formalized mathematics paper titled 'A First Note on
+> Even Integers' using `litlfred/folio-assistant-sci`, verified in Lean 4 and
+> published to GitHub Pages. Please initialize this repository with the
+> `folio-assistant-sci` paper template, GitHub Pages publishing, and a clean
+> `.gitignore`, then propose a plan for the paper before drafting."*
+
+<details markdown="1"><summary><strong>Do it yourself — inspect or edit `index.config.json`</strong></summary>
+
+When the agent initializes the repository, it configures everything in a single
+root `index.config.json` (`"$schema": "folio-index-config/v1"` — legacy
+`<name>.config.json` files are retired), declaring your local paper folio
+(`"contentType": "paper"`) alongside `litlfred/folio-assistant-sci` and the
+GitHub Pages workflow:
 
 ```json
 {
@@ -252,73 +276,79 @@ declares your local paper folio (`"contentType": "paper"`) alongside the
 }
 ```
 
-You do **not** need to type these files by hand. Copy and paste this **first
-prompt** into **Claude Web** or **Google Antigravity**:
-
-> **Copy-paste first prompt:**
-> *"Initialize this repository as a new `folio-assistant-sci` paper folio
-> (`index.config.json` with `$schema: "folio-index-config/v1"` and
-> `contentType: "paper"`) titled 'A First Note on Even Integers' (slug
-> `even-integers`), add `.github/workflows/site-publish.yml` for GitHub Pages
-> publishing on `gh-pages`, apply the required `.gitignore` baseline, and set up
-> a Lean 4 Lake package `even-integers` (`EvenIntegers`) under
-> `folio/even-integers/lean/`."*
+</details>
 
 ## Step 1 — Plan the paper
 {: #step-1-plan-the-paper data-fa-label="sec:guides-writing-a-paper-step-1-plan-the-paper" }
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/step-1-plan-the-paper.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/step-1-plan-the-paper.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/step-1-plan-the-paper.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-1-plan-the-paper.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-1-plan-the-paper.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-1-plan-the-paper.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-1-plan-the-paper.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-Ask the agent to plan the structure of your paper before writing files. Behind
-the scenes, the agent loads [`content-plan`]({{ '/en/cat-harness/processes/skills/content-plan.html' | relative_url }})
-and proposes a schema-compliant hierarchy of `paper(...)`, `chapter(...)`,
-`section(...)`, and typed blocks — separating each provable claim
-(`proposition`, `theorem`, `lemma`, `corollary`) from its first-class narrative
-`proof` block:
+Start by telling the agent **what your paper is about** — its topic, audience,
+and main mathematical claims — in plain English. Your job here is to review and
+steer the outline (add a section, drop a detour, clarify which results should
+be formalized in Lean 4); the agent translates your intent into a structured
+knowledge graph and records the agreed plan as
+[work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem).
 
-> **You:** I'm on Day 1 of my proofs class and want to write a short paper,
+> **You:** I'm on Day 1 of my proofs class and want a short paper,
 > *"A First Note on Even Integers"*. It should introduce parity, define an even
 > integer $n = 2k$ ($k \in \mathbb{Z}$), state and prove that the sum of two
-> even integers is even, and include one concrete arithmetic example ($6 + 10 = 16$).
-> Plan the blocks.
+> even integers is even, and include a concrete example ($6 + 10 = 16$).
+> Propose a structure and work plan before writing files.
 >
 > **Assistant:** *(loads [`content-plan`]({{ '/en/cat-harness/processes/skills/content-plan.html' | relative_url }}))*
-> Here is a 5-block structure under Chapter 1 (`label: "chap:parity"`, lead
-> section `label: "sec:closure-under-addition"`):
+> Here is a 5-block plan under Chapter 1 (*Parity of Integers* → *Closure under
+> addition*), separating the proposition statement from its dedicated narrative
+> proof block:
 >
-> 1. **`prose`** `intro-parity` (`intro.{ts,md}`) — Opening motivation for parity closure on $\mathbb{Z}$ (`meta: { position: "opening" }`)
-> 2. **`definition`** `def:even-integer` (`even-integer.{ts,md}`) — Even integer ($n = 2k$ for some $k \in \mathbb{Z}$), declaring `defines: ["even-integer"]` and `lean.ref: "even-integers:EvenIntegers.IsEven"`
-> 3. **`proposition`** `prop:sum-of-evens` (`sum-of-evens.{ts,md}`) — Clean statement only, declaring `uses: ["def:even-integer"]`, `proofs: ["prf:sum-of-evens"]`, `examples: ["ex:six-plus-ten"]`, and `lean.ref: "even-integers:EvenIntegers.sum_of_evens"`
-> 4. **`proof`** `prf:sum-of-evens` (`sum-of-evens-proof.{ts,md}`) — First-class narrative proof block (`of: "prop:sum-of-evens"`, `uses: ["prop:sum-of-evens", "def:even-integer"]`), paired with `EvenIntegers.sum_of_evens`
-> 5. **`example`** `ex:six-plus-ten` (`six-plus-ten.{ts,md}`) — Concrete witness check on $6 + 10 = 16$ (`interprets: "prop:sum-of-evens"`, `uses: ["def:even-integer", "prop:sum-of-evens"]`)
+> 1. **Opening prose** (`intro-parity`) — Motivation for parity closure on $\mathbb{Z}$
+> 2. **Definition** (`def:even-integer`) — Even integer ($n = 2k$ for some $k \in \mathbb{Z}$), formalized as `EvenIntegers.IsEven`
+> 3. **Proposition** (`prop:sum-of-evens`) — Statement that the sum of two even integers is even, formalized as `EvenIntegers.sum_of_evens`
+> 4. **Narrative proof** (`prf:sum-of-evens`) — Dedicated `proof` block proving `prop:sum-of-evens` and paired with `EvenIntegers.sum_of_evens`
+> 5. **Example** (`ex:six-plus-ten`) — Concrete arithmetic check on $6 + 10 = 16$
 >
-> Both `EvenIntegers.IsEven` and `EvenIntegers.sum_of_evens` will live in the
-> paper's Lake package `folio/even-integers/lean/EvenIntegers/Parity.lean` with
-> `0 sorry`, and each block gets a generated `<stem>.jsonld` knowledge-graph
-> node. Shall I claim a work-plan bean and scaffold these files?
+> Both formal declarations will live in a self-contained Lean 4 Lake package
+> with `0 sorry`, and each block gets a generated knowledge-graph node. Shall I
+> open a work item for this plan and scaffold the repository?
 >
-> **You:** Yes, go ahead.
+> **You:** Yes, looks right — go ahead.
 
-Following [`bean-coordination`]({{ '/en/cat-harness/processes/skills/bean-coordination.html' | relative_url }})
-and [`todo-manager`]({{ '/en/cat-harness/processes/skills/todo-manager.html' | relative_url }}),
-the agent records the plan in `beans/` so resumed sessions or collaborators can
-track progress:
+<details markdown="1"><summary><strong>Do it yourself — create and track the work item manually</strong></summary>
+
+Once you approve the plan, the agent follows
+[`bean-coordination`]({{ '/en/cat-harness/processes/skills/bean-coordination.html' | relative_url }})
+and [`todo-manager`]({{ '/en/cat-harness/processes/skills/todo-manager.html' | relative_url }})
+to record it as a [work item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem)
+in the repository's work-item store (`beans/`) so any resumed session or
+collaborator can see what is in progress (you never have to run these commands
+yourself, though you can run them manually to inspect the work plan):
 
 ```sh
 beans create "Draft even-integers paper: definition, sum-of-evens proposition + proof block + Lean 4 proofs"
 beans <id> --status in-progress
 ```
 
+</details>
+
 ## Step 2 — Scaffold the repository
 {: #step-2-scaffold-the-repository data-fa-label="sec:guides-writing-a-paper-step-2-scaffold-the-repository" }
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/step-2-scaffold-the-repository.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/step-2-scaffold-the-repository.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/step-2-scaffold-the-repository.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-2-scaffold-the-repository.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-2-scaffold-the-repository.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-2-scaffold-the-repository.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-2-scaffold-the-repository.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-The agent scaffolds the repository layout: `index.config.json`, the paper and
-chapter `.ts` manifests under `folio/even-integers/`, the `.ts` + `.md` block
-pairs (including the separate `sum-of-evens-proof.{ts,md}` narrative proof
-block), the generated `.jsonld` knowledge-graph node beside each manifest, and
-the paper's Lean 4 Lake package under `folio/even-integers/lean/`:
+You do **not** write these repository or manifest files by hand. After you
+approve the plan in Step 1, **the agent** creates the entire repository layout
+for you: `index.config.json`, the paper and chapter manifests, the typed block
+scaffolds (including a separate `proof` block linked to the proposition), the
+generated `.jsonld` knowledge-graph nodes, the GitHub Pages workflow, and the
+Lean 4 Lake package under `folio/even-integers/lean/`.
+
+**What you check:** skim the agent's summary of the created structure (chapter
+and section titles, reading order, and which claims are marked formal) and tell
+the agent if you want anything renamed, split, or reordered before drafting.
+
+<details markdown="1"><summary><strong>Do it yourself — scaffold the repository manually</strong></summary>
+
+The agent creates the following directory tree:
 
 ```text
 even-integers-note/
@@ -357,13 +387,13 @@ even-integers-note/
             └── six-plus-ten.jsonld
 ```
 
-Every `.ts` manifest is validated at runtime by Zod against `PaperSchema`,
-`ChapterSchema`, `SectionSchema`, and the
+Every `.ts` manifest the agent writes is validated at runtime by Zod against
+`PaperSchema`, `ChapterSchema`, `SectionSchema`, and the
 [block-kinds vocabulary]({{ '/en/cat-harness/block-kinds/' | relative_url }}).
 First, the paper and chapter manifests declare the exact reading order — **a
 block renders on the website and in the LaTeX PDF if and only if a section's
-`blocks[]` array lists its file stem** (note that chapters and sections carry
-typed `label: "chap:..."` and `label: "sec:..."` identifiers, never `id:`):
+`blocks[]` array lists its file stem** (chapters and sections carry typed
+`label: "chap:..."` and `label: "sec:..."` identifiers, never `id:`):
 
 ```ts
 // folio/even-integers/even-integers.ts
@@ -485,14 +515,16 @@ export default example({
 });
 ```
 
+</details>
+
 ### Required `.gitignore` baseline
 {: #required-gitignore-baseline data-fa-label="sec:guides-writing-a-paper-required-gitignore-baseline" }
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/required-gitignore-baseline.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/required-gitignore-baseline.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/required-gitignore-baseline.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="required-gitignore-baseline.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/required-gitignore-baseline.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="required-gitignore-baseline.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/required-gitignore-baseline.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-Every new paper folio starts with these `.gitignore` entries. Cloud and desktop
-agent sandboxes accumulate local scratch directories, build caches, and working
-copies that a stray `git add -A` would otherwise commit into your paper:
+During scaffolding, the agent automatically writes a standard `.gitignore` baseline so transient scratch state and build caches stay out of git, while keeping your [work-item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) store (`beans/`) and declared content directories (`folio/`, `lean/`, `library/`, `references/`) tracked.
+
+<details markdown="1"><summary><strong>Do it yourself — inspect or copy the `.gitignore` baseline</strong></summary>
 
 ```gitignore
 # Agent scratch state — transient tooling state, never repository content.
@@ -515,46 +547,53 @@ __pycache__/
 *.py[cod]
 ```
 
-**Keep the leading slashes.** A `.gitignore` pattern with no internal slash
-matches at *every* directory depth, not just the repository root: unanchored,
-`scratch/` would silently ignore any nested `folio/**/scratch/` path you meant
-to track.
+**Why the leading slashes matter (good to check if you inspect `.gitignore`):**
+a `.gitignore` pattern with no internal slash matches at *every* directory
+depth, not just the repository root — unanchored, `scratch/` would silently
+ignore any nested `folio/**/scratch/` path you meant to track.
 
-Two deliberate exclusions:
+Two deliberate exclusions stay tracked in git:
 
-- **`beans/` stays tracked** (when stored on `main`) so your cross-session work
-  plan is visible to every collaborator and agent session.
+- **`beans/` stays tracked** (when stored on `main`) — this is the repository's
+  [work-item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) store, so
+  your cross-session work plan stays visible to every collaborator and agent
+  session.
 - **Any directory your folio declares as content or intake** (such as `folio/`,
   `lean/`, `library/`, or `references/`) stays tracked in git.
+
+</details>
 
 ## Step 3 — Author the content
 {: #step-3-author-the-content data-fa-label="sec:guides-writing-a-paper-step-3-author-the-content" }
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/step-3-author-the-content.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/step-3-author-the-content.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/step-3-author-the-content.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-3-author-the-content.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-3-author-the-content.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-3-author-the-content.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-3-author-the-content.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-Now prompt the coding / Lean formalization agent in Claude Web or Google
-Antigravity to author both the narrative mathematics (`.md`) and the Lean 4
-formalization (`.lean`) — **giving the agent a concise proof sketch** of the
-mathematical argument you want it to formalize:
+Now direct the agent in plain mathematical English to draft the section and
+formalize it in Lean 4 — supplying a concise **proof sketch** of the argument
+you want. You do **not** need to name internal files, block labels, or Lean
+namespaces; the agent handles those conventions for you:
 
-> **You:** Write the `.md` companions for our `parity` blocks and formalize
-> `IsEven` and `sum_of_evens` in Lean 4 (`0 sorry`). For `prop:sum-of-evens`,
-> write both the narrative `proof` block (`sum-of-evens-proof.md`) and the Lean
-> 4 proof (`EvenIntegers.sum_of_evens` in
-> `folio/even-integers/lean/EvenIntegers/Parity.lean`) following this **proof
-> sketch**:
-> 1. Unfold `def:even-integer` on the hypotheses that $m$ and $n$ are even to
->    obtain integer witnesses $k, \ell \in \mathbb{Z}$ with $m = 2k$ and
->    $n = 2\ell$.
+> **You:** Draft the parity section and formalize the definition and
+> proposition in Lean 4 with zero sorries. For the proposition that the sum of
+> two even integers is even, follow this **proof sketch**:
+> 1. Unfold the definition of even integer on $m$ and $n$ to get integer
+>    witnesses $k, \ell \in \mathbb{Z}$ with $m = 2k$ and $n = 2\ell$.
 > 2. Add the two equalities and factor out $2$: $m + n = 2k + 2\ell = 2(k + \ell)$.
-> 3. Supply $k + \ell \in \mathbb{Z}$ as the existential witness showing $m + n$
->    satisfies `def:even-integer`.
-> Explain how each step of my sketch maps to both the narrative proof block and
-> the Lean 4 tactics.
+> 3. Supply $k + \ell \in \mathbb{Z}$ as the witness showing $m + n$ is even.
+> Also include the concrete example $6 + 10 = 16$, and explain how each step of
+> my sketch maps to the narrative proof and the Lean 4 tactics.
+
+**What you review:** read the prose the agent drafts back to you — check that
+the definition says what you intended, the statement matches your hypotheses
+($m, n \in \mathbb{Z}$, not $\mathbb{N}$), and the narrative proof reads cleanly.
+If a phrase feels awkward or an assumption is missing, just tell the agent in
+chat to revise it.
+
+<details markdown="1"><summary><strong>Do it yourself — inspect or write the block files manually</strong></summary>
 
 Following [`content-author`]({{ '/en/cat-harness/processes/skills/content-author.html' | relative_url }})
 and [`math-md-authoring`]({{ '/en/cat-harness/processes/skills/math-md-authoring.html' | relative_url }}),
-the agent writes each block's `.md` companion using real `#label` cross-reference
+the agent writes each block's `.md` file using real `#label` cross-reference
 links (checked by the `md-crossref-resolve` rule and turned into `\hyperref` /
 HTML anchor links by the renderer). First, the opening prose (`intro.md`) and
 definition (`even-integer.md`):
@@ -575,8 +614,8 @@ n = 2k.
 $$
 ```
 
-Next, notice how **the proposition statement (`sum-of-evens.md`) and its
-narrative proof (`sum-of-evens-proof.md`) are separate `.md` files**:
+Notice how **the proposition statement (`sum-of-evens.md`) and its narrative
+proof (`sum-of-evens-proof.md`) are kept as separate `.md` files**:
 
 - `sum-of-evens.md` contains **only the mathematical claim** (typeset inside
   `\begin{proposition}[Sum of two even integers is even] ... \end{proposition}`
@@ -616,16 +655,48 @@ Take $m = 6 = 2 \cdot 3$ and $n = 10 = 2 \cdot 5$. Both satisfy
 $k + \ell = 8$ for their sum: $6 + 10 = 16 = 2 \cdot 8$.
 ```
 
+</details>
+
 ## Step 4 — Formalize in Lean 4
 {: #step-4-formalize-in-lean data-fa-label="sec:guides-writing-a-paper-step-4-formalize-in-lean" }
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/step-4-formalize-in-lean.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/step-4-formalize-in-lean.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/step-4-formalize-in-lean.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-4-formalize-in-lean.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-4-formalize-in-lean.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-4-formalize-in-lean.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-4-formalize-in-lean.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-From the exact same three-step proof sketch you gave in Step 3, the agent writes
-the Lean 4 module `folio/even-integers/lean/EvenIntegers/Parity.lean` inside the
-paper's Lake package (`package "even-integers"`, referenced by
-`lean.ref: "even-integers:EvenIntegers.IsEven"` and
-`lean.ref: "even-integers:EvenIntegers.sum_of_evens"`) using core Lean 4 (`Int`
+From the exact same three-step proof sketch you gave in Step 3, **the agent**
+writes and compiles the Lean 4 formalization for you, looping with the Lean 4
+compiler until the build is green with **zero `sorry`s** and a clean axiom
+footprint.
+
+**Your role here:** you do not need to write Lean 4 tactics. Instead, review the
+agent's plain-English **sketch-to-Lean walkthrough** to confirm that the formal
+statement matches your mathematics (for example, that `Int` is $\mathbb{Z}$
+rather than $\mathbb{N}$ and that no unintended assumptions snuck in):
+
+| Your proof sketch step | Narrative `proof` block (`sum-of-evens-proof.md`) | Lean 4 tactic (`Parity.lean`) & resulting kernel state |
+|---|---|---|
+| **1a.** Unfold `def:even-integer` on $m$ even to get $m = 2k$ ($k \in \mathbb{Z}$) | *"Unfolding [Definition 1](#def:even-integer) supplies integer witnesses $k \in \mathbb{Z}$ with $m = 2k$…"* | `rcases hm with ⟨k, hk⟩` — introduces `k : Int` and `hk : m = 2 * k` |
+| **1b.** Unfold `def:even-integer` on $n$ even to get $n = 2\ell$ ($\ell \in \mathbb{Z}$) | *"…and $\ell \in \mathbb{Z}$ with $n = 2\ell$."* | `rcases hn with ⟨l, hl⟩` — introduces `l : Int` and `hl : n = 2 * l` |
+| **3.** Supply $k + \ell \in \mathbb{Z}$ as the existential witness for $m + n$ | *"Since $\mathbb{Z}$ is closed under addition, $k + \ell \in \mathbb{Z}$ witnesses that $m + n$ is even…"* | `refine ⟨k + l, ?_⟩` — instantiates `∃ c : Int, m + n = 2 * c` with `c := k + l`, leaving `m + n = 2 * (k + l)` |
+| **2.** Verify $m + n = 2k + 2\ell = 2(k + \ell)$ | *"Adding the two equalities and factoring out $2$ gives $m + n = 2k + 2\ell = 2(k + \ell)$."* | `omega` — certified linear integer arithmetic closes `m + n = 2 * (k + l)` with **0 goals remaining** |
+
+```mermaid
+sequenceDiagram
+    participant You as Author (Browser / IDE)
+    participant Agent as Claude Web / Antigravity
+    participant Lean as Lean 4 Kernel + KG & QA
+    You->>Agent: State prop:sum-of-evens + 3-step proof sketch (k + l witness)
+    Agent->>Agent: Author sum-of-evens.{ts,md} + sum-of-evens-proof.{ts,md} + Parity.lean
+    Agent->>Lean: Compile EvenIntegers/Parity.lean + #print axioms + gen-block-jsonld
+    Lean-->>Agent: Exit 0, 0 sorry, axioms [propext, Quot.sound], .jsonld KG nodes up to date
+    Agent-->>You: Sketch-to-Lean walkthrough + green QA summary
+```
+
+<details markdown="1"><summary><strong>Do it yourself — inspect or compile the Lean 4 module manually</strong></summary>
+
+Inside the paper's Lake package (`package "even-integers"`, linked from the
+manifests by `lean.ref: "even-integers:EvenIntegers.IsEven"` and
+`lean.ref: "even-integers:EvenIntegers.sum_of_evens"`), the agent creates
+`folio/even-integers/lean/EvenIntegers/Parity.lean` using core Lean 4 (`Int`
 and `omega` — zero external library imports required) and verifies it with the
 Lean 4 kernel:
 
@@ -648,30 +719,7 @@ theorem sum_of_evens {m n : Int} (hm : IsEven m) (hn : IsEven n) :
 end EvenIntegers
 ```
 
-### How your proof sketch maps to both `sum-of-evens-proof.md` and Lean 4
-
-Even on Day 1, you can trace each step of your sketch simultaneously into the
-narrative `proof` block (`sum-of-evens-proof.md`) and the Lean 4 tactic proof
-(`Parity.lean`):
-
-| Your proof sketch step | Narrative `proof` block (`sum-of-evens-proof.md`) | Lean 4 tactic (`Parity.lean`) & resulting kernel state |
-|---|---|---|
-| **1a.** Unfold `def:even-integer` on $m$ even to get $m = 2k$ ($k \in \mathbb{Z}$) | *"Unfolding [Definition 1](#def:even-integer) supplies integer witnesses $k \in \mathbb{Z}$ with $m = 2k$…"* | `rcases hm with ⟨k, hk⟩` — introduces `k : Int` and `hk : m = 2 * k` |
-| **1b.** Unfold `def:even-integer` on $n$ even to get $n = 2\ell$ ($\ell \in \mathbb{Z}$) | *"…and $\ell \in \mathbb{Z}$ with $n = 2\ell$."* | `rcases hn with ⟨l, hl⟩` — introduces `l : Int` and `hl : n = 2 * l` |
-| **3.** Supply $k + \ell \in \mathbb{Z}$ as the existential witness for $m + n$ | *"Since $\mathbb{Z}$ is closed under addition, $k + \ell \in \mathbb{Z}$ witnesses that $m + n$ is even…"* | `refine ⟨k + l, ?_⟩` — instantiates `∃ c : Int, m + n = 2 * c` with `c := k + l`, leaving `m + n = 2 * (k + l)` |
-| **2.** Verify $m + n = 2k + 2\ell = 2(k + \ell)$ | *"Adding the two equalities and factoring out $2$ gives $m + n = 2k + 2\ell = 2(k + \ell)$."* | `omega` — certified linear integer arithmetic closes `m + n = 2 * (k + l)` with **0 goals remaining** |
-
-```mermaid
-sequenceDiagram
-    participant You as Student (Browser / IDE)
-    participant Agent as Claude Web / Antigravity
-    participant Lean as Lean 4 Kernel + KG & QA
-    You->>Agent: State prop:sum-of-evens + 3-step proof sketch (k + l witness)
-    Agent->>Agent: Author sum-of-evens.{ts,md} + sum-of-evens-proof.{ts,md} + Parity.lean
-    Agent->>Lean: Compile EvenIntegers/Parity.lean + #print axioms + gen-block-jsonld
-    Lean-->>Agent: Exit 0, 0 sorry, axioms [propext, Quot.sound], .jsonld KG nodes up to date
-    Agent-->>You: Sketch-to-Lean walkthrough + green QA summary
-```
+</details>
 
 ## Step 5 — Validate (mechanical + blind equivalence)
 {: #step-5-validate data-fa-label="sec:guides-writing-a-paper-step-5-validate" }
@@ -680,8 +728,21 @@ sequenceDiagram
 
 A compiling `.lean` file alone only proves that *some* formal theorem holds —
 it does not yet guarantee that the formal statement and proof skeleton match
-your English claim and proof block! In `folio-assistant-sci`, validation runs
-**two complementary layers** on every formal result (modeled in
+your English claim and proof block! Ask the agent to run the full validation
+suite and report any findings back to you:
+
+> **You:** Run all mechanical checks and blind narrative-to-Lean equivalence
+> checks on our parity blocks, and summarize anything I need to decide or fix.
+
+**Your role here:** review the agent's QA report. Mechanical failures (a broken
+link, a missing schema field, a LaTeX typo) are fixed automatically by the
+agent; if a blind equivalence check flags a genuine mathematical discrepancy
+between your English claim and the Lean statement, **you** decide which side
+reflects your intended mathematics and tell the agent how to resolve it.
+
+<details markdown="1"><summary><strong>Do it yourself — run the validation gates manually</strong></summary>
+
+Validation runs **two complementary layers** on every formal result (modeled in
 [`Process_FormalizedPublicationAuthoring`]({{ '/en/cat-harness/processes/formalized-publication-authoring.html' | relative_url }})):
 
 1. **Mechanical checks (deterministic programs, run on every edit):**
@@ -717,13 +778,15 @@ your English claim and proof block! In `folio-assistant-sci`, validation runs
 ![The compliant proposition and proof .ts + .md block pairs for prop:sum-of-evens and prf:sum-of-evens plus EvenIntegers/Parity.lean alongside folio-assistant-sci's green mechanical and blind narrative-Lean RT1/RT2 equivalence QA checklist]({{ '/folio-assistant-sci/assets/img/tutorial/04-block-triple-and-qa.png' | relative_url }})
 *Figure 4 — The schema-compliant `proposition` (`sum-of-evens.{ts,md}`) + first-class `proof` (`sum-of-evens-proof.{ts,md}`) block pair and `EvenIntegers/Parity.lean` beside `folio-assistant-sci`'s green mechanical + blind narrative-↔-Lean (`RT1`/`RT2`) QA verdicts.*
 
+</details>
+
 ## Step 6 — Render web site & LaTeX PDF
 {: #step-6-render data-fa-label="sec:guides-writing-a-paper-step-6-render" }
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/step-6-render.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/step-6-render.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/step-6-render.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-6-render.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-6-render.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-6-render.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-6-render.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-Once validation is green, ask your agent to render both the **interactive web
-edition** and the **typeset LaTeX PDF** (`papers/even-integers.pdf`):
+Once validation is green, ask the agent to render both the **interactive web
+edition** and the **typeset LaTeX PDF**:
 
 > **You:** Render the web preview and the LaTeX PDF for *"A First Note on Even
 > Integers"*.
@@ -734,11 +797,12 @@ edition** and the **typeset LaTeX PDF** (`papers/even-integers.pdf`):
 > formal block displays its green `Lean 4 ✓` badge and expandable declaration
 > drawer.
 
-On the web page, readers see your narrative mathematics rendered with KaTeX
-alongside an interactive **`Lean 4 ✓`** formalization drawer showing
+**What you review:** read the rendered paper as a reader would — check
+exposition, notation, equation layout, cross-references, and the PDF
+typesetting, and click the **`Lean 4 ✓`** formalization drawer to confirm
 `EvenIntegers.sum_of_evens`, its `uses[]` dependencies, and its QA verdict
-badges — while the companion PDF gives a classic journal-grade `amsthm`
-typesetting generated from the exact same `.ts` + `.md` blocks:
+badges look right. If anything reads awkwardly, tell the agent what to refine
+before opening your Pull Request.
 
 ![Split view of the published folio-assistant-sci paper web page with rendered math, green Lean 4 badge, expanded EvenIntegers.sum_of_evens drawer, and QA badges alongside the typeset LaTeX PDF page]({{ '/folio-assistant-sci/assets/img/tutorial/05-rendered-paper-and-pdf.png' | relative_url }})
 *Figure 5 — Left: the published `folio-assistant-sci` web paper with rendered math, green `Lean 4 ✓` badge, and expanded formalization drawer. Right: the typeset LaTeX PDF built from the same block triples.*
@@ -748,26 +812,29 @@ typesetting generated from the exact same `.ts` + `.md` blocks:
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/step-7-review-feedback.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/step-7-review-feedback.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/step-7-review-feedback.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-7-review-feedback.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-7-review-feedback.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-7-review-feedback.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-7-review-feedback.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-Click **Create PR** in Claude Web (or ask Antigravity to push the branch and
-open a Pull Request with `gh pr create`). Your instructor, classmate, or
-co-author can now review the manifests, narrative proof block, and Lean 4 proof
-right on GitHub.
+Ask the agent to push its branch and open a Pull Request (or click **Create PR**
+in Claude Web). Your instructor, classmate, or co-author can now review the
+rendered draft, narrative proof block, and Lean 4 proof right on GitHub.
 
 Suppose a reviewer leaves a comment on your Pull Request:
 
 > **Reviewer comment on PR #1:** *"Nice proof! Could you add a quick corollary
 > showing that for every integer $n \in \mathbb{Z}$, $n + n$ is even?"*
 
-Relay that request — together with a one-sentence **proof sketch** — to Claude
-Web or Google Antigravity in the same session:
+You do **not** need to hand-edit chapter manifests or Lean files. Just relay
+the reviewer's request — together with a one-sentence **proof sketch** — to
+Claude Web or Google Antigravity in plain English:
 
-> **You:** Address the PR comment: add a corollary `cor:double-sum-even`
-> (`double-sum-even.{ts,md}`) and its narrative `proof` block
-> `prf:double-sum-even` (`double-sum-even-proof.{ts,md}`), plus
-> `EvenIntegers.self_add_even` (`0 sorry`) in `Parity.lean`, using this **proof
-> sketch**: rewrite $n + n = 2n$ in $\mathbb{Z}$ and supply $k = n$ directly as
-> the witness in `def:even-integer`. Append both blocks to `parity.ts` and push
-> to the PR.
+> **You:** A reviewer on PR #1 asked for a quick corollary showing that $n + n$
+> is even for every integer $n \in \mathbb{Z}$. Please add it using this
+> **proof sketch**: rewrite $n + n = 2n$ in $\mathbb{Z}$ and supply $k = n$
+> directly as the witness. Formalize it in Lean with zero sorries, re-run all
+> checks, and push the update to PR #1.
+
+**What you check:** review the agent's summary and the updated PR diff (or
+branch preview URL) to verify the corollary, its proof, and green CI checks.
+
+<details markdown="1"><summary><strong>Do it yourself — add the lemma and re-validate manually</strong></summary>
 
 The agent adds the schema-compliant `corollary` + `proof` block pair, appends
 `"double-sum-even"` and `"double-sum-even-proof"` to `section.blocks[]` in
@@ -829,8 +896,8 @@ theorem self_add_even (n : Int) : IsEven (n + n) :=
 It re-runs `lean` (`0 sorry`, axioms `[propext, Quot.sound]`), regenerates the
 `.jsonld` knowledge-graph nodes, re-validates all 7 blocks in `parity.ts`, and
 pushes the commit to your PR branch. If your PR carries the `preview` label (or
-you run `stage-local.ts` on the branch), GitHub Pages also publishes an isolated
-branch preview at:
+the agent runs `stage-local.ts` on the branch), GitHub Pages also publishes an
+isolated branch preview at:
 
 ```text
 https://<your-github-username>.github.io/even-integers-note/branches/<branch-name>/
@@ -838,13 +905,15 @@ https://<your-github-username>.github.io/even-integers-note/branches/<branch-nam
 
 (for example, `https://example-math-student.github.io/even-integers-note/branches/add-double-sum-corollary/`) without touching `main` until you approve and merge!
 
+</details>
+
 ## Step 8 — Publish via GitHub Pages
 {: #step-8-publish data-fa-label="sec:guides-writing-a-paper-step-8-publish" }
 
 [✎ Edit](https://github.com/litlfred/folio-assistant-sci/edit/main/docs/source/guides-writing-a-paper/step-8-publish.md){: .fa-node-edit title="Edit docs/source/guides-writing-a-paper/step-8-publish.md" data-fa-link="edit" data-src="docs/source/guides-writing-a-paper/step-8-publish.md" data-repo="litlfred/folio-assistant-sci" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="step-8-publish.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-8-publish.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="step-8-publish.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/step-8-publish.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/folio-assistant-sci/guides-writing-a-paper/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-Once all PR checks are green and your reviewer approves, click **Merge pull
-request** on GitHub.
+Once all PR checks are green and you (and any reviewers) are happy with the
+paper, click **Merge pull request** on GitHub.
 
 Merging into `main` automatically triggers `.github/workflows/site-publish.yml`,
 which builds your site with `--links refuse` (refusing broken internal links),
@@ -854,7 +923,17 @@ updates your QA reports, and deploys your paper to **GitHub Pages**:
 - **English reader route:** `https://<your-github-username>.github.io/even-integers-note/en/even-integers/` (for example, `https://example-math-student.github.io/even-integers-note/en/even-integers/`)
 - **Typeset PDF:** `https://<your-github-username>.github.io/even-integers-note/papers/even-integers.pdf` (for example, `https://example-math-student.github.io/even-integers-note/papers/even-integers.pdf`)
 
-Finally, mark the work-plan bean resolved:
+Finally, tell the agent that the PR is merged so it closes out the
+[work item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) on your work
+plan:
+
+> **You:** PR #1 is merged and the live site is up — please mark the work item
+> resolved.
+
+<details markdown="1"><summary><strong>Do it yourself — close the work item and merge manually</strong></summary>
+
+The agent closes the [work item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem)
+in the `beans/` store with:
 
 ```sh
 beans <id> --status resolved
@@ -865,6 +944,8 @@ beans <id> --status resolved
 > for step-by-step screenshots of GitHub Actions permissions, `gh-pages` branch
 > setup, `site-publish.yml`, every published URL route (including PR previews
 > and custom domains), and first-time troubleshooting.
+
+</details>
 
 ## What you end up with
 {: #what-you-end-up-with data-fa-label="sec:guides-writing-a-paper-what-you-end-up-with" }
