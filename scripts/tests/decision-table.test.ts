@@ -55,10 +55,16 @@ describe("computed gateways in a running process", () => {
     complete(model, state, "Open_Exists", { outcome: "no" });
     complete(model, state, "Open_Create");
     complete(model, state, "Open_Claim");
+    // Since cat-harness#1437 a claim pushes its branch before the caller works it.
+    complete(model, state, "Open_PushBranch");
     complete(model, state, "GW_BeanYours", { outcome: "claimed" });
-    for (const n of ["Task_SeedPlan", "Task_Scaffold", "Task_AuthorBlocks", "Task_Formalize"]) {
+    for (const n of ["Task_SeedPlan", "Task_Scaffold", "Task_AuthorBlocks"]) {
       complete(model, state, n);
     }
+    // Since 028f37f a paper asks whether it needs a visual before Lean; this
+    // one does not.
+    complete(model, state, "GW_NeedsVisual", { outcome: "no" });
+    complete(model, state, "Task_Formalize");
     return { model, state };
   };
 
