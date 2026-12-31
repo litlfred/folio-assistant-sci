@@ -257,6 +257,158 @@ describe("lean.ref candidate-2 (library tree) resolution", () => {
     expect(resolveCanonicalLean("malformed-no-colon", INSTANCE_ROOT)).toBeUndefined();
     expect(resolveCanonicalLean(undefined, INSTANCE_ROOT)).toBeUndefined();
   });
+
+  // ── qou-f4ej regressions ───────────────────────────────────────
+
+  test("crossNamespaceBareNameNeverMatchesIncompatibleModule", () => {
+    const { tmp, lake } = makeWorkspace();
+    try {
+      // Unrelated module declaring `proportional_iff` in `MathlibExt.Cluster.SpiderMove`.
+      writeLake(
+        lake,
+        "MathlibExt/Cluster/SpiderMovePartition.lean",
+        [
+          "import Mathlib",
+          "namespace MathlibExt.Cluster.SpiderMove",
+          "theorem proportional_iff : True := trivial",
+          "end MathlibExt.Cluster.SpiderMove",
+        ].join("\n"),
+      );
+      // 1-line import shim at the old local path (declares nothing).
+      writeLake(
+        lake,
+        "QOU/CanonicalAction.lean",
+        "import MathlibContrib.QOU.CanonicalAction\n",
+      );
+      // Without MathlibContrib on disk, must NOT fall back across namespaces to SpiderMovePartition.lean.
+      expect(
+        resolveCanonicalLean("qou:QOU.CanonicalAction.proportional_iff", tmp),
+      ).toBeUndefined();
+
+      // Once MathlibContrib is checked out under `.lake/packages/mathlib-contrib-src/MathlibContrib`,
+      // exact FQN lookup resolves cleanly to the MathlibContrib declaration.
+      const contribFile = writeLake(
+        tmp,
+        ".lake/packages/mathlib-contrib-src/MathlibContrib/QOU/CanonicalAction.lean",
+        [
+          "import Mathlib",
+          "namespace QOU.CanonicalAction",
+          "theorem proportional_iff : True := trivial",
+          "end QOU.CanonicalAction",
+        ].join("\n"),
+      );
+      expect(
+        resolveCanonicalLean("qou:QOU.CanonicalAction.proportional_iff", tmp),
+      ).toBe(contribFile);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  test("dotLakeVendoredPackagesExcludedFromResolution", () => {
+    const { tmp, lake } = makeWorkspace();
+    try {
+      // Vendored third-party dependency under `.lake/packages/mathlib` must be ignored.
+      writeLake(
+        lake,
+        ".lake/packages/mathlib/Mathlib/Algebra/Secret.lean",
+        [
+          "namespace QOU.Vendored",
+          "theorem vendored_leak : True := trivial",
+          "end QOU.Vendored",
+        ].join("\n"),
+      );
+      expect(resolveCanonicalLean("qou:QOU.Vendored.vendored_leak", tmp)).toBeUndefined();
+      expect(resolveCanonicalLean("qou:Mathlib.Algebra.Secret", tmp)).toBeUndefined();
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  test("aliasDeclarationResolvesAndUniverseSuffixStripped", () => {
+    const { tmp, lake } = makeWorkspace();
+    try {
+      const f = writeLake(
+        lake,
+        "QOU/Algebra/Aliases.lean",
+        [
+          "namespace QOU.Algebra",
+          "theorem base_thm.{u} : True := trivial",
+          "alias jacobi_gs := base_thm",
+          "end QOU.Algebra",
+        ].join("\n"),
+      );
+      expect(resolveCanonicalLean("qou:QOU.Algebra.jacobi_gs", tmp)).toBe(f);
+      expect(resolveCanonicalLean("qou:QOU.Algebra.base_thm", tmp)).toBe(f);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  test("exactFqnBeatsBasenameAndShimsRejected", () => {
+    const { tmp, lake } = makeWorkspace();
+    try {
+      // Wrong-module file + 1-line shim sharing leaf basenames.
+      writeLake(
+        lake,
+        "MathlibExt/FundamentalStrand.lean",
+        "namespace MathlibExt\ndef other : Nat := 0\nend MathlibExt\n",
+      );
+      const noether = writeLake(
+        lake,
+        "MathlibExt/NoetherAxioms.lean",
+        "namespace MathlibExt.Noether\ndef FundamentalStrand : Nat := 1\nend MathlibExt.Noether\n",
+      );
+      expect(
+        resolveCanonicalLean("qou:MathlibExt.Noether.FundamentalStrand", tmp),
+      ).toBe(noether);
+
+      // 1-line import shim with matching basename must be rejected in favor of live local FQN.
+      writeLake(
+        lake,
+        "QOU/BraidsAndKnots/QDilogarithm.lean",
+        "import MathlibContrib.QOU.QDilogarithm\n",
+      );
+      const qAnalysis = writeLake(
+        lake,
+        "QOU/Core/QAnalysis.lean",
+        "namespace QOU\ndef QDilogarithm : Nat := 1\nend QOU\n",
+      );
+      expect(resolveCanonicalLean("qou:QOU.QDilogarithm", tmp)).toBe(qAnalysis);
+
+      // Wrong-module 1-line shim with no live declaration must resolve to undefined.
+      writeLake(
+        lake,
+        "MathlibExt/BostConnes/Elementary.lean",
+        "import MathlibContrib.BostConnes.Elementary\n",
+      );
+      expect(
+        resolveCanonicalLean("qou:MathlibExt.StrandsSplit.Elementary", tmp),
+      ).toBeUndefined();
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  test("nonDeclaringDirectFileFallbackRemoved", () => {
+    const { tmp, lake } = makeWorkspace();
+    try {
+      writeLake(
+        lake,
+        "QOU/PreTranscription/ConfinementConeILP.lean",
+        "namespace QOU.PreTranscription.ConfinementConeILP\ntheorem unrelated : True := trivial\nend QOU.PreTranscription.ConfinementConeILP\n",
+      );
+      // Direct file exists and declares something else, NOT `partitionFn_ground_state`.
+      expect(
+        resolveCanonicalLean(
+          "qou:QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state",
+          tmp,
+        ),
+      ).toBeUndefined();
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
 });
 
 // ── 2. Orphan library-tree coverage ─────────────────────────────

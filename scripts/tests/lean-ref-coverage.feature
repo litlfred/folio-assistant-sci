@@ -42,6 +42,33 @@ Feature: lean.ref resolution into the Lean library tree, and coverage of library
   Scenario: unknown package / malformed ref resolves to undefined
     Then "nope:QOU.X", "malformed-no-colon" and no ref each resolve to nothing
 
+  @test:scripts/tests/lean-ref-coverage.test.ts::lean.ref_candidate-2_(library_tree)_resolution::crossNamespaceBareNameNeverMatchesIncompatibleModule
+  Scenario: cross-namespace bare name never matches an incompatible module; MathlibContrib resolves exact FQN
+    Given MathlibExt/Cluster/SpiderMovePartition.lean declaring MathlibExt.Cluster.SpiderMove.proportional_iff
+    And an import-only shim QOU/CanonicalAction.lean
+    Then "qou:QOU.CanonicalAction.proportional_iff" resolves to nothing when MathlibContrib is absent
+    And once MathlibContrib is checked out under .lake/packages/mathlib-contrib-src/MathlibContrib it resolves to the MathlibContrib file
+
+  @test:scripts/tests/lean-ref-coverage.test.ts::lean.ref_candidate-2_(library_tree)_resolution::dotLakeVendoredPackagesExcludedFromResolution
+  Scenario: vendored .lake packages (other than MathlibContrib) are excluded from resolution
+    Given a file under .lake/packages/mathlib/Mathlib/Algebra/Secret.lean
+    Then neither decl-name nor basename lookup resolves to it
+
+  @test:scripts/tests/lean-ref-coverage.test.ts::lean.ref_candidate-2_(library_tree)_resolution::aliasDeclarationResolvesAndUniverseSuffixStripped
+  Scenario: Lean alias declarations resolve and universe suffixes .{u} are stripped
+    Given QOU/Algebra/Aliases.lean declaring theorem base_thm.{u} and alias jacobi_gs
+    Then both "qou:QOU.Algebra.jacobi_gs" and "qou:QOU.Algebra.base_thm" resolve to QOU/Algebra/Aliases.lean
+
+  @test:scripts/tests/lean-ref-coverage.test.ts::lean.ref_candidate-2_(library_tree)_resolution::exactFqnBeatsBasenameAndShimsRejected
+  Scenario: exact FQN beats coincidental basename and 1-line import shims are rejected
+    Given wrong-module files and 1-line import shims sharing leaf basenames alongside real FQN declarations
+    Then exact FQN resolves to the declaring module and wrong-module shims resolve to nothing
+
+  @test:scripts/tests/lean-ref-coverage.test.ts::lean.ref_candidate-2_(library_tree)_resolution::nonDeclaringDirectFileFallbackRemoved
+  Scenario: non-declaring direct-file fallback is removed
+    Given QOU/PreTranscription/ConfinementConeILP.lean declaring only an unrelated theorem
+    Then "qou:QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state" resolves to nothing
+
   @test:scripts/tests/lean-ref-coverage.test.ts::orphan_library-tree_coverage::orphanMixedFlaggedReferencedSkipped
   Scenario: an orphan mixed-substrate file is flagged; a referenced file is not scanned
     Given a referenced generic-R library file and an unreferenced OrphanMixed.lean holding both generic-R and archimedean lemmas
