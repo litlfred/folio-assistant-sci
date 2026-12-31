@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: lean-library-ingestion\n"
-"POT-Creation-Date: 2026-12-04T20:27:18.471Z\n"
+"POT-Creation-Date: 2026-12-31T16:09:29.230Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: es\n"
@@ -181,7 +181,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:106
 #. Diagram element documentation
-msgid "Tool `lean-narrative-flow` first: every formal block has explanatory prose (at least 25 words) immediately before and after it, no section groups blocks by kind, no prose block is mostly a list. Then tool `lean-narrative-roundtrip`: coverage (every main declaration a module docstring lists is stated or excluded with a reason) and fidelity (every stated result names a `lean.ref` that resolves at the pinned revision and says the same thing). Glossary coverage: every mathematical term the volume uses is a defined term with a `lean.ref`. Verdicts go to each block's `.qa.json` sidecar."
+msgid "Tool `lean-narrative-flow` first: every formal block has explanatory prose (at least 25 words) immediately before and after it, no section groups blocks by kind, no prose block is mostly a list. Then tool `lean-narrative-roundtrip`: coverage (every main declaration a module docstring lists is stated or excluded with a reason) and fidelity (every stated result names a `lean.ref` that resolves at the pinned revision and says the same thing). Glossary coverage: every mathematical term the volume uses is a defined term with a `lean.ref`. Consolidate the volume's per-paper Lean API UML (`lean-api-uml` / `content-graph-uml`) and refresh `assets/library/realisations/index.json` so Bibliography filters and paper-reader RHS citation popups expose the volume's PROV snippets, Lean declarations, and UML diagrams. Verdicts go to each block's `.qa.json` sidecar."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-library-ingestion.bpmn:13

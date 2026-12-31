@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: lean-docs-publish\n"
-"POT-Creation-Date: 2026-11-24T08:29:09.513Z\n"
+"POT-Creation-Date: 2026-12-31T16:09:29.155Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: es\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-docs-publish.bpmn:108
 #. Diagram element documentation
-msgid "A site step of the folio's declared build (`site.build.siteSteps`). Reads the mounted RENDER, writes the PUBLISHED pages at `<site>/<route>/`, the route the declaration's `coverage.visualiser` names: the KG viewer and its `data/` shards are copied as they are, and the site build's own rail pass (`rail-standalone-pages.ts --foreign-site`, which runs after every site step) puts the harness rail on the viewer page, so the rail's assets are the site's and nothing extra lands at its root. Fallback, when the store holds doc-gen4's static HTML instead: Tool `lean-render-publish` (`adapters/paper/lean/lean-render.ts --docs <mount path> --site <site> --route <route> --no-rail`) stages it without Lake's bookkeeping, marks its iframe navbar and `find/` redirect rail-declined and adds the layout shim. The document site's ∀ panel links each declaration to the viewer opened at it, `<route>/#/m/<Module>/<name>`."
+msgid "A site step of the folio's declared build (`site.build.siteSteps`). Reads the mounted RENDER, writes the PUBLISHED pages at `<site>/<route>/`, the route the declaration's `coverage.visualiser` names: the KG viewer, its `data/` shards, and its consolidated per-package/per-paper Lean API UML (`uml/api.mmd`, `uml/api.dot`, `uml/index.html`) are copied as they are, `cited-result-audit.py --realisations <site>/assets/library/realisations --snapshots --overview` writes the `realisations/index.json` rollup + `prov/<doc>.prov.jsonld` snippets linking `leanUmlHref` for the Bibliography and paper-reader RHS citation popup, and the site build's own rail pass (`rail-standalone-pages.ts --foreign-site`, which runs after every site step) puts the harness rail on the viewer page. Fallback, when the store holds doc-gen4's static HTML instead: Tool `lean-render-publish` (`adapters/paper/lean/lean-render.ts --docs <mount path> --site <site> --route <route> --no-rail`). The document site's ∀ panel links each declaration to the viewer opened at it, `<route>/#/m/<Module>/<name>`."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-docs-publish.bpmn:82
@@ -151,7 +151,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-docs-publish.bpmn:74
 #. Diagram element documentation
-msgid "Tool `lean-kg-publish` (`adapters/paper/lean/lean-kg-publish.ts --doc-data <pkg>/.lake/build/doc-data --site <checkout> --route <store path> --no-rail`) writes the viewer page and its `data/` shards into the mounted store's path (the folio's declared `lean` graph, e.g. `lean/`), then `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id <id>`. The store is tip-keyed: the branch tip IS the current render, with a root `manifest.json` (`state-manifest/v1`); the push splices onto the tip and never forces. The render is never committed to the folio's main."
+msgid "Tool `lean-kg-publish` (`adapters/paper/lean/lean-kg-publish.ts --doc-data <pkg>/.lake/build/doc-data --site <checkout> --route <store path> --no-rail`) writes the viewer page, its `data/` shards, and consolidated per-package and per-paper Lean API UML (`uml/api.mmd`, `uml/api.dot`, `uml/papers/<paper>.{mmd,dot}`, `uml/index.html`, indexed in `data/index.json`) into the mounted store's path (the folio's declared `lean` graph, e.g. `lean/`), then `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id <id>`. The store is tip-keyed: the branch tip IS the current render, with a root `manifest.json` (`state-manifest/v1`); the push splices onto the tip and never forces. The render is never committed to the folio's main."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/lean-docs-publish.bpmn:73
