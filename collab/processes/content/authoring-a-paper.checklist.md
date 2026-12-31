@@ -91,14 +91,14 @@ How a scientific paper or book folio is authored end to end, with Lean for its f
 - Answered by the Lean build after formalisation: is it green with no `sorry` left?
 - Computed by the DMN table `decisions/lean-build-gate.dmn#Decision_LeanBuildGate`: call `workflow_complete` with `node: "Gateway_LeanGreen"` and the `facts` it reads — the table returns the branch; pass no `outcome`.
   - «not yet» → `Task_Formalize` (Formalise in Lean)
-  - «green» → `Task_Validate` (Validate)
+  - «green» → `Call_Validate` (Validate)
 
-### 8. Validate (`Task_Validate`)
+### 8. Validate (`Call_Validate`)
 
 - Who: the `Build pipeline` lane (role `build-pipeline`).
-- Skill: `content-validate`, `lean-proof-vacuity-audit`, `proof-narrative-lean-equivalence`.
-- What: Run content validation over the folio: schemas, the content profile (formal kinds only in a paper), cross-block consistency and that the Lean builds.
-- Record it: `workflow_complete` with `node: "Task_Validate"`.
+- Skill: `content-validate`, `lean-proof-vacuity-audit`, `cited-result-escalation`, `witnessed-values`, `proof-narrative-lean-equivalence`.
+- What: Process_PaperValidation: run all six validation and QA layers over the Lean-green folio — (1) schema, cross-ref, TeX AST & classification, (2) Lean kernel, `#print axioms`, zero `sorry`, vacuity & strangler hygiene, (3) literature escalation & W3C PROV `±2`-paragraph fair-use PDF snippets, (4) compu
+- A subprocess (`Process_PaperValidation`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Call_PublishStatements` (Publish extracted statements)
 
 ### 9. Publish extracted statements (`Call_PublishStatements`)

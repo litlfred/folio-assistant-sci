@@ -76,22 +76,52 @@ the cat-harness skill that states them for every content type):
 
 | layer | in a paper folio | where it comes from |
 |---|---|---|
-| **L1** the source's own statement | a short excerpt, quoted to identify the result, with its section and pages | the candidate's `statement` |
+| **L1** the source's own statement | a short excerpt plus a fair-use PDF PNG crop showing the cited statement (marked with gold margin bars) together with the **surrounding two paragraphs in each direction (`±2` paragraphs)**, with its section, page range, and W3C PROV provenance | the candidate's `statement`, `statement_snapshot.py`, and `prov/<doc-id>.prov.jsonld` (`prov:Entity`, `prov:wasQuotedFrom`, `spdx:checksum`) |
 | **L2** the statement in words, beside the form | the declaration's doc comment | the `/-- … -/` above it, less its `Cited result:` line |
-| **L3** the executable form | the Lean declaration, its status (`proved`, `partial`, `stated`, `defect`) and its page in the Lean render | the declaration the doc comment names |
+| **L3** the executable form | the Lean declaration, its status (`proved`, `partial`, `stated`, `defect`), its page in the Lean render, and its package/paper Lean API UML (`uml/api.mmd` / `api.dot`) | the declaration the doc comment names and `lean-api-uml.ts` |
 
 and each L3 form lists the folio blocks that **formalise** it (their `lean`
 field names it) or **cite** it, each linked to the block on the folio's page.
 
+### KG W3C PROV fair-use snippets (`±2` surrounding paragraphs) & reader popups
+
+Every external cited paper (not authored by the folio itself) whose source PDF
+is available MUST carry its cropped fair-use L1 PDF snippet(s) in the Knowledge
+Graph as first-class W3C PROV-O entities:
+
+- **Context window (`CONTEXT_PARAGRAPHS = 2`):** `statement_snapshot.py`
+  detects paragraph boundaries from `pdftotext -bbox` line geometry (inter-line
+  gaps, first-line indents, short closing lines, and theorem/section openers)
+  and crops the cited statement **plus the two surrounding paragraphs before
+  and two surrounding paragraphs after** (stitching adjacent pages cleanly and
+  recording `pageRange: [startPage, endPage]` when a boundary crosses a page),
+  drawing gold margin bars (`MARK = (230, 160, 0)`) beside the cited statement
+  itself so the reader distinguishes the exact result from its `±2`-paragraph
+  context.
+- **W3C PROV-O JSON-LD (`prov/<doc-id>.prov.jsonld`):** each cropped snippet is
+  emitted as a `prov:Entity` (`@type: ["prov:Entity", "sci:FairUseStatementSnippet"]`)
+  linked via `prov:wasQuotedFrom` / `prov:hadPrimarySource` to the source work's
+  DOI/arXiv/library IRI, with `prov:atLocation` (`page`, `pageRange`,
+  `section`), `spdx:checksum` (SHA-256), and `sci:snippet` (`href`, `mediaType`,
+  `contextParagraphs: [before, after]`, `marked: true`, `fairUse: true`).
+- **Rollup index & RHS paper-reader popup (`realisations/index.json`):**
+
 ```sh
 python3 folio-assistant-sci/scripts/cited-result-audit.py --root . \
-  --realisations _site/assets/library/realisations
+  --realisations _site/assets/library/realisations --snapshots --overview
 ```
 
-writes one `library-realisation/v1` file per library entry. The library
-viewer shows them on the entry's page and the bibliography on the
-reference's entry. A site build runs it after the library pages; a file that
-is absent means only that no cited result of that entry has a Lean form yet.
+writes per-entry `<doc-id>.json` files, W3C PROV graphs under
+`prov/<doc-id>.prov.jsonld`, cropped PNGs under `snapshots/<doc-id>/`, and a
+lightweight rollup **`index.json`** (`library-realisations-index/v1`, with
+`byReference` lookup, `isExternal`, `hasLean`, `ownPackage`, `leanPackage`,
+`leanRoute`, `leanUmlHref`, `blockUmlHref`, `topDeclarations`,
+`hasProvSnapshot`, `provGraph`, `snapshotCount`, `snapshots` preview, and
+6-key `tally`). Both the Bibliography filter/snippet gallery and the paper
+reader's **right-hand-side citation popup panel** read these site-root-relative
+`href`s so clicking any `\cite{key}` inline displays the bibliography data,
+the `±2`-paragraph PROV snippet, the formalised Lean declarations, and the
+per-paper Lean/block UML without hundreds of individual fetches.
 
 ## Step 1 · Resolve the citation to the claim node
 

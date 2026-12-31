@@ -113,7 +113,7 @@
     {
       "id": "process_formaliseliteratureresult.call_publish",
       "prefLabel": "Publish statements",
-      "definition": "Core's sub-process: every extracted statement becomes readable with a link back to its section, in the folio and in the shared viewer.",
+      "definition": "Core's sub-process: every extracted statement becomes readable with a link back to its section, its W3C PROV `±2`-paragraph fair-use PDF snippet, and its Lean/UML realisation rollup (`assets/library/realisations/index.json`), in the folio's Bibliography, library viewer, and paper-reader RHS citation popup.",
       "notation": "Call_Publish",
       "source": "folio-assistant-sci/processes/content/formalise-literature-result.bpmn#Call_Publish",
       "status": "candidate"
@@ -145,7 +145,7 @@
     {
       "id": "process_formaliseliteratureresult.task_extractresults",
       "prefLabel": "Extract results to KG nodes",
-      "definition": "Each theorem, lemma, proposition and corollary becomes a claim node (`<doc-id>#<kind>:<number>`): the source's own number, the statement, the section, the page, and where its proof lives (`evidence_location`, `external_refs`). Read the statement in its section, not only the one-line extract: hypotheses stated in the surrounding text are part of the result.",
+      "definition": "Each theorem, lemma, proposition and corollary becomes a claim node (`<doc-id>#<kind>:<number>`): the source's own number, the statement, the section, the page, and where its proof lives (`evidence_location`, `external_refs`). Read the statement in its section, not only the one-line extract: hypotheses stated in the surrounding text are part of the result. For every external cited paper, crop a fair-use L1 PDF snippet covering the cited statement plus the surrounding two paragraphs in each direction (`±2` paragraphs) with gold margin bars (`statement_snapshot.py`), and record it in the KG as a W3C PROV `prov:Entity` (`prov/<doc-id>.prov.jsonld`, `prov:wasQuotedFrom`, SHA-256, page range).",
       "notation": "Task_ExtractResults",
       "source": "folio-assistant-sci/processes/content/formalise-literature-result.bpmn#Task_ExtractResults",
       "status": "candidate"
@@ -281,7 +281,7 @@
     {
       "id": "process_formalizedpublicationauthoring.task_mechanical",
       "prefLabel": "Run mechanical checks",
-      "definition": "Schema validation, reference and citation resolution, math render, vacuity audit (no `True` conclusions, no empty conjecture classes, no uncited `sorry`), and witness staleness for every quoted number.",
+      "definition": "Schema validation, reference and citation resolution, math render, vacuity audit (no `True` conclusions, no empty conjecture classes, no uncited `sorry`), W3C PROV `±2`-paragraph fair-use PDF snippet verification for cited external papers (`cited-result-audit.py --realisations ... --snapshots`), and witness staleness for every quoted number.",
       "notation": "Task_Mechanical",
       "source": "folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn#Task_Mechanical",
       "status": "candidate"
@@ -297,7 +297,7 @@
     {
       "id": "process_formalizedpublicationauthoring.task_priorwork",
       "prefLabel": "Search folio and library",
-      "definition": "Decompose topic areas, check the folio's blocks, compute, and ingested library, shortlist needed external papers and reference datasets (CODATA, PDG, AME), query accessible scholarly and mathematical databases (Crossref/DOI, arXiv, PubMed, InspireHEP, OpenAlex, Semantic Scholar, Google Scholar, plus OEIS across unit-rescaled / logged / unlogged / factorial-cleared forms, KnotInfo / LinkInfo / SnapPy / Regina censuses, LMFDB, and >= 80 dps PSLQ constant recognition whenever integer sequences, series coefficients, constants, or knot/number-theoretic invariants appear), ingest retrieved references, texts, and datasets into the Knowledge Graph, and assess relevancy and claim boundaries before drafting. A result settled in a held paper is cited, not re-derived.",
+      "definition": "Decompose topic areas, check the folio's blocks, compute, and ingested library, shortlist needed external papers and reference datasets (CODATA, PDG, AME), query accessible scholarly and mathematical databases (Crossref/DOI, arXiv, PubMed, InspireHEP, OpenAlex, Semantic Scholar, Google Scholar, plus OEIS across unit-rescaled / logged / unlogged / factorial-cleared forms, KnotInfo / LinkInfo / SnapPy / Regina censuses, LMFDB, and >= 80 dps PSLQ constant recognition whenever integer sequences, series coefficients, constants, or knot/number-theoretic invariants appear), ingest retrieved references, texts, and datasets into the Knowledge Graph (recording W3C PROV `±2`-paragraph fair-use PDF snippets via `statement_snapshot.py` + `prov/<doc>.prov.jsonld` for cited external papers), and assess relevancy and claim boundaries before drafting. A result settled in a held paper is cited, not re-derived.",
       "notation": "Task_PriorWork",
       "source": "folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn#Task_PriorWork",
       "status": "candidate"
@@ -385,7 +385,7 @@
     {
       "id": "process_leandocspublish.task_publish",
       "prefLabel": "Publish the render at its route, railed",
-      "definition": "A site step of the folio's declared build (`site.build.siteSteps`). Reads the mounted RENDER, writes the PUBLISHED pages at `<site>/<route>/`, the route the declaration's `coverage.visualiser` names: the KG viewer and its `data/` shards are copied as they are, and the site build's own rail pass (`rail-standalone-pages.ts --foreign-site`, which runs after every site step) puts the harness rail on the viewer page, so the rail's assets are the site's and nothing extra lands at its root. Fallback, when the store holds doc-gen4's static HTML instead: Tool `lean-render-publish` (`adapters/paper/lean/lean-render.ts --docs <mount path> --site <site> --route <route> --no-rail`) stages it without Lake's bookkeeping, marks its iframe navbar and `find/` redirect rail-declined and adds the layout shim. The document site's ∀ panel links each declaration to the viewer opened at it, `<route>/#/m/<Module>/<name>`.",
+      "definition": "A site step of the folio's declared build (`site.build.siteSteps`). Reads the mounted RENDER, writes the PUBLISHED pages at `<site>/<route>/`, the route the declaration's `coverage.visualiser` names: the KG viewer, its `data/` shards, and its consolidated per-package/per-paper Lean API UML (`uml/api.mmd`, `uml/api.dot`, `uml/index.html`) are copied as they are, `cited-result-audit.py --realisations <site>/assets/library/realisations --snapshots --overview` writes the `realisations/index.json` rollup + `prov/<doc>.prov.jsonld` snippets linking `leanUmlHref` for the Bibliography and paper-reader RHS citation popup, and the site build's own rail pass (`rail-standalone-pages.ts --foreign-site`, which runs after every site step) puts the harness rail on the viewer page. Fallback, when the store holds doc-gen4's static HTML instead: Tool `lean-render-publish` (`adapters/paper/lean/lean-render.ts --docs <mount path> --site <site> --route <route> --no-rail`). The document site's ∀ panel links each declaration to the viewer opened at it, `<route>/#/m/<Module>/<name>`.",
       "notation": "Task_Publish",
       "source": "folio-assistant-sci/processes/content/lean-docs-publish.bpmn#Task_Publish",
       "status": "candidate"
@@ -393,9 +393,184 @@
     {
       "id": "process_leandocspublish.task_store",
       "prefLabel": "Write the KG render to the Lean branch store",
-      "definition": "Tool `lean-kg-publish` (`adapters/paper/lean/lean-kg-publish.ts --doc-data <pkg>/.lake/build/doc-data --site <checkout> --route <store path> --no-rail`) writes the viewer page and its `data/` shards into the mounted store's path (the folio's declared `lean` graph, e.g. `lean/`), then `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id <id>`. The store is tip-keyed: the branch tip IS the current render, with a root `manifest.json` (`state-manifest/v1`); the push splices onto the tip and never forces. The render is never committed to the folio's main.",
+      "definition": "Tool `lean-kg-publish` (`adapters/paper/lean/lean-kg-publish.ts --doc-data <pkg>/.lake/build/doc-data --site <checkout> --route <store path> --no-rail`) writes the viewer page, its `data/` shards, and consolidated per-package and per-paper Lean API UML (`uml/api.mmd`, `uml/api.dot`, `uml/papers/<paper>.{mmd,dot}`, `uml/index.html`, indexed in `data/index.json`) into the mounted store's path (the folio's declared `lean` graph, e.g. `lean/`), then `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id <id>`. The store is tip-keyed: the branch tip IS the current render, with a root `manifest.json` (`state-manifest/v1`); the push splices onto the tip and never forces. The render is never committed to the folio's main.",
       "notation": "Task_Store",
       "source": "folio-assistant-sci/processes/content/lean-docs-publish.bpmn#Task_Store",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanlibraryingestion.task_extract",
+      "prefLabel": "Extract the import graph",
+      "definition": "Tool `lean-library-ingest` (`scripts/lean-library-ingest.ts --root <lake-root> --lib <Lib> --libraries --exclude <internal libraries>`). Deterministic, no build. Writes `kg.json` per library: modules, imports, module and declaration docstrings, declaration headers, `[Key2020]` citations, authors, revision.",
+      "notation": "Task_Extract",
+      "source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Extract",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanlibraryingestion.task_glossary",
+      "prefLabel": "Seed the glossary",
+      "definition": "Each mathematical term a section of the approved structure introduces becomes a defined term (`defines`) of the block that narrates it, with `lean.ref` set to the declaration, so other folios can link to it. The curriculum maps may suggest candidate terms; they decide nothing.",
+      "notation": "Task_Glossary",
+      "source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Glossary",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanlibraryingestion.task_linearise",
+      "prefLabel": "Linearise by imports",
+      "definition": "The same tool writes `outline.md` and `libraries.md`: libraries by median prerequisite closure, chapters and sections in a topological order of the import DAG. This order is a constraint and a fallback, not the book's structure.",
+      "notation": "Task_Linearise",
+      "source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Linearise",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanlibraryingestion.task_narrate",
+      "prefLabel": "Narrate each result in its section",
+      "definition": "Draft each result from its declaration and module docstrings and its formal statement; cite Bourbaki first, as a fair-use excerpt of the specific result in French and English (owner, 2026-12-03), then the module's `[Key2020]` references and other published statements of the same result (`evidence-gathering-and-provenance`); then weave it into its thread: a paragraph before each definition or theorem saying why it is needed, one after saying what it gives and where it leads, and the modules described in connected sentences, never a bullet list; no section is titled by block kind (owner, 2026-12-04). Voices `lean-textbook` and `milnor`. Blocks point `lean.ref` at the library's declarations; nothing is re-formalised.",
+      "notation": "Task_Narrate",
+      "source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Narrate",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanlibraryingestion.task_qa",
+      "prefLabel": "Round-trip and glossary checks",
+      "definition": "Tool `lean-narrative-flow` first: every formal block has explanatory prose (at least 25 words) immediately before and after it, no section groups blocks by kind, no prose block is mostly a list. Then tool `lean-narrative-roundtrip`: coverage (every main declaration a module docstring lists is stated or excluded with a reason) and fidelity (every stated result names a `lean.ref` that resolves at the pinned revision and says the same thing). Glossary coverage: every mathematical term the volume uses is a defined term with a `lean.ref`. Consolidate the volume's per-paper Lean API UML (`lean-api-uml` / `content-graph-uml`) and refresh `assets/library/realisations/index.json` so Bibliography filters and paper-reader RHS citation popups expose the volume's PROV snippets, Lean declarations, and UML diagrams. Verdicts go to each block's `.qa.json` sidecar.",
+      "notation": "Task_QA",
+      "source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_QA",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanlibraryingestion.task_review",
+      "prefLabel": "Review the volume structure",
+      "definition": "The editor reads `structure.md`: its headings, the source named for each, and the Unplaced list. They approve it, or say what to change (a different textbook, a regrouping, a ruling on how the subject is organised). When the owner has waived this review for the folio (recorded verbatim in structure.md), the agent records the waiver as the approval and the gateway reads it as approved.",
+      "notation": "Task_Review",
+      "source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Review",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanlibraryingestion.task_structure",
+      "prefLabel": "Choose the volume's semantic structure",
+      "definition": "Take parts, chapters and sections from, in order of authority: author and editor guidance; Bourbaki's Éléments de mathématique first, then open-access textbooks in the subject, ingested into `library/` with licence and provenance (a table of contents only, cited, for a book that is not open access); best-practice principles. Assign every module to one section; inside a section, modules keep the import order. Write `folio/<Library>/structure.md`, each heading with the source it came from. On a return from review, apply the editor's changes and record the ruling.",
+      "notation": "Task_Structure",
+      "source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Structure",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanlibraryingestion.task_unplaced",
+      "prefLabel": "List the unplaced modules",
+      "definition": "Modules no source places go under **Unplaced** in `structure.md`, grouped by the import graph and flagged, so the editor sees a fallback as a fallback and can rule on it.",
+      "notation": "Task_Unplaced",
+      "source": "folio-assistant-sci/processes/content/lean-library-ingestion.bpmn#Task_Unplaced",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.c_merge",
+      "prefLabel": "Merge by the merge steward",
+      "notation": "C_Merge",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#C_Merge",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_axiomstrata",
+      "prefLabel": "Axiom strata (constructive stratification)",
+      "definition": "Every declaration is placed in a stratum by the axioms its own term and its dependencies reach (constructive, choice only in proofs, Zorn, noncomputable data, project axioms), and each stratum count only falls. Technique skill: lean-strangler-axiom-strata.",
+      "notation": "SubProcess_AxiomStrata",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_AxiomStrata",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_basering",
+      "prefLabel": "Generic base ring",
+      "definition": "Algebraic-side Lean is stated over `[CommRing R]` (units where one divided), not over ℝ, ℂ or a field, unless an archimedean or order construct is genuinely used. Technique skill: lean-strangler-base-ring.",
+      "notation": "SubProcess_BaseRing",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_BaseRing",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_coevrouting",
+      "prefLabel": "Coev routing",
+      "definition": "Non-constructive content inside the boundary goes through a rate, a resolution, a located cut or one named conjecture class, never an ad hoc choice. Technique skill: lean-strangler-coev-routing.",
+      "notation": "SubProcess_CoevRouting",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_CoevRouting",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_dividedpowers",
+      "prefLabel": "Divided powers (no fractions)",
+      "definition": "No factorial or rational constant is inverted until the archimedean layer: no `⅟n`, `Invertible n` or `Ring.inverse n` in a ring statement. Technique skill: lean-strangler-divided-powers.",
+      "notation": "SubProcess_DividedPowers",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_DividedPowers",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_localclassical",
+      "prefLabel": "Local classical use",
+      "definition": "Proofs do not use the `classical` tactic, `open Classical`, `Classical.*` constants or `Exists.choose` when a decidability hypothesis or an explicit witness will do. Technique skill: lean-strangler-local-classical.",
+      "notation": "SubProcess_LocalClassical",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_LocalClassical",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_matrixtoend",
+      "prefLabel": "Matrix to End",
+      "definition": "Structural statements about matrices are restated about endomorphisms, `Module.End R M`, so that they hold over any commutative ring and any module, with freeness assumed only where a trace or determinant needs it. Technique skill: lean-strangler-matrix-to-end.",
+      "notation": "SubProcess_MatrixToEnd",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_MatrixToEnd",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_namespacehygiene",
+      "prefLabel": "Mathlib-contrib namespace hygiene",
+      "definition": "Files in the Mathlib-contribution extension directory carry no folio namespace, so they can be lifted into Mathlib unchanged. Technique skill: lean-strangler-namespace-hygiene.",
+      "notation": "SubProcess_NamespaceHygiene",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_NamespaceHygiene",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_pretranscription",
+      "prefLabel": "Pre-transcription stages T0 to T5",
+      "definition": "Lean modules sit in functor-boundary stages (Bruguières–Bressler): the fewer the structures assumed, the lower the stage, and a tracked module never regresses to a higher one. Technique skill: lean-strangler-pre-transcription.",
+      "notation": "SubProcess_PreTranscription",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_PreTranscription",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_transcendentalboundary",
+      "prefLabel": "Transcendental boundary",
+      "definition": "Real and complex analysis (real powers, derivatives, integrals, limits, `Real.*`) appears only inside one boundary directory of the Lean package. Technique skill: lean-strangler-transcendental-boundary.",
+      "notation": "SubProcess_TranscendentalBoundary",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_TranscendentalBoundary",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.subprocess_transcendentalpertheorem",
+      "prefLabel": "Per-theorem transcendental strangler",
+      "definition": "Each module inside the boundary reduces to ONE archimedean statement; everything algebraic in it lives in Core over a commutative ring. Technique skill: lean-strangler-transcendental-per-theorem.",
+      "notation": "SubProcess_TranscendentalPerTheorem",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#SubProcess_TranscendentalPerTheorem",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.t_census",
+      "prefLabel": "Census: run every strict ratchet on main",
+      "definition": "Run the gate runner restricted to its strict rows on main. A red row is a strangler that regrew: find the PR that crossed and tell its thread before anything else.",
+      "notation": "T_Census",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#T_Census",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.t_diff",
+      "prefLabel": "Ratchet diff on the PR head (background)",
+      "definition": "One shard per PR, from its own worktree. Run the diff-scoped ratchet runner against the merge base in the background. Exit 1 blocks; exit 3 is unknown.",
+      "notation": "T_Diff",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#T_Diff",
+      "status": "candidate"
+    },
+    {
+      "id": "process_leanstrangler.t_rank",
+      "prefLabel": "Rank shards with graph-detanglement",
+      "definition": "Downstream count, cut points and import cycles over the Lean import graph. Record the method and the date. A regex-detected blocker is a heuristic, not a compiled fact.",
+      "notation": "T_Rank",
+      "source": "folio-assistant-sci/processes/content/lean-strangler.bpmn#T_Rank",
       "status": "candidate"
     },
     {
@@ -463,6 +638,14 @@
       "status": "candidate"
     },
     {
+      "id": "process_paperauthoring.call_validate",
+      "prefLabel": "Validate",
+      "definition": "Process_PaperValidation: run all six validation and QA layers over the Lean-green folio — (1) schema, cross-ref, TeX AST & classification, (2) Lean kernel, `#print axioms`, zero `sorry`, vacuity & strangler hygiene, (3) literature escalation & W3C PROV `±2`-paragraph fair-use PDF snippets, (4) computational witnesses & precision provenance, (5) independent blind `RT1`/`RT2` semantic equivalence & adversarial review (`Process_FormalizedPublicationAuthoring`), and (6) Knowledge Graph, per-paper Lean API UML, bibliography rollup & translation QA.",
+      "notation": "Call_Validate",
+      "source": "folio-assistant-sci/collab/processes/content/authoring-a-paper.bpmn#Call_Validate",
+      "status": "candidate"
+    },
+    {
       "id": "process_paperauthoring.call_visualdevelopment",
       "prefLabel": "Develop the visual",
       "definition": "Process_VisualDevelopment (folio-assistant-core): need, spec, two or more candidates, checks, a blind review panel, caption and the author's choice, for a math figure, a sketch or a business diagram alike. The figure block it records goes through the same checks, validation and review as any other block.",
@@ -519,11 +702,187 @@
       "status": "candidate"
     },
     {
-      "id": "process_paperauthoring.task_validate",
-      "prefLabel": "Validate",
-      "definition": "Run content validation over the folio: schemas, the content profile (formal kinds only in a paper), cross-block consistency and that the Lean builds. Loop back rather than rendering over a failure.",
-      "notation": "Task_Validate",
-      "source": "folio-assistant-sci/collab/processes/content/authoring-a-paper.bpmn#Task_Validate",
+      "id": "process_papererratumformalisation.call_ruling",
+      "prefLabel": "Author rules on the erratum",
+      "definition": "Process_Adjudication (cat-harness): the author sees the printed text, both declarations, the counterexample and the check report, and rules: false as stated, which statement is right, or no erratum.",
+      "notation": "Call_Ruling",
+      "source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Call_Ruling",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papererratumformalisation.task_checks",
+      "prefLabel": "Run the mechanical checks",
+      "definition": "Before adjudication, and again at merge: erratum-pairs (every erratum a pair; the printed one sorry with Ref and Erratum lines; the corrected one sorry-free), lean-direct on every changed file with -DautoImplicit=false, `#print axioms` on the corrected and refuting declarations (no sorryAx), and the folio validator. The report goes to the reviewer and the author with the pair.",
+      "notation": "Task_Checks",
+      "source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Checks",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papererratumformalisation.task_correct",
+      "prefLabel": "State and prove the correction",
+      "definition": "State what this edition asserts instead, the least change that holds (a sign, a constant, a hypothesis, or the negation when the statement is withdrawn), and prove it with no sorry. Its doc comment carries `Erratum: <id> (corrected)`; name it `<name>_corrected` or by what it states.",
+      "notation": "Task_Correct",
+      "source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Correct",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papererratumformalisation.task_paper",
+      "prefLabel": "Record the erratum in the paper",
+      "definition": "In the block: the printed text stays, then an `Erratum <id>` blockquote, then a `Corrected ... (this edition, erratum <id>)` section. In the errata chapter: an entry in the list (marked proposed), and a remark `Erratum <id>, formalised` tagged erratum and lean, interpreting the block, whose lean ref is the corrected declaration and whose text names both.",
+      "notation": "Task_Paper",
+      "source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Paper",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papererratumformalisation.task_printed",
+      "prefLabel": "State it as printed, with sorry",
+      "definition": "Write the paper's statement in Lean unchanged in meaning, in the paper's setting, and close it with sorry, a `-- Ref:` line citing where the paper states it and an `-- Erratum: <id>` line. Its doc comment carries `Erratum: <id> (as printed)`. Name it `<name>_as_printed`. It is never deleted and never silently corrected: it is the record of what the paper claims.",
+      "notation": "Task_Printed",
+      "source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Printed",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papererratumformalisation.task_record",
+      "prefLabel": "Record the ruling",
+      "definition": "Mark the errata entry settled with the date and the ruling; put the ruling in the as-printed doc comment and in the owner rulings; close or answer the issue. A ruling that changes the correction goes back to it.",
+      "notation": "Task_Record",
+      "source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Record",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papererratumformalisation.task_review",
+      "prefLabel": "Review the pair against the source",
+      "definition": "Read the as-printed statement against the source page and the correction against the paper's intent, with the mechanical report in hand. A reading the paper does not support goes back to the agent.",
+      "notation": "Task_Review",
+      "source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Review",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papererratumformalisation.task_test",
+      "prefLabel": "Test the printed statement",
+      "definition": "Try to prove it; then try to refute it. A counterexample is a sorry-free Lean proof that the printed statement fails, marked `Erratum: <id> (refutes printed)`. A disagreement between two printed statements is a proof that they cannot both hold. No measured value enters either proof.",
+      "notation": "Task_Test",
+      "source": "folio-assistant-sci/processes/content/paper-erratum-formalisation.bpmn#Task_Test",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papervalidation.call_layer5blindsemantic",
+      "prefLabel": "Layer 5: Blind RT1/RT2 & adversarial QA",
+      "definition": "Invoke `Process_FormalizedPublicationAuthoring` for per-result independent blind two-way semantic equivalence (`RT1` Lean->Prose, `RT2` Prose->Formal spec, equivalence judge), `devils-advocate-paper` adversarial challenge, `proof-gap-audit`, and hash-pinned `*.qa.json` sidecars.",
+      "notation": "Call_Layer5BlindSemantic",
+      "source": "folio-assistant-sci/processes/content/paper-validation.bpmn#Call_Layer5BlindSemantic",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papervalidation.task_layer1structural",
+      "prefLabel": "Layer 1: Schema, cross-ref & TeX QA",
+      "definition": "Validate every `.ts` manifest with Zod, bidirectional `proofs` <-> `of` proof links (`provable-narrative-proof`), `uses[]`/`cites[]` resolution, `<stem>.jsonld` nodes, `validate-tex` / `tex-snippet-validate` AST checks, and LCC/MSC classification metadata.",
+      "notation": "Task_Layer1Structural",
+      "source": "folio-assistant-sci/processes/content/paper-validation.bpmn#Task_Layer1Structural",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papervalidation.task_layer2leankernel",
+      "prefLabel": "Layer 2: Lean kernel, axioms & vacuity QA",
+      "definition": "Verify zero `sorry`, `#print axioms` footprint (only standard axioms), `lean-proof-vacuity-audit` (no `: True` or contradictory hypotheses), `erratum-pairs`, `lean-strangler` hygiene, and `no-orphan-lean`.",
+      "notation": "Task_Layer2LeanKernel",
+      "source": "folio-assistant-sci/processes/content/paper-validation.bpmn#Task_Layer2LeanKernel",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papervalidation.task_layer3literatureprov",
+      "prefLabel": "Layer 3: Literature & PROV ±2-para snippets",
+      "definition": "Run `cited-result-audit.py --realisations ... --snapshots --overview`: escalate every cited external theorem, crop fair-use L1 PDF snippets with ±2 surrounding paragraphs in each direction and gold margin bars (`statement_snapshot.py`), record each snippet as a W3C PROV `prov:Entity` in `prov/<doc>.prov.jsonld` (`prov:wasQuotedFrom`, SHA-256, DOI/arXiv provenance), and write the `realisations/index.json` rollup for the Bibliography and paper-reader RHS citation popup.",
+      "notation": "Task_Layer3LiteratureProv",
+      "source": "folio-assistant-sci/processes/content/paper-validation.bpmn#Task_Layer3LiteratureProv",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papervalidation.task_layer4witnesses",
+      "prefLabel": "Layer 4: Witness & precision QA",
+      "definition": "Verify every quoted numeric value binds via `:val[...]` or Liquid `{{ ... }}` to a fresh, non-stale, 2-step commit-SHA-provenanced witness file within its certified precision budget.",
+      "notation": "Task_Layer4Witnesses",
+      "source": "folio-assistant-sci/processes/content/paper-validation.bpmn#Task_Layer4Witnesses",
+      "status": "candidate"
+    },
+    {
+      "id": "process_papervalidation.task_layer6kguml",
+      "prefLabel": "Layer 6: KG, Lean UML, bib & translation QA",
+      "definition": "Refresh Knowledge Graph indices (`kg:update`), consolidate per-package and per-paper Lean API UML (`lean-api-uml`, `uml:overview`, `content:graph:uml`), verify `bibliography:page` + `realisations/index.json` + PROV snippet links, and verify translation QA badges (`QA`/`TR`/`KG`).",
+      "notation": "Task_Layer6KgUml",
+      "source": "folio-assistant-sci/processes/content/paper-validation.bpmn#Task_Layer6KgUml",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.call_blind",
+      "prefLabel": "Blind round trip",
+      "definition": "A party that did not write the record reconstructs the selection and values from the record alone; a third compares that with the intent.",
+      "notation": "Call_Blind",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Call_Blind",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.task_checks",
+      "prefLabel": "Run the mechanical checks",
+      "definition": "Hash matches, re-run reproduces the record, row count matches the selection, terms recorded, record validates, no float in any value. Each check is recorded as run, with evidence.",
+      "notation": "Task_Checks",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Task_Checks",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.task_confirm",
+      "prefLabel": "Confirm or reject the narrative",
+      "definition": "A person accepts or rejects the draft; an agent cannot confirm its own.",
+      "notation": "Task_Confirm",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Task_Confirm",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.task_declare",
+      "prefLabel": "Declare the format and the selection",
+      "definition": "`format` as a tagged variant with its parser spec (fixed-width layout, sqlite tables, delimiter, sheets); `selection` with its language, statement, expected rows and rationale.",
+      "notation": "Task_Declare",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Task_Declare",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.task_fetch",
+      "prefLabel": "Fetch, and record the route",
+      "definition": "Fetch from the authority when reachable. Otherwise use a verbatim copy from a named, versioned distribution and record `transport` and `via` (name, version, file, why). Never record the authority as the source of bytes that came from elsewhere.",
+      "notation": "Task_Fetch",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Task_Fetch",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.task_hash",
+      "prefLabel": "Hash the bytes",
+      "definition": "sha256 and byte count into `integrity`, before any parse.",
+      "notation": "Task_Hash",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Task_Hash",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.task_narrative",
+      "prefLabel": "Draft the narrative",
+      "definition": "What the data is about, as a `draft` narrative drafted by the agent.",
+      "notation": "Task_Narrative",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Task_Narrative",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.task_terms",
+      "prefLabel": "Find the authority and its terms",
+      "definition": "Read the publisher's page for terms of reuse and any citation requirement; search the literature and the KG for an entry that already holds the table. Record the terms in licence.json: `stated`, or `unknown` with every place searched.",
+      "notation": "Task_Terms",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Task_Terms",
+      "status": "candidate"
+    },
+    {
+      "id": "process_remotedataaccess.task_transform",
+      "prefLabel": "Transform to a tabular record",
+      "definition": "Run the ingest script: values as decimal strings, never floats; write values.json, the tabular record, licence.json and the manifest. No hand edits of generated files.",
+      "notation": "Task_Transform",
+      "source": "folio-assistant-sci/processes/content/remote-data-access.bpmn#Task_Transform",
       "status": "candidate"
     }
   ]

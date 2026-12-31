@@ -197,6 +197,18 @@ and test scaffolding. For mathlib those are `Tactic`, `Util`, `Lean`,
    bridging paragraph and asks whether it explains the *point* of the
    result it surrounds.
 
+   **Per-paper Lean API UML & realisation rollup:** publishing the ingested
+   package (`adapters/paper/lean/lean-kg-pages.ts` → `lean-api-uml.ts`)
+   consolidates the package-level (`uml/api.mmd`, `uml/api.dot`,
+   `uml/index.html`) and per-paper (`uml/papers/<paper>.{mmd,dot}`) Lean API
+   UML diagrams beside the Lean KG viewer and indexes them in
+   `data/index.json`, complementing `content-graph-uml` (`en/<paper>/uml/content-graph.svg`).
+   Running `scripts/cited-result-audit.py --realisations _site/assets/library/realisations --snapshots --overview`
+   then writes `assets/library/realisations/index.json` (plus W3C PROV
+   `prov/<doc>.prov.jsonld` `±2`-paragraph fair-use snippets) so the
+   Bibliography and paper-reader RHS citation popups surface each entry's
+   snippet, Lean declarations, and API UML together.
+
 8. **Translate** from the English narration (the source text), through the
    harness's translation round trip (forward translation, back-translation,
    adjudication). A source document in another language is cited in that

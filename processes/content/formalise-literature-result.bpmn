@@ -104,7 +104,7 @@
       <bpmn:outgoing>Flow_6</bpmn:outgoing>
     </bpmn:callActivity>
     <bpmn:task id="Task_ExtractResults" name="Extract results&#10;to KG nodes">
-      <bpmn:documentation>Each theorem, lemma, proposition and corollary becomes a claim node (`&lt;doc-id&gt;#&lt;kind&gt;:&lt;number&gt;`): the source's own number, the statement, the section, the page, and where its proof lives (`evidence_location`, `external_refs`). Read the statement in its section, not only the one-line extract: hypotheses stated in the surrounding text are part of the result.</bpmn:documentation>
+      <bpmn:documentation>Each theorem, lemma, proposition and corollary becomes a claim node (`&lt;doc-id&gt;#&lt;kind&gt;:&lt;number&gt;`): the source's own number, the statement, the section, the page, and where its proof lives (`evidence_location`, `external_refs`). Read the statement in its section, not only the one-line extract: hypotheses stated in the surrounding text are part of the result. For every external cited paper, crop a fair-use L1 PDF snippet covering the cited statement plus the surrounding two paragraphs in each direction (`±2` paragraphs) with gold margin bars (`statement_snapshot.py`), and record it in the KG as a W3C PROV `prov:Entity` (`prov/&lt;doc-id&gt;.prov.jsonld`, `prov:wasQuotedFrom`, SHA-256, page range).</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="paper-importer"/>
       </bpmn:extensionElements>
@@ -113,7 +113,7 @@
       <bpmn:outgoing>Flow_7</bpmn:outgoing>
     </bpmn:task>
     <bpmn:callActivity id="Call_Publish" name="Publish&#10;statements" calledElement="Process_PublishExtractedStatements">
-      <bpmn:documentation>Core's sub-process: every extracted statement becomes readable with a link back to its section, in the folio and in the shared viewer.</bpmn:documentation>
+      <bpmn:documentation>Core's sub-process: every extracted statement becomes readable with a link back to its section, its W3C PROV `±2`-paragraph fair-use PDF snippet, and its Lean/UML realisation rollup (`assets/library/realisations/index.json`), in the folio's Bibliography, library viewer, and paper-reader RHS citation popup.</bpmn:documentation>
       <bpmn:incoming>Flow_7</bpmn:incoming>
       <bpmn:outgoing>Flow_8</bpmn:outgoing>
     </bpmn:callActivity>
