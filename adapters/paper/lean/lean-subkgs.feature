@@ -22,6 +22,12 @@ Feature: lean-subkgs — one Lean sub-KG viewer per Lake package, read from the 
   Scenario: the store holds a package when a module is a root or under it
     Then A.Foo is in package A and AB.Foo is not
 
+  @test:adapters/paper/lean/lean-subkgs.test.ts::leanSubkgs::unclaimedStoreRootGoesToThePackageRequiringIt
+  Scenario: a store root no package declares goes to the package that requires it
+    Given a store holding MathlibContrib.Z, and package pb requiring mathlibContrib
+    Then MathlibContrib is added to pb's roots
+    And a root that nothing requires is added to no package
+
   @test:adapters/paper/lean/lean-subkgs.test.ts::leanSubkgs::placeholderSaysStoreBehind
   Scenario: a package the store lacks gets a placeholder that links its source and invents nothing
     Then the page says the store has not been rendered since the package was added

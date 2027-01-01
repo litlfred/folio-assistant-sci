@@ -31,6 +31,16 @@ Feature: lean-kg-ingest — turning doc-gen4 doc-data into the Lean KG viewer's 
     And overlay.json lists only QOU.A as changed
     And no QOU.Big file is written
 
+  @test:adapters/paper/lean/lean-kg-ingest.test.ts::lean-kg-ingest::carryKeepsModulesTheNewRenderDoesNotCover
+  Scenario: a partial render keeps the modules of an earlier one that it does not cover
+    Given an earlier render of QOU.A and QOU.Big
+    And new doc-data for QOU.AA and QOU.C only, with QOU.A the only earlier module still in the source
+    When ingest runs carrying from the earlier render
+    Then the index lists QOU.A, QOU.AA and QOU.C, and every name row points at its own module
+    And QOU.Big is reported as dropped
+    And a module the build reports an error in is dropped, not shown from the earlier render
+    And carrying from the directory being written is refused
+
   @test:adapters/paper/lean/lean-kg-ingest.test.ts::lean-kg-ingest::refusesNonDocGenDir
   Scenario: ingest refuses a directory that is not doc-gen4 doc-data
     When ingest runs on an empty directory

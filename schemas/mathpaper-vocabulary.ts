@@ -548,11 +548,13 @@ export const constraintRules: ConstraintRule[] = [
 ];
 
 /**
- * Whether a Lean reference is a full formalization: built sorry-free
- * (`validation: "leanok"`, or `sorryFree: true`). `axioms_only`, `validated`
- * (built, sorry not ruled out), `stub` and `not_checked` are not. What makes a
- * proof render "Proof (Lean verified)" (owner, litlfred/qou, 2026-12-18:
- * "if a proof full lean formalization, then write Proof (lean verified)").
+ * Whether a Lean reference is recorded as having no `sorry` (`validation:
+ * "leanok"`, or `sorryFree: true`, each read from the file or set by hand). It
+ * is not a record that Lean compiled the proof, or of the axioms and hypotheses
+ * it uses. `axioms_only`, `validated` (built, sorry not ruled out), `stub` and
+ * `not_checked` are not. What makes a proof render "Proof (in Lean, no sorry)"
+ * (owner, litlfred/qou, 2027-01-01, decision card; "Proof (Lean verified)"
+ * from 2026-12-18 until then).
  */
 export function isLeanVerified(lean: { validation?: string; sorryFree?: boolean } | undefined): boolean {
   return !!lean && (lean.validation === "leanok" || lean.sorryFree === true);

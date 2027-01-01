@@ -68,6 +68,30 @@ describe("lean-kg-ingest", () => {
     expect(readdirSync(join(out, "m")).some((f) => f.startsWith("QOU.Big"))).toBe(false);
   });
 
+  test("carryKeepsModulesTheNewRenderDoesNotCover", () => {
+    const { docData, content } = fixture();
+    const old = mkdtempSync(join(tmpdir(), "lkg-old-"));
+    ingest({ docData, out: old, modules: ["QOU"] });
+    const part = mkdtempSync(join(tmpdir(), "lkg-part-"));
+    writeFileSync(join(part, "declaration-data-QOU.C.bmp"), JSON.stringify({ name: "QOU.C", imports: [], declarations: [decl("QOU.C.z")], instances: [] }));
+    writeFileSync(join(part, "declaration-data-QOU.AA.bmp"), JSON.stringify({ name: "QOU.AA", imports: [], declarations: [decl("QOU.AA.w")], instances: [] }));
+    const out = mkdtempSync(join(tmpdir(), "lkg-out-"));
+    const r = ingest({ docData: part, out, modules: ["QOU"], contentRoot: content, carry: { kg: old, only: new Set(["QOU.A"]) } });
+    expect(r.carried).toBe(1);
+    expect(r.dropped).toEqual(["QOU.Big"]);
+    const index = JSON.parse(readFileSync(join(out, "index.json"), "utf-8")) as IndexFile;
+    expect(index.modules.map((m) => m.name)).toEqual(["QOU.A", "QOU.AA", "QOU.C"]);
+    expect(index.totals).toEqual({ modules: 3, decls: 4, formalized: 1 });
+    const names = JSON.parse(readFileSync(join(out, "names.json"), "utf-8")) as [string, number, number][];
+    expect(names.map(([n, mi]) => [n, index.modules[mi]!.name])).toEqual([["QOU.A.x", "QOU.A"], ["QOU.A.y", "QOU.A"], ["QOU.AA.w", "QOU.AA"], ["QOU.C.z", "QOU.C"]]);
+    expect(readdirSync(join(out, "m")).sort()).toEqual(["QOU.A.0.sig.json.gz", "QOU.A.jsonld", "QOU.AA.0.sig.json.gz", "QOU.AA.jsonld", "QOU.C.0.sig.json.gz", "QOU.C.jsonld"]);
+    // a module whose source has an error is not shown from an older render
+    const r2 = ingest({ docData: part, out: mkdtempSync(join(tmpdir(), "lkg-out-")), modules: ["QOU"], carry: { kg: old }, notBuilt: [{ name: "QOU.A", reason: "error" }] });
+    expect(r2.dropped).toEqual(["QOU.A"]);
+    expect(r2.carried).toBe(1);
+    expect(() => ingest({ docData: part, out: old, modules: ["QOU"], carry: { kg: old } })).toThrow("being replaced");
+  });
+
   test("refusesNonDocGenDir", () => {
     expect(() => ingest({ docData: mkdtempSync(join(tmpdir(), "lkg-empty-")), out: mkdtempSync(join(tmpdir(), "x-")), modules: [] })).toThrow(/not a doc-gen4/);
   });
