@@ -16,6 +16,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "range": {
+      "@id": "rdfs:range",
+      "@type": "@id"
+    },
     "seeAlso": {
       "@id": "rdfs:seeAlso",
       "@type": "@id"
