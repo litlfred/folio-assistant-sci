@@ -3,15 +3,15 @@
   "id": "estimate-status",
   "title": "Model estimates, observations and their status",
   "description": "The vocabulary a science folio uses when it sets a value its model computes beside a measured value. Status has two axes (owner, 2026-11-29, folio-assistant-sci#253): how the value was made (derivation status) and how well it agrees with the observation (agreement). Both are computed by `schemas/estimate-status.dmn` and recorded on a `folio-model-estimate/v1` record (`schemas/model-estimate.ts`). The uncertainty terms follow JCGM 100:2008 (GUM) and JCGM 200:2012 (VIM); the derivation-status terms are this layer's own.",
-  "hasVersion": "2026-11-29",
-  "modified": "2026-11-29",
+  "hasVersion": "2027-01-01",
+  "modified": "2027-01-01",
   "license": "CC-BY-4.0",
   "source": "folio-assistant-sci/schemas/model-estimate.ts",
   "terms": [
     {
       "id": "derivation-status",
       "prefLabel": "derivation status",
-      "definition": "How a model estimate was obtained from the model's declared inputs: one of calibration, derived, conditional, identification, selected or unclassified. It says nothing about how close the estimate is to the observation; that is its agreement.",
+      "definition": "How a model estimate was obtained from the model's declared inputs: one of calibration, derived, conditional, identification, SM axioms, selected or unclassified. It says nothing about how close the estimate is to the observation; that is its agreement.",
       "related": ["agreement"],
       "source": "folio-assistant-sci/schemas/estimate-status.dmn",
       "status": "authored"
@@ -53,6 +53,18 @@
       "definition": "Computed from the declared calibration inputs, with every step proved except named identifications: readings that a physical quantity is a proved or defined algebraic object, which the estimate names. No conjecture is outstanding.",
       "scopeNote": "An identification is tested by measurement and is never proved inside the model, so an estimate resting only on identifications is not conditional on anything the model could still prove. One conjecture among its hypotheses makes the estimate conditional (owner ruling, litlfred/qou, 2026-12-15).",
       "broader": ["derivation-status"],
+      "source": "folio-assistant-sci/schemas/estimate-status.dmn",
+      "status": "authored"
+    },
+    {
+      "id": "sm-axioms",
+      "prefLabel": "SM axioms",
+      "altLabel": ["fixed by the Standard Model axioms"],
+      "notation": "SMA",
+      "definition": "Computed from the declared calibration inputs by steps that are each proved or are exact computation, where every choice the estimate uses is fixed by the axioms the folio states for the Standard Model. The estimate names the axioms it uses.",
+      "scopeNote": "Such a choice is not a selection: the axiom is stated once for the whole model, not for the value. An estimate that also has an ingredient chosen by closeness to the observation is selected, and its label names both; one that also rests on a conjecture is conditional (owner ruling, litlfred/qou, 2027-01-01).",
+      "broader": ["derivation-status"],
+      "related": ["derived", "selected"],
       "source": "folio-assistant-sci/schemas/estimate-status.dmn",
       "status": "authored"
     },

@@ -11,6 +11,8 @@
     openConjectures  how many of those are conjectures rather than identifications
                      (readings of proved algebra as a physical quantity; owner
                      ruling, litlfred/qou, 2026-12-15)
+    modelAxioms      how many of the folio's Standard Model axioms fix a choice
+                     the value uses (owner ruling, litlfred/qou, 2027-01-01)
 
   Agreement, meaning how well it matches its observation (hit policy FIRST):
     observationIsInput  the observation was an input (a calibration's own row)
@@ -50,6 +52,11 @@
           <text>openConjectures</text>
         </inputExpression>
       </input>
+      <input id="In_ModelAxioms" label="Standard Model axioms that fix a choice the value uses">
+        <inputExpression id="Expr_ModelAxioms" typeRef="number">
+          <text>modelAxioms</text>
+        </inputExpression>
+      </input>
       <output id="Out_DerivationStatus" name="derivationStatus" typeRef="string" />
 
       <rule id="Rule_Calibration">
@@ -59,6 +66,7 @@
         <inputEntry id="IE_Cal_3"><text>-</text></inputEntry>
         <inputEntry id="IE_Cal_4"><text>-</text></inputEntry>
         <inputEntry id="IE_Cal_5"><text>-</text></inputEntry>
+        <inputEntry id="IE_Cal_6"><text>-</text></inputEntry>
         <outputEntry id="OE_Cal"><text>"calibration"</text></outputEntry>
       </rule>
       <rule id="Rule_Selected">
@@ -68,6 +76,7 @@
         <inputEntry id="IE_Sel_3"><text>-</text></inputEntry>
         <inputEntry id="IE_Sel_4"><text>-</text></inputEntry>
         <inputEntry id="IE_Sel_5"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sel_6"><text>-</text></inputEntry>
         <outputEntry id="OE_Sel"><text>"selected"</text></outputEntry>
       </rule>
       <rule id="Rule_Unclassified">
@@ -77,6 +86,7 @@
         <inputEntry id="IE_Unc_3"><text>false</text></inputEntry>
         <inputEntry id="IE_Unc_4"><text>-</text></inputEntry>
         <inputEntry id="IE_Unc_5"><text>-</text></inputEntry>
+        <inputEntry id="IE_Unc_6"><text>-</text></inputEntry>
         <outputEntry id="OE_Unc"><text>"unclassified"</text></outputEntry>
       </rule>
       <rule id="Rule_Conditional">
@@ -86,6 +96,7 @@
         <inputEntry id="IE_Con_3"><text>-</text></inputEntry>
         <inputEntry id="IE_Con_4"><text>-</text></inputEntry>
         <inputEntry id="IE_Con_5"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="IE_Con_6"><text>-</text></inputEntry>
         <outputEntry id="OE_Con"><text>"conditional"</text></outputEntry>
       </rule>
       <rule id="Rule_Identification">
@@ -95,15 +106,27 @@
         <inputEntry id="IE_Idn_3"><text>-</text></inputEntry>
         <inputEntry id="IE_Idn_4"><text>&gt; 0</text></inputEntry>
         <inputEntry id="IE_Idn_5"><text>-</text></inputEntry>
+        <inputEntry id="IE_Idn_6"><text>-</text></inputEntry>
         <outputEntry id="OE_Idn"><text>"identification"</text></outputEntry>
       </rule>
+      <rule id="Rule_SmAxioms">
+        <description>No hypothesis is open, and every choice the value uses is fixed by the folio's Standard Model axioms, which the estimate names.</description>
+        <inputEntry id="IE_Sma_1"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sma_2"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sma_3"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sma_4"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sma_5"><text>-</text></inputEntry>
+        <inputEntry id="IE_Sma_6"><text>&gt; 0</text></inputEntry>
+        <outputEntry id="OE_Sma"><text>"sm-axioms"</text></outputEntry>
+      </rule>
       <rule id="Rule_Derived">
-        <description>Classified, not a calibration, nothing selected and no open hypothesis.</description>
+        <description>Classified, not a calibration, nothing selected, no open hypothesis and no choice fixed by a Standard Model axiom.</description>
         <inputEntry id="IE_Der_1"><text>-</text></inputEntry>
         <inputEntry id="IE_Der_2"><text>-</text></inputEntry>
         <inputEntry id="IE_Der_3"><text>-</text></inputEntry>
         <inputEntry id="IE_Der_4"><text>-</text></inputEntry>
         <inputEntry id="IE_Der_5"><text>-</text></inputEntry>
+        <inputEntry id="IE_Der_6"><text>-</text></inputEntry>
         <outputEntry id="OE_Der"><text>"derived"</text></outputEntry>
       </rule>
     </decisionTable>

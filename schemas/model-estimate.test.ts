@@ -45,6 +45,7 @@ describe("estimate status decision tables", () => {
       for (const hasSelection of bools)
         for (const classified of bools)
           for (const [openHypotheses, openConjectures] of [[0, 0], [2, 0], [2, 1], [2, 2]] as const)
+           for (const modelAxioms of [0, 2])
             for (const observationIsInput of bools)
               for (const compared of bools)
                 for (const absPull of [0.4, 1, 2.5, 3, 9.7]) {
@@ -54,6 +55,7 @@ describe("estimate status decision tables", () => {
                     classified,
                     openHypotheses,
                     openConjectures,
+                    modelAxioms,
                     observationIsInput,
                     compared,
                     absPull: compared ? absPull : null,
@@ -125,6 +127,30 @@ describe("model estimate records", () => {
       agreement: "within-1-sigma",
     };
     expect(ModelEstimateSchema.safeParse(selectedClose).success).toBe(true);
+  });
+
+  test("namesTheAxiomsThatFixItsChoices", () => {
+    const charge = (derivation: object) => ({
+      ...base,
+      id: "q-proton",
+      quantity: "proton charge",
+      unit: "e",
+      value: "1",
+      inputs: [],
+      uncertainty: { propagated: null, method: "exact-inputs", correlations: "included" },
+      derivation: { basis: { file: "x.md", excerpt: "axiom" }, hypotheses: [], ...derivation },
+      agreement: "not-compared",
+    });
+    const ok = (derivation: object) => ModelEstimateSchema.safeParse(charge(derivation)).success;
+    const axioms = ["S0", "S1"];
+    const selection = { what: "pair (3,4)", basis: { file: "x.md", excerpt: "scan" } };
+    const hypotheses = [{ id: "h", ref: "conj:h" }];
+    expect(ok({ status: "sm-axioms", axioms })).toBe(true);
+    expect(ok({ status: "sm-axioms" })).toBe(false);
+    expect(ok({ status: "derived", axioms })).toBe(false);
+    expect(ok({ status: "selected", axioms, selection })).toBe(true);
+    expect(ok({ status: "sm-axioms", axioms, selection })).toBe(false);
+    expect(ok({ status: "conditional", axioms, hypotheses })).toBe(true);
   });
 
   test("refusesAStatusItsFactsDoNotGive", () => {
