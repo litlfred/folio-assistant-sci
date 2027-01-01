@@ -286,6 +286,13 @@ Tool `lean-name-audits` lists and grades the names that a block's Lean file
 declares and the library declares too. When only one of the two is an axiom, the
 other shows a proof that the folio does not have, or hides one that it has.
 
+Tool `lean-hygiene-audits` lists and grades four further general Lean hygiene
+signals under any `--root` directory without invoking Lake: structure or class
+data fields mentioned by none of their laws, real `sorry`/`admit` tokens outside
+comments and strings, local classical logic uses (`classical`, `open Classical`,
+`Classical.*`, `Exists.choose`), and dead relative `lean/<Lib>/.../*.lean`
+pointers in content-block Lean files.
+
 0. **Runnable scanner (preferred).** `bun run
    content/pipeline/lean-vacuity-axiom-audit.ts` walks every `.lean` (library
    trees + content-block siblings), strips comments/docstrings, and emits a
