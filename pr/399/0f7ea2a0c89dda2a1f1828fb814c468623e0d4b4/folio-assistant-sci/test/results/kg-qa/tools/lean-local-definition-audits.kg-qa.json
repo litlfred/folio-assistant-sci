@@ -1,0 +1,54 @@
+{
+  "$schema": "kg-qa/v1",
+  "subject": {
+    "kind": "tool",
+    "id": "lean-local-definition-audits",
+    "path": null
+  },
+  "source_hash": "c2f70ba4f605",
+  "criteria": {
+    "tool-invoke-path-resolves": {
+      "result": "pass",
+      "findings": []
+    },
+    "tool-satisfies-resolves": {
+      "result": "pass",
+      "findings": []
+    },
+    "tool-satisfies-contract-met": {
+      "result": "pass",
+      "findings": []
+    },
+    "tool-io-types-declared": {
+      "result": "pass",
+      "findings": []
+    },
+    "tool-args-shell-safe": {
+      "result": "pass",
+      "findings": []
+    },
+    "tool-alternative-selectable": {
+      "result": "fail",
+      "findings": [
+        {
+          "where": "lean-local-definition-audits",
+          "detail": "has alternatives lean-name-audits and no `selection`"
+        }
+      ]
+    },
+    "tool-downstream-fresh": {
+      "result": "n/a",
+      "findings": []
+    },
+    "tool-maintains-in-tree": {
+      "result": "n/a",
+      "findings": []
+    }
+  },
+  "totals": {
+    "pass": 5,
+    "fail": 1,
+    "n/a": 2,
+    "unknown": 0
+  }
+}
