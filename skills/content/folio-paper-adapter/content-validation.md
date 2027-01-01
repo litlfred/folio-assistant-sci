@@ -107,6 +107,21 @@ etc.), flag it as drift risk and migrate it to `:val[name]`.  The
 `folio-assistant-sci/pipeline/codemod-val.ts` codemod handles bulk migration.
 See [`witnessed-values.md`](witnessed-values.md) for full details.
 
+## Six-layer paper validation & QA matrix (`Process_PaperValidation`)
+
+When `Call_Validate` in `collab/processes/content/authoring-a-paper.bpmn`
+invokes `processes/content/paper-validation.bpmn` (`Process_PaperValidation`),
+validation runs across six distinct QA layers:
+
+| Layer | Scope | Governing skills, checkers & processes |
+|---|---|---|
+| **1. Structural, schema, cross-ref & classification QA** | Zod `.ts` manifests, bidirectional `proofs` ↔ `of` (`provable-narrative-proof`), `uses[]`/`cites[]`, `<stem>.jsonld`, `validate-tex` / `tex-snippet-validate`, LCC/MSC classification | `content-validate`, `content-validation`, `latex-validation`, `math-render-check` |
+| **2. Lean kernel, axioms, vacuity & hygiene QA** | `0 sorry`, `#print axioms` footprint, vacuity audit (no `: True` or contradictory hypotheses), `erratum-pairs`, `lean-strangler`, `no-orphan-lean` | `proof-verification`, `lean-proof-vacuity-audit`, `lean-strangler`, `scripts/lean-audit.ts`, `adapters/paper/lean/erratum-pairs.ts` |
+| **3. Literature, W3C PROV & fair-use PDF snippet QA** | Cited-result escalation ladder, `±2`-paragraph fair-use PDF crops with gold margin bars (`statement_snapshot.py`), W3C PROV `prov/<doc>.prov.jsonld` (`prov:Entity`, `prov:wasQuotedFrom`, SHA-256), `realisations/index.json` rollup for Bibliography & paper-reader RHS citation popups | `cited-result-escalation`, `evidence-gathering-and-provenance`, `scripts/cited-result-audit.py`, `scripts/statement_snapshot.py` |
+| **4. Computational witness & precision QA** | `:val[...]` and Liquid `{{ ... }}` witness bindings, 2-step commit-SHA provenance (`commitSha == scriptCommitSha`), staleness & precision ceilings | `witnessed-values`, `compute-audit`, `scripts/witness-audit.ts` |
+| **5. Independent blind semantic & adversarial QA** | Parallel blind `RT1` (Lean → Prose) & `RT2` (Prose → Formal spec), equivalence judge, adversarial challenge, proof-gap audit, hash-pinned `*.qa.json` sidecars | `Process_FormalizedPublicationAuthoring`, `proof-narrative-lean-equivalence`, `devils-advocate-paper`, `proof-gap-audit` |
+| **6. Knowledge Graph, UML & translation QA** | `kg:update`, `uml:overview`, `content:graph:uml`, per-package & per-paper Lean API UML (`adapters/paper/lean/lean-api-uml.ts`), `bibliography:page`, translation QA badges (`QA`/`TR`/`KG`) | `graph-rendering`, `uml-overview`, `bib-qa`, `lean-html-docs` |
+
 ## Running validation
 
 > The content pipeline and schemas live in `cat-harness-tools/pipeline/`;

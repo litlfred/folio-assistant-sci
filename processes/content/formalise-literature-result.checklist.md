@@ -37,7 +37,7 @@ One result of one published paper, from the paper to a Lean declaration whose st
 ### 3. Publish statements (`Call_Publish`)
 
 - Who: the `Ingestion agent` lane (role `ingestion-agent`).
-- What: Core's sub-process: every extracted statement becomes readable with a link back to its section, in the folio and in the shared viewer.
+- What: Core's sub-process: every extracted statement becomes readable with a link back to its section, its W3C PROV `±2`-paragraph fair-use PDF snippet, and its Lean/UML realisation rollup (`assets/library/realisations/index.json`), in the folio's Bibliography, library viewer, and paper-reader RHS citation
 - A subprocess (`Process_PublishExtractedStatements`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Call_PriorWork` (Search folio and library)
 
