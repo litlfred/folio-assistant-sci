@@ -289,6 +289,30 @@
       "graphTypologies": [
         "glossary"
       ]
+    },
+    {
+      "id": "sci-linked-data",
+      "path": "linked-data/",
+      "title": "Linked classifications (mathematics)",
+      "description": "Classifications read from their authority's service and kept in sync: MSC2020 from zbMATH Open (`msc2020/`), the mathematics subject index of this layer, beside the LCC graph of folio-assistant-core. The graph is derived by `scripts/msc2020-sync.py derive` from the verbatim records on the `sci-linked-data-records` store and checked by `scripts/msc2020-sync.py check`. Owner, 2026-12-28: \"add MSC2020 Database as harnessed part of kG for folio-asst-sci ... Ingest properly and expect to update.\"",
+      "graphTypologies": [
+        "linked-classification"
+      ]
+    },
+    {
+      "id": "sci-linked-data-records",
+      "path": "linked-data-records/",
+      "title": "Linked-data records (mathematics)",
+      "description": "The authority records the linked classifications are read from, byte for byte as served: `msc2020/<NN>.json`, one zbMATH Open API search per top-level MSC class, with `msc2020/crawl-log.json` recording route, time and failures. Kept on its own state branch rather than on main.",
+      "_source_comment": "MOUNTED, owner 2026-12-28 01:41Z: \"If need to cache large data use repo orphan branch infra\". `bun run cat state:mount` puts it on disk; `scripts/msc2020-sync.py crawl --refresh` refreshes it.",
+      "graphTypologies": [
+        "linked-classification"
+      ],
+      "source": {
+        "kind": "branch",
+        "branch": "cat/folio-assistant-sci/msc-records",
+        "keyedBy": "tip"
+      }
     }
   ],
   "contentTranslations": [
