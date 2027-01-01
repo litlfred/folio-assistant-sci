@@ -27,6 +27,11 @@ cites CODATA 2022 (`137.035999177`).
 
 So a reference table is ingested once, as data, and every use points at it.
 
+**This is the deep, imported ingestion of a dataset**: the values enter the
+graph under a schema. The light ingestion is the provenance alone (edition,
+source, digest, licence), enough when the table is cited but no value from it
+is used. See [`ingestion-depth`](../../../cat-harness/library/skills/library-core/ingestion-depth.md).
+
 ## The result
 
 A library entry on the existing **tabular** rung:

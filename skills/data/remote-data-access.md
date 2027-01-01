@@ -31,6 +31,12 @@ The process is general. A dataset instance of it is
 `reference-dataset-ingestion`; the PDG 2024 database is the worked instance
 below.
 
+Steps 1 to 3 below, with their checks, are the **light** ingestion of a remote
+source: its provenance. Steps 4 to 6 make it **deep** by declaring a format,
+selecting rows and importing them under a schema. Stop after step 3 when
+nothing inside the source will be used
+([`ingestion-depth`](../../../cat-harness/library/skills/library-core/ingestion-depth.md)).
+
 ## The record
 
 `folio-remote-access/v1` is plain JSON carried in the library entry's
