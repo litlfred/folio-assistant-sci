@@ -41,6 +41,13 @@
  * "badge in viewer and QA row"). With `--from-kg` the store's own list is
  * carried into the sub-KG.
  *
+ * `--carry <earlier viewer or data dir>` (with `--doc-data`) keeps every module
+ * of an earlier render that this doc-data does not cover, so a library rendered
+ * part by part does not lose the parts a run did not reach. `--carry-only
+ * <file>` lists, one per line, the modules still in the source; the others are
+ * dropped, and the count is printed. A carried declaration keeps the source
+ * link of the commit it was rendered from.
+ *
  * The viewer is thin pages (owner, 2026-11-28: "the lean visualizer itself
  * should use slim pages"; `lean-kg-pages.ts`): one page per module and per
  * paged declaration, each naming its JSON-LD node, drawn by one shared
@@ -146,7 +153,7 @@ async function main(): Promise<number> {
   const fromKg = at("--from-kg");
   const site = at("--site");
   if ((!docData && !fromKg) || (docData && fromKg) || !site) {
-    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--decl-pages paper|all|none] [--library-base <rel dir>] [--axioms <file>] [--boundary-modules A.B[,…]] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
+    console.error("usage: lean-kg-publish.ts (--doc-data <dir> | --from-kg <published viewer or data dir>) --site <dir> [--route lean] [--modules A,B] [--sibling <package>/<Root>[,…]]... [--content-root <dir>] [--repo o/r --ref <sha> --content-prefix <p>] [--paper-base <rel dir>] [--lake-log <file>]... [--not-built A,B] [--carry <earlier viewer or data dir> [--carry-only <file>]] [--decl-pages paper|all|none] [--library-base <rel dir>] [--axioms <file>] [--boundary-modules A.B[,…]] [--base <dir|url>] [--home-label <n>] [--instance <n>] [--platform <dir>] [--no-rail]");
     return 2;
   }
   const route = (at("--route") ?? "lean").replace(/^\/+|\/+$/g, "");
@@ -179,6 +186,21 @@ async function main(): Promise<number> {
   }
   if (fromKg !== undefined && modules.length === 0) {
     console.error("? --from-kg needs --modules: the roots of the package this sub-KG holds");
+    return 2;
+  }
+
+  const carryDir = at("--carry"), carryOnly = at("--carry-only");
+  if (carryDir !== undefined && (!docData || base !== undefined)) {
+    console.error("? --carry applies to --doc-data, without --base");
+    return 2;
+  }
+  if (carryOnly !== undefined && (carryDir === undefined || !existsSync(carryOnly))) {
+    console.error(`? --carry-only needs --carry and an existing file, got ${carryOnly}`);
+    return 2;
+  }
+  const carryKg = carryDir === undefined ? undefined : existsSync(join(resolve(carryDir), "data", "index.json")) ? join(resolve(carryDir), "data") : resolve(carryDir);
+  if (carryKg !== undefined && (!existsSync(join(carryKg, "index.json")) || `${carryKg}/`.startsWith(`${resolve(dest)}/`))) {
+    console.error(`? --carry ${carryDir}: not a published Lean KG, or inside the route it would replace (${dest}); carry from a copy`);
     return 2;
   }
 
@@ -256,7 +278,8 @@ async function main(): Promise<number> {
     r =
       kgData !== undefined
         ? splitFromKg({ kg: kgData, out: join(dest, "data"), modules, externalBase: at("--external-base"), rootBases, blocks })
-        : ingest({ docData: docData!, out: join(dest, "data"), modules, contentRoot, contentPrefix: at("--content-prefix"), formalDeps, externalBase: at("--external-base"), rootBases, base, baseIndex: base ? await loadBase(base) : undefined, notBuilt });
+        : ingest({ docData: docData!, out: join(dest, "data"), modules, contentRoot, contentPrefix: at("--content-prefix"), formalDeps, externalBase: at("--external-base"), rootBases, base, baseIndex: base ? await loadBase(base) : undefined, notBuilt,
+            ...(carryKg !== undefined ? { carry: { kg: carryKg, ...(carryOnly !== undefined ? { only: new Set(readFileSync(carryOnly, "utf-8").split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) } : {}) } } : {}) });
   } catch (e) {
     console.error(`? ${(e as Error).message}`);
     return 2;
@@ -266,6 +289,7 @@ async function main(): Promise<number> {
       (kgData !== undefined ? ` (split from ${kgData})` : "") +
       (r.overlay ? `; overlay of ${r.written} changed module(s) on ${base}` : ""),
   );
+  if (r.carried !== undefined) console.log(`  carried ${r.carried} module(s) from ${carryKg}; dropped ${r.dropped!.length} no longer in the source or failing to build${r.dropped!.length ? `: ${r.dropped!.slice(0, 20).join(", ")}${r.dropped!.length > 20 ? ", …" : ""}` : ""}`);
   const boundaryModules = (at("--boundary-modules") ?? "").split(",").map((r) => r.trim()).filter(Boolean);
   if (boundaryModules.some((r) => !/^[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)*$/.test(r))) {
     console.error(`? --boundary-modules takes Lean module names separated by commas (e.g. QOU.Transcendental), got "${at("--boundary-modules")}"`);

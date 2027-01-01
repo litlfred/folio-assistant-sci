@@ -58,6 +58,8 @@ export interface LeanPackage {
   /** The declared viewer route, e.g. `en/lean/qou`; undefined when none is declared. */
   route?: string;
   title?: string;
+  /** The packages its lakefile requires, by name: the candidates of {@link claimRequiredRoots}. */
+  requires?: string[];
 }
 
 type Toml = Record<string, unknown>;
@@ -91,7 +93,8 @@ export function leanPackages(root: string, rootLakefile: Toml, instance: { direc
     const lf = join(root, dir, "lakefile.toml");
     if (!existsSync(lf)) continue;
     const v = viewers.get(dir);
-    out.push({ name: String(r.name), dir, roots: packageRoots(parseToml(readFileSync(lf, "utf8"))), route: v?.route, title: v?.title });
+    const t = parseToml(readFileSync(lf, "utf8"));
+    out.push({ name: String(r.name), dir, roots: packageRoots(t), requires: ((t.require as Toml[] | undefined) ?? []).map((q) => String(q.name)), route: v?.route, title: v?.title });
   }
   return out;
 }
@@ -106,6 +109,22 @@ export function missingViewers(pkgs: LeanPackage[], instanceFile: string): strin
 export function storeModules(store: string): string[] {
   const idx = JSON.parse(readFileSync(join(store, "data", "index.json"), "utf8")) as { modules: ({ name: string } | string)[] };
   return idx.modules.map((m) => (typeof m === "string" ? m : m.name));
+}
+
+/**
+ * A store root that no package of the folio declares goes to the first package
+ * that requires a package of that name (`mathlibContrib` for `MathlibContrib`).
+ * A folio can move general results into a library it owns elsewhere; the store
+ * still renders them, and they belong in the viewer of the paper that uses them.
+ */
+export function claimRequiredRoots(pkgs: LeanPackage[], mods: string[]): LeanPackage[] {
+  const claimed = new Set(pkgs.flatMap((p) => p.roots));
+  const out = pkgs.map((p) => ({ ...p, roots: [...p.roots] }));
+  for (const root of new Set(mods.map((m) => m.split(".")[0]!))) {
+    if (claimed.has(root)) continue;
+    out.find((p) => p.requires?.some((q) => q.toLowerCase() === root.toLowerCase()))?.roots.push(root);
+  }
+  return out;
 }
 
 export const inStore = (p: LeanPackage, mods: string[]) => mods.some((m) => p.roots.some((r) => m === r || m.startsWith(`${r}.`)));
@@ -150,7 +169,8 @@ function main(argv: string[]): number {
   const kg = join(import.meta.dir, "lean-kg-publish.ts");
   const passAt = (f: string) => { const i = pass.indexOf(f); return i >= 0 ? pass[i + 1] : undefined; };
   let rc = 0;
-  for (const p of pkgs) {
+  const cut = claimRequiredRoots(pkgs, mods);
+  for (const p of cut) {
     if (!inStore(p, mods)) {
       const msg = `the Lean store at ${store} has no module of ${p.name} (${p.roots.join(", ")}); refresh it: lean-docs-build.sh --lake-root ${p.dir.replace(/\/$/, "")} --lib ${p.roots.join(" --lib ")}, then lean-kg-publish --doc-data into the store and branch-store.ts push`;
       if (has("--strict")) { console.error(`lean-subkgs: ${msg}`); rc = 1; continue; }
@@ -161,7 +181,7 @@ function main(argv: string[]): number {
       writeFileSync(join(site, p.route!, "index.html"), placeholderPage(p, url));
       continue;
     }
-    const sib = pkgs.filter((o) => o !== p).flatMap((o) => ["--sibling", o.roots.map((r) => `${o.name}/${r}`).join(",")]);
+    const sib = cut.filter((o) => o !== p).flatMap((o) => ["--sibling", o.roots.map((r) => `${o.name}/${r}`).join(",")]);
     const r = Bun.spawnSync(["bun", "run", kg, "--from-kg", store, "--site", site, "--route", p.route!, "--modules", p.roots.join(","), ...sib, ...pass], { stdout: "inherit", stderr: "inherit" });
     if (r.exitCode !== 0 || !existsSync(join(site, p.route!, "data", "index.json"))) { console.error(`lean-subkgs: the ${p.name} sub-KG was not written`); rc = 1; }
     else console.log(`lean-subkgs: ${p.name} -> /${p.route}/`);

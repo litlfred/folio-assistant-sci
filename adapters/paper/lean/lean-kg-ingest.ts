@@ -410,6 +410,22 @@ export interface IngestOptions {
   baseIndex?: IndexFile;
   /** Modules the build failed on ({@link parseLakeFailures}); recorded as the index's `notBuilt`. */
   notBuilt?: readonly NotBuilt[];
+  /** An earlier render whose modules this doc-data does not cover ({@link CarryOptions}). */
+  carry?: CarryOptions;
+}
+
+/**
+ * Keep what an earlier render holds and this doc-data does not. A folio whose
+ * library is too large for one build renders part of it at a time; without
+ * this, each partial render would drop every module it did not reach. A module
+ * the new doc-data covers, or that the build reports as an error in its source,
+ * is never carried.
+ */
+export interface CarryOptions {
+  /** The earlier render's `data/` directory. */
+  kg: string;
+  /** Module names still in the source tree; a module not listed is dropped. Absent: carry all. */
+  only?: ReadonlySet<string>;
 }
 
 export interface IndexModule {
@@ -478,6 +494,48 @@ export interface IngestReport {
   written: number;
   unchanged: number;
   overlay: boolean;
+  /** Modules kept from the earlier render ({@link CarryOptions}). */
+  carried?: number;
+  /** Modules the earlier render held that are no longer in the source, or whose source has an error. */
+  dropped?: string[];
+}
+
+interface CarriedModule {
+  name: string;
+  decls: number;
+  chunks: number;
+  kg: string;
+  /** Its `names.json` rows, without the module index, which is renumbered. */
+  names: [string, number][];
+}
+
+/** The modules to keep from the earlier render; counts them, and names the ones dropped, in `report`. */
+function carriedModules(o: IngestOptions, keep: ReadonlySet<string>, fresh: ReadonlySet<string>, report: IngestReport): CarriedModule[] {
+  if (o.carry === undefined) return [];
+  if (o.baseIndex !== undefined) throw new Error("ingest: carry completes a full graph; an overlay (base) already reads the rest from its base");
+  const kg = resolve(o.carry.kg);
+  if (kg === resolve(o.out)) throw new Error(`${kg}: the render to carry from is the one being replaced; carry from a copy`);
+  if (!existsSync(join(kg, "index.json"))) throw new Error(`${kg}: no index.json, so it is not a published Lean KG data directory`);
+  if (existsSync(join(kg, "overlay.json"))) throw new Error(`${kg}: an overlay is not a complete graph; carry from its base`);
+  const src = JSON.parse(readFileSync(join(kg, "index.json"), "utf-8")) as IndexFile;
+  if ((src.chunkSize ?? CHUNK_SIZE) !== CHUNK_SIZE) throw new Error(`${kg}: chunk size ${src.chunkSize} differs from ${CHUNK_SIZE}`);
+  const kinds = (src.kinds ?? KINDS).map((k) => { const i = (KINDS as readonly string[]).indexOf(k); return i < 0 ? KINDS.length - 1 : i; });
+  const rows = new Map<number, [string, number][]>();
+  for (const [n, mi, k] of JSON.parse(readFileSync(join(kg, "names.json"), "utf-8")) as [string, number, number][]) {
+    const l = rows.get(mi);
+    const row: [string, number] = [n, kinds[k] ?? KINDS.length - 1];
+    if (l) l.push(row); else rows.set(mi, [row]);
+  }
+  const broken = new Set((o.notBuilt ?? []).filter((n) => n.reason === "error").map((n) => n.name));
+  const out: CarriedModule[] = [];
+  report.dropped = [];
+  src.modules.forEach((m, i) => {
+    if (fresh.has(m.name) || (keep.size > 0 && !keep.has(m.name.split(".")[0]!.toLowerCase()))) return;
+    if (broken.has(m.name) || (o.carry!.only !== undefined && !o.carry!.only.has(m.name))) { report.dropped!.push(m.name); return; }
+    out.push({ name: m.name, decls: m.decls, chunks: m.chunks, kg, names: rows.get(i) ?? [] });
+  });
+  report.carried = out.length;
+  return out;
 }
 
 /** Ingest every kept module's doc-data into graph shards under `out`. */
@@ -497,7 +555,7 @@ export function ingest(o: IngestOptions): IngestReport {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, "m"), { recursive: true });
 
-  const mods: DocGenModule[] = files
+  const freshMods: DocGenModule[] = files
     .map((f) => f.slice("declaration-data-".length, -".bmp".length))
     .filter((name) => keep.size === 0 || keep.has(name.split(".")[0]!.toLowerCase()))
     .sort()
@@ -508,7 +566,26 @@ export function ingest(o: IngestOptions): IngestReport {
   const report: IngestReport = { modules: 0, decls: 0, formalized: 0, written: 0, unchanged: 0, overlay };
   const changed: string[] = [];
 
+  const carried = carriedModules(o, keep, new Set(freshMods.map((m) => m.name)), report);
+  const mods = [...freshMods, ...carried].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+
   mods.forEach((mod, mi) => {
+    if ("names" in mod) {
+      const shard = JSON.parse(readFileSync(join(mod.kg, "m", `${mod.name}.jsonld`), "utf-8")) as { "@graph"?: GraphNode[] };
+      const linked = attachBlocks(shard["@graph"] ?? [], blocks);
+      report.formalized += linked.formalized;
+      const shardText = JSON.stringify(shard);
+      const sigText: string[] = [];
+      for (let c = 0; c < mod.chunks; c++) sigText.push(JSON.stringify(readSigChunk(mod.kg, mod.name, c).map((h) => rerouteSignature(h, keep, externalBase, o.rootBases))));
+      for (const [n, k] of mod.names) names.push([n, mi, k]);
+      index.modules.push({ name: mod.name, decls: mod.decls, chunks: mod.chunks, hash: sha12(shardText + sigText.join("\n")), ...(linked.block ? { block: linked.block } : {}) });
+      report.modules++;
+      report.decls += mod.decls;
+      writeFileSync(join(out, "m", `${mod.name}.jsonld`), shardText);
+      sigText.forEach((t, c) => writeSigChunk(out, mod.name, c, t));
+      report.written++;
+      return;
+    }
     const decls = mod.declarations;
     const chunks = Math.ceil(decls.length / CHUNK_SIZE);
     const nodes = decls.map((d, i) => {

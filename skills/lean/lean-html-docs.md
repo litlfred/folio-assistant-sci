@@ -97,6 +97,15 @@ bun run folio-assistant/folio-assistant-sci/adapters/paper/lean/lean-kg-publish.
 bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id <id>
 ```
 
+**A partial render keeps the rest.** A library too large for one build is
+rendered part by part: pass `--carry <copy of the store>` and every module
+this doc-data does not cover is kept from the earlier render, each with the
+source link of the commit it was rendered from. `--carry-only <file>` (module
+names still in the source, one per line) drops what has been removed; a module
+whose build reports a source error (`--lake-log`) is dropped and badged, never
+shown from the earlier render. Copy the store first: the publish replaces its
+route.
+
 | file | what |
 |---|---|
 | `data/index.json` | modules, declaration counts, chunk counts, a content hash per module |

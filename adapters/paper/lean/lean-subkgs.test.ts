@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { inStore, leanPackages, missingViewers, packageRoots, placeholderPage } from "./lean-subkgs.ts";
+import { claimRequiredRoots, inStore, leanPackages, missingViewers, packageRoots, placeholderPage } from "./lean-subkgs.ts";
 
 const TOML = (s: string) => (Bun as unknown as { TOML: { parse(s: string): Record<string, unknown> } }).TOML.parse(s);
 
@@ -44,6 +44,13 @@ describe("leanSubkgs", () => {
     const p = { name: "pa", dir: "folio/a/lean/", roots: ["A"] };
     expect(inStore(p, ["A.Foo"])).toBe(true);
     expect(inStore(p, ["AB.Foo"])).toBe(false);
+  });
+
+  test("unclaimedStoreRootGoesToThePackageRequiringIt", () => {
+    const pkgs = [{ name: "pa", dir: "a/", roots: ["A"] }, { name: "pb", dir: "b/", roots: ["B"], requires: ["mathlib", "mathlibContrib"] }];
+    const out = claimRequiredRoots(pkgs, ["A.X", "B.Y", "MathlibContrib.Z", "Stray.W"]);
+    expect(out.map((p) => p.roots)).toEqual([["A"], ["B", "MathlibContrib"]]);
+    expect(pkgs[1]!.roots).toEqual(["B"]);
   });
 
   test("placeholderSaysStoreBehind", () => {
