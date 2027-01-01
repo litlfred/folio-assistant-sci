@@ -50,7 +50,7 @@ Start here if you are setting up your first formalized paper from scratch — on
 Day 1 of a proofs class or in a new research repository — using **GitHub** with
 **Claude Web** (`claude.ai/code`, zero local install) or **Google Antigravity**:
 
-- **[Writing a paper with folio-assistant]({{ '/folio-assistant-sci/guides/writing-a-paper.html' | relative_url }})** — hands-on first-day tutorial: create a paper repository from scratch, connect Claude Web or Google Antigravity, state and prove your first proposition in both mathematical prose and Lean 4 (`0 sorry`), pass mechanical + blind round-trip QA checks, and review on a GitHub Pull Request (plus verified external resources for learning Lean 4).
+- **[Writing a paper with folio-assistant]({{ '/folio-assistant-sci/guides/writing-a-paper.html' | relative_url }})** — hands-on first-day tutorial for directing an AI coding agent (**Claude Web** or **Google Antigravity**): start from an empty GitHub repository, tell the agent *"I want a paper on topic X"*, review and approve the [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) and proof sketches while the agent scaffolds, drafts prose, formalizes in Lean 4 (`0 sorry`), runs mechanical + blind round-trip QA checks, and opens a Pull Request for you to review and merge (plus verified external resources for learning Lean 4).
 - **[Publishing your paper to GitHub Pages]({{ '/folio-assistant-sci/guides/publishing-to-github-pages.html' | relative_url }})** — step-by-step guide to enabling GitHub Actions permissions and `gh-pages` deployment, wiring `site-publish.yml` and `index.config.json`, understanding every published URL (live paper, `/en/<slug>/`, PDF, QA dashboard, and `/branches/<branch>/` PR previews), and troubleshooting first-time Pages deploys.
 
 ---
@@ -83,7 +83,7 @@ never from the layers above. The direction is checked
 | layer | repository | what it owns |
 |---|---|---|
 | bootstrap | [litlfred/bootstrap](https://github.com/litlfred/bootstrap) | what an agent reads before anything is installed |
-| harness | [litlfred/cat-harness](https://github.com/litlfred/cat-harness), [cat-harness-tools](https://github.com/litlfred/cat-harness-tools) | skills, BPMN processes, the work plan (beans), the MCP server, QA sidecars |
+| harness | [litlfred/cat-harness](https://github.com/litlfred/cat-harness), [cat-harness-tools](https://github.com/litlfred/cat-harness-tools) | skills, BPMN processes, the work plan ([work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem)), the MCP server, QA sidecars |
 | core | [litlfred/folio-assistant-core](https://github.com/litlfred/folio-assistant-core) | the content-object model, block kinds, the `document` adapter, the library and its catalogue |
 | **science (this layer)** | [litlfred/folio-assistant-sci](https://github.com/litlfred/folio-assistant-sci) | the `paper` adapter: Lean-bearing block kinds, LaTeX rendering, witnesses |
 | domain | [smart-base](https://github.com/litlfred/smart-base), [fhir-harness](https://github.com/litlfred/fhir-harness), … | WHO SMART Guidelines, FHIR Implementation Guides |
@@ -100,13 +100,21 @@ Three ideas run through every layer.
 - **Skills are the instructions.** A skill is a Markdown file with front matter.
   An agent asks the graph for the skill list (`skill_list`, `skill_fetch`)
   rather than reading a hard-coded list.
-- **Work is recorded.** An active folio keeps its work plan as beans, so a
+- **Work is recorded.** An active folio keeps its work plan as [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem), so a
   later agent can pick up what an earlier one left.
 
 ## 3. Starting a document in a new, empty repository
 
-The full guide is [Writing a document](https://litlfred.github.io/folio-assistant/folio-assistant-core/guides/writing-a-document.html). In
-short:
+The full guides are [Writing a paper with folio-assistant]({{ '/folio-assistant-sci/guides/writing-a-paper.html' | relative_url }})
+(for formalized mathematics) and [Writing a document](https://litlfred.github.io/folio-assistant/folio-assistant-core/guides/writing-a-document.html)
+(for prose without Lean). Open your agent (**Claude Web** or **Google
+Antigravity**) in the repository and tell it in plain words *"I want to start a
+paper on topic X"* (or *"Initialize a document folio"*). The agent scaffolds the
+manifests, agent configuration, and [work-item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem)
+plan for you.
+
+<details markdown="1">
+<summary><strong>Do it yourself — initialize a folio from the CLI</strong></summary>
 
 ```sh
 git init
@@ -119,9 +127,9 @@ bun run folio-assistant/scripts/init-folio.ts \
     --author "A. Author"
 ```
 
-Use `--type paper` for a mathematics paper (this needs the science layer). If
-your agent already has a folio-assistant MCP server connected, you can instead
-ask it in plain words to initialise a document folio in the repository.
+Use `--type paper` for a mathematics paper (this adds the science layer).
+
+</details>
 
 After scaffolding, the usual loop is:
 

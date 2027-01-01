@@ -1,6 +1,10 @@
-When you scaffold a paper folio (or ask Claude Web / Google Antigravity to add
-GitHub Pages publishing), two files drive the build:
+You do not need to write these files by hand — ask Claude Web or Google
+Antigravity in plain English (*"Set up GitHub Pages publishing for this
+paper"*).
 
+<details markdown="1"><summary><strong>Do it yourself — inspect or edit the GitHub Pages workflow and config files</strong></summary>
+
+Two files drive the build:
 ### 1. `.github/workflows/site-publish.yml`
 
 This thin caller runs on every push to `main` (each merged Pull Request) and can
@@ -64,3 +68,5 @@ Setting `"links": "refuse"` instructs the publisher's HTML parser
 (`HTMLRewriter`) to verify every internal `href` and `src` across every built
 page before touching `gh-pages`, so a broken link or missing image is caught
 immediately rather than published as a 404.
+
+</details>

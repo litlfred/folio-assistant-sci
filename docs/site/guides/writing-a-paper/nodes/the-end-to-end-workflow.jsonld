@@ -18,7 +18,7 @@
   "meta": {
     "assetKind": "bpmn",
     "rendered": "../assets/img/workflows/authoring-a-paper.svg",
-    "alt": "BPMN swimlane diagram: the author plans, the plan is seeded as beans, the authoring agent scaffolds the repo and drafts blocks, Lean formalisation loops until the build is green with no sorries, the build pipeline validates and renders, a reviewer either sends it back to authoring or approves it for publication.",
+    "alt": "BPMN swimlane diagram: the author plans, the plan is seeded as work items, the authoring agent scaffolds the repo and drafts blocks, Lean formalisation loops until the build is green with no sorries, the build pipeline validates and renders, a reviewer either sends it back to authoring or approves it for publication.",
     "sourceDir": "docs/source/guides-writing-a-paper"
   }
 }

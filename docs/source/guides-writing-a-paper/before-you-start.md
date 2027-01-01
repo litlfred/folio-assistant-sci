@@ -2,7 +2,7 @@ You only need a free **GitHub** account and **one** of two AI agent workspaces:
 **Claude Web** (100% browser-based, zero local installation) or **Google
 Antigravity** (Antigravity 2.0 desktop app or Antigravity IDE).
 
-### 1. Create your paper repository on GitHub from scratch
+### 1. Create your empty paper repository on GitHub
 
 1. Open [`https://github.com/new`](https://github.com/new) and create a new
    repository named `even-integers-note` (Public makes GitHub Pages available on
@@ -73,13 +73,27 @@ If you prefer a rich local desktop agent workspace or an AI-first editor:
 
 ---
 
-### 3. Bootstrap `index.config.json` from scratch
+### 3. Give the agent your opening prompt
 
-Modern `folio-assistant-sci` repositories configure everything in a single root
-`index.config.json` (`"$schema": "folio-index-config/v1"`) — legacy
-`<name>.config.json` files are retired. Your paper's `index.config.json`
-declares your local paper folio (`"contentType": "paper"`) alongside the
-`folio-assistant-sci` science layer and platform harness:
+You do **not** need to memorize configuration schemas or type boilerplate files
+by hand. Start your conversation with **Claude Web** or **Google Antigravity**
+the same way you would brief a research assistant — say what paper you want to
+write and ask the agent to initialize the repository with `folio-assistant-sci`:
+
+> **Copy-paste first prompt:**
+> *"I want to write a short formalized mathematics paper titled 'A First Note on
+> Even Integers' using `litlfred/folio-assistant-sci`, verified in Lean 4 and
+> published to GitHub Pages. Please initialize this repository with the
+> `folio-assistant-sci` paper template, GitHub Pages publishing, and a clean
+> `.gitignore`, then propose a plan for the paper before drafting."*
+
+<details markdown="1"><summary><strong>Do it yourself — inspect or edit `index.config.json`</strong></summary>
+
+When the agent initializes the repository, it configures everything in a single
+root `index.config.json` (`"$schema": "folio-index-config/v1"` — legacy
+`<name>.config.json` files are retired), declaring your local paper folio
+(`"contentType": "paper"`) alongside `litlfred/folio-assistant-sci` and the
+GitHub Pages workflow:
 
 ```json
 {
@@ -113,14 +127,4 @@ declares your local paper folio (`"contentType": "paper"`) alongside the
 }
 ```
 
-You do **not** need to type these files by hand. Copy and paste this **first
-prompt** into **Claude Web** or **Google Antigravity**:
-
-> **Copy-paste first prompt:**
-> *"Initialize this repository as a new `folio-assistant-sci` paper folio
-> (`index.config.json` with `$schema: "folio-index-config/v1"` and
-> `contentType: "paper"`) titled 'A First Note on Even Integers' (slug
-> `even-integers`), add `.github/workflows/site-publish.yml` for GitHub Pages
-> publishing on `gh-pages`, apply the required `.gitignore` baseline, and set up
-> a Lean 4 Lake package `even-integers` (`EvenIntegers`) under
-> `folio/even-integers/lean/`."*
+</details>

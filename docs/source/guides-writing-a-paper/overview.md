@@ -1,22 +1,23 @@
-> **Scope — This is a `folio-assistant-sci` tutorial, not a Lean 4 tutorial.**
-> In `folio-assistant-sci`, you author formalized mathematics by conversing with
-> an AI coding agent (**Claude Web** at [`claude.ai/code`](https://claude.ai/code)
-> or **Google Antigravity**) connected to **GitHub**: you state definitions,
-> propositions, and **proof sketches** in plain mathematical English, and the
-> agent authors schema-validated `.ts` manifests, narrative `.md` statement and
-> `proof` blocks, `.jsonld` knowledge-graph nodes, and Lake-managed Lean 4
-> modules, runs mechanical + blind semantic-equivalence QA checks, and opens a
-> GitHub Pull Request for you to review and merge.
+> **How this workflow works — you direct the mathematics; the agent builds the paper.**
+> You do **not** hand-author `.ts` manifests, JSON-LD nodes, LaTeX boilerplate,
+> or Lean 4 syntax. You connect an AI coding agent (**Claude Web** at
+> [`claude.ai/code`](https://claude.ai/code) or **Google Antigravity**) to a
+> GitHub repository and talk to it in plain English — starting with *"I want a
+> paper on topic X"*. You steer the thesis, definitions, claims, and proof
+> sketches, review rendered drafts and QA verdicts, and approve the Pull
+> Request; **the agent** plans the [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem),
+> scaffolds the repository, writes the narrative blocks and Lean 4 modules,
+> runs mechanical + blind semantic-equivalence checks, renders the web site and
+> PDF, and opens the Pull Request for your review.
 
 This tutorial is designed for **Day 1 of an introduction-to-proofs or
-formalized-mathematics course** (or a researcher starting their first verified
-paper). You need zero prior Lean syntax and zero local installation if you use
-Claude Web in your browser.
+formalized-mathematics course** — or any researcher starting a verified paper
+with an AI coding agent. It teaches the **`folio-assistant-sci` human-with-agent
+workflow**, not the Lean 4 language from first principles. You need zero prior
+Lean syntax and zero local installation if you use Claude Web in your browser.
 
 We walk from an empty GitHub repository to a live, machine-checked paper,
-*"A First Note on Even Integers"*, giving the agent a concise three-step proof
-sketch that the sum of two even integers is even ($m = 2k, n = 2\ell \implies
-m + n = 2(k + \ell)$) which it turns into both a dedicated narrative `proof`
-block (`prf:sum-of-evens`) and a `0 sorry` Lean 4 proof
-(`EvenIntegers.sum_of_evens`), responding to a reviewer comment on a Pull
-Request, and publishing an interactive website and typeset PDF on GitHub Pages.
+*"A First Note on Even Integers"*. At each step, you see **what to ask the
+agent and what to check**, with the detailed files and CLI commands tucked into a consistent
+collapsible **Do it yourself** panel so the main walkthrough stays focused on
+steering the agent (while letting you inspect or run any step yourself).

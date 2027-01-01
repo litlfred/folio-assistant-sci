@@ -2,11 +2,29 @@ A compiling `.lean` file alone only proves that *some* formal theorem holds —
 it does not yet guarantee that the formal statement and proof skeleton match
 your English claim and proof block, that cited external results carry fair-use
 provenance, or that quoted numbers and rendered Knowledge-Graph views stay in
-sync. In `folio-assistant-sci`, clicking **`[+]`** on
+sync. Ask the agent to run the full validation suite and report any findings
+back to you:
+
+> **You:** Run all six validation and QA layers — mechanical checks, Lean kernel
+> and hygiene checks, fair-use citation provenance, computational witness
+> checks, blind narrative-to-Lean equivalence checks, and Knowledge Graph/UML
+> checks — on our parity blocks, and summarize anything I need to decide or fix.
+
+**Your role here:** review the agent's QA report. Mechanical failures (a broken
+link, a missing schema field, a LaTeX typo, a stale Knowledge-Graph view) are
+fixed automatically by the agent; if a blind equivalence check flags a genuine
+mathematical discrepancy between your English claim and the Lean statement,
+**you** decide which side reflects your intended mathematics and tell the agent
+how to resolve it. Clicking **`[+]`** on
 [`Validate` (`Call_Validate`)]({{ '/en/cat-harness/processes/authoring-a-paper.html#step-Call_Validate' | relative_url }})
 in the workflow diagram above drills directly into
-[`Process_PaperValidation`]({{ '/en/cat-harness/processes/paper-validation.html' | relative_url }}),
-which executes **six complementary validation & QA layers** across mechanical
+[`Process_PaperValidation`]({{ '/en/cat-harness/processes/paper-validation.html' | relative_url }}).
+
+<details markdown="1"><summary><strong>Do it yourself — inspect and run the six validation &amp; QA layers</strong></summary>
+
+In `folio-assistant-sci`,
+[`Process_PaperValidation`]({{ '/en/cat-harness/processes/paper-validation.html' | relative_url }})
+executes **six complementary validation & QA layers** across mechanical
 [QA checkers]({{ '/en/cat-harness/qa-checkers/' | relative_url }}), the Lean 4
 kernel, W3C PROV provenance, independent blind reviewers, and the Knowledge Graph:
 
@@ -116,3 +134,5 @@ kernel, W3C PROV provenance, independent blind reviewers, and the Knowledge Grap
 
 ![The compliant proposition and proof .ts + .md block pairs for prop:sum-of-evens and prf:sum-of-evens plus EvenIntegers/Parity.lean alongside folio-assistant-sci's green mechanical and blind narrative-Lean RT1/RT2 equivalence QA checklist]({{ '/folio-assistant-sci/assets/img/tutorial/04-block-triple-and-qa.png' | relative_url }})
 *Figure 4 — The schema-compliant `proposition` (`sum-of-evens.{ts,md}`) + first-class `proof` (`sum-of-evens-proof.{ts,md}`) block pair and `EvenIntegers/Parity.lean` beside `folio-assistant-sci`'s green mechanical + blind narrative-↔-Lean (`RT1`/`RT2`) QA verdicts.*
+
+</details>

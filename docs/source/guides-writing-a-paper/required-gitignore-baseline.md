@@ -1,6 +1,6 @@
-Every new paper folio starts with these `.gitignore` entries. Cloud and desktop
-agent sandboxes accumulate local scratch directories, build caches, and working
-copies that a stray `git add -A` would otherwise commit into your paper:
+During scaffolding, the agent automatically writes a standard `.gitignore` baseline so transient scratch state and build caches stay out of git, while keeping your [work-item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) store (`beans/`) and declared content directories (`folio/`, `lean/`, `library/`, `references/`) tracked.
+
+<details markdown="1"><summary><strong>Do it yourself — inspect or copy the `.gitignore` baseline</strong></summary>
 
 ```gitignore
 # Agent scratch state — transient tooling state, never repository content.
@@ -23,14 +23,18 @@ __pycache__/
 *.py[cod]
 ```
 
-**Keep the leading slashes.** A `.gitignore` pattern with no internal slash
-matches at *every* directory depth, not just the repository root: unanchored,
-`scratch/` would silently ignore any nested `folio/**/scratch/` path you meant
-to track.
+**Why the leading slashes matter (good to check if you inspect `.gitignore`):**
+a `.gitignore` pattern with no internal slash matches at *every* directory
+depth, not just the repository root — unanchored, `scratch/` would silently
+ignore any nested `folio/**/scratch/` path you meant to track.
 
-Two deliberate exclusions:
+Two deliberate exclusions stay tracked in git:
 
-- **`beans/` stays tracked** (when stored on `main`) so your cross-session work
-  plan is visible to every collaborator and agent session.
+- **`beans/` stays tracked** (when stored on `main`) — this is the repository's
+  [work-item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) store, so
+  your cross-session work plan stays visible to every collaborator and agent
+  session.
 - **Any directory your folio declares as content or intake** (such as `folio/`,
   `lean/`, `library/`, or `references/`) stays tracked in git.
+
+</details>

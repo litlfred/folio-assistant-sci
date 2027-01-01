@@ -11,7 +11,7 @@
   <bpmn:resource id="author" name="Author"/>
   <bpmn:resource id="authoring-agent" name="Authoring agent"/>
   <bpmn:resource id="build-pipeline" name="Build pipeline"/>
-  <bpmn:resource id="work-plan" name="Work plan (beans)"/>
+  <bpmn:resource id="work-plan" name="Work plan (work items)"/>
   <bpmn:resource id="lean-toolchain" name="Lean toolchain"/>
   <bpmn:collaboration id="Collaboration_Process_PaperAuthoring">
     <bpmn:participant id="Participant_Process_PaperAuthoring" name="Authoring a paper" processRef="Process_PaperAuthoring"/>
@@ -36,8 +36,8 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
         <bpmn:flowNodeRef>Task_Plan</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_BeanNotYours</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_WorkPlan" name="Work plan (beans)" partitionElementRef="work-plan">
-        <bpmn:documentation>Opens and claims the bean, then turns the author's plan into beans, so a resumed session or another agent can pick up Task_Scaffold.</bpmn:documentation>
+      <bpmn:lane id="Lane_WorkPlan" name="Work plan (work items)" partitionElementRef="work-plan">
+        <bpmn:documentation>Opens and claims the work item, then turns the author's plan into work items, so a resumed session or another agent can pick up Task_Scaffold.</bpmn:documentation>
         <bpmn:flowNodeRef>Call_BeanOpen</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_BeanYours</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_SeedPlan</bpmn:flowNodeRef>
@@ -55,7 +55,7 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
         <bpmn:flowNodeRef>Gateway_LeanGreen</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Build" name="Build pipeline" partitionElementRef="build-pipeline">
-        <bpmn:documentation>Validates and renders the Lean-green manuscript, calls the shared review-and-publish process (Call_ReviewPublish), and closes the bean once GW_Published says yes. It decides nothing itself.</bpmn:documentation>
+        <bpmn:documentation>Validates and renders the Lean-green manuscript, calls the shared review-and-publish process (Call_ReviewPublish), and closes the work item once GW_Published says yes. It decides nothing itself.</bpmn:documentation>
         <bpmn:flowNodeRef>Call_Validate</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Call_PublishStatements</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Render</bpmn:flowNodeRef>
@@ -77,25 +77,25 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:outgoing>A02</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:endEvent id="End_BeanNotYours" name="Not yours: left alone">
-      <bpmn:documentation>Someone else holds the bean; this run stops without touching it.</bpmn:documentation>
+      <bpmn:documentation>Someone else holds the work item; this run stops without touching it.</bpmn:documentation>
       <bpmn:incoming>A05</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:callActivity id="Call_BeanOpen" name="Open the bean" calledElement="Process_BeanOpen">
-      <bpmn:documentation>Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's. The one place a claim is drawn; the gateway after this reads which end it reached.</bpmn:documentation>
+    <bpmn:callActivity id="Call_BeanOpen" name="Open the work item" calledElement="Process_BeanOpen">
+      <bpmn:documentation>Process_BeanOpen: check before you create, find out whose the work item is, and claim it — or leave it alone when it is someone else's. The one place a claim is drawn; the gateway after this reads which end it reached.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="bean-coordination"/>
       </bpmn:extensionElements>
       <bpmn:incoming>A02</bpmn:incoming>
       <bpmn:outgoing>A03</bpmn:outgoing>
     </bpmn:callActivity>
-    <bpmn:exclusiveGateway id="GW_BeanYours" name="Bean claimed?">
-      <bpmn:documentation>Reads which end Process_BeanOpen reached. `claimed`: the bean is in progress and this process works it. `not yours`: a sibling session or a human holds it, nothing was written to it, and this process stops here rather than work a bean it does not own (bean-coordination).</bpmn:documentation>
+    <bpmn:exclusiveGateway id="GW_BeanYours" name="Work item claimed?">
+      <bpmn:documentation>Reads which end Process_BeanOpen reached. `claimed`: the work item is in progress and this process works it. `not yours`: a sibling session or a human holds it, nothing was written to it, and this process stops here rather than work a work item it does not own (bean-coordination).</bpmn:documentation>
       <bpmn:incoming>A03</bpmn:incoming>
       <bpmn:outgoing>A04</bpmn:outgoing>
       <bpmn:outgoing>A05</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:task id="Task_SeedPlan" name="Seed the work plan">
-      <bpmn:documentation>The plan becomes beans, so a resumed session or a sibling agent can pick it up.</bpmn:documentation>
+      <bpmn:documentation>The plan becomes work items, so a resumed session or a sibling agent can pick it up.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="todo-manager"/>
         <cat-harness.processes:bean op="note"/>
@@ -104,7 +104,7 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:outgoing>A06</bpmn:outgoing>
     </bpmn:task>
     <bpmn:serviceTask id="Task_Scaffold" name="Scaffold the folio repo">
-      <bpmn:documentation>Create the folio repository with `bun run cat init-folio` (or the folio_init tool): content/, the document, chapter and first block manifests, the builder shim, AGENTS.md, .mcp.json, the session-start hook and the beans store, with the platform linked rather than copied.</bpmn:documentation>
+      <bpmn:documentation>Create the folio repository with `bun run cat init-folio` (or the folio_init tool): content/, the document, chapter and first block manifests, the builder shim, AGENTS.md, .mcp.json, the session-start hook and the work-item store (`beans/`), with the platform linked rather than copied.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="content-plan"/>
       </bpmn:extensionElements>
@@ -197,13 +197,13 @@ Review, publish and committee feedback are core's shared Process_FolioReviewPubl
       <bpmn:outgoing>A14</bpmn:outgoing>
     </bpmn:callActivity>
     <bpmn:exclusiveGateway id="GW_Published" name="Published?">
-      <bpmn:documentation>Reads which end Process_FolioReviewPublish reached. `yes`: Published, so the bean is closed. `no`: Changes asked, or Feedback in, so the work goes back to Task_AuthorBlocks with the feedback.</bpmn:documentation>
+      <bpmn:documentation>Reads which end Process_FolioReviewPublish reached. `yes`: Published, so the work item is closed. `no`: Changes asked, or Feedback in, so the work goes back to Task_AuthorBlocks with the feedback.</bpmn:documentation>
       <bpmn:incoming>A14</bpmn:incoming>
       <bpmn:outgoing>A15</bpmn:outgoing>
       <bpmn:outgoing>A17</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:callActivity id="Call_BeanClose" name="Close the bean" calledElement="Process_BeanClose">
-      <bpmn:documentation>Process_BeanClose: end the bean in a state that says why — complete and archive it, scrap it with its reasons and archive it, or record the blocker and hand it back. The one place resolve and archive are drawn; placed straight before the end so the engine's resolve sees nothing left but the archive step.</bpmn:documentation>
+    <bpmn:callActivity id="Call_BeanClose" name="Close the work item" calledElement="Process_BeanClose">
+      <bpmn:documentation>Process_BeanClose: end the work item in a state that says why — complete and archive it, scrap it with its reasons and archive it, or record the blocker and hand it back. The one place resolve and archive are drawn; placed straight before the end so the engine's resolve sees nothing left but the archive step.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="todo-manager"/>
       </bpmn:extensionElements>
