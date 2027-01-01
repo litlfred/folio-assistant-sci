@@ -4,8 +4,8 @@
   "format": "json-extract",
   "source": {
     "file": "extract.json",
-    "sha256": "1853e5ef77482540e97db28e594e91d65d41aa3442ddcd9cb01d2b1171e8f7b3",
-    "bytes": 20216,
+    "sha256": "865d37c0a41ef8a4f697688f85a637e7332b9eefa0ce2fff8987b8001fed24de",
+    "bytes": 23857,
     "mtime": "2026-12-11T00:00:00Z",
     "mimetype_sniffed": null,
     "mimetype_source": "unrecognised",
