@@ -7,7 +7,7 @@
  * axes comes out:
  *
  * - `derivationStatus`: how the value was made (calibration, derived,
- *   conditional, identification, selected, unclassified);
+ *   conditional, identification, sm-axioms, selected, unclassified);
  * - `agreement`: how well it matches (by-construction, within-1-sigma,
  *   within-3-sigma, discrepant, not-compared).
  *
@@ -38,6 +38,7 @@ export const DERIVATION_STATUSES = [
   "derived",
   "conditional",
   "identification",
+  "sm-axioms",
   "selected",
   "unclassified",
 ] as const;
@@ -139,6 +140,11 @@ export const ModelEstimateSchema = z
             })
             .strict(),
         ),
+        /**
+         * The folio's Standard Model axioms that fix a choice the value uses,
+         * such as `S0`. Every other choice belongs in `selection` or `hypotheses`.
+         */
+        axioms: z.array(z.string().min(1)).min(1).optional(),
         /** What was chosen by closeness to the observation, and from how many alternatives. */
         selection: z
           .object({ what: z.string().min(1), alternatives: z.number().int().min(2).optional(), basis: BasisSchema })
@@ -183,6 +189,8 @@ export interface EstimateFacts {
   openHypotheses: number;
   /** Open hypotheses that are conjectures, not identifications. */
   openConjectures: number;
+  /** Standard Model axioms that fix a choice the value uses. */
+  modelAxioms: number;
   observationIsInput: boolean;
   compared: boolean;
   absPull: number | null;
@@ -190,7 +198,7 @@ export interface EstimateFacts {
 
 /** Read the decision facts off a record. Only the pull's magnitude is turned into a number, to place it in a band. */
 export function estimateFacts(e: Omit<ModelEstimate, "derivation" | "agreement"> & {
-  derivation: Pick<ModelEstimate["derivation"], "basis" | "hypotheses" | "selection">;
+  derivation: Pick<ModelEstimate["derivation"], "basis" | "hypotheses" | "selection" | "axioms">;
 }): EstimateFacts {
   const isCalibration = e.inputs.some((i) => i.role === "calibration" && e.observation?.ref === i.ref);
   return {
@@ -199,6 +207,7 @@ export function estimateFacts(e: Omit<ModelEstimate, "derivation" | "agreement">
     classified: e.derivation.basis !== undefined,
     openHypotheses: e.derivation.hypotheses.length,
     openConjectures: e.derivation.hypotheses.filter((h) => h.kind !== "identification").length,
+    modelAxioms: e.derivation.axioms?.length ?? 0,
     observationIsInput: e.observation !== undefined && e.inputs.some((i) => i.ref === e.observation!.ref),
     compared: e.comparison !== undefined,
     absPull: e.comparison ? Math.abs(Number(e.comparison.pull)) : null,
@@ -221,7 +230,9 @@ export function deriveStatusSync(f: EstimateFacts): { derivationStatus: Derivati
           ? "conditional"
           : f.openHypotheses > 0
             ? "identification"
-            : "derived";
+            : f.modelAxioms > 0
+              ? "sm-axioms"
+              : "derived";
   const agreement: Agreement = f.observationIsInput
     ? "by-construction"
     : !f.compared || f.absPull === null
@@ -257,6 +268,7 @@ export async function evaluateEstimateStatus(f: EstimateFacts): Promise<{
     classified: f.classified,
     openHypotheses: f.openHypotheses,
     openConjectures: f.openConjectures,
+    modelAxioms: f.modelAxioms,
   });
   const a = evaluate(await agreementTable, {
     observationIsInput: f.observationIsInput,

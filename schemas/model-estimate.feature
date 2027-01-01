@@ -4,12 +4,12 @@ Feature: model estimates with error — the two-axis status, its decision tables
   Scenario: the decision tables produce exactly the statuses the schema allows
     Given the derivation-status and agreement tables of estimate-status.dmn
     Then both use hit policy FIRST
-    And the derivation table's outcomes are calibration, derived, conditional, selected and unclassified
+    And the derivation table's outcomes are calibration, derived, conditional, identification, sm-axioms, selected and unclassified
     And the agreement table's outcomes are by-construction, within-1-sigma, within-3-sigma, discrepant and not-compared
 
   @test:schemas/model-estimate.test.ts::estimate_status_decision_tables::dmnAndSyncCopyAgree
   Scenario: the schema's synchronous copy of the tables agrees with the DMN on every combination of facts
-    Given every combination of calibration, selection, classification, open hypotheses, observation-is-input and comparison
+    Given every combination of calibration, selection, classification, open hypotheses, Standard Model axioms, observation-is-input and comparison
     And absolute pulls of 0.4, 1, 2.5, 3 and 9.7
     Then the DMN and the synchronous copy give the same derivation status and agreement
 
@@ -28,6 +28,13 @@ Feature: model estimates with error — the two-axis status, its decision tables
     Then it is accepted as derived and discrepant, and it is open
     Given a kaon-to-pion row whose fusion pair was selected, with pull 0.002
     Then it is accepted as selected and within 1 sigma
+
+  @test:schemas/model-estimate.test.ts::model_estimate_records::namesTheAxiomsThatFixItsChoices
+  Scenario: a choice fixed by a Standard Model axiom is labelled SM axioms, and names the axiom
+    Given a proton-charge row whose choices are fixed by the axioms S0 and S1
+    Then it is accepted as sm-axioms, and refused as derived
+    And it is refused as sm-axioms when it names no axiom
+    And with a selected ingredient it is selected, and with an open conjecture it is conditional
 
   @test:schemas/model-estimate.test.ts::model_estimate_records::refusesAStatusItsFactsDoNotGive
   Scenario: a status the facts do not give is refused

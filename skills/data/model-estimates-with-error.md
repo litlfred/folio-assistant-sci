@@ -51,6 +51,8 @@ Use the words exactly, and link the scheme from any page that shows a status.
 | derivation status | **calibration** | one of the folio's declared inputs; not a prediction |
 | | **derived** | computed from the inputs, every step proved or exact computation, nothing chosen by closeness |
 | | **conditional** | computed from the inputs, resting on a named, unproved hypothesis |
+| | **identification** | every step proved except named readings of an algebraic object as a physical quantity |
+| | **SM axioms** | every step proved or exact computation, and every choice fixed by the folio's Standard Model axioms, which the label names |
 | | **selected** (a fit) | something was chosen from alternatives because it lands near the measurement |
 | | **unclassified** | nothing in the folio decides it yet; shown as a gap |
 | agreement | **by construction** | the measurement was an input |
@@ -62,7 +64,8 @@ Use the words exactly, and link the scheme from any page that shows a status.
 axes as agreement = discrepant. It is never stored as a third status.
 
 Precedence on the first axis is fixed: calibration, then selected, then
-unclassified, then conditional, then derived. One selected ingredient makes
+unclassified, then conditional, then identification, then SM axioms, then
+derived. One selected ingredient makes
 the whole estimate selected.
 
 ## Procedure
