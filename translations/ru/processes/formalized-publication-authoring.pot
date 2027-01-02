@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: formalized-publication-authoring\n"
-"POT-Creation-Date: 2026-12-04T20:27:18.468Z\n"
+"POT-Creation-Date: 2026-12-31T16:09:29.076Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: ru\n"
@@ -101,7 +101,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:78
 #. Diagram element documentation
-msgid "Decompose topic areas, check the folio's blocks, compute, and ingested library, shortlist needed external papers and reference datasets (CODATA, PDG, AME), query accessible scholarly and mathematical databases (Crossref/DOI, arXiv, PubMed, InspireHEP, OpenAlex, Semantic Scholar, Google Scholar, plus OEIS across unit-rescaled / logged / unlogged / factorial-cleared forms, KnotInfo / LinkInfo / SnapPy / Regina censuses, LMFDB, and >= 80 dps PSLQ constant recognition whenever integer sequences, series coefficients, constants, or knot/number-theoretic invariants appear), ingest retrieved references, texts, and datasets into the Knowledge Graph, and assess relevancy and claim boundaries before drafting. A result settled in a held paper is cited, not re-derived."
+msgid "Decompose topic areas, check the folio's blocks, compute, and ingested library, shortlist needed external papers and reference datasets (CODATA, PDG, AME), query accessible scholarly and mathematical databases (Crossref/DOI, arXiv, PubMed, InspireHEP, OpenAlex, Semantic Scholar, Google Scholar, plus OEIS across unit-rescaled / logged / unlogged / factorial-cleared forms, KnotInfo / LinkInfo / SnapPy / Regina censuses, LMFDB, and >= 80 dps PSLQ constant recognition whenever integer sequences, series coefficients, constants, or knot/number-theoretic invariants appear), ingest retrieved references, texts, and datasets into the Knowledge Graph (recording W3C PROV `±2`-paragraph fair-use PDF snippets via `statement_snapshot.py` + `prov/<doc>.prov.jsonld` for cited external papers), and assess relevancy and claim boundaries before drafting. A result settled in a held paper is cited, not re-derived."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:176
@@ -206,7 +206,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:114
 #. Diagram element documentation
-msgid "Schema validation, reference and citation resolution, math render, vacuity audit (no `True` conclusions, no empty conjecture classes, no uncited `sorry`), and witness staleness for every quoted number."
+msgid "Schema validation, reference and citation resolution, math render, vacuity audit (no `True` conclusions, no empty conjecture classes, no uncited `sorry`), W3C PROV `±2`-paragraph fair-use PDF snippet verification for cited external papers (`cited-result-audit.py --realisations ... --snapshots`), and witness staleness for every quoted number."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/formalized-publication-authoring.bpmn:77

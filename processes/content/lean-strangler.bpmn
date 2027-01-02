@@ -20,6 +20,7 @@
     </bpmn:extensionElements>
     <bpmn:laneSet id="LaneSet_LeanStrangler">
       <bpmn:lane id="L_Agent" name="Authoring agent" partitionElementRef="authoring-agent">
+        <bpmn:documentation>Runs the census of every strict ratchet on main, ranks the shards, routes each shard to the strangler that owns it, works the transcendental-boundary, divided-powers, pre-transcription and axiom-strata stranglers, and runs the ratchet diff on each pull request until the baseline is empty.</bpmn:documentation>
         <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_Census</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_Rank</bpmn:flowNodeRef>
@@ -33,16 +34,19 @@
         <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="L_Agent1" name="Authoring agent (2)" partitionElementRef="authoring-agent">
+        <bpmn:documentation>A second authoring agent, working in parallel on the per-theorem transcendental, generic base ring and matrix-to-End stranglers.</bpmn:documentation>
         <bpmn:flowNodeRef>SubProcess_TranscendentalPerTheorem</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>SubProcess_BaseRing</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>SubProcess_MatrixToEnd</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="L_Agent2" name="Authoring agent (3)" partitionElementRef="authoring-agent">
+        <bpmn:documentation>A third authoring agent, working in parallel on the coev routing, Mathlib-contrib namespace hygiene and local classical use stranglers.</bpmn:documentation>
         <bpmn:flowNodeRef>SubProcess_CoevRouting</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>SubProcess_NamespaceHygiene</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>SubProcess_LocalClassical</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="L_Steward" name="Merge steward" partitionElementRef="merge-steward">
+        <bpmn:documentation>Merges a strangler pull request only when its ratchet diff shows no new crossing and no baseline growth.</bpmn:documentation>
         <bpmn:flowNodeRef>C_Merge</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>

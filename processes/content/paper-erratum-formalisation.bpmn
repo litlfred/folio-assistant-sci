@@ -8,7 +8,7 @@
                   id="Definitions_Process_PaperErratumFormalisation" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
                   exporter="folio-assistant" exporterVersion="1">
   <bpmn:import namespace="https://litlfred.github.io/bootstrap/0.1.0/processes/ns/" location="https://litlfred.github.io/bootstrap/0.1.0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
-  <bpmn:resource id="ingesting-agent" name="Ingesting agent"/>
+  <bpmn:resource id="lean-authoring-agent" name="Lean authoring agent"/>
   <bpmn:resource id="reviewer" name="Reviewer"/>
   <bpmn:resource id="author" name="Author"/>
   <bpmn:collaboration id="Collaboration_Process_PaperErratumFormalisation">
@@ -20,7 +20,7 @@
       <cat-harness.processes:policy enforcement="strict"/>
     </bpmn:extensionElements>
     <bpmn:laneSet id="LaneSet_Process_PaperErratumFormalisation">
-      <bpmn:lane id="Lane_Agent" name="Ingesting agent" partitionElementRef="ingesting-agent">
+      <bpmn:lane id="Lane_Agent" name="Ingesting agent" partitionElementRef="lean-authoring-agent">
         <bpmn:documentation>Formalises the paper. Keeps the printed statement, tests it, proposes and proves the correction, records the erratum in the paper, and runs the mechanical checks before anything reaches the author.</bpmn:documentation>
         <bpmn:flowNodeRef>Start_Found</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Printed</bpmn:flowNodeRef>

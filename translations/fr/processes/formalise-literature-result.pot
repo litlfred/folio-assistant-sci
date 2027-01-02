@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: formalise-literature-result\n"
-"POT-Creation-Date: 2026-11-30T12:05:47.100Z\n"
+"POT-Creation-Date: 2026-12-31T16:09:28.985Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: fr\n"
@@ -116,7 +116,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/formalise-literature-result.bpmn:116
 #. Diagram element documentation
-msgid "Core's sub-process: every extracted statement becomes readable with a link back to its section, in the folio and in the shared viewer."
+msgid "Core's sub-process: every extracted statement becomes readable with a link back to its section, its W3C PROV `±2`-paragraph fair-use PDF snippet, and its Lean/UML realisation rollup (`assets/library/realisations/index.json`), in the folio's Bibliography, library viewer, and paper-reader RHS citation popup."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/formalise-literature-result.bpmn:96
@@ -131,7 +131,7 @@ msgstr ""
 
 #: ../folio-assistant-sci/processes/content/formalise-literature-result.bpmn:107
 #. Diagram element documentation
-msgid "Each theorem, lemma, proposition and corollary becomes a claim node (`<doc-id>#<kind>:<number>`): the source's own number, the statement, the section, the page, and where its proof lives (`evidence_location`, `external_refs`). Read the statement in its section, not only the one-line extract: hypotheses stated in the surrounding text are part of the result."
+msgid "Each theorem, lemma, proposition and corollary becomes a claim node (`<doc-id>#<kind>:<number>`): the source's own number, the statement, the section, the page, and where its proof lives (`evidence_location`, `external_refs`). Read the statement in its section, not only the one-line extract: hypotheses stated in the surrounding text are part of the result. For every external cited paper, crop a fair-use L1 PDF snippet covering the cited statement plus the surrounding two paragraphs in each direction (`±2` paragraphs) with gold margin bars (`statement_snapshot.py`), and record it in the KG as a W3C PROV `prov:Entity` (`prov/<doc-id>.prov.jsonld`, `prov:wasQuotedFrom`, SHA-256, page range)."
 msgstr ""
 
 #: ../folio-assistant-sci/processes/content/formalise-literature-result.bpmn:302
