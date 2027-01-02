@@ -78,8 +78,8 @@
  * @graphNode pipeline
  */
 
-import { existsSync, readdirSync, readFileSync } from "fs";
-import { join, resolve } from "path";
+import { existsSync, readdirSync, readFileSync, statSync } from "fs";
+import { join, relative, resolve } from "path";
 
 import {
   configureFormalRefResolver,
@@ -124,7 +124,7 @@ import { leanStatementHash } from "./lean-signature.js";
 /** @deprecated Use {@link FormalTreeCache}; kept so the moved bodies below read unchanged. */
 type LakeTreeCache = FormalTreeCache;
 
-/** Walk one Lake root once, indexing `*.lean` basename → absolute path. */
+/** Walk one Lake root once, indexing `*.lean` basename → `\0`-delimited paths (excluding `.lake`). */
 function buildLakeBasenameMap(absRoot: string): Map<string, string> {
   const map = new Map<string, string>();
   try {
@@ -132,12 +132,13 @@ function buildLakeBasenameMap(absRoot: string): Map<string, string> {
     while (stack.length) {
       const dir = stack.pop()!;
       for (const e of readdirSync(dir, { withFileTypes: true })) {
+        if (e.isDirectory() && e.name === ".lake") continue;
         const full = join(dir, e.name);
         if (e.isDirectory()) stack.push(full);
-        // First occurrence wins for ambiguous basenames; the common
-        // case (one file per basename) is unambiguous.
-        else if (e.isFile() && e.name.endsWith(".lean") && !map.has(e.name))
-          map.set(e.name, full);
+        else if (e.isFile() && e.name.endsWith(".lean")) {
+          const prev = map.get(e.name);
+          map.set(e.name, prev ? `${prev}\0${full}` : full);
+        }
       }
     }
   } catch {
@@ -161,49 +162,60 @@ function lakeBasenameMap(
 }
 
 /**
+ * Locate an on-disk `MathlibContrib` source tree, if checked out.
+ *
+ * Mirrors `scripts/lib/mathlib_contrib_src.py` without spawning network/git
+ * processes: checks `$MATHLIB_CONTRIB_SRC` and the standard `.lake/packages/`
+ * checkout paths under both `repoRoot` and `absRoot`.
+ */
+function findMathlibContribDir(absRoot: string, repoRoot: string): string | undefined {
+  const candidates: string[] = [];
+  const envDir = process.env.MATHLIB_CONTRIB_SRC;
+  if (envDir) candidates.push(resolve(envDir));
+  const roots = [resolve(repoRoot), resolve(absRoot)];
+  for (const r of roots) {
+    candidates.push(
+      join(r, ".lake", "packages", "mathlibContrib", "MathlibContrib"),
+      join(r, ".lake", "packages", "mathlib-contrib-direct", "src", "MathlibContrib"),
+      join(r, ".lake", "packages", "mathlib-contrib-src", "MathlibContrib"),
+    );
+  }
+  for (const dir of candidates) {
+    try {
+      if (existsSync(dir) && statSync(dir).isDirectory()) return dir;
+    } catch {
+      /* ignore inaccessible path */
+    }
+  }
+  return undefined;
+}
+
+/**
  * Resolve a content block's package-qualified `lean.ref` URI (e.g.
  * `qou:QOU.FluidDynamics.q_bkm_criterion`) to the **canonical compiled
  * declaration file** under the package's Lake tree, e.g.
  * `<repo>/content/quantum-observable-universe/lean/QOU/FluidDynamics/q_bkm_criterion.lean`.
  *
- * Tries (a) the direct module-path file, then (b) a basename search
- * under the package Lake root. Returns `undefined` if the ref is absent,
- * malformed, the package is unknown, or no file is found.
+ * Tries, in strict priority order:
+ *   (a1) direct module-path file declaring `parsed.name`;
+ *   (a2) exact whole-module path file declaring at least one declaration (local or `MathlibContrib`);
+ *   (c1) exact fully-qualified declaration lookup across the Lake tree (excluding `.lake`) plus `MathlibContrib`;
+ *   (b)  basename fallback gated on `fileDeclaresAnything` AND namespace/module compatibility.
  *
- * QA tooling uses this so it scores the canonical (package-compiled)
- * declaration rather than an uncompiled sibling stub: a content block's
- * `<root>.lean` may be a `True := by trivial` placeholder while the real
- * statement lives in the library module named by `lean.ref` (CLAUDE.md
- * §3b-cond — the sibling stub is not the integrity gate).
- *
- * Pass a shared `cache` when resolving many refs (e.g. a corpus sweep)
- * so the Lake tree is scanned once; omit it for single-block callers.
- */
-/**
- * Does `file` textually declare a top-level `name` (theorem/def/…)?
- *
- * Used to reject the **import-only aggregator** trap: a ref like
- * `qou:QOU.BraidKnot.foo` has module `QOU.BraidKnot`, whose direct
- * module-path `QOU/BraidKnot.lean` is an `import …`-only aggregator that
- * declares nothing. Candidate (a) must not return it — the decl `foo`
- * lives in a leaf file under `QOU/BraidKnot/`. Lenient (comment-blind) on
- * purpose: it only *gates* candidate (a), and a false positive there is no
- * worse than the pre-fix behaviour.
+ * Returns `undefined` if the ref is absent, malformed, the package is unknown,
+ * or no namespace-compatible declaring file is found. Never falls back to an
+ * unqualified cross-namespace bare name or a non-declaring import shim.
  */
 /** Regex fragment listing every Lean top-level declaration keyword. */
 const _DECL_KW =
-  "theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom";
+  "theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|alias";
 
 /**
- * Does `file` declare **anything at all**, or is it an import-only aggregator?
+ * Does `file` declare **anything at all**, or is it an import-only aggregator / shim?
  *
- * Used to keep the safe fallback from handing back a file that declares
- * nothing. A ref naming a decl that does not exist (e.g. `qou:QOU.Foo` when no
- * `Foo` was ever written) parses with module `QOU`, whose module-path file is
- * the library root — a list of `import` lines. Returning that made every
- * checker audit the import list and **pass**, which is strictly worse than the
- * honest `n/a` an unresolved ref produces. Measured on the qou corpus
- * 2026-08-15: 65 of 1220 blocks resolved this way (bean `qou-cu0a`).
+ * Used to keep whole-module and basename resolution from handing back a file
+ * that declares nothing (such as `QOU.lean` or a 1-line `import MathlibContrib`
+ * shim, beans `qou-cu0a` and `qou-f4ej`).
  */
 function fileDeclaresAnything(file: string): boolean {
   let body: string;
@@ -212,8 +224,10 @@ function fileDeclaresAnything(file: string): boolean {
   } catch {
     return false;
   }
-  return new RegExp(`^\\s*(?:noncomputable\\s+|private\\s+|protected\\s+)*(?:${_DECL_KW})\\s`, "mu")
-    .test(body);
+  return new RegExp(
+    `^\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:(?:noncomputable|private|protected|scoped|local|partial|unsafe|nonrec)\\s+)*(?:${_DECL_KW})\\s`,
+    "mu",
+  ).test(body);
 }
 
 /**
@@ -231,44 +245,135 @@ export function fileDeclaresName(file: string, name: string): boolean {
   const short = name.includes(".") ? name.split(".").pop()! : name;
   const esc = short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(
-    `\\b(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)\\s+(?:[\\w'.\\u00C0-\\uFFFF]*\\.)?${esc}\\b`,
+    `\\b(?:${_DECL_KW})\\s+(?:[\\w'.\\u00C0-\\uFFFF]*\\.)?${esc}(?:\\.\\{[^}]*\\})?(?=[\\s:({\\[⦃⟨]|$)`,
     "u",
   ).test(body);
 }
 
 const _DECL_RE =
-  /^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|scoped|local|noncomputable|partial|unsafe|nonrec)\s+)*(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)\s+([A-Za-z_À-￿][^\s:({\[⦃⟨]*)/u;
-const _NS_RE = /^namespace\s+([A-Za-z_À-￿][\w'.À-￿]*)/u;
+  /^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|scoped|local|noncomputable|partial|unsafe|nonrec)\s+)*(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|alias)\s+([A-Za-z_\u00C0-\uFFFF][^\s:({\[⦃⟨]*)/u;
+const _NS_RE = /^namespace\s+([A-Za-z_\u00C0-\uFFFF][\w'.\u00C0-\uFFFF]*)/u;
 const _END_RE = /^end\b/;
 const _SEC_RE = /^section\b/;
-const _SHORT = "|short|";
 
-/**
- * Walk one Lake root once, indexing **fully-qualified declaration name →
- * file** (namespace-aware). This is candidate (c): it resolves a
- * `lean.ref` whose last segment is a *declaration* name whose file
- * basename differs (e.g. `binding_isovector_mirror_from_chiral` living in
- * `BindingIsovectorChiralResidue.lean`) — the case candidates (a) and (b)
- * both miss. Unambiguous short names are also indexed under a sentinel key
- * as a looser fallback. Comment/section aware so a keyword inside `/- … -/`
- * or a `namespace … end` scope is handled correctly.
- */
-function buildLakeDeclMap(absRoot: string): Map<string, string> {
-  const map = new Map<string, string>();
-  const short = new Map<string, string | null>();
-  const files: string[] = [];
+/** Walk `rootDir` collecting all `*.lean` files while excluding any `.lake` directory. */
+function collectLeanFiles(rootDir: string, out: string[]): void {
   try {
-    const stack: string[] = [absRoot];
+    const stack: string[] = [rootDir];
     while (stack.length) {
       const dir = stack.pop()!;
       for (const e of readdirSync(dir, { withFileTypes: true })) {
+        if (e.isDirectory() && e.name === ".lake") continue;
         const full = join(dir, e.name);
         if (e.isDirectory()) stack.push(full);
-        else if (e.isFile() && e.name.endsWith(".lean")) files.push(full);
+        else if (e.isFile() && e.name.endsWith(".lean")) out.push(full);
       }
     }
   } catch {
-    return map;
+    /* directory missing */
+  }
+}
+
+/** Collect all namespaces opened inside a Lean file (comment-stripped). */
+function fileNamespaces(file: string): Set<string> {
+  const out = new Set<string>();
+  let body: string;
+  try {
+    body = readFileSync(file, "utf-8");
+  } catch {
+    return out;
+  }
+  const nsStack: string[] = [];
+  const openKind: ("ns" | "sec")[] = [];
+  let blockDepth = 0;
+  for (const rawLine of body.split("\n")) {
+    let line = "";
+    let i = 0;
+    while (i < rawLine.length) {
+      if (blockDepth > 0) {
+        if (rawLine.startsWith("-/", i)) {
+          blockDepth--;
+          i += 2;
+        } else if (rawLine.startsWith("/-", i)) {
+          blockDepth++;
+          i += 2;
+        } else i++;
+      } else if (rawLine.startsWith("/-", i)) {
+        blockDepth++;
+        i += 2;
+      } else if (rawLine.startsWith("--", i)) {
+        break;
+      } else {
+        line += rawLine[i];
+        i++;
+      }
+    }
+    const t = line.trim();
+    if (!t) continue;
+    let m: RegExpMatchArray | null;
+    if ((m = t.match(_NS_RE))) {
+      nsStack.push(m[1]);
+      openKind.push("ns");
+      out.add(nsStack.join("."));
+      continue;
+    }
+    if (_SEC_RE.test(t)) {
+      openKind.push("sec");
+      continue;
+    }
+    if (_END_RE.test(t)) {
+      if (openKind.pop() === "ns") nsStack.pop();
+    }
+  }
+  return out;
+}
+
+/**
+ * Is a basename-matched file namespace/module-compatible with `parsed`?
+ *
+ * Rejects cross-library collisions (e.g. `MathlibExt/...` for `QOU.*`) and
+ * unrelated sibling modules sharing only a leaf filename (e.g.
+ * `QOU/InformationTheory/QBirchSwinnertonDyer.lean` for
+ * `QOU.Observations.QBirchSwinnertonDyer`, or `MathlibExt/BostConnes/Elementary.lean`
+ * for `MathlibExt.StrandsSplit.Elementary`).
+ */
+function isBasenameModuleCompatible(
+  absRoot: string,
+  candidateFile: string,
+  parsed: ReturnType<typeof parseLeanRef>,
+): boolean {
+  const rel = relative(absRoot, candidateFile)
+    .replace(/\\/g, "/")
+    .replace(/\.lean$/, "");
+  const fileSegs = rel.split("/").filter(Boolean);
+  const dirSegs = new Set(fileSegs.slice(0, -1));
+  const modSegs = parsed.module.split(".").filter(Boolean);
+  if (modSegs.length === 0 || fileSegs.length === 0) return false;
+  // Never cross top-level library roots (e.g. QOU vs MathlibExt).
+  if (modSegs[0] !== fileSegs[0]) return false;
+  // Every module segment present in the candidate's directory path (exact or moved subdir).
+  if (modSegs.every((seg) => dirSegs.has(seg))) return true;
+  // Or the file explicitly opens the requested module namespace.
+  const namespaces = fileNamespaces(candidateFile);
+  if (namespaces.has(parsed.module)) return true;
+  return false;
+}
+
+/**
+ * Walk one Lake root once (excluding `.lake`), plus any checked-out
+ * `MathlibContrib` source tree, indexing **fully-qualified declaration name →
+ * file** (namespace-aware). This is candidate (c1): it resolves a `lean.ref`
+ * whose last segment is a declaration name living in a file whose basename
+ * differs (or that moved to `MathlibContrib`). Unqualified cross-namespace
+ * bare-name fallback is intentionally absent (bean `qou-f4ej`).
+ */
+function buildLakeDeclMap(absRoot: string, repoRoot: string): Map<string, string> {
+  const map = new Map<string, string>();
+  const files: string[] = [];
+  collectLeanFiles(absRoot, files);
+  const contribDir = findMathlibContribDir(absRoot, repoRoot);
+  if (contribDir && resolve(contribDir) !== resolve(absRoot)) {
+    collectLeanFiles(contribDir, files);
   }
   for (const file of files) {
     let body: string;
@@ -320,29 +425,28 @@ function buildLakeDeclMap(absRoot: string): Map<string, string> {
         continue;
       }
       if ((m = t.match(_DECL_RE))) {
-        const declName = m[1];
+        // Strip trailing `.` left when `theorem foo.{u}` stops before `{`.
+        const declName = m[1].replace(/\.+$/, "");
+        if (!declName) continue;
         const full = [nsStack.join("."), declName].filter(Boolean).join(".");
         if (!map.has(full)) map.set(full, file);
-        const s = declName.includes(".") ? declName.split(".").pop()! : declName;
-        if (!short.has(s)) short.set(s, file);
-        else if (short.get(s) !== file) short.set(s, null);
       }
     }
   }
-  for (const [k, v] of short) if (v && !map.has(_SHORT + k)) map.set(_SHORT + k, v);
   return map;
 }
 
 /** Fetch (or lazily build + cache) the decl-name index for a Lake root. */
 function lakeDeclMap(
   absRoot: string,
+  repoRoot: string,
   cache?: LakeTreeCache,
 ): Map<string, string> {
-  const key = `${absRoot}|decls`;
-  if (!cache) return buildLakeDeclMap(absRoot);
+  const key = `${absRoot}|${resolve(repoRoot)}|decls`;
+  if (!cache) return buildLakeDeclMap(absRoot, repoRoot);
   let m = cache.get(key);
   if (!m) {
-    m = buildLakeDeclMap(absRoot);
+    m = buildLakeDeclMap(absRoot, repoRoot);
     cache.set(key, m);
   }
   return m;
@@ -363,37 +467,62 @@ function resolveCanonicalLean(
   const pkg = leanPackageByName(parsed.package);
   if (!pkg) return undefined;
   const lakeRootAbs = resolve(repoRoot, pkg.lakeRoot);
-  // (a) Direct module-path — trust ONLY if the file actually declares the
-  //     decl. This rejects the import-only aggregator (`QOU/BraidKnot.lean`)
-  //     that a module-with-subdirectory shares its name with.
+  // (a1) Direct module-path — trust ONLY if the file actually declares the
+  //      decl. Rejects import-only aggregators (`QOU/BraidKnot.lean`) and
+  //      files that do not declare `parsed.name`.
   const direct = resolve(
     lakeRootAbs,
     `${parsed.module.replace(/\./g, "/")}.lean`,
   );
-  const directExists = existsSync(direct);
-  if (directExists && fileDeclaresName(direct, parsed.name)) return direct;
-  // (b) Basename fallback under the Lake tree.
-  const byBasename = lakeBasenameMap(lakeRootAbs, cache).get(
+  if (existsSync(direct) && fileDeclaresName(direct, parsed.name)) return direct;
+  // (a2) Exact whole-module path (e.g. `qou:QOU.FluidDynamics.qBkm` ->
+  //      `QOU/FluidDynamics/qBkm.lean`) — gated on `fileDeclaresAnything` so
+  //      1-line `import MathlibContrib` shims never match here.
+  const exactMod = resolve(
+    lakeRootAbs,
+    `${parsed.decl.replace(/\./g, "/")}.lean`,
+  );
+  if (existsSync(exactMod) && fileDeclaresAnything(exactMod)) return exactMod;
+  const contribDir = findMathlibContribDir(lakeRootAbs, repoRoot);
+  if (contribDir) {
+    const contribDirect = resolve(
+      contribDir,
+      `${parsed.module.replace(/\./g, "/")}.lean`,
+    );
+    if (existsSync(contribDirect) && fileDeclaresName(contribDirect, parsed.name)) {
+      return contribDirect;
+    }
+    const contribExactMod = resolve(
+      contribDir,
+      `${parsed.decl.replace(/\./g, "/")}.lean`,
+    );
+    if (existsSync(contribExactMod) && fileDeclaresAnything(contribExactMod)) {
+      return contribExactMod;
+    }
+  }
+  // (c1) Exact fully-qualified decl → file scan across the Lake tree
+  //      (excluding `.lake`) plus `MathlibContrib`. Prioritized AHEAD of
+  //      basename fallback so a local/MathlibContrib exact FQN beats any
+  //      coincidental basename match (bean `qou-f4ej`).
+  const declMap = lakeDeclMap(lakeRootAbs, repoRoot, cache);
+  const byDecl = declMap.get(parsed.decl);
+  if (byDecl) return byDecl;
+  // (b) Namespace/module-compatible basename fallback under the Lake tree
+  //     (excluding `.lake`), gated on `fileDeclaresAnything` so 1-line import
+  //     shims and wrong-namespace files are never returned.
+  const rawBasenameHits = lakeBasenameMap(lakeRootAbs, cache).get(
     `${parsed.name}.lean`,
   );
-  if (byBasename) return byBasename;
-  // (c) Fully-qualified decl → file scan (decl-named ref whose file basename
-  //     differs AND whose module path is an aggregator).
-  const declMap = lakeDeclMap(lakeRootAbs, cache);
-  const byDecl = declMap.get(parsed.decl) ?? declMap.get(_SHORT + parsed.name);
-  if (byDecl) return byDecl;
-  // (safe fallback) preserve legacy behaviour: a ref that resolved to the
-  //   direct module-path before the (a)-gate still resolves to it, so no
-  //   previously-resolving ref regresses to `undefined`.
-  //
-  //   EXCEPT when that file declares nothing at all. An import-only aggregator
-  //   carries no statement to audit, so returning it makes every checker pass
-  //   vacuously on a list of `import` lines — strictly worse than the honest
-  //   `n/a` that `undefined` produces, because a false green is indistinguishable
-  //   from a real one. Refs naming a decl that exists nowhere land here (module
-  //   `QOU` → the library root); 65 of 1220 qou blocks did, bean `qou-cu0a`.
-  //   Real single-module files still fall back exactly as before.
-  if (directExists && fileDeclaresAnything(direct)) return direct;
+  if (rawBasenameHits) {
+    for (const candidate of rawBasenameHits.split("\0")) {
+      if (
+        fileDeclaresAnything(candidate) &&
+        isBasenameModuleCompatible(lakeRootAbs, candidate, parsed)
+      ) {
+        return candidate;
+      }
+    }
+  }
   return undefined;
 }
 
