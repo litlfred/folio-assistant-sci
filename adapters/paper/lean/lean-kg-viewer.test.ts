@@ -85,4 +85,19 @@ describe("lean-kg-viewer", () => {
     expect(decl).toMatch(/n\.boundary \? el\("span", \{ class: "lkg-badge lkg-status lkg-st-boundary", text: "archimedean step"/);
     expect(decl).toMatch(/var text = f\.title \? f\.label \+ ": " \+ f\.title : f\.label;/);
   });
+
+  test("viewerFollowsSiteLightDarkScheme", () => {
+    const css = readFileSync(join(dir, "viewer.css"), "utf-8");
+    expect(css).toMatch(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\):not\(\[data-fa-scheme="light"\]\)/);
+    expect(css).toMatch(/:root\[data-theme="dark"\],\s*:root\[data-fa-scheme="dark"\]\s*\{/);
+  });
+
+  test("libraryTreeIndentsChildrenWithGuideAndMarksLeaves", () => {
+    const css = readFileSync(join(dir, "viewer.css"), "utf-8");
+    expect(css).toMatch(/\.lkg-tree summary::before\s*\{[^}]*content:\s*"\\25B8"/);
+    expect(css).toMatch(/\.lkg-tree details\[open\] > summary::before\s*\{[^}]*content:\s*"\\25BE"/);
+    expect(css).toMatch(/\.lkg-tree \.lkg-leaf\s*\{[^}]*padding-left:\s*1\.1em/);
+    expect(css).toMatch(/\.lkg-tree details > :not\(summary\)\s*\{[^}]*border-left:\s*1px solid var\(--lkg-line\)/);
+    expect(js).toMatch(/if \(subs\.length === 0\) frag\.append\(el\("div", \{ class: "lkg-leaf" \}, \[link\]\)\);/);
+  });
 });

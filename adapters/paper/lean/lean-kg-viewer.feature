@@ -65,3 +65,15 @@ Feature: lean-kg-viewer — static guards on the published viewer's source
     Given the source of viewer.js
     Then when any module has pending declarations, a toggle lists only those modules
     And the toggle says how many sorry declarations there are, in how many modules
+
+  @test:adapters/paper/lean/lean-kg-viewer.test.ts::lean-kg-viewer::viewerFollowsSiteLightDarkScheme
+  Scenario: the Lean viewer follows the site's light/dark choice over the OS setting
+    Given the source of viewer.css
+    Then the OS dark media query does not override data-fa-scheme="light"
+    And data-fa-scheme="dark" forces the dark palette
+
+  @test:adapters/paper/lean/lean-kg-viewer.test.ts::lean-kg-viewer::libraryTreeIndentsChildrenWithGuideAndMarksLeaves
+  Scenario: the library tree indents child rows on a guide line and aligns leaves under openers
+    Given the sources of viewer.css and viewer.js
+    Then summary rows render ▸/▾ openers in a 1.1em gutter and child levels sit on a left border guide line
+    And leaf rows carry the lkg-leaf class with matching 1.1em padding
