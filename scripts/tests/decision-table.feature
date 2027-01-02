@@ -23,7 +23,7 @@ Feature: DMN-backed gateways in this instance's Lean build gate and paper proces
   Scenario: the outcome is computed from facts, and the rule is recorded
     Given an instance completed up to the Lean gate
     When Gateway_LeanGreen is completed with buildOk true and 0 deferred sorries
-    Then only Task_Validate is enabled
+    Then only Task_Layer1Structural (the entry step of Call_Validate) is enabled
     And the history records the outcome "green" with the note "Decision_LeanBuildGate → green by Rule_Green"
 
   @test:scripts/tests/decision-table.test.ts::computed_gateways_in_a_running_process::redBuildRoutesToFormalize

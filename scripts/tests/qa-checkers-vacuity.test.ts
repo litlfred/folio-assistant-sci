@@ -281,6 +281,20 @@ theorem kappa_vanishes_iff_chi : P ↔ Q := by
     expect(r.result).toBe("pass");
   });
 
+  test("ratherThanCarriedAsSorryPasses", () => {
+    // qou descent-lemma.lean `not_descentSurjective_diagonal` (bean qou-hbox):
+    // "named rather than carried as a `sorry`" is a negation, and the body is a
+    // complete proof.
+    const src = `
+/-- **The claim is refutable at a concrete algebra map**, which is why it is
+    named rather than carried as a \`sorry\`. -/
+theorem not_descentSurjective_diagonal : ¬ P := by
+  exact h
+`;
+    const r = withLean(src, (p) => checkDocstringHonesty(p));
+    expect(r.result).toBe("pass");
+  });
+
   test("pastTenseSorryPasses", () => {
     // Recording the history is the docstring doing its job; reading it as a
     // present claim flags the note precisely because it is thorough.
